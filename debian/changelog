@@ -1,7 +1,34 @@
+dbconfig-common (0.9) experimental; urgency=low
+
+  * we now support for packages that support multiple underlying
+    database types, such as webapps that use db-independant code.
+    see documentation for details.
+  * postgres support upgraded from "initial" to "basic".  all the
+    basic operations (install, upgrade, remove) work on a default
+    debian postgres installation running on the same machine.  pretty
+    much everything else still doesn't
+  * error code is now more consolidated, providing more information
+    to the user, and generally more robust.  there's still plenty of
+    room for improvement.
+  * we no longer default to keeping admin and app passwords stored
+    in debconf.  by default they're removed after they're no longer
+    needed by the postinst.  this can be overridden via a global config
+    setting, though they're never stored in a config file.
+  * the dbpass setting is no longer stored in the per-package config.
+  * prompting for the admin and user passwords is now consolidated
+    into two functions, which should help prevent code duplication
+    in future situations where we need to ask for the information
+    again (errors, include-file generators).
+  * initial version of dbconfig-generate-include, for taking db
+    configuration to generate code scriptlets (php, perl, et c) with
+    the db configuration needed to use the database. 
+
+ -- sean finney <seanius@debian.org>  Fri, 24 Dec 2004 01:25:58 -0800
+
 dbconfig-common (0.8) experimental; urgency=low
 
   * intial code abstraction for multiple database types.
-  * initial support for postgresql.  
+  * initial support for postgresql.
 
  -- sean finney <seanius@debian.org>  Sat, 04 Dec 2004 20:43:42 -0500
 

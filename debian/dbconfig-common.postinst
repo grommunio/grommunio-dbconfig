@@ -4,4 +4,15 @@ set -e
 
 . /usr/share/debconf/confmodule
 
+# get some of our helper functions
+. /usr/share/dbconfig-common/dpkg/common
+
+db_get dbconfig-common/remember-admin-pass
+remember_admin_pass="$RET"
+
+db_get dbconfig-common/remember-app-pass
+remember_app_pass="$RET"
+
+write_global_config
+
 #DEBHELPER#

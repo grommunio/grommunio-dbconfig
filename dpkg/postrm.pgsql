@@ -1,6 +1,2 @@
-###
-### source common stuff
-###
-. /usr/share/dbconfig-common/dpkg/common
-
+hardcoded_dbtype=pgsql
 . /usr/share/dbconfig-common/dpkg/postrm $@

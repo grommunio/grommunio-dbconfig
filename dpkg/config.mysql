@@ -1,7 +1,2 @@
-###
-### source common for variables, functions, et c
-###
-. /usr/share/dbconfig-common/dpkg/common
-
-dbtype=mysql
+hardcoded_dbtype=mysql
 . /usr/share/dbconfig-common/dpkg/config $@

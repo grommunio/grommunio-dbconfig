@@ -4,64 +4,106 @@
 . /usr/share/dbconfig-common/dpkg/common
 
 if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
-	case $dbtype in
-	mysql)
-		register_templates="$standard_templates $mysql_templates"
-		default_admin="root"
-		default_dbuser=`echo $package | tr -d +.`; 
-	;;
-	pgsql)
-		register_templates="$standard_templates $pgsql_templates"
-		default_admin="postgres"
-		default_dbuser=`echo $package | tr -d +-.`; 
-	;;
-	esac
-
 	##
 	## register all the dbconfig-common questions
 	##
-	for f in $register_templates; do
-		db_register dbconfig-common/$f $package/$f
-		db_subst $package/$f pkg $package
-		db_subst $package/$f database_types mysql
-		db_subst $package/$f database_type mysql
-	done
+	register_debconf
 
-	if [ "$dbtype" = "mysql" -o "$dbtype" = "pgsql" ]; then
-		# perform a couple other default-setting actions
-		if [ ! "$dbadmin" ]; then 
-			dbadmin="$default_admin"; 
-			db_set $package/$dbtype/admin-user "$dbadmin"
-		fi
-		if [ ! "$dbuser" ]; then 
-			dbuser="$default_dbuser"
-			db_set $package/$dbtype/app-user "$dbuser"
-		fi
-		if [ ! "$dbname" ]; then 
-			dbname=`echo $package | tr -d +-.`; 
-			db_set $package/$dbtype/dbname "$dbname"
-		fi
+	# first, ask if they want our help at all (pre-seed if already defined)
+	if [ "$dbconfig_install" ]; then 
+		db_set $package/dbconfig-install "$dbconfig_install" 
 	fi
-
-	# feed all the possibly defined values into debconf as defaults
-	if [ -f "$packageconfig" ]; then
-		db_set $package/dbconfig-install "$dbconfig_install"
-		db_set $package/dbconfig-upgrade "$dbconfig_upgrade"
-		db_set $package/dbconfig-remove "$dbconfig_remove"
-		db_set $package/$dbtype/app-user "$dbuser"
-		db_set $package/$dbtype/dbname "$dbname"
-		db_set $package/$dbtype/host "$dbserver"
-		db_set $package/$dbtype/port "$dbport"
-		db_set $package/$dbtype/app-pass "$dbpass"
-		db_set $package/$dbtype/admin-user "$dbadmin"
-		db_set $package/$dbtype/admin-pass "$dbadmpass"
-	fi
-
 	db_input medium $package/dbconfig-install || true
 	db_go || true
 	db_get $package/dbconfig-install
 	if [ "$RET" != "true" ]; then
 		exit 0;
+	fi
+
+	###
+	### multi dbtype support section
+	###
+	# check to see if there's an answer in debconf
+	db_get $package/database-type && $prompted_dbtype="$RET"
+
+	# if the dbtype is hardcoded (config.mysql, etc), use that
+	if [ "$hardcoded_dbtype" ]; then
+		dbtype=$hardcoded_dbtype
+	# if the dbtype is already set, don't bother
+	elif [ "$dbtype" ]; then
+		true
+	# else see if they've already told us what to use, use that
+	elif [ "$prompted_dbtype" ]; then
+		dbtype=$prompted_dbtype
+	# else if the package supports multiple dbtypes, help them pick one
+	elif [ "$dbtypes" ]; then
+		# loop through all available dbtypes
+		for db in $dbconfig_all_supported_dbtypes; do
+			# check to see $db is supported
+			detect_dbtype $db
+			# if we're already happy, we're already done
+			if [ "$happy" ]; then
+				true
+			# else, if it's installed and unpacked, we're happy
+			elif [ "$dbtype_installed" = "yes" ]; then
+				default_dbtype=$db	
+				happy="yes"
+			# else if it's supported and there's nothing better...
+			elif [ "$dbtype_supported" = "yes" ]; then
+				if [ ! "$default_dbtype" ]; then
+					default_dbtype=$db	
+				fi
+			fi
+			# otherwise, there's no default yet, which is okay
+		done
+
+		# now that we're done with that, actually do the debconf stuff
+		db_subst $package/database-type database_types "$dbtypes"
+		db_set  $package/database-type "$default_dbtype"
+		db_input high $package/database-type || true
+		db_go || true
+		db_get  $package/database-type
+		prompted_dbtype="$RET"
+
+		# now that we have a dbtype, reload common to set other defaults
+		. /usr/share/dbconfig-common/dpkg/common
+	fi
+
+	# there's a bit more to do with client/server rdbms
+	if [ "$dbtype" = "mysql" -o "$dbtype" = "pgsql" ]; then
+		# if these haven't been specified, default to the... defaults.
+		if [ ! "$dbadmin" ]; then 
+			dbadmin="$default_admin"; 
+		fi
+		if [ ! "$dbuser" ]; then 
+			dbuser="$default_dbuser"
+		fi
+		if [ ! "$dbname" ]; then 
+			dbname=`echo $package | tr -d +-.`; 
+		fi
+	fi
+
+	# pre-seed any already defined values into debconf as defaults
+	if [ "$dbconfig_upgrade" ]; then
+		db_set $package/dbconfig-upgrade "$dbconfig_upgrade"
+	fi
+	if [ "$dbconfig_remove" ]; then
+		db_set $package/dbconfig-remove "$dbconfig_remove"
+	fi
+	if [ "$dbuser" ]; then
+		db_set $package/$dbtype/app-user "$dbuser"
+	fi
+	if [ "$dbname" ]; then
+		db_set $package/$dbtype/dbname "$dbname"
+	fi
+	if [ "$dbserver" ]; then
+		db_set $package/$dbtype/host "$dbserver"
+	fi
+	if [ "$dbport" ]; then
+		db_set $package/$dbtype/port "$dbport"
+	fi
+	if [ "$dbadmin" ]; then
+		db_set $package/$dbtype/admin-user "$dbadmin"
 	fi
 
 	# get the method (local socket, tcp/ip, tcp/ip + ssl)
@@ -116,57 +158,8 @@ if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
 	# TODO: should there be a difference between the local and remote admin?
 	db_input low $package/mysql/admin-user || true
 
-	# make sure the passwords are the same, safely
-	while [ -z "$have_admin_pass" ]; do
-		# get the administrative password
-		db_input high $package/$dbtype/admin-pass || true
-
-		# actually get the info
-		db_go || true
-		db_get $package/$dbtype/admin-pass
-		pass1="$RET"
-
-		# get the password again
-		db_input high $package/$dbtype/admin-pass2 || true
-
-		# again, actually get it
-		db_go || true
-		db_get $package/$dbtype/admin-pass2
-		pass2="$RET"
-
-		# test to see if the passwords match
-		if [ "$pass1" = "$pass2" ]; then
-			admin_pass="$pass1";
-			have_admin_pass="yes"
-		else
-			# tell them the passwords didn't match, loop again
-			db_input high $package/passwords-do-not-match || true
-			db_go || true
-		fi
-	done
-
-	# same process as what we just did for the admin user
-	db_input low $package/$dbtype/app-user || true
-
-	while [ -z "$have_app_pass" ]; do
-		db_input high $package/$dbtype/app-pass || true
-		db_go || true
-		db_get $package/$dbtype/app-pass
-		pass1="$RET"
-
-		db_input high $package/$dbtype/app-pass2 || true
-		db_go || true
-		db_get $package/$dbtype/app-pass2
-		pass2="$RET"
-
-		if [ "$pass1" = "$pass2" ]; then
-			app_pass="$pass1";
-			have_app_pass="yes"
-		else
-			db_input high $package/passwords-do-not-match || true
-			db_go || true
-		fi
-	done
+	get_admin_pass $package $dbtype
+	get_app_pass $package $dbtype
 
 	db_go || true
 fi

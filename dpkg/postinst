@@ -4,24 +4,6 @@
 . /usr/share/dbconfig-common/dpkg/common
 
 ###
-### set some variables per dbtype
-###
-case $dbtype in
-mysql)
-	createuser_cmd='/usr/share/wwwconfig-common/mysql-createuser.sh'
-	createdb_cmd='/usr/share/wwwconfig-common/mysql-createdb.sh'
-	sqlexec_cmd='/usr/share/wwwconfig-common/mysql-exec.sh'
-	dump_cmd=mysql_dump_cmd
-;;
-pgsql)
-	createuser_cmd='/usr/share/wwwconfig-common/pgsql-createuser.sh'
-	createdb_cmd='/usr/share/wwwconfig-common/pgsql-createdb.sh'
-	sqlexec_cmd='/usr/share/dbconfig-common/internal/pgsql-exec.sh'
-	dump_cmd=pgsql_dump_cmd
-;;
-esac
-
-###
 ### begin main code execution
 ###
 if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
@@ -29,10 +11,20 @@ if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
 	### get all the debconf settings we need
 	###
 
+	# do they want our help at all?  if so we'll quit after writing the cfg
 	db_get $package/dbconfig-install && dbconfig_install="$RET"
+	# we need to remember this, so synchronize this to disk before anything
+	write_package_config
 
-	# get admin password
+	# gracefully fetch this to support multi-dbtype packages
+	db_get $package/database-type && prompted_dbtype="$RET"
+	# reload the common config to set some extra defaults
+	. /usr/share/dbconfig-common/dpkg/common
+
+	# get app user
 	db_get $package/$dbtype/app-user && dbuser="$RET"
+
+	echo dbuser is $dbuser >&2
 
 	# get the db server
 	db_get $package/$dbtype/host && dbserver="$RET"
@@ -63,7 +55,8 @@ if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
 		dballow=`hostname`
 	fi
 
-	write_config
+	# synchronize info to disk
+	write_package_config
 	
 	###
 	### if they don't want our help, quit
@@ -73,37 +66,30 @@ if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
 	###
 	### now, create the app user account
 	###
-	echo dbconfig-common: granting privileges to $dbtype user $dbuser > /dev/stderr
+	echo dbconfig-common: granting privileges to $dbtype user $dbuser >&2
 	. $createuser_cmd
 	# that was easy, now, wasn't it? :)
 
 	# check for errors
 	if [ "$status" = "error" ]; then
-		echo "error encountered creating user:"
-		echo $error
-		echo "some more information would be nice here, wouldn't it?"
-		exit 1;
+		install_error "creating user"
 	fi
 
 	###
 	### create the database
 	###
-	set -x
-	echo -n "dbconfig-common: creating $dbtype db $dbname... " > /dev/stderr
+	echo -n "dbconfig-common: creating $dbtype database $dbname... " >&2
 	. $createdb_cmd
 
 	# check for errors
 	if [ "$status" = "error" ]; then
-		echo "error encountered creating database:" >/dev/stderr
-		echo $error >/dev/stderr
-		echo "some more information would be nice here, wouldn't it?" >/dev/stderr
-		exit 1;
+		install_error "creating database:"
 	elif [ "$status" = "nothing" ]; then
-		echo "already exists" > /dev/stderr
+		echo "already exists" >&2
 		dbstatus="nothing"
-		echo "skipping any database install code/data..." > /dev/stderr
+		echo "dbconfig-common: skipping any db install code/data..." >&2
 	else
-		echo "created" > /dev/stderr
+		echo "created" >&2
 	fi
 
 	###
@@ -113,31 +99,27 @@ if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
 	sqlfile=$share/data/$package/install/$dbtype
 	scriptfile=$share/scripts/$package/install/$dbtype
 	if [ -f $sqlfile -a ! "$dbstatus" = "nothing" ]; then
-		echo dbconfig-common: loading $sqlfile into db > /dev/stderr
+		echo dbconfig-common: loading $sqlfile into db >&2
 		. $sqlexec_cmd
-	fi
-
-	# check for errors
-	if [ "$status" = "error" ]; then
-		echo "error encountered creating database:"
-		echo $error
-		echo "some more information would be nice here, wouldn't it?"
-		exit 1;
+		# check for errors
+		if [ "$status" = "error" ]; then
+			install_error "creating database"
+		fi
 	fi
 
 	if [ -f $scriptfile -a ! "$dbstatus" = "nothing" ]; then
-		echo dbconfig-common: running $scriptfile > /dev/stderr
+		echo dbconfig-common: running $scriptfile >&2
+		# temporarily ignore non-zero exit vals so we can handle them
+		set +e
 		. $scriptfile
+		retval=$?
+		set -e
+		# check for errors
+		if [ $retval  ]; then
+			error="$scriptfile exited with non-zero status"
+			install_error "creating database"
+		fi
 	fi
-
-	# check for errors
-	if [ "$status" = "error" ]; then
-		echo "error encountered creating database:"
-		echo $error
-		echo "some more information would be nice here, wouldn't it?"
-		exit 1;
-	fi
-	set +x
 
 # end install/reconfigure section
 
@@ -164,17 +146,20 @@ if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
 			done
 		fi
 
+		# if there are any upgrades to be applied
 		if [ "$upgrades_pending" -o "$scriptupgrades_pending" ]; then
-		###
-		### if they don't want our help, quit
-		###
+
+			# ask if they want our help in the process at all
 			db_set $package/dbconfig-upgrade "$dbconfig_upgrade"
 			db_input high $package/dbconfig-upgrade || true
 			db_go || true
 			db_get $package/dbconfig-upgrade
 			dbconfig_upgrade="$RET"
-			write_config
 
+			# synchronize config to disk, so we can remember this
+			write_package_config
+
+			# and if they don't want our help, we'll go away
 			if [ "$dbconfig_upgrade" != "true" ]; then exit 0; fi
 
 			# get app user
@@ -198,39 +183,42 @@ if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
 				dbserver="localhost"
 			fi
 	
-			# make our backup
-			dbfile=/var/cache/dbconfig-common/backups/$package.$dbtype	
-			# XXX more error checking here...
-			echo dbconfig-common: creating database backup in $dbfile > /dev/stderr
+			# this is the file into which upgrade backups go
+			dbfile=/var/cache/dbconfig-common/backups/${package}_${oldversion}.$dbtype	
+			echo dbconfig-common: creating database backup in $dbfile >&2
+			# backup before we upgrade
 			$dump_cmd
 		fi
 
+		# now go through the pending sql upgrades, one by one
 		for f in $upgrades_pending; do
 			# execute the script
 			sqlfile=$f
-			echo dbconfig-common: upgrading with $sqlfile > /dev/stderr
+			echo dbconfig-common: upgrading with $sqlfile >&2
 			. $sqlexec_cmd
 			# check for errors
 			if [ "$status" = "error" ]; then
-				db_subst $package/upgrade-error error $error
-				db_input critical $package/upgrade-error || true
-				db_go || true
-				exit 1;
+				upgrade_error "processing $dbfile"
 			fi
 		done
 
+		# likewise for any scripts
 		for f in $scriptupgrades_pending; do
 			newvers=`basename $f`
 			# execute the script
-			echo dbconfig-common: upgrading with $f > /dev/stderr
+			echo dbconfig-common: upgrading with $f >&2
+			set +e
 			. $f
-			if [ "$status" = "error" -o $? -ne 0 ]; then
-				db_subst $package/upgrade-error error $error
-				db_input critical $package/upgrade-error || true
-				db_go || true
-				exit 1;
+			retval=$?
+			set -e
+			if [ $retval -ne 0 ]; then
+				error="$f exited with non-zero status"
+				upgrade_error "processing $f"
 			fi
 		done
 	fi
 # end upgrade section
 fi
+
+# don't forget to clean up after ourselves
+postinst_cleanup

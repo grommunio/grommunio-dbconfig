@@ -1,28 +1,32 @@
 lots!
 
-this is my current stack, which i'll be handling top to bottom.
+this is the general state of things:
 
-- finish postgresql support.  support is basically there now, but the dumping
-  and recovering still needs to be implemented and tested.
-- generalized interface for multi-dbtype applications.  again, almost there.
-- template translations.  maybe it's still a bit pre-mature, as the
-  templates are not *quite* stabilized yet and i'd feel horrible
-  wasting the time of our good friends the translators.
-- oliver elphick's idea of having a generated list of configurations.
-  support for this isn't too much of a stretch. instead of caching
-  hostnames in the debconf hosts, we could store DSNs which could
-  later be broken down when written to config files.  the caching of
-  responses is already partly done, though it's not being stored in
-  a file and isn't global to all db packages yet.
-- better error handling and notification.  some testing will probably
-  flush out what needs to be done.
-- purge password and upgrade responses from debconf
-- give local admin the choice of caching or not caching passwords
-- tcp/ip to honor port setting (requires hacking or replacing wwwconfig)
-- don't send passwords on the cmdline (ditto)
-- tcp/ip over ssl for mysql (ditto)
-- making some debconf responses shared globally (like remote host)
-- include file generator.  (for perl/php/foo apps that want to include
-  the config file).  some preliminary work done outside of cvs.  i think
-  we'd need to use ucf to help manage the extra layer of
-  config abstraction.
+- database support
+  - mysql
+    - installation
+      - does not honor alternate port setting (requires hacking wwwconfig)
+      - does not honor ssl setting (ditto)
+  - pgsql
+    - installation
+      - haven't verified that it works on remote hosts
+      - haven't verified that the script method works
+      - support the various forms of pgsql authentication
+    - upgrading
+      - haven't verified that the script method works
+
+- translations
+  - still need to stabilize (primarily pgsql) templates
+  - still need to find volunteers
+
+- general
+  - some debconf responses could be shared globally
+  - oliver elphick's suggestion of storing previously used configurations
+
+- dbconfig-generate-include
+  - has no way for getting passwords not in the config file
+  - stabilize the cmdline interface
+  - man page
+     
+- security related
+  - don't send passwords on the cmdline (requires hacking/replacing wwwconfig)

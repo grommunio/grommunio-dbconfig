@@ -3,6 +3,7 @@
 set -e
 
 if [ $1 = "purge" ]; then
+	rm -f /etc/dbconfig-common/config || true
 	rmdir /etc/dbconfig-common || true
 fi
 

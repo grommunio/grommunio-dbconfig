@@ -1,3 +1,4 @@
+usr/sbin
 usr/share/dbconfig-common/dpkg
 usr/share/dbconfig-common/internal
 usr/share/dbconfig-common/install

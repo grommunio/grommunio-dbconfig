@@ -1,0 +1,123 @@
+#!/bin/sh
+
+# set some defaults
+dbuser_varname="dbuser"
+dbpass_varname="dbpass"
+dbname_varname="dbname"
+dbserver_varname="dbserver"
+dbport_varname="dbport"
+dsn_varname="dsn"
+
+format="sh"
+
+TEMP=`getopt -o f:d:u:D:P: --long dbuser::,dbpass::,dbport::,dbserver::,output:,format: -n 'foo.sh' -- "$@"`
+
+if [ $? != 0 ] ; then echo "terminating..." >&2 ; exit 1 ; fi
+
+eval set -- "$TEMP"
+
+while true; do
+	case "$1" in
+	-u|--dbuser)
+		use_dbuser="yes"
+		if [ ! -z "$2" ]; then
+			dbuser_varname="$2"
+		fi
+		shift 2
+	;;
+	-p|--dbpass)
+		dbpass_varname="$2"
+		shift 2
+	;;
+	-f|--format)
+		format="$2"
+		shift 2
+	;;
+	--)
+		shift
+		break
+	;;
+	*)
+		echo "eh? $1" > /dev/stderr
+		exit 1
+	;;
+	esac
+done
+
+if [ ! $# = 1 ]; then
+	echo "$@ XXX usage..." >&2
+	exit 1
+fi
+
+inputfile="$1"
+if [ ! -f $inputfile -o ! -r $inputfile ]; then
+	echo "unable to read input file $inputfile" >&2
+	exit 1
+fi
+
+if ! . $inputfile ; then
+	echo "error processing $inputfile, check file contents" >&2
+	exit 1
+fi
+
+case $format in
+sh)
+cat << EOF
+##
+## database access settings in /bin/sh format
+## automatically generated from $inputfile
+## by $0
+## `date -R`
+##
+$dbuser_varname="$dbuser";
+$dbpass_varname="$dbpass";
+EOF
+;;
+php)
+cat << EOF
+<?php
+##
+## database access settings in php format
+## automatically generated from $inputfile
+## by $0
+## `date -R`
+##
+\$$dbuser_varname="$dbuser";
+\$$dbpass_varname="$dbpass";
+?>
+EOF
+;;
+perl)
+cat << EOF
+##
+## database access settings in perl format
+## automatically generated from $inputfile
+## by $0
+## `date -R`
+##
+our \$$dbuser_varname="$dbuser";
+our \$$dbpass_varname="$dbpass";
+our \$$dbadmin_varname="$dbadmin";
+our \$$dbadmpass_varname="$dbadmpass";
+1;
+EOF
+;;
+c)
+cat << EOF
+/*
+ * database access settings in c header format
+ * automatically generated from $inputfile
+ * by $0
+ * `date -R`
+ */
+#ifndef _DBCONFIG_COMMON_CONFIG_
+ #define _DBCONFIG_COMMON_CONFIG_ 1
+ #define $dbuser_varname="$dbuser";
+ #define $dbpass_varname="$dbpass";
+ #define $dbadmin_varname="$dbadmin";
+ #define $dbadmpass_varname="$dbadmpass";
+#endif /* _DBCONFIG_COMMON_CONFIG_ */
+EOF
+;;
+esac
+

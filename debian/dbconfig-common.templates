@@ -1,3 +1,39 @@
+Template: dbconfig-common/remember-admin-pass
+Type: boolean
+Default: false
+_Description: Keep "administrative" database passwords in debconf?
+ By default, you will be prompted for all administrator-level database
+ passwords when you configure, upgrade, or remove applications with
+ dbconfig-common.  These passwords will not be stored in debconf for
+ any longer than they are needed.  
+ .
+ This behavior can be disabled, in which case the passwords will
+ remain in the debconf password database.  The debconf password
+ database is protected by unix file permissions, though this is
+ less secure and thus not the default setting.
+ .
+ If you would rather not be bothered by for an administrative password
+ every time you upgrade a database application with dbconfig-common,
+ answer "yes".  Otherwise, you should answer "no".
+
+Template: dbconfig-common/remember-app-pass
+Type: boolean
+Default: false
+_Description: Keep "application" database passwords in debconf?
+ By default, you will be prompted for all application-level database
+ passwords whenever they are needed (which is not very frequent
+ outside of the initial configuration) by dbconfig-common.  These
+ passwords will not be stored in debconf for any longer than they
+ are needed.
+ .
+ This behavior can be disabled, in which case the passwords will
+ remain in the debconf password database.  The debconf password
+ database is protected by unix file permissions, though this is
+ less secure and thus not the default setting.
+ .
+ If you would rather not be bothered to remember application passwords,
+ answer "yes".  Otherwise, you should answer "no".
+
 Template: dbconfig-common/dbconfig-install
 Type: boolean
 Default: true
@@ -53,7 +89,7 @@ Template: dbconfig-common/purge
 Type: boolean
 Default: false
 _Description: Do you want to purge the database for ${pkg}?
- If you no longer nead the database for ${pkg}, this is your
+ If you no longer need the database for ${pkg}, this is your
  chance to remove them.
  .
  If no longer have need of the data being stored by ${pkg}, you
@@ -77,14 +113,40 @@ _Description: Passwords do not match!
 
 Template: dbconfig-common/upgrade-error
 Type: note
-_Description: Error upgrading database!
+_Description: Error upgrading database for ${pkg}!
  Sorry, there seems to have been an error upgrading the database!
  fortunately, there should be a backup of the database made just before
- the upgrade in /var/cache/dbconfig-common/backups/${pkg}.sql.
+ the upgrade in ${dbfile}.
  .
- at this point, you will need to either downgrade or reinstall
- the version of this package to continue using this package.  if it's
- of any help, this was the error encountered:
+ at this point, you will need to downgrade, reinstall, or reconfigure
+ this package, or otherwise manually intervene to continue using ${pkg}
+ if it's of any help, this was the error encountered:
+ .
+ ${error}
+
+Template: dbconfig-common/install-error
+Type: note
+_Description: Error installing database for ${pkg}!
+ Sorry, there seems to have been an error installing the database!
+ .
+ at this point, you will need to reinstall or reconfigure ${pkg},
+ or otherwise manually intervene before it will be of any use.
+ if it's of any help, this was the error encountered:
+ .
+ ${error}
+
+Template: dbconfig-common/remove-error
+Type: note
+_Description: Error removing database for ${pkg}!
+ Sorry, there seems to have been an error removing the database!
+ .
+ For some reason we were unable to perform some of the actions necessary
+ removing the database for ${pkg}.  At this point you have two options: you
+ can find out what has caused this error, or just answer "no" when you
+ are asked if you would like help removing the database (of course the
+ latter implies you will have to remove the database manually).
+ .
+ if it's of any help, this was the error encountered:
  .
  ${error}
 
@@ -225,7 +287,6 @@ _Description: What PostgreSQL username should ${pkg} use?
 
 Template: dbconfig-common/pgsql/app-pass
 Type: password
-Default: ${random}
 _Description: What PostgreSQL password should ${pkg} use?
  Please provide a password for ${pkg} to register with the
  database server.  PostgreSQL access may need to be reconfigured

@@ -3,28 +3,6 @@
 ###
 . /usr/share/dbconfig-common/dpkg/common
 
-###
-### set some variables per dbtype
-###
-
-case $dbtype in
-mysql)
-        createuser_cmd='/usr/share/wwwconfig-common/mysql-createuser.sh'
-        dropdb_cmd='/usr/share/wwwconfig-common/mysql-dropdb.sh'
-        dropuser_cmd='/usr/share/wwwconfig-common/mysql-dropuser.sh'
-        sqlexec_cmd='/usr/share/wwwconfig-common/mysql-exec.sh'
-        dump_cmd=mysql_dump_cmd
-;;
-pgsql)
-        createuser_cmd='/usr/share/wwwconfig-common/pgsql-createuser.sh'
-        dropuser_cmd='/usr/share/wwwconfig-common/pgsql-dropuser.sh'
-        dropdb_cmd='/usr/share/wwwconfig-common/pgsql-dropdb.sh'
-        sqlexec_cmd='/usr/share/wwwconfig-common/pgsql-exec.sh'
-        dump_cmd=pgsql_dump_cmd
-;;
-esac
-
-
 if [ "$command" = "remove" ]; then
 	###
 	### ask the admin if we should help with removal
@@ -55,12 +33,6 @@ if [ "$command" = "remove" ]; then
 	# get the admin user
 	db_get $package/$dbtype/admin-user && dbadmin="$RET"
 
-	# get the admin user password
-	db_get $package/$dbtype/admin-pass && dbadmpass="$RET"
-
-	# get the app user password
-	db_get $package/$dbtype/app-user && app_user="$RET"
-
 	# get the app user password
 	db_get $package/$dbtype/app-pass && app_pass="$RET"
 
@@ -87,20 +59,22 @@ if [ "$command" = "remove" ]; then
 	purge="$RET"
 
 	if [ "$purge" = "true" ]; then
+		# get the admin user password
+		get_admin_pass
+
+		# get the app user password
+		get_app_pass
+
 		# dump the database into a temporary file
 		now=`date +%Y-%m-%d-%H.%M`
 		dbfile=`mktemp /var/tmp/$package.$dbname.$now.$dbtype.XXXXXX`
 		# XXX error checking here
-		echo dbconfig-common: dumping $dbtype database \'$dbname\' > /dev/stderr
+		echo dbconfig-common: dumping $dbtype database $dbname to $dbfile >&2
 		$dump_cmd
-		# XXX debconf note
-		echo dbconfig-common: dropping $dbtype database $dbname > /dev/stderr
+		echo dbconfig-common: dropping $dbtype database $dbname >&2
 		. $dropdb_cmd
 		if [ "$status" = "error" ]; then
-			echo "error encountered dropping database:"
-			echo $error
-			echo "some more information would be nice here, wouldn't it?"
-			exit 1;
+			remove_error "error encountered dropping database:"
 		fi
 
 		echo dbconfig-common: revoking privileges for user $dbuser on $dbname > /dev/stderr

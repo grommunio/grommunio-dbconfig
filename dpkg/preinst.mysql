@@ -1,7 +1,2 @@
-###
-### get some common functions / variables
-###
-. /usr/share/dbconfig-common/dpkg/common
-
-dbtype=mysql
+hardcoded_dbtype=mysql
 . /usr/share/dbconfig-common/dpkg/preinst $@

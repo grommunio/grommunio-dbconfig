@@ -1,7 +1,2 @@
-###
-### get some common functions / variables
-###
-. /usr/share/dbconfig-common/dpkg/common
-
-dbtype=pgsql
+hardcoded_dbtype=pgsql
 . /usr/share/dbconfig-common/dpkg/preinst $@

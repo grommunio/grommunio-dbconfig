@@ -1,2 +1,2 @@
-dbtype=pgsql
+hardcoded_dbtype=pgsql
 . /usr/share/dbconfig-common/dpkg/postinst $@
