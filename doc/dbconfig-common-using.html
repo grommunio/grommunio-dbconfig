@@ -150,8 +150,9 @@ script, define the variable <code>dbc_generate_include</code> to a value
 that follows the form <code>format:location</code> where <code>format</code>
 is one of the supported output formats of dbconfig-generate-include (list
 them with -h) and location is the absolute location where you want
-your config file to go.  <b>note: you will be responsible for moving this
-file in your postrm script</b>.
+your config file to go.  <b>note: you will be responsible for removing this
+file in your postrm script</b>.  when your scripts are run, this environment
+variable will be exported to your scripts.
 
 </p>
 
