@@ -171,7 +171,7 @@ Type: password
 _Description: Please re-enter the administrative password
  Please re-enter the administrative password.
 
-Template: dbconfig-common/postgresql/method
+Template: dbconfig-common/pgsql/method
 Type: select
 Choices: unix socket, tcp/ip, tcp/ip over ssl
 Default: unix socket
@@ -181,14 +181,21 @@ _Description: How should ${pkg} connect to its PostgreSQL database?
  however, if you would like to connect with a different method, or to a
  different server entirely, select an option from the choices below.
 
-Template: dbconfig-common/postgresql/host
+Template: dbconfig-common/pgsql/host
 Type: select
 Choices: ${hosts}
 _Description: what host is running the PostgreSQL server for ${pkg}?
  Please select the remote hostname to use, or select "new host" to
  enter a new host.
 
-Template: dbconfig-common/postgresql/newhost
+Template: dbconfig-common/pgsql/port
+Type: string
+_Description: On what port is the postgresql service running?
+ If the postgresql database on the remote host is running on a
+ non-standard port, this is your oppurtunity to specify what it is.
+ To use the default port, leave this field blank.
+
+Template: dbconfig-common/pgsql/newhost
 Type: string
 _Description: what host is running the PostgreSQL server for ${pkg}?
  Please provide the hostname of remote PostgreSQL server.
@@ -197,13 +204,13 @@ _Description: what host is running the PostgreSQL server for ${pkg}?
  account to be able to remotely create databases and grant
  privileges.  
 
-Template: dbconfig-common/postgresql/dbname
+Template: dbconfig-common/pgsql/dbname
 Type: string
 Default: ${pkg}
 _Description: What should be the PostgreSQL database name for ${pkg}?
  Please provide a name for the PostgreSQL database to be used by ${pkg}.
 
-Template: dbconfig-common/postgresql/app-user
+Template: dbconfig-common/pgsql/app-user
 Type: string
 Default: ${pkg}
 _Description: What PostgreSQL username should ${pkg} use?
@@ -216,7 +223,7 @@ _Description: What PostgreSQL username should ${pkg} use?
  complete freedom to insert, change or delete data in the database or
  to grant or revoke access to it.
 
-Template: dbconfig-common/postgresql/app-pass
+Template: dbconfig-common/pgsql/app-pass
 Type: password
 Default: ${random}
 _Description: What PostgreSQL password should ${pkg} use?
@@ -224,12 +231,12 @@ _Description: What PostgreSQL password should ${pkg} use?
  database server.  PostgreSQL access may need to be reconfigured
  to allow password-authenticated access.
 
-Template: dbconfig-common/postgresql/app-pass2
+Template: dbconfig-common/pgsql/app-pass2
 Type: password
 _Description: Please re-enter the password
  Please re-enter the password.
 
-Template: dbconfig-common/postgresql/admin-user
+Template: dbconfig-common/pgsql/admin-user
 Type: string
 Default: postgres
 _Description: What is the name of your database's administrative user?
@@ -237,7 +244,7 @@ _Description: What is the name of your database's administrative user?
  administrative actions?  This user is the one which is able to create
  new database users.  
 
-Template: dbconfig-common/postgresql/admin-pass
+Template: dbconfig-common/pgsql/admin-pass
 Type: password
 _Description: What is the password of your database's administrative user?
  What is the password for the account with which this package should perform
@@ -245,7 +252,7 @@ _Description: What is the password of your database's administrative user?
  a database password is not required, since authentication is done at the
  system level.)
 
-Template: dbconfig-common/postgresql/admin-pass2
+Template: dbconfig-common/pgsql/admin-pass2
 Type: password
 _Description: Please re-enter the administrative password
  Please re-enter the administrative password.

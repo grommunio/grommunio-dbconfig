@@ -1,3 +1,10 @@
+dbconfig-common (0.8) experimental; urgency=low
+
+  * intial code abstraction for multiple database types.
+  * initial support for postgresql.  
+
+ -- sean finney <seanius@debian.org>  Sat, 04 Dec 2004 20:43:42 -0500
+
 dbconfig-common (0.7) experimental; urgency=low
 
   * slight change to the api.  see updated docs.

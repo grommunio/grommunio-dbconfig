@@ -1,20 +1,28 @@
 lots!
 
-- support for db's other than mysql.  mostly postgresql, but no reason
-  not to do what needs to be done for anything else too (sqllite,
-  bdb, et c)
+this is my current stack, which i'll be handling top to bottom.
+
+- finish postgresql support.  support is basically there now, but the dumping
+  and recovering still needs to be implemented and tested.
+- generalized interface for multi-dbtype applications.  again, almost there.
 - template translations.  maybe it's still a bit pre-mature, as the
   templates are not *quite* stabilized yet and i'd feel horrible
   wasting the time of our good friends the translators.
-- generalized interface for multi-db applications.
 - oliver elphick's idea of having a generated list of configurations.
   support for this isn't too much of a stretch. instead of caching
   hostnames in the debconf hosts, we could store DSNs which could
-  later be broken down when written to config files.
-- abstract code as much as possible between mysql and postgresql
-- better error handling and notification
+  later be broken down when written to config files.  the caching of
+  responses is already partly done, though it's not being stored in
+  a file and isn't global to all db packages yet.
+- better error handling and notification.  some testing will probably
+  flush out what needs to be done.
 - purge password and upgrade responses from debconf
+- give local admin the choice of caching or not caching passwords
 - tcp/ip to honor port setting (requires hacking or replacing wwwconfig)
 - don't send passwords on the cmdline (ditto)
 - tcp/ip over ssl for mysql (ditto)
 - making some debconf responses shared globally (like remote host)
+- include file generator.  (for perl/php/foo apps that want to include
+  the config file).  some preliminary work done outside of cvs.  i think
+  we'd need to use ucf to help manage the extra layer of
+  config abstraction.

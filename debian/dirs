@@ -1,4 +1,5 @@
 usr/share/dbconfig-common/dpkg
+usr/share/dbconfig-common/internal
 usr/share/dbconfig-common/install
 usr/share/dbconfig-common/upgrade
 var/cache/dbconfig-common/backups
