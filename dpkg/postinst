@@ -47,9 +47,12 @@ dbc_go(){
 		###
 		if [ "$dbc_install" != "true" ]; then exit 0; fi
 
-		# export this if it exists, for the install/upgrade scripts
+		# export the config file if it exists, for the scripts
 		if [ "$dbc_generate_include" ]; then
+			# strip the leading format string for convenience
+			dbc_config_include=`echo "$dbc_generate_include" | sed -e 's/^[^:]*://'`
 			export dbc_generate_include
+			export dbc_config_include
 		fi
 
 		###
