@@ -90,8 +90,10 @@ where PACKAGE is the name of the package, DBTYPE is the type of data
 the simple create and insert statements needed to create and populate
 the database.  this code will only be executed on new installs.  if files
 exist in both data and scripts, they will both be executed in an unspecified
-order. 
+order.  Note: if the database in question already exists, dbconfig-common
+will not process any installation code/data.
 
+<h4> database changes in new versions of your package </h4>
 <p>
 occassionaly, the upstream authors will modify the underlying databases
 between versions of their software.  in order to cope with this, a second
