@@ -10,7 +10,6 @@
 ###	
 dbc_go(){
 	. /usr/share/dbconfig-common/dpkg/common
-	set -x
 	dbc_config $@
 
 	case $dbc_command in

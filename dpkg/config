@@ -81,7 +81,7 @@ dbc_go(){
 
 		# there's a bit more to do with client/server rdbms
 		if [ "$dbc_dbtype" = "mysql" -o "$dbc_dbtype" = "pgsql" ]; then
-			# if these haven't been specified, default to the... defaults.
+			# if these haven't been specified, use defaults
 			if [ ! "$dbc_dbadmin" ]; then 
 				dbadmin="$dbc_default_admin"; 
 			fi
@@ -200,9 +200,6 @@ dbc_go(){
 			fi
 		fi
 
-		# get the name of the database to use
-		db_input low $dbc_package/$dbc_dbtype/dbname || true
-
 		# who's the admin user (is there any reason to even ask this?)
 		# TODO: should there be a difference between the local and remote admin?
 		db_input low $dbc_package/$dbc_dbtype/admin-user || true
@@ -218,6 +215,9 @@ dbc_go(){
 		if [ "$need_userpw" != "false" ]; then
 			dbc_dbpass=`dbc_get_app_pass $dbc_package $dbc_dbtype`
 		fi
+
+		# get the name of the database to use
+		db_input low $dbc_package/$dbc_dbtype/dbname || true
 
 		db_go || true
 	fi
