@@ -1,3 +1,10 @@
+dbconfig-common (1.4) experimental; urgency=low
+
+  * this should be the feature-complete-now-fix-bugs release.
+  * full support for installs/upgrades via the script method
+
+ -- sean finney <seanius@debian.org>  Fri, 04 Mar 2005 00:27:49 -0500
+
 dbconfig-common (1.3) experimental; urgency=low
 
   * pgsql now supports ssl, modified README.pgsql to reflect this.

@@ -41,10 +41,16 @@ dbc_go(){
 		# synchronize info to disk
 		dbc_write_package_config
 		
+
 		###
 		### if they don't want our help, quit
 		###
 		if [ "$dbc_install" != "true" ]; then exit 0; fi
+
+		# export this if it exists, for the install/upgrade scripts
+		if [ "$dbc_generate_include" ]; then
+			export dbc_generate_include
+		fi
 
 		###
 		### now, create the app user account
@@ -74,11 +80,11 @@ dbc_go(){
 		if [ -f $dbc_scriptfile -a ! "$dbc_dbstatus" = "nothing" ]; then
 			# temporarily ignore non-zero exit vals so we can handle them
 			set +e
-			. $dbc_scriptfile
+			sh -c "$dbc_scriptfile $*"
 			_dbc_retval=$?
 			set -e
 			# check for errors
-			if [ $_dbc_retval  ]; then
+			if [ $_dbc_retval -ne 0 ]; then
 				dbc_error="$dbc_scriptfile exited with non-zero status"
 				dbc_install_error "creating database"
 			fi
@@ -131,9 +137,9 @@ dbc_go(){
 
 				# this is the file into which upgrade backups go
 				_dbc_dbfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype	
-				echo dbconfig-common: creating database backup in $dbc_dbfile >&2
+				echo dbconfig-common: creating database backup in $_dbc_dbfile >&2
 				# backup before we upgrade
-				$dbc_dump_cmd
+				$dbc_dump_cmd > $_dbc_dbfile
 			fi
 
 			# now go through the pending sql upgrades, one by one
@@ -153,7 +159,7 @@ dbc_go(){
 				# execute the script
 				echo dbconfig-common: upgrading with $_dbc_f >&2
 				set +e
-				. $_dbc_f
+				sh -c "$_dbc_f $*"
 				_dbc_retval=$?
 				set -e
 				if [ $_dbc_retval -ne 0 ]; then
