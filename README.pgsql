@@ -23,9 +23,6 @@ the password is sent cleartext over the network (see USING SSL), so
 you should be aware of the security risks involved with network
 based connections.
 
-if you're using a default debian install of postgres, your server
-is probably set to use "ident" based authentication from the local machine.
-
 USING SSL
 
 the postgres command-line client has no way of enforcing that connections
