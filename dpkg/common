@@ -234,7 +234,7 @@ dbc_remove="$dbc_remove"
 
 # dbc_dbtype: type of underlying database to use
 #	this exists primarily to let dbconfig-common know what database
-#	type to use when a package supports multiple database types.  if this
+#	type to use when a package supports multiple database types.  
 #	don't change this value unless you know for certain that this
 #	package supports multiple database types
 dbc_dbtype="$dbc_chosen_dbtype"

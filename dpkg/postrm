@@ -7,5 +7,6 @@ dbc_go(){
 
 	if [ "$dbc_command" = "purge" ]; then
 		rm -f /etc/dbconfig-common/$dbc_package.conf || true
+		ucf -p "/etc/dbconfig-common/$dbc_package.conf" || true
 	fi
 }
