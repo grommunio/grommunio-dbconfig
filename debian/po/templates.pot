@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-03-30 22:51-0500\n"
+"POT-Creation-Date: 2005-03-30 23:39-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -225,33 +225,39 @@ msgid ""
 "previous package version and repopulate your database."
 msgstr ""
 
-#. Type: note
+#. Type: password
 #. Description
 #: ../dbconfig-common.templates:113
+msgid "Password confirmation:"
+msgstr ""
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:117
 msgid "Passwords do not match."
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:113
+#: ../dbconfig-common.templates:117
 msgid "The passwords you supplied do not match.  Please try again."
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:118
+#: ../dbconfig-common.templates:122
 msgid "Error upgrading database for ${pkg}."
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:118
+#: ../dbconfig-common.templates:122
 msgid "An error seems to have occurred while upgrading the database."
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:118
+#: ../dbconfig-common.templates:122
 msgid ""
 "Fortunately, there should be a backup of the database made just before the "
 "upgrade in ${dbfile}."
@@ -259,7 +265,7 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:118
+#: ../dbconfig-common.templates:122
 msgid ""
 "At this point, you will need to downgrade, reinstall, or reconfigure this "
 "package, or otherwise manually intervene to continue using ${pkg} If it's of "
@@ -268,19 +274,19 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:132
+#: ../dbconfig-common.templates:136
 msgid "Error installing database for ${pkg}."
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:132
+#: ../dbconfig-common.templates:136
 msgid "An error seems to have occurred while installing the database."
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:132
+#: ../dbconfig-common.templates:136
 msgid ""
 "At this point, you will need to reinstall or reconfigure ${pkg}, or "
 "otherwise manually intervene before it will be of any use. If it's of any "
@@ -289,19 +295,19 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:143
+#: ../dbconfig-common.templates:147
 msgid "Error removing database for ${pkg}."
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:143
+#: ../dbconfig-common.templates:147
 msgid "An error seems to have occurred while removing the database."
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:143
+#: ../dbconfig-common.templates:147
 msgid ""
 "For some reason it was not possible to perform some of the actions necessary "
 "to remove the database for ${pkg}.  At this point you have two options: you "
@@ -312,25 +318,25 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:143
+#: ../dbconfig-common.templates:147
 msgid "If it's of any help, this was the error encountered:"
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:143
+#: ../dbconfig-common.templates:147
 msgid "${error}"
 msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:160
+#: ../dbconfig-common.templates:164
 msgid "Connection method for MySQL database of ${pkg}:"
 msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:160
+#: ../dbconfig-common.templates:164
 msgid ""
 "By default, ${pkg} will be configured to use a MySQL server through a local "
 "unix socket (this provides the best performance). however, if you would like "
@@ -340,19 +346,19 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:169
+#: ../dbconfig-common.templates:173
 msgid "Host name of the MySQL database server for ${pkg}:"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:175
+#: ../dbconfig-common.templates:179
 msgid "Port number for the MySQL service:"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:175
+#: ../dbconfig-common.templates:179
 msgid ""
 "If the MySQL database on the remote host is running on a non-standard port, "
 "this is your oppurtunity to specify what it is.  To use the default port, "
@@ -361,37 +367,37 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:182
+#: ../dbconfig-common.templates:186
 msgid "Host running the MySQL server for ${pkg}:"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:182
+#: ../dbconfig-common.templates:186
 msgid "Please provide the hostname of a remote MySQL server."
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:192
+#: ../dbconfig-common.templates:196
 msgid "MySQL database name for ${pkg}:"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:192
+#: ../dbconfig-common.templates:196
 msgid "Please provide a name for the MySQL database to be used by ${pkg}."
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:197
+#: ../dbconfig-common.templates:201
 msgid "MySQL username for ${pkg}:"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:197
+#: ../dbconfig-common.templates:201
 msgid ""
 "Please provide a MySQL username for ${pkg} to register with the database "
 "server.  A MySQL user is not necessarily the same as a system login, "
@@ -400,7 +406,7 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:197
+#: ../dbconfig-common.templates:201
 msgid ""
 "This is the user which will own the database, tables and other objects to be "
 "created by this installation.  This user will have complete freedom to "
@@ -409,22 +415,16 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:208
+#: ../dbconfig-common.templates:212
 msgid "MySQL application password for ${pkg}:"
 msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:208
+#: ../dbconfig-common.templates:212
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "This may be left blank if no password is required."
-msgstr ""
-
-#. Type: password
-#. Description
-#: ../dbconfig-common.templates:214
-msgid "Password confirmation:"
 msgstr ""
 
 #. Type: string
