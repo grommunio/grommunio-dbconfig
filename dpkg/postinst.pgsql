@@ -1,0 +1,2 @@
+dbtype=pgsql
+. /usr/share/dbconfig-common/dpkg/postinst $@

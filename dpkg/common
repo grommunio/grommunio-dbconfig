@@ -6,6 +6,18 @@ confdir="/etc/dbconfig-common"
 globalconfig="$confdir/config"
 
 ###
+### some internal variables
+###
+# templates common to all database types
+standard_templates="dbconfig-install dbconfig-upgrade dbconfig-remove purge upgrade-backup passwords-do-not-match upgrade-error"
+
+# templates common to mysql database types
+mysql_templates="mysql/dbname mysql/method mysql/host mysql/newhost mysql/app-user mysql/app-pass mysql/app-pass2 mysql/admin-user mysql/admin-pass mysql/admin-pass2 mysql/port"
+
+# templates common to postgresql database types
+pgsql_templates="pgsql/dbname pgsql/method pgsql/host pgsql/newhost pgsql/app-user pgsql/app-pass pgsql/app-pass2 pgsql/admin-user pgsql/admin-pass pgsql/admin-pass2 pgsql/port"
+
+###
 ### divine the package name and set some other variables
 ###
 
@@ -16,6 +28,7 @@ package="$1"
 command="$2"
 oldversion="$3"
 packageconfig="$confdir/$package.conf"
+
 
 ###
 ### source the pre-existing config, if it exists
@@ -70,4 +83,19 @@ dbname="$dbname"
 #  if left unset, you will be prompted for it when needed.
 dbpass="$dbpass"
 EOF
+}
+
+# dump function for mysql
+mysql_dump_cmd(){
+	mysqldump -h $dbserver -u $dbuser --password="$app_pass" $dbname > $dbfile
+}
+
+# dump function for postgresql
+pgsql_dump_cmd(){
+	cat <<EOF >/dev/stderr
+WARNING WARNING WARNING
+postgres backup and restore support not yet implemented
+WARNING WARNING WARNING
+EOF
+	#pg_dump -h $dbserver -U $dbuser ...??
 }

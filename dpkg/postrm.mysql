@@ -3,6 +3,4 @@
 ###
 . /usr/share/dbconfig-common/dpkg/common
 
-if [ "$command" = "purge" ]; then
-	rm -f /etc/dbconfig-common/$package.conf || true
-fi
+. /usr/share/dbconfig-common/dpkg/postrm $@

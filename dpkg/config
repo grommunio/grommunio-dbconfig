@@ -1,0 +1,172 @@
+###
+### source common for variables, functions, et c
+###
+. /usr/share/dbconfig-common/dpkg/common
+
+if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
+	case $dbtype in
+	mysql)
+		register_templates="$standard_templates $mysql_templates"
+		default_admin="root"
+		default_dbuser=`echo $package | tr -d +.`; 
+	;;
+	pgsql)
+		register_templates="$standard_templates $pgsql_templates"
+		default_admin="postgres"
+		default_dbuser=`echo $package | tr -d +-.`; 
+	;;
+	esac
+
+	##
+	## register all the dbconfig-common questions
+	##
+	for f in $register_templates; do
+		db_register dbconfig-common/$f $package/$f
+		db_subst $package/$f pkg $package
+		db_subst $package/$f database_types mysql
+		db_subst $package/$f database_type mysql
+	done
+
+	if [ "$dbtype" = "mysql" -o "$dbtype" = "pgsql" ]; then
+		# perform a couple other default-setting actions
+		if [ ! "$dbadmin" ]; then 
+			dbadmin="$default_admin"; 
+			db_set $package/$dbtype/admin-user "$dbadmin"
+		fi
+		if [ ! "$dbuser" ]; then 
+			dbuser="$default_dbuser"
+			db_set $package/$dbtype/app-user "$dbuser"
+		fi
+		if [ ! "$dbname" ]; then 
+			dbname=`echo $package | tr -d +-.`; 
+			db_set $package/$dbtype/dbname "$dbname"
+		fi
+	fi
+
+	# feed all the possibly defined values into debconf as defaults
+	if [ -f "$packageconfig" ]; then
+		db_set $package/dbconfig-install "$dbconfig_install"
+		db_set $package/dbconfig-upgrade "$dbconfig_upgrade"
+		db_set $package/dbconfig-remove "$dbconfig_remove"
+		db_set $package/$dbtype/app-user "$dbuser"
+		db_set $package/$dbtype/dbname "$dbname"
+		db_set $package/$dbtype/host "$dbserver"
+		db_set $package/$dbtype/port "$dbport"
+		db_set $package/$dbtype/app-pass "$dbpass"
+		db_set $package/$dbtype/admin-user "$dbadmin"
+		db_set $package/$dbtype/admin-pass "$dbadmpass"
+	fi
+
+	db_input medium $package/dbconfig-install || true
+	db_go || true
+	db_get $package/dbconfig-install
+	if [ "$RET" != "true" ]; then
+		exit 0;
+	fi
+
+	# get the method (local socket, tcp/ip, tcp/ip + ssl)
+	db_input low $package/$dbtype/method || true
+	db_go || true
+	db_get $package/$dbtype/method
+
+	if [ "$RET" = "unix socket" ]; then
+		# TODO: check for non-existant database server
+		true
+	# else if package/method == tcp/ip or tcp/ip + ssl
+	else
+		# if no hosts have ever been selected, 
+		# this would be set to '${hosts}' (literally)
+		db_metaget $package/$dbtype/host hosts
+		if [ "$RET" = '${hosts}' ]; then
+			db_subst $package/$dbtype/host hosts "new host"
+		fi
+
+		# choose from a list of remote hosts (if the list exists)
+		db_input high $package/$dbtype/host || true
+		db_go || true
+		db_get $package/$dbtype/host 
+		host=$RET
+
+		# if they've chosen "new host" or the host list was empty
+		if [ "$host" = "new host" ]; then
+			# prompt them for a new hostname
+			db_input high $package/$dbtype/newhost || true
+			db_go || true
+			db_get $package/$dbtype/newhost 
+			newhost="$RET"
+
+			# prompt them for a new hostname
+			db_input low $package/$dbtype/port || true
+			#db_go || true
+			#db_get $package/$dbtype/port 
+			#port=$RET
+
+			# get the existing list of hosts
+			db_metaget $package/$dbtype/host choices
+			oldhosts="$RET"
+			db_subst $package/$dbtype/host hosts "$oldhosts, $newhost"
+			db_set $package/$dbtype/host "$newhost"
+		fi
+	fi
+
+	# get the name of the database to use
+	db_input low $package/$dbtype/dbname || true
+
+	# who's the admin user (is there any reason to even ask this?)
+	# TODO: should there be a difference between the local and remote admin?
+	db_input low $package/mysql/admin-user || true
+
+	# make sure the passwords are the same, safely
+	while [ -z "$have_admin_pass" ]; do
+		# get the administrative password
+		db_input high $package/$dbtype/admin-pass || true
+
+		# actually get the info
+		db_go || true
+		db_get $package/$dbtype/admin-pass
+		pass1="$RET"
+
+		# get the password again
+		db_input high $package/$dbtype/admin-pass2 || true
+
+		# again, actually get it
+		db_go || true
+		db_get $package/$dbtype/admin-pass2
+		pass2="$RET"
+
+		# test to see if the passwords match
+		if [ "$pass1" = "$pass2" ]; then
+			admin_pass="$pass1";
+			have_admin_pass="yes"
+		else
+			# tell them the passwords didn't match, loop again
+			db_input high $package/passwords-do-not-match || true
+			db_go || true
+		fi
+	done
+
+	# same process as what we just did for the admin user
+	db_input low $package/$dbtype/app-user || true
+
+	while [ -z "$have_app_pass" ]; do
+		db_input high $package/$dbtype/app-pass || true
+		db_go || true
+		db_get $package/$dbtype/app-pass
+		pass1="$RET"
+
+		db_input high $package/$dbtype/app-pass2 || true
+		db_go || true
+		db_get $package/$dbtype/app-pass2
+		pass2="$RET"
+
+		if [ "$pass1" = "$pass2" ]; then
+			app_pass="$pass1";
+			have_app_pass="yes"
+		else
+			db_input high $package/passwords-do-not-match || true
+			db_go || true
+		fi
+	done
+
+	db_go || true
+fi

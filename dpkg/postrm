@@ -1,0 +1,8 @@
+###
+### source common stuff
+###
+. /usr/share/dbconfig-common/dpkg/common
+
+if [ "$command" = "purge" ]; then
+	rm -f /etc/dbconfig-common/$package.conf || true
+fi
