@@ -24,12 +24,8 @@ this is the general state of things:
       it sources all the configs and adds them to a list of config
       choices.
   - how we handle admin passwords should differ based on remote/local.
-  - permissions should be more restrictive on the generated conf files
 
 - dbconfig-generate-include
-  - source config file, and if something is needed that's not in there
-    (the password, specifically), using shell func dbc_get_user_pass()
-  - stabilize the cmdline interface
   - man page
      
 - unresolved issues
