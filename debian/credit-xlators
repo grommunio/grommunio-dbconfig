@@ -1,0 +1,36 @@
+#!/bin/sh
+
+# credit-xlators - v0.5
+# copyright (c) 2005 sean finney
+# you may use, copy, modify, or redistribute this software under the terms of
+# any DFSG-compliant software license 
+# (see http://www.debian.org/social_contract#guidelines)
+#
+# usage:
+#	credit-xlators [podir]
+# where [podir] defaults to debian/po
+
+cat << EOF
+The maintainer of this package greatly appreciates the work of the many
+volunteers who have contributed their time and efforts into translating
+the debconf templates in this package.  Thanks for your work!
+
+================================================================================
+Translators who have most recently contributed, sorted by language:
+================================================================================
+EOF
+
+if [ "$1" ]; then
+	podir="$1"
+else
+	podir="debian/po"
+fi
+
+for f in `ls "$podir"/*.po | sort`; do
+	l=`basename $f .po`
+	xl=`grep '^"Last-Translator' $f | sed -e 's,^[^:]*: \([^\\]*\).*,\1,'`
+	if [ ! "$xl" ]; then
+		xl="(unknown or not specified in the po file)"
+	fi
+	echo $l: $xl
+done

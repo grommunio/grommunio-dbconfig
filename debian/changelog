@@ -3,6 +3,7 @@ dbconfig-common (1.6) UNRELEASED; urgency=low
   * added a substitutable ${dbvendor} variable in the questions, which allows
     me to drastically shrink a number of similar mysql/pgsql questions.
   * drastically shrank a number of similar mysql/pgsql questions :)
+  * added a neat little script to credit the translators.
   * spanish translation from Javier Fernández-Sanguino Peña <jfs@computer.org>.
   * minor typographical corrections from Javier.
 

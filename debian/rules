@@ -11,6 +11,7 @@
 
 TMPDIR:=debian/dbconfig-common
 SHARE=${TMPDIR}/usr/share/dbconfig-common
+DOC=${TMPDIR}/usr/share/doc/dbconfig-common
 
 configure: configure-stamp
 configure-stamp:
@@ -36,6 +37,7 @@ install: build
 	dh_testroot
 	dh_clean -k 
 	dh_installdirs
+	debian/credit-xlators > ${DOC}/TRANSLATORS
 	mkdir -p debian/dbconfig-common/etc/dbconfig-common
 	cp -Pr dpkg debian/dbconfig-common/usr/share/dbconfig-common/
 	cp -Pr internal debian/dbconfig-common/usr/share/dbconfig-common/
