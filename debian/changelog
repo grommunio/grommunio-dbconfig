@@ -1,9 +1,12 @@
-dbconfig-common (1.5.2) UNRELEASED; urgency=low
+dbconfig-common (1.6) UNRELEASED; urgency=low
 
+  * added a substitutable ${dbvendor} variable in the questions, which allows
+    me to drastically shrink a number of similar mysql/pgsql questions.
+  * drastically shrank a number of similar mysql/pgsql questions :)
   * spanish translation from Javier Fernández-Sanguino Peña <jfs@computer.org>.
   * minor typographical corrections from Javier.
 
- -- sean finney <seanius@debian.org>  Fri, 01 Apr 2005 18:16:24 -0500
+ -- sean finney <seanius@debian.org>  Fri, 01 Apr 2005 18:50:49 -0500
 
 dbconfig-common (1.5.1) experimental; urgency=low
 

@@ -157,6 +157,46 @@ _Description: Error removing database for ${pkg}.
  .
  ${error}
 
+Template: dbconfig-common/remote/host
+Type: select
+Choices: ${hosts}
+_Description: Host name of the ${dbvendor} database server for ${pkg}:
+ Please select the remote hostname to use, or select "new host" to
+ enter a new host.
+
+Template: dbconfig-common/remote/port
+Type: string
+_Description: Port number for the ${dbvendor} service:
+ If the ${dbvendor} database on the remote host is running on a non-standard
+ port, this is your opportunity to specify what it is.  To use the
+ default port, leave this field blank.
+
+Template: dbconfig-common/remote/newhost
+Type: string
+_Description: Host running the ${dbvendor} server for ${pkg}:
+ Please provide the hostname of a remote ${dbvendor} server.
+ .
+ Note: you must have already arranged for the administrative
+ account to be able to remotely create databases and grant
+ privileges.
+
+Template: dbconfig-common/db/dbname
+Type: string
+Default: ${pkg}
+_Description: ${dbvendor} database name for ${pkg}:
+ Please provide a name for the ${dbvendor} database to be used by ${pkg}.
+
+Template: dbconfig-common/db/app-user
+Type: string
+_Description: ${dbvendor} username for ${pkg}:
+ Please provide a ${dbvendor} username for ${pkg} to register with the
+ database server.  A ${dbvendor} user is not necessarily the same as a
+ system login, especially if the database is on a remote server.
+ .
+ This is the user which will own the database, tables and other
+ objects to be created by this installation.  This user will have
+ complete freedom to insert, change or delete data in the database.
+
 Template: dbconfig-common/mysql/method
 Type: select
 Choices: unix socket, tcp/ip
@@ -166,46 +206,6 @@ _Description: Connection method for MySQL database of ${pkg}:
  through a local unix socket (this provides the best performance).
  However, if you would like to connect with a different method, or to a
  different server entirely, select an option from the choices below.
-
-Template: dbconfig-common/mysql/host
-Type: select
-Choices: ${hosts}
-_Description: Host name of the MySQL database server for ${pkg}:
- Please select the remote hostname to use, or select "new host" to
- enter a new host.
-
-Template: dbconfig-common/mysql/port
-Type: string
-_Description: Port number for the MySQL service:
- If the MySQL database on the remote host is running on a non-standard
- port, this is your opportunity to specify what it is.  To use the
- default port, leave this field blank.
-
-Template: dbconfig-common/mysql/newhost
-Type: string
-_Description: Host running the MySQL server for ${pkg}:
- Please provide the hostname of a remote MySQL server.
- .
- Note: you must have already arranged for the administrative
- account to be able to remotely create databases and grant
- privileges.
-
-Template: dbconfig-common/mysql/dbname
-Type: string
-Default: ${pkg}
-_Description: MySQL database name for ${pkg}:
- Please provide a name for the MySQL database to be used by ${pkg}.
-
-Template: dbconfig-common/mysql/app-user
-Type: string
-_Description: MySQL username for ${pkg}:
- Please provide a MySQL username for ${pkg} to register with the
- database server.  A MySQL user is not necessarily the same as a
- system login, especially if the database is on a remote server.
- .
- This is the user which will own the database, tables and other
- objects to be created by this installation.  This user will have
- complete freedom to insert, change or delete data in the database.
 
 Template: dbconfig-common/mysql/app-pass
 Type: password
@@ -239,48 +239,6 @@ _Description: Connection method for PostgreSQL database of ${pkg}:
  through a local unix socket (this provides the best performance).
  However, if you would like to connect with a different method, or to a
  different server entirely, select an option from the choices below.
-
-Template: dbconfig-common/pgsql/host
-Type: select
-Choices: ${hosts}
-_Description: Host name of the PostgreSQL database server for ${pkg}:
- Please select the remote hostname to use, or select "new host" to
- enter a new host.
-
-Template: dbconfig-common/pgsql/port
-Type: string
-_Description: Port number for the PostgreSQL service:
- If the PostgreSQL database on the remote host is running on a
- non-standard port, this is your opportunity to specify what it is.
- To use the default port, leave this field blank.
-
-Template: dbconfig-common/pgsql/newhost
-Type: string
-_Description: Host running the PostgreSQL server for ${pkg}:
- Please provide the hostname of remote PostgreSQL server.
- .
- Note: you must have already arranged for the administrative
- account to be able to remotely create databases and grant
- privileges.
-
-Template: dbconfig-common/pgsql/dbname
-Type: string
-Default: ${pkg}
-_Description: PostgreSQL database name for ${pkg}:
- Please provide a name for the PostgreSQL database to be used by ${pkg}.
-
-Template: dbconfig-common/pgsql/app-user
-Type: string
-Default: ${pkg}
-_Description: PostgreSQL username for ${pkg}:
- Please provide a username for ${pkg} to register with the
- database server.  A PostgreSQL user is not necessarily the same as a
- system login, especially if the database is on a remote server.
- .
- This is the user which will own the database, schemas, tables and other
- objects to be created by this installation.  This user will have
- complete freedom to insert, change or delete data in the database or
- to grant or revoke access to it.
 
 Template: dbconfig-common/pgsql/app-pass
 Type: password

@@ -111,20 +111,20 @@ dbc_go(){
 			db_set $dbc_package/dbconfig-remove "$dbc_remove"
 		fi      
 		if [ "$dbc_dbuser" ]; then 
-			db_set $dbc_package/$dbc_dbtype/app-user "$dbc_dbuser"
+			db_set $dbc_packagedb/app-user "$dbc_dbuser"
 		fi      
 		if [ "$dbc_dbpass" ]; then 
 			db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
 			db_fset $dbc_package/$dbc_dbtype/app-pass seen true
 		fi      
 		if [ "$dbc_dbname" ]; then 
-			db_set $dbc_package/$dbc_dbtype/dbname "$dbc_dbname"
+			db_set $dbc_packagedb/dbname "$dbc_dbname"
 		fi      
 		if [ "$dbc_dbserver" ]; then
-			db_set $dbc_package/$dbc_dbtype/host "$dbc_dbserver"
+			db_set $dbc_package/remote/host "$dbc_dbserver"
 		fi
 		if [ "$dbc_dbport" ]; then
-			db_set $dbc_package/$dbc_dbtype/port "$dbc_dbport"
+			db_set $dbc_packageremote/port "$dbc_dbport"
 		fi
 		if [ "$dbc_dbadmin" ]; then
 			db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
@@ -154,9 +154,9 @@ dbc_go(){
 			if [ "$_preconf_list" ]; then
 				_preconf_list=`echo $_preconf_list | sed -e 's/ /, /g'`
 				_preconf_list="new host, $_preconf_list"
-				db_subst $dbc_package/$dbc_dbtype/host hosts "$_preconf_list"
+				db_subst $dbc_package/remote/host hosts "$_preconf_list"
 				# choose from a list of remote hosts 
-				db_input high $dbc_package/$dbc_dbtype/host || true
+				db_input high $dbc_package/remote/host || true
 			fi
 		fi
 	;;
@@ -164,14 +164,15 @@ dbc_go(){
 	5)
 		if [ "$dbc_method" != "unix socket" ]; then
 			if [ "$_preconf_list" ]; then
-				db_get $dbc_package/$dbc_dbtype/host 
+				db_get $dbc_package/remote/host 
 				host=$RET
 			fi
 
 			# if they've chosen "new host" or the host list was empty
 			if [ ! "$host" -o "$host" = "new host" ]; then
 				# prompt them for a new hostname
-				db_input high $dbc_package/$dbc_dbtype/newhost || true
+				db_input high $dbc_packageremote/newhost || true
+				db_input high $dbc_packageremote/newhost || true
 			fi
 		fi
 	;;
@@ -179,23 +180,25 @@ dbc_go(){
 	6)
 		if [ "$dbc_method" != "unix socket" ]; then
 			if [ ! "$host" -o "$host" = "new host" ]; then
-				db_get $dbc_package/$dbc_dbtype/newhost 
+				db_get $dbc_packageremote/newhost 
+				db_get $dbc_packageremote/newhost 
 				newhost="$RET"
 
 				# add the new host to the existing list of hosts
-				db_metaget $dbc_package/$dbc_dbtype/host choices
+				db_metaget $dbc_package/remote/host choices
 				oldhosts="$RET"
-				db_subst $dbc_package/$dbc_dbtype/host hosts "$oldhosts, $newhost"
-				db_set $dbc_package/$dbc_dbtype/host "$newhost"
+				db_subst $dbc_package/remote/host hosts "$oldhosts, $newhost"
+				db_set $dbc_package/remote/host "$newhost"
 			else
 				# set the "newhost" to the selected host, because
 				# the second time through the configure script we'll
 				# need this set
-				db_set $dbc_package/$dbc_dbtype/newhost "$host"
+				db_set $dbc_packageremote/newhost "$host"
+				db_set $dbc_packageremote/newhost "$host"
 			fi
 
 			# on what port?
-			db_input low $dbc_package/$dbc_dbtype/port || true
+			db_input low $dbc_packageremote/port || true
 		fi
 	;;
 	# state 7 - pgsql specific auth stuff, part 1
@@ -241,14 +244,14 @@ dbc_go(){
 			dbc_dbadmpass=`dbc_get_admin_pass $dbc_package $dbc_dbtype`
 		fi
 
-		db_input low $dbc_package/$dbc_dbtype/app-user || true
+		db_input low $dbc_packagedb/app-user || true
 
 		if [ "$need_userpw" != "false" ]; then
 			dbc_dbpass=`dbc_get_app_pass $dbc_package $dbc_dbtype`
 		fi
 
 		# get the name of the database to use
-		db_input low $dbc_package/$dbc_dbtype/dbname || true
+		db_input low $dbc_packagedb/dbname || true
 	;;
 	# * - end state
 	*)
