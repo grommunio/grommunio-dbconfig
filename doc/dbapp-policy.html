@@ -5,6 +5,7 @@
 </head>
 <body>
 <h1>best practices for database applications</h1>
+<p>version 20050228-1</p>
 <p>copyright &copy; 2004 sean finney &lt;seanius@debian.org&gt;</p>
 <p>this document is licensed under the <a href="http://www.opensource.org/licenses/afl-2.1.php">Academic Free License, Version 2.1</a>
 
@@ -189,55 +190,56 @@ the package that provides the database.
 
 <h3>upgrading</h3>
 <p>
-before a package is upgraded, it should make a backup of any database
-in the case of error.  the backup should be performed early, ahead of
-the new package being unpacked.  this ensures that the versions of the
-software necessary to interact with the previous version of the database
-are present, since newer versions of the tools might not necessarily
-be compatible.  this also helps the error to occur as soon as possible,
-giving the most flexibility for upgrading. XXX i don't think i'm doing this,
-is it even feasible?
+if a package upgrade requires modification to the underlying database, the
+admin must be given the oppurtunity to back up the database.  the backup
+should be performed early, ahead of the new package being unpacked if
+possible.
 
 <p>
 all upgrading involving modifying contents or format of the database
 should be taken care of in the postinst script.  this is the only point
 the maintainer scripts can have access to the necessary data/tools from
 the new version, and the only way to reliably provide the user with a
-way to "try again".
+way to "try again" (dpkg-reconfigure).
 
 <p>
 additionally, if the local admin has previously opted out of assistance
 in installing/configuring the database for this package, no upgrades
 should be attempted.  instead, the local admin should be provided with
-a critical priority message informing him/her of what needs to be
-done.
+a note informing him/her of what needs to be done.
 
 <p>
-when upgrades fail, the package should backup the new but broken database,
-drop the old database, and re-initialize it from the pre-upgrade backup.
-the package configuration should be considered failed, and the admin notified
-that they need to reconfigure/downgrade.  this way, the admin can "try
-again" by reconfigure the package with dpkg-reconfigure, or downgrade
-to the previous version (since the old database will still be in place).
+when upgrades fail, the package should not attempt any further action
+to remedy the situation.  because it's quite possible that there
+is a problem outside of the package's control (full disk, for example),
+the only safe thing to do is gracefully fail, and inform the admin.
+anything else might risk further loss of data.  
+
+<p>
+a failed database upgrade
+should constitute a failed package upgrade, and must cause dpkg to exit
+with a non-zero status.
 
 <p>
 <b>note</b>: if the database in question supports transactions, placing
 each upgrade script within a transaction makes upgrades much
 less likely to break things.
 
-<pre>
-<code>
-package pre-upgrading (new-package.preinst upgrade $oldversion):
-  if admin has opted out
-    exit
-  backup database to file
-
-(new package's files are then unpacked)
-
-new package configuration (new-package.postinst configure $oldversion):
-  if admin has opted out
-    DEBCONF NOTE: database must be updated manually, details...
-    exit
+<ul>
+<li>new package's files are then unpacked
+<li>new package configuration (new-package.postinst configure $oldversion):
+<ul>
+  <li>inform admin of upgrade, give chance to backup database.
+  <li>if admin has opted out
+  <ul>
+    <li>provide details of what must be done
+  </ul>
+  <li>perform upgrade
+  <li>if error occurred
+  <ul>
+    <li>inform admin, exit with error status
+  <ul>
+</ul>
   perform upgrade
   if error
     backup failed database
@@ -250,52 +252,17 @@ new package configuration (new-package.postinst configure $oldversion):
 <h3>removal</h3>
 <p>
 a package should consider databases in a spirit similar to configuration
-files; they are something to which the administrator may have some
-need even when the software that created it is not present.  however,
-when a package is <i>purged</i>, there should be an avenue for the data
-to disappear.  exactly how both these needs should achieved is still up
-for some debate, and will probably evolve.  
+files or log files; they are something to which the administrator may
+have some need even when the software that created it is not present.
+however, when a package is removed, there should be an avenue for
+the data to disappear.  exactly how both these needs should achieved is
+still up for some debate, and will probably evolve.
 
-<p>
-the current approach is that data should be left on the system in
-its pristine form when the package is removed, but when the package
-is purged the database should either provide an "offline" copy of
-itself or delete itself.  perhaps this could be combined with a
-hook in package installation that looked for the existance of a
-similar file.
-
-<p>
-as in the previous situations, if the local admin has opted out of
-assistance from the package maintainer's scripts, no actions should
-be performed.
-
-<p>
-for example, a mysql web application would not touch its database
-when it was removed, but if purged would dump the sql code
-into a temporary file, remove the database, and inform the admin on its
-way out.  an openldap server would leave its database in place on
-removal, but would dump itself into an ldif file on the way out.  other
-packages might just copy their raw database files into a temporary
-location on their way out.
-
-<pre>
-<code>
-package removal (package.postrm)
-  if admin has opted out
-    exit
-  if database can be stored in offline format
-    dump database into temporary location
-    DEBCONF NOTE: where the data is stored
-  remove database
-</code>
-</pre>
-   
 <h2>build-time and run-time tools</h2>
 <p>
 while not essential, a set of common tools for packaging and
 configuring these applications can make the life of the maintainer
-as well as the adminsitrator much easier. <i><b>note: this is probably
-the portion of the document most subject to change</b></i>
+as well as the adminsitrator much easier. 
 </p>
 
 <p>

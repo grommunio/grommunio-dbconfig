@@ -142,15 +142,10 @@ they will serve as pre-seeded defaults.
 </p>
 
 <p>
-all of these files (with the exception of the as-of-yet-non-existant
-sources file) are in a shell-script include format, such that they
+all of these files are in a shell-script include format, such that they
 can be easily read and written by the common configuration scripts.
-this means they will not be flagged as conffiles.  currently when these
-files are regenerated, they are sourced, and later replaced with a new
-template, substituting in new values for the old ones if appropriate.  this
-means that all comments and extranneous shell stuff is removed.
-later this may perhaps be managed by something like ucf, which provides a
-little more flexibility for situations like this.
+they're generated and maintained via ucf, so this setup should be fairly
+friendly to the admin who wants to manually edit the files.
 </p>
 
 </body>

@@ -38,6 +38,7 @@ dbconfig-common itself, you should read the <a href="dbconfig-common-design.html
   </ul>
 <li><a href="#advanced">advanced usage</a>.
   <ul>
+  <li><a href="#genconfig"> generating config files in other languages  </a>
   <li><a href="#updates"> database changes in new versions of your package </a>
   <li><a href="#multidb"> packages that support multiple types of databases </a>
   <li><a href="#defaults"> hinting other defaults to the configuration process </a>
@@ -109,12 +110,19 @@ these directories can be found under the following format:
 
 <p>
 where PACKAGE is the name of the package, DBTYPE is the type of data
-(mysql, postgresql, et c).  in the case of sql databases, you would find
-the simple create and insert statements needed to create and populate
-the database.  this code will only be executed on new installs.  if files
-exist in both data and scripts, they will both be executed in an unspecified
-order.  Note: if the database in question already exists, dbconfig-common
-will not process any installation code/data.
+(mysql, postgresql, et c). this code will only be executed on new
+installs.   in the case of sql databases, in the data directory you
+would find the simple create and insert statements needed to create
+and populate the database.  the scripts directory contains 
+shell/perl/python/whatever scripts, which are passed the same arguments
+as dbc_go.  if you need database connection information (username,
+password, etc), you can source the /bin/sh format package config file, 
+or you can instruct dbconfig-common to generate one in your programming
+language of choice (see the advanced tips section).
+
+if files exist in both data and scripts,
+they will both be executed in an unspecified order.  
+</p>
 
 <p>
 that's it!  the rest of what needs to be done is handled by dbconfig-common,
@@ -123,6 +131,29 @@ which should keep all the work (and bugs) in one place.  happy packaging!
 <a name="advanced">
 <h3> advanced usage </h3>
 </a>
+
+<a name="genconfig">
+<h4> generating config files in other programming languages </h4>
+
+<p>
+your database application will probably require a username and password
+in order to function.  every package that uses dbconfig-common already
+has a /bin/sh includable format config file, but it may be more convenient
+to have something in the native language of the package.  for example,
+packaging a php/mysql web app would be a lot easier if there were already
+a file existing with all the information in php includable format.
+</p>
+
+<p>
+using dbconfig-common, you can do this with little effort.  in your postinst
+script, define the variable <code>dbc_generate_include</code> to a value
+that follows the form <code>format:location</code> where <code>format</code>
+is one of the supported output formats of dbconfig-generate-include (list
+them with -h) and location is the absolute location where you want
+your config file to go.  <b>note: you will be responsible for moving this
+file in your postrm script</b>.
+
+</p>
 
 <a name="updates">
 <h4> database changes in new versions of your package </h4>
@@ -151,6 +182,10 @@ is also an automatically included set of safeguards and behaviour provided
 by dbconfig-common, so as the packager you shouldn't need to worry about
 most of the error-handling.
 
+<p>
+as with installation, scripts will be passed the same cmdline arguments
+as were passed to dbc_go.
+</p>
 
 <a name="multidb">
 <h4> packages that support multiple types of databases </h4>
