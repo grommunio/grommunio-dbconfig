@@ -2,6 +2,7 @@ dbconfig-common (1.5) experimental; urgency=low
 
   * debconf config questions support "back".
   * provide dbc_config_include to scripts for convenience
+  * handle the app db pass a little more effectively
   * ucf now purges config files when package is purged.
 
  -- sean finney <seanius@debian.org>  Tue, 08 Mar 2005 23:25:59 -0500

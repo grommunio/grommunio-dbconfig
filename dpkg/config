@@ -113,6 +113,10 @@ dbc_go(){
 		if [ "$dbc_dbuser" ]; then 
 			db_set $dbc_package/$dbc_dbtype/app-user "$dbc_dbuser"
 		fi      
+		if [ "$dbc_dbpass" ]; then 
+			db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
+			db_fset $dbc_package/$dbc_dbtype/app-pass seen true
+		fi      
 		if [ "$dbc_dbname" ]; then 
 			db_set $dbc_package/$dbc_dbtype/dbname "$dbc_dbname"
 		fi      
