@@ -62,16 +62,17 @@ maintainer scripts should look like this
 # source debconf stuff
 . /usr/share/debconf/confmodule
 # source dbconfig-common stuff
-. /usr/share/dbconfig-common/dpkg/postinst.mysql
+. /usr/share/dbconfig-common/dpkg/postinst.mysql foo-mysql $@
 
 # ... rest of code ...
 </code>
 </pre>
 
 <p>
-<b>TODO:</b> really, the maintainer script being executed could also
-be derived from the source scriplet, so perhaps the line would be the
-same in every maintainer script.
+Note the arguments passed when sourcing the script.  <b>TODO:</b>
+really, the maintainer script being executed could also be derived from
+the source scriplet, so perhaps the line would be the same in every
+maintainer script.
 
 <h3> per-package database installation code </h3>
 <hr>
@@ -120,13 +121,6 @@ implementation, for every file that matches the form
 if $vers is more recent than the most recently configured version of
 the package (as passed to $2 in the postinst), then they are applied,
 in sorted order.
-
-<p>
-<i>
-* if additional stuff needs to be done that can't be handled by
-  a system like this, we'll probably handle it with a scripts
-  directory.
-</i>
 
 
 <h3> global and per-package configuration </h3>

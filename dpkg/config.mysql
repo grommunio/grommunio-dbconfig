@@ -10,7 +10,7 @@ if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
 	##
 	## register all the dbconfig-common questions
 	##
-	for f in dbconfig-install dbconfig-upgrade dbconfig-remove purge mysql/dbname mysql/method mysql/host mysql/newhost mysql/app-user mysql/app-pass mysql/app-pass2 mysql/admin-user mysql/admin-pass mysql/admin-pass2 upgrade-backup passwords-do-not-match upgrade-error; do
+	for f in dbconfig-install dbconfig-upgrade dbconfig-remove purge mysql/dbname mysql/method mysql/host mysql/newhost mysql/app-user mysql/app-pass mysql/app-pass2 mysql/admin-user mysql/admin-pass mysql/admin-pass2 mysql/port upgrade-backup passwords-do-not-match upgrade-error; do
 		db_register dbconfig-common/$f $package/$f
 		# perform substitutions
 		# TODO: normalize naming
@@ -42,6 +42,7 @@ if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
 		db_set $package/mysql/app-user "$dbuser"
 		db_set $package/mysql/dbname "$dbname"
 		db_set $package/mysql/host "$dbserver"
+		db_set $package/mysql/port "$dbport"
 		db_set $package/mysql/app-pass "$dbpass"
 		db_set $package/mysql/admin-user "$dbadmin"
 		db_set $package/mysql/admin-pass "$dbadmpass"
@@ -75,14 +76,21 @@ if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
 		db_input high $package/mysql/host || true
 		db_go || true
 		db_get $package/mysql/host 
+		host=$RET
 
 		# if they've chosen "new host" or the host list was empty
-		if [ "$RET" = "new host" ]; then
+		if [ "$host" = "new host" ]; then
 			# prompt them for a new hostname
 			db_input high $package/mysql/newhost || true
 			db_go || true
 			db_get $package/mysql/newhost 
 			newhost="$RET"
+
+			# prompt them for a new hostname
+			db_input low $package/mysql/port || true
+			#db_go || true
+			#db_get $package/mysql/port 
+			#port=$RET
 
 			# get the existing list of hosts
 			db_metaget $package/mysql/host choices

@@ -101,9 +101,16 @@ _Description: How should ${pkg} connect to its mysql database?
 Template: dbconfig-common/mysql/host
 Type: select
 Choices: ${hosts}
-_Description: what host is running the mysql server for ${pkg}?
+_Description: What host is running the mysql server for ${pkg}?
  Please select the remote hostname to use, or select "new host" to
  enter a new host.
+
+Template: dbconfig-common/mysql/port
+Type: string
+_Description: On what port is the mysql service running?
+ If the mysql database on the remote host is running on a non-standard
+ port, this is your oppurtunity to specify what it is.  To use the
+ default port, leave this field blank.
 
 Template: dbconfig-common/mysql/newhost
 Type: string

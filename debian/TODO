@@ -1,12 +1,20 @@
 lots!
 
-- oliver elphick's idea of having a generated list of configurations
-  could still be done
-- postgresql support
+- support for db's other than mysql.  mostly postgresql, but no reason
+  not to do what needs to be done for anything else too (sqllite,
+  bdb, et c)
+- template translations.  maybe it's still a bit pre-mature, as the
+  templates are not *quite* stabilized yet and i'd feel horrible
+  wasting the time of our good friends the translators.
+- generalized interface for multi-db applications.
+- oliver elphick's idea of having a generated list of configurations.
+  support for this isn't too much of a stretch. instead of caching
+  hostnames in the debconf hosts, we could store DSNs which could
+  later be broken down when written to config files.
 - abstract code as much as possible between mysql and postgresql
 - better error handling and notification
-- template translations
 - purge password and upgrade responses from debconf
-- wwwconfig-common stuff sends passwords on the cmdline
-- actually test tcp/ip over ssl
+- tcp/ip to honor port setting (requires hacking or replacing wwwconfig)
+- don't send passwords on the cmdline (ditto)
+- tcp/ip over ssl for mysql (ditto)
 - making some debconf responses shared globally (like remote host)

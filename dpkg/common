@@ -58,6 +58,11 @@ dbuser="$dbuser"
 #           efficient local method if it exists).
 dbserver="$dbserver"
 
+# dbport: remote database port
+#	leave unset to use the default.  only applicable if you are
+#	using a remote database.  THIS DOES NOT WORK YET.
+dbport="$dbport"
+
 # dbname: name of database
 dbname="$dbname"
 

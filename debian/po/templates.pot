@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-11-26 18:07-0500\n"
+"POT-Creation-Date: 2004-11-30 21:09-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -218,39 +218,60 @@ msgid ""
 "select an option from the choices below."
 msgstr ""
 
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:104
+msgid "What host is running the mysql server for ${pkg}?"
+msgstr ""
+
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:111
+#: ../dbconfig-common.templates:110
+msgid "On what port is the mysql service running?"
+msgstr ""
+
+#. Type: string
+#. Description
+#: ../dbconfig-common.templates:110
+msgid ""
+"If the mysql database on the remote host is running on a non-standard port, "
+"this is your oppurtunity to specify what it is.  To use the default port, "
+"leave this field blank."
+msgstr ""
+
+#. Type: string
+#. Description
+#: ../dbconfig-common.templates:117
 msgid "what host is running the mysql server for ${pkg}?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:111
-msgid "Please provide the hostname of remote mysql server"
+#: ../dbconfig-common.templates:117
+msgid "Please provide the hostname of a remote mysql server."
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:117
+#: ../dbconfig-common.templates:127
 msgid "What should be the mysql database name for ${pkg}?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:117
+#: ../dbconfig-common.templates:127
 msgid "Please provide a name for the mysql database to be used by ${pkg}."
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:122
+#: ../dbconfig-common.templates:132
 msgid "What mysql username should ${pkg} use?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:122
+#: ../dbconfig-common.templates:132
 msgid ""
 "Please provide a mysql username for ${pkg} to register with the database "
 "server.  A mysql user is not necessarily the same as a system login, "
@@ -259,7 +280,7 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:122
+#: ../dbconfig-common.templates:132
 msgid ""
 "This is the user which will own the database, tables and other objects to be "
 "created by this installation.  This user will have complete freedom to "
@@ -268,13 +289,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:133
+#: ../dbconfig-common.templates:143
 msgid "What mysql password should ${pkg} use?"
 msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:133
+#: ../dbconfig-common.templates:143
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "This may be left blank if no password is required."
@@ -282,7 +303,7 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:145
+#: ../dbconfig-common.templates:155
 msgid ""
 "For mysql, this is almost always \"root\".  Note that this is NOT the same "
 "as the UNIX login 'root'."
@@ -290,7 +311,7 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:155
+#: ../dbconfig-common.templates:165
 msgid ""
 "What is the password for the administrative account with which this package "
 "should create its mysql database and user?"
@@ -298,13 +319,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:168
+#: ../dbconfig-common.templates:178
 msgid "How should ${pkg} connect to its PostgreSQL database?"
 msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:168
+#: ../dbconfig-common.templates:178
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through a "
 "local unix socket (this provides the best performance). however, if you "
@@ -314,7 +335,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:177
+#: ../dbconfig-common.templates:187
 msgid ""
 "Please select the remote hostname to use, or select \"new host\" to enter a "
 "new host."
@@ -322,37 +343,45 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:185
+#: ../dbconfig-common.templates:193
 msgid "what host is running the PostgreSQL server for ${pkg}?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:185
-msgid "Please provide the hostname of remote PostgreSQL server"
+#: ../dbconfig-common.templates:193
+msgid "Please provide the hostname of remote PostgreSQL server."
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:191
+#: ../dbconfig-common.templates:193
+msgid ""
+"Note: you must have already arranged for the adminstrative account to be "
+"able to remotely create databases and grant privileges."
+msgstr ""
+
+#. Type: string
+#. Description
+#: ../dbconfig-common.templates:203
 msgid "What should be the PostgreSQL database name for ${pkg}?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:191
+#: ../dbconfig-common.templates:203
 msgid "Please provide a name for the PostgreSQL database to be used by ${pkg}."
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:197
+#: ../dbconfig-common.templates:209
 msgid "What PostgreSQL username should ${pkg} use?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:197
+#: ../dbconfig-common.templates:209
 msgid ""
 "Please provide a username for ${pkg} to register with the database server.  "
 "A PostgreSQL user is not necessarily the same as a system login, especially "
@@ -361,7 +390,7 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:197
+#: ../dbconfig-common.templates:209
 msgid ""
 "This is the user which will own the database, schemas, tables and other "
 "objects to be created by this installation.  This user will have complete "
@@ -371,13 +400,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:210
+#: ../dbconfig-common.templates:222
 msgid "What PostgreSQL password should ${pkg} use?"
 msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:210
+#: ../dbconfig-common.templates:222
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "PostgreSQL access may need to be reconfigured to allow password-"
@@ -386,25 +415,25 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:217
+#: ../dbconfig-common.templates:229
 msgid "Please re-enter the password"
 msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:217
+#: ../dbconfig-common.templates:229
 msgid "Please re-enter the password."
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:223
+#: ../dbconfig-common.templates:235
 msgid "What is the name of your database's administrative user?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:223
+#: ../dbconfig-common.templates:235
 msgid ""
 "What is the name of the account with which this package should perform "
 "administrative actions?  This user is the one which is able to create new "
@@ -413,13 +442,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:230
+#: ../dbconfig-common.templates:242
 msgid "What is the password of your database's administrative user?"
 msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:230
+#: ../dbconfig-common.templates:242
 msgid ""
 "What is the password for the account with which this package should perform "
 "administrative actions?  (For a normal Debian PostgreSQL installation, a "
@@ -429,12 +458,12 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:238
+#: ../dbconfig-common.templates:250
 msgid "Please re-enter the administrative password"
 msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:238
+#: ../dbconfig-common.templates:250
 msgid "Please re-enter the administrative password."
 msgstr ""
