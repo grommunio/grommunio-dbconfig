@@ -228,24 +228,20 @@ less likely to break things.
 <ul>
 <li>new package's files are then unpacked
 <li>new package configuration (new-package.postinst configure $oldversion):
-<ul>
-  <li>inform admin of upgrade, give chance to backup database.
-  <li>if admin has opted out
   <ul>
-    <li>provide details of what must be done
+    <li>inform admin of upgrade, give chance to backup database.
+    <li>if admin has opted out
+    <ul>
+      <li>provide details of what must be done
+    </ul>
+    <li>perform upgrade
+    <li>if error occurred
+    <ul>
+      <li>DEBCONF NOTE: stuff is broken, man!  reconfigure or downgrade!
+      <li>exit with error status
+    </ul>
   </ul>
-  <li>perform upgrade
-  <li>if error occurred
-  <ul>
-    <li>inform admin, exit with error status
-  <ul>
 </ul>
-  perform upgrade
-  if error
-    backup failed database
-    drop failed database
-    DEBCONF NOTE: stuff is broken, man!  reconfigure or downgrade!
-    exit with error status
 </code>
 </pre>
 
@@ -265,24 +261,17 @@ configuring these applications can make the life of the maintainer
 as well as the adminsitrator much easier. 
 </p>
 
+<h3>dbconfig-common: a common framework for packaging database applications</h3>
 <p>
-work in-progress packages can be found at the following uris:
+a work in-progress project of such nature can be found at
+sean finney's 
+<a href="http://people.debian.org/~seanius/policy/dbconfig-common.html">
+dbconfig-common</a> page.
 </p>
-<pre>
-deb http://people.debian.org/~seanius/policy/examples/ ./
-deb-src http://people.debian.org/~seanius/policy/examples/ ./
-</pre>
-<p>the following packages (binary and source) are available</p>
-<ul>
-<li><a href="dbconfig-common.html">dbconfig-common: common framework for database applications</a>
-<li>db-test-mysql: an installable package to test dbconfig-common (mysql version)
-</ul>
 
 <h3>dh_installdb</h3>
 <p>is there need for a build-time helper?  clumps of common code could
-be plopped in via debhelper into maintainer scripts.  pre-translated
-templates of debconf could automatically be merged, though this is kind
-of clunky for the packages that would build-depend on it.
+be plopped in via debhelper into maintainer scripts.  
 
 <h2>related threads/discussions</h2>
 <ul>

@@ -44,6 +44,42 @@ dbconfig-common can:
     admin)
 </ul>
 
+<h3>try it out!</h3>
+
+<p>
+work-in-progress packages can be found out the following uris:
+</p>
+
+<pre>
+<code>
+	deb http://people.debian.org/~seanius/policy/examples/ ./
+	deb-src http://people.debian.org/~seanius/policy/examples/ ./
+</code>
+</pre>
+
+<p>
+at these uri's, you can find the following packages:
+</p>
+
+<dl>
+<dt>dbconfig-common
+<dd>the common framework package
+<dt>db-test-mysql
+<dd>a sample mysql using package.
+<dt>db-test-pgsql
+<dd>a sample pgsql using package.
+<dt>db-test
+<dd>a sample package supporting multiple formats
+<dt>db-test-mysql-perl
+<dd>a sample package using alternative script-based support 
+</dl>
+
+<p>
+furthermore, there are two versions of the db-test packages available
+in the above location  (though apt may only provide you with the later
+version).  the second set of packages (version 2.1) should illustrate
+the support for upgrading provided by dbconfig-common.
+
 <h3>more information</h3>
 
 <ul>
