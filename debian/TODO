@@ -5,28 +5,22 @@ this is the general state of things:
 - database support
   - general
     - should we remove users completely at purge?
+    - pass the config file to any install/upgrade scripts
   - mysql
   - pgsql
     - installation
       - haven't verified that the script method works
     - upgrading
       - haven't verified that the script method works
-    - ssl
 
 - translations
   - still need to stabilize (primarily pgsql) templates
   - still need to find volunteers
+  - incorporate christian perrier's debconf suggestions
 
 - general
-  - some debconf responses could be shared globally
-  - oliver elphick's suggestion of storing previously used configurations
-    - i believe i have both of these taken care of.  when config runs,
-      it sources all the configs and adds them to a list of config
-      choices.
   - how we handle admin passwords should differ based on remote/local.
+  - even better error handling (a 'try again' maybe?)
 
-- dbconfig-generate-include
-  - man page
-     
 - unresolved issues
   - mysql does not support ssl for the time being (see bug #291945)

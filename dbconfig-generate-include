@@ -8,13 +8,22 @@ dbname_varname="dbname"
 dbserver_varname="dbserver"
 dbtype_varname="dbtype"
 
-usage(){
+VERSION="1.5"
+
+version(){
 	prog=`basename $0`
 	cat << EOF
 
-$prog - copyright (c) 2005 sean finney <seanius@debian.org>
+$prog v$VERSION 
+copyright (c) 2005 sean finney <seanius@debian.org>
 
-usage: $prog [-h] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]] [-t [varname]] [-O owner[:group]] [-M perms] [-U] infile [outfile]
+EOF
+}
+
+usage(){
+	version
+	cat << EOF
+usage: $prog [-hv] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]] [-t [varname]] [-O owner[:group]] [-M perms] [-U] infile [outfile]
 
 	infile            use the given dbconfig-common config file as input
 	outfile           use the given file as input (default: stdout)
@@ -28,6 +37,8 @@ usage: $prog [-h] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]] 
 	-O|--owner        set the owner:group of the output file
 	-M|--mask         set the permissions on the output file
 	-U|--ucf          register the outputfile with ucf
+	-h|--help         display this helpful message
+	-v|--version      output the version and exit
 
 	format is one of a list of include-file style formats for various
 	programming languages.  the current list includes:
@@ -39,7 +50,7 @@ usage: $prog [-h] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]] 
 EOF
 }
 
-TEMP=`getopt -o af:hd::p::u::s::t::O:M:U --long help,dbuser::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,owner:,mask:,ucf -n $0 -- "$@"`
+TEMP=`getopt -o af:hd::p::u::s::t::O:M:Uv --long help,dbuser::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,owner:,mask:,ucf,version -n $0 -- "$@"`
 
 if [ $? != 0 ] ; then usage >&2 ; exit 1 ; fi
 
@@ -105,6 +116,10 @@ while true; do
 	;;	
 	-h|--help)
 		usage
+		exit
+	;;
+	-v|--version)
+		version
 		exit
 	;;
 	-U|--ucf)
