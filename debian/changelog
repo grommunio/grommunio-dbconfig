@@ -1,3 +1,11 @@
+dbconfig-common (0.7) experimental; urgency=low
+
+  * incorporated debconf related suggestions from andreas tille
+  * updated policy and documentation about "opting out" by the
+    local administrator
+
+ -- sean finney <seanius@debian.org>  Tue, 23 Nov 2004 21:02:12 -0500
+
 dbconfig-common (0.6) experimental; urgency=low
 
   * package has been renamed dbconfig-common

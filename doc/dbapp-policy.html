@@ -64,7 +64,7 @@ of this document primarily addresses the latter.
 <p> all information required for configuration must be obtained automatically,
 or via debconf. there should be a consistent scheme for how/when these
 questions are asked.  some of these questions may have input, choices,
-or output that is dependant on the database type.  see the table below:
+or output that is dependant on the database type.  see the table below.
 </p>
 
 <table border="1">
@@ -124,6 +124,13 @@ or output that is dependant on the database type.  see the table below:
 	<td>client-server apps only. if possible to automatically determine this, no need to ask.  user should be able specify they don't want this stored.
 </table>
 
+<p>
+additionally, the local administrator must be given the oppurtunity to
+opt out of any "assistance" with the installation and configuration of
+required databases.  with this in mind, instructions for what needs to be
+done should be provided with the documentation for such packages.
+</p>
+
 <h2>overview of installation/etc process</h2>
 <p>
 the following descriptions are divided into different parts, based on
@@ -153,6 +160,9 @@ would expect from a nice package.
 <pre>
 <code>
 pre-configuration (package.config $newversion):
+  DEBCONF INPUT: package/configure-automatically
+  if admin has opted out 
+    exit
   DEBCONF INPUT: package/database-name
   if package can use multiple databases
     DEBCONF INPUT: package/database-type
@@ -175,6 +185,8 @@ pre-configuration (package.config $newversion):
 (package is unpacked)
 
 package (re-)configuration (package.postinst configure $oldversion):
+  if admin has opted out
+    exit
   attempt to create app user with admin credentials
     if local and failed because of auth credentials, try again
     else if local and failed for some other reason
@@ -211,6 +223,13 @@ the new version, and the only way to reliably provide the user with a
 way to "try again".
 
 <p>
+additionally, if the local admin has previously opted out of assistance
+in installing/configuring the database for this package, no upgrades
+should be attempted.  instead, the local admin should be provided with
+a critical priority message informing him/her of what needs to be
+done.
+
+<p>
 when upgrades fail, the package should backup the new but broken database,
 drop the old database, and re-initialize it from the pre-upgrade backup.
 the package configuration should be considered failed, and the admin notified
@@ -226,11 +245,16 @@ less likely to break things.
 <pre>
 <code>
 package pre-upgrading (new-package.preinst upgrade $oldversion):
+  if admin has opted out
+    exit
   backup database to file
 
 (new package's files are then unpacked)
 
 new package configuration (new-package.postinst configure $oldversion):
+  if admin has opted out
+    DEBCONF NOTE: database must be updated manually, details...
+    exit
   perform upgrade
   if error
     backup failed database
@@ -258,6 +282,11 @@ hook in package installation that looked for the existance of a
 similar file.
 
 <p>
+as in the previous situations, if the local admin has opted out of
+assistance from the package maintainer's scripts, no actions should
+be performed.
+
+<p>
 for example, a mysql web application would not touch its database
 when it was removed, but if purged would dump the sql code
 into a temporary file, remove the database, and inform the admin on its
@@ -269,10 +298,12 @@ location on their way out.
 <pre>
 <code>
 package removal (package.postrm)
-if database can be stored in offline format
-  dump database into temporary location
-  DEBCONF NOTE: where the data is stored
-remove database
+  if admin has opted out
+    exit
+  if database can be stored in offline format
+    dump database into temporary location
+    DEBCONF NOTE: where the data is stored
+  remove database
 </code>
 </pre>
    

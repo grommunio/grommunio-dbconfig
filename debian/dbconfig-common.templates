@@ -1,3 +1,16 @@
+Template: dbconfig-common/use-dbconfig-common
+Type: boolean
+Default: true
+_Description: Configure database for ${pkg} with dbconfig-common?
+ ${pkg} must have a database installed and configured before
+ it can be used.  If you like, this can be handled with
+ dbconfig-common.
+ .
+ If you are an advanced database administrator and know that you want
+ to perform this configuration manually, answer "no" (Details on what
+ needs to be done should most likely be provided in /usr/share/doc/${pkg}.
+ Otherwise, you should answer "yes".
+
 Template: dbconfig-common/database-type
 Type: select
 Choices: ${database_types}
