@@ -1,0 +1,193 @@
+Template: dbconfig-common/database-type
+Type: select
+Choices: ${database_types}
+Default: ${database_type}
+_Description: What database type should ${pkg} use?
+ ${pkg} can be configured to use one of many database types.
+ Below, you will be presented with the available choices. 
+
+Template: dbconfig-common/purge
+Type: boolean
+Default: true
+_Description: Do you want to purge the database for ${pkg}?
+ By default, databases are removed when a package is purged.  However, if
+ you would like to retain the database for ${pkg}, this is your last
+ chance.  Purging the database means that all the data will be irrevocably
+ lost!  You've been warned!
+
+Template: dbconfig-common/upgrade-backup
+Type: boolean
+Default: true
+_Description: Do you want to backup the database for ${pkg} before upgrading?
+ The underlying database for ${pkg} needs to be upgraded as part of the
+ installation progress.  Just in case, the database can be backed up
+ before this is done, so that if something goes wrong, you can revert
+ to the previous package version and repopulate your database.
+
+Template: dbconfig-common/passwords-do-not-match
+Type: note
+_Description: Passwords do not match!
+ Sorry, the passwords you supplied do not match.  Please try again!
+
+Template: dbconfig-common/upgrade-error
+Type: note
+_Description: Error upgrading database!
+ Sorry, there seems to have been an error upgrading the database!
+ fortunately, there should be a backup of the database made just before
+ the upgrade in /var/cache/dbconfig-common/backups/${pkg}.sql.
+ .
+ at this point, you will need to either downgrade or reinstall
+ the version of this package to continue using this package.  if it's
+ of any help, this was the error encountered:
+ .
+ ${error}
+
+Template: dbconfig-common/mysql/method
+Type: select
+Choices: unix socket, tcp/ip, tcp/ip over ssl
+Default: unix socket
+_Description: How should ${pkg} connect to its mysql database?
+ By default, ${pkg} will be configured to use a mysql server
+ through a local unix socket (this provides the best performance).
+ however, if you would like to connect with a different method, or to a
+ different server entirely, select an option from the choices below.
+
+Template: dbconfig-common/mysql/host
+Type: select
+Choices: new host
+_Description: what host is running the mysql server for ${pkg}?
+ Please select the remote hostname to use, or select "new host" to
+ enter a new host.
+
+Template: dbconfig-common/mysql/newhost
+Type: string
+Default: localhost
+_Description: what host is running the mysql server for ${pkg}?
+ Please provide the hostname of remote mysql server
+
+Template: dbconfig-common/mysql/dbname
+Type: string
+Default: ${pkg}
+_Description: What should be the mysql database name for ${pkg}?
+ Please provide a name for the mysql database to be used by ${pkg}.
+
+Template: dbconfig-common/mysql/app-user
+Type: string
+_Description: What mysql username should ${pkg} use?
+ Please provide a mysql username for ${pkg} to register with the
+ database server.  A mysql user is not necessarily the same as a
+ system login, especially if the database is on a remote server.
+ .
+ This is the user which will own the database, tables and other
+ objects to be created by this installation.  This user will have
+ complete freedom to insert, change or delete data in the database.
+
+Template: dbconfig-common/mysql/app-pass
+Type: password
+_Description: What mysql password should ${pkg} use?
+ Please provide a password for ${pkg} to register with the
+ database server.  This may be left blank if no password is required.
+
+Template: dbconfig-common/mysql/app-pass2
+Type: password
+_Description: Please re-enter the password
+ Please re-enter the password.
+
+Template: dbconfig-common/mysql/admin-user
+Type: string
+Default: root
+_Description: What is the name of your database's administrative user?
+ What is the name of the account with which this package should perform
+ administrative actions?  This user is the one which is able to create
+ new database users.  
+ .
+ For mysql, this is almost always "root".  Note that this is NOT the
+ same as the UNIX login 'root'.
+
+Template: dbconfig-common/mysql/admin-pass
+Type: password
+_Description: What is the password of your database's administrative user?
+ What is the password for the account with which this package should perform
+ administrative actions?
+
+Template: dbconfig-common/mysql/admin-pass2
+Type: password
+_Description: Please re-enter the administrative password
+ Please re-enter the administrative password.
+
+Template: dbconfig-common/postgresql/method
+Type: select
+Choices: unix socket, tcp/ip, tcp/ip over ssl
+Default: unix socket
+_Description: How should ${pkg} connect to its PostgreSQL database?
+ By default, ${pkg} will be configured to use a PostgreSQL server
+ through a local unix socket (this provides the best performance).
+ however, if you would like to connect with a different method, or to a
+ different server entirely, select an option from the choices below.
+
+Template: dbconfig-common/postgresql/host
+Type: select
+Choices: new host
+_Description: what host is running the PostgreSQL server for ${pkg}?
+ Please select the remote hostname to use, or select "new host" to
+ enter a new host.
+
+Template: dbconfig-common/postgresql/newhost
+Type: string
+Choices: ${hosts}
+Default: localhost
+_Description: what host is running the PostgreSQL server for ${pkg}?
+ Please provide the hostname of remote PostgreSQL server
+
+Template: dbconfig-common/postgresql/dbname
+Type: string
+Default: ${pkg}
+_Description: What should be the PostgreSQL database name for ${pkg}?
+ Please provide a name for the PostgreSQL database to be used by ${pkg}.
+
+Template: dbconfig-common/postgresql/app-user
+Type: string
+Default: ${pkg}
+_Description: What PostgreSQL username should ${pkg} use?
+ Please provide a username for ${pkg} to register with the
+ database server.  A PostgreSQL user is not necessarily the same as a
+ system login, especially if the database is on a remote server.
+ .
+ This is the user which will own the database, schemas, tables and other
+ objects to be created by this installation.  This user will have
+ complete freedom to insert, change or delete data in the database or
+ to grant or revoke access to it.
+
+Template: dbconfig-common/postgresql/app-pass
+Type: password
+Default: ${random}
+_Description: What PostgreSQL password should ${pkg} use?
+ Please provide a password for ${pkg} to register with the
+ database server.  PostgreSQL access may need to be reconfigured
+ to allow password-authenticated access.
+
+Template: dbconfig-common/postgresql/app-pass2
+Type: password
+_Description: Please re-enter the password
+ Please re-enter the password.
+
+Template: dbconfig-common/postgresql/admin-user
+Type: string
+Default: postgres
+_Description: What is the name of your database's administrative user?
+ What is the name of the account with which this package should perform
+ administrative actions?  This user is the one which is able to create
+ new database users.  
+
+Template: dbconfig-common/postgresql/admin-pass
+Type: password
+_Description: What is the password of your database's administrative user?
+ What is the password for the account with which this package should perform
+ administrative actions?  (For a normal Debian PostgreSQL installation,
+ a database password is not required, since authentication is done at the
+ system level.)
+
+Template: dbconfig-common/postgresql/admin-pass2
+Type: password
+_Description: Please re-enter the administrative password
+ Please re-enter the administrative password.

@@ -1,0 +1,8 @@
+###
+### divine the package name from argv[0]
+###
+package=`basename "$0" | sed -e 's/\.[^.]*$//'`
+
+if [ "$1" = "purge" ]; then
+	rm -f /etc/dbconfig-common/$package.conf || true
+fi

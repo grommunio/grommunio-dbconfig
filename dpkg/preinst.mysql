@@ -1,0 +1,50 @@
+#!/bin/sh
+
+set -e
+set -x
+
+###
+### divine the package name from argv[0]
+###
+package=`basename "$0" | sed -e 's/\.[^.]*$//'`
+
+if [ "$1" = "upgrade" ]; then
+	# this is where upgrade would go
+	# how to manage upgrade:
+	# $share/upgrade/$package/mysql/$version
+	# if $oldversion ($2) < $version, execute the script
+	for f in /usr/share/dbconfig-common/upgrade/$package/mysql/*; do
+		newvers=`basename $f`
+		if dpkg --compare-versions $2 lt $newvers; then
+			upgrade_pending="yes"
+		fi
+	done
+
+	if [ "$upgrade_pending" = "yes" ]; then
+		# get app user
+		db_get $package/mysql/app-user && dbuser="$RET"
+
+		# get the app user password
+		db_get $package/mysql/app-pass && dbpass="$RET"
+
+		# get the db server
+		db_get $package/mysql/host && dbserver="$RET"
+
+		# get the name of the database to be backed up
+		db_get $package/mysql/dbname && dbname="$RET"
+
+		###
+		### perform a few sanity checks on the data
+		###
+
+		# if dbserver is unset, that means localhost.  
+		if [ -z "$dbserver" ]; then 
+			dbserver="localhost"
+		fi
+	
+		# make our backup
+		dbfile=/var/cache/dbconfig-common/backups/$package.mysql	
+		# XXX more error checking here...
+		mysqldump -h $dbserver -u $app_user --password=$app_pass $dbname > $dbfile  || true
+	fi
+fi

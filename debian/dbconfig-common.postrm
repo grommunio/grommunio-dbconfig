@@ -1,0 +1,9 @@
+#!/bin/sh
+
+set -e
+
+if [ $1 = "purge" ]; then
+	rmdir /etc/dbconfig-common || true
+fi
+
+#DEBHELPER#

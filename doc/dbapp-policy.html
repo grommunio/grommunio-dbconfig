@@ -1,0 +1,343 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>best practices for packaging database applications</title>
+</head>
+<body>
+<h1>best practices for database applications</h1>
+<p>copyright &copy; 2004 sean finney &lt;seanius@debian.org&gt;</p>
+<p>this document is licensed under the <a href="http://www.opensource.org/licenses/afl-2.1.php">Academic Free License, Version 2.1</a>
+
+<h2>abstract</h2>
+<p>
+this draft describes a set of guidelines and best practices to be
+implemented by the maintainers of database application packages.
+pending a final draft, desire, and acceptance by the developer community
+at large, this may serve as the foundation for an official policy--or
+it may simply remain as it is.
+
+<h2>database applications</h2>
+<p>
+in this document a database application is any program that relies
+on some form of data storage outside the scope of the program's
+execution. this is primarily intended to encompass applications which
+rely on a relational database server or their own persistent storage
+mechanism, though effectively is a much larger set of applications.
+in the future this scope may have to be narrowed to avoid ambiguity
+and be more effective as a policy.
+
+<h2>database types and placement</h2>
+<p>
+for the purposes of this policy, there are two types of databases: persistent
+and cached.
+<p>
+<b>persistant</b> databases contain data that can not be entirely
+reconstituted in the case that the database is removed.  also included
+are databases that if removed would cause serious denial of service
+(makes a system unstable/unusable) or security concerns.
+this category applies to most database applications.
+examples:
+<ul>
+<li>relational database servers providing storage to other applications.
+<li>slapd databases
+<li>webblog entries
+<li>rrd files containing accumulated/historical data.
+</ul>
+
+<p>
+<b>cached</b> databases are a specific group of databases which upon their
+removal could be completely regenerated, and could be removed without causing
+a serious denial of service or security concern.  examples include:
+<ul>
+<li>debconf
+<li>locate database
+<li>caching nameserver data
+<li>apt's list of available packages
+</ul>
+	
+<p>both of these database types fall under already defined guidelines in
+the FHS.  persistant data must be placed under /var/lib/packagename, and
+cached data under /var/cache/packagename, respectively.  the remainder
+of this document primarily addresses the latter.
+
+<h2>configuration</h2>
+<p> all information required for configuration must be obtained automatically,
+or via debconf. there should be a consistent scheme for how/when these
+questions are asked.  some of these questions may have input, choices,
+or output that is dependant on the database type.  see the table below:
+</p>
+
+<table border="1">
+<tr>
+	<th>question
+	<th>priority
+	<th>default
+	<th>db specific?
+	<th>notes
+<tr>
+	<td>what database type?
+	<td>medium
+	<td>maintainer script should determine reasonable default
+	<td>no
+	<td>only applicable for apps that support multiple database types.  only ask during fresh install.
+<tr>
+	<td>leave data after purge?
+	<td>high
+	<td>true
+	<td>no
+	<td>only ask during purge.  
+<tr>
+	<td>back up database before upgrade?
+	<td>high
+	<td>true
+	<td>no
+	<td>only ask during upgrades.  user should be notified where to find backups and possibly how to restore.  
+<tr>
+	<td>what how to connect (unix socket, tcp/ip, etc)
+	<td>low
+	<td>maintainer script should determine reasonable default
+	<td>yes
+	<td>depends on the default for the database provider package.  only ask during install.  in some cases it may not be appropriate to ask at all.
+<tr>
+	<td>remote host
+	<td>high
+	<td>
+	<td>no
+	<td>only prompted if user has selected a connection method requiring it
+<tr>
+	<td>database name / database user?
+	<td>low
+	<td>maintainer script should contain reasonable defaults
+	<td>yes
+	<td>client-server apps only. only ask during install
+<tr>
+	<td>database user's password?
+	<td>low
+	<td>random
+	<td>yes
+	<td>client-server apps only. only ask during install
+<tr>
+	<td>database administrative user/password?
+	<td>high
+	<td>possibly determinable in maintainer script
+	<td>yes
+	<td>client-server apps only. if possible to automatically determine this, no need to ask.  user should be able specify they don't want this stored.
+</table>
+
+<h2>overview of installation/etc process</h2>
+<p>
+the following descriptions are divided into different parts, based on
+the action being performed.  for each process, a description and its
+rationale is followed by a block of pseudo code giving a more concrete
+description of the process.
+
+lines starting with <code>DEBCONF INPUT:</code> are points when the admin
+may possibly be prompted for some information (depending on priorities).
+lines starting with <code>DEBCONF NOTE:</code> are points where the
+admin may need to be notified of problems or other important information.
+
+<h3>installation</h3>
+<p>
+package installation is broken into two steps, preconfiguration
+and configuration.  with the exception of a "try again" question,
+all installation related questions should be asked in the preconfiguration
+stage.  this keeps all questions asked in the same time, as well as
+guaranteeing maintainer scripts access to the values.  
+
+<p>
+anything requiring creating or modifying files should be addressed
+in the post-configuration.  post-configuration should be idempotent,
+such that re-installation and re-configuration can work as the admin
+would expect from a nice package.
+
+<pre>
+<code>
+pre-configuration (package.config $newversion):
+  DEBCONF INPUT: package/database-name
+  if package can use multiple databases
+    DEBCONF INPUT: package/database-type
+  if database-type is a client/server (mysql, postgresql, etc)
+    DEBCONF INPUT: package/method
+    if package/method == local socket
+      if database is not installed yet, exit (run again before postinst)
+    else if package/method == tcp/ip or tcp/ip + ssl
+      DEBCONF INPUT: package/host
+      if package/host == new host
+        DEBCONF INPUT: package/newhost (will be added to hosts list)
+    DEBCONF INPUT: package/admin_user
+    DEBCONF INPUT: package/admin_pass
+    DEBCONF INPUT: package/admin_pass2
+    if paswords don't match, repeat
+    DEBCONF INPUT: package/app_user
+    DEBCONF INPUT: package/app_password
+    DEBCONF INPUT: package/app_password2
+
+(package is unpacked)
+
+package (re-)configuration (package.postinst configure $oldversion):
+  attempt to create app user with admin credentials
+    if local and failed because of auth credentials, try again
+    else if local and failed for some other reason
+      DEBCONF NOTE: inform user of problem
+    else if remote and failed
+      DEBCONF NOTE: inform user of problem
+      DEBCONF INPUT: package/try-again (give them a chance to go do something)
+      if try-again == yes
+        try again!
+      else 
+        DEBCONF NOTE: how to fix situation (sql code)
+    else
+      create database with app user credentials
+    if local and failed
+      DEBCONF NOTE: inform user of problem (shouldn't happen)
+    else if remote and failed
+      DEBCONF NOTE: inform user of problem (more likely to happen)
+</code>
+</pre>
+
+
+<h3>upgrading</h3>
+<p>
+before a package is upgraded, it makes a backup of itself.  the backup
+is performed early, ahead of the new package being unpacked, in case
+the package specifically needs tools/data from the old package not
+present or incompatible in the new package.
+
+<p>
+all upgrading involving modifying contents or format of the database
+should be taken care of in the postinst script.  this is the only point
+the maintainer scripts can have access to the necessary data/tools from
+the new version, and the only way to reliably provide the user with a
+way to "try again".
+
+<p>
+when upgrades fail, the package should backup the new but broken database,
+drop the old database, and re-initialize it from the pre-upgrade backup.
+the package configuration should be considered failed, and the admin notified
+that they need to reconfigure/downgrade.  this way, the admin can "try
+again" by reconfigure the package with dpkg-reconfigure, or downgrade
+to the previous version (since the old database will still be in place).
+
+<p>
+<b>note</b>: if the database in question supports transactions, placing
+each upgrade script within a transaction makes upgrades much
+less likely to break things.
+
+<pre>
+<code>
+package pre-upgrading (new-package.preinst upgrade $oldversion):
+  backup database to file
+
+(new package's files are then unpacked)
+
+new package configuration (new-package.postinst configure $oldversion):
+  perform upgrade
+  if error
+    backup failed database
+    drop failed database
+    DEBCONF NOTE: stuff is broken, man!  reconfigure or downgrade!
+    exit with error status
+</code>
+</pre>
+
+<h3>removal</h3>
+<p>
+a package should consider databases in a spirit similar to configuration
+files; they are something to which the administrator may have some
+need even when the software that created it is not present.  however,
+when a package is <i>purged</i>, there should be an avenue for the data
+to disappear.  exactly how both these needs should achieved is still up
+for some debate, and will probably evolve.  
+
+<p>
+the current approach is that data should be left on the system in
+its pristine form when the package is removed, but when the package
+is purged the database should either provide an "offline" copy of
+itself or delete itself.  perhaps this could be combined with a
+hook in package installation that looked for the existance of a
+similar file.
+
+<p>
+for example, a mysql web application would not touch its database
+when it was removed, but if purged would dump the sql code
+into a temporary file, remove the database, and inform the admin on its
+way out.  an openldap server would leave its database in place on
+removal, but would dump itself into an ldif file on the way out.  other
+packages might just copy their raw database files into a temporary
+location on their way out.
+
+<pre>
+<code>
+package removal (package.postrm)
+if database can be stored in offline format
+  dump database into temporary location
+  DEBCONF NOTE: where the data is stored
+remove database
+</code>
+</pre>
+   
+<p>
+<b>unresolved questions:</b>
+<ul>
+<li>where do upgrade backups go?
+<li>what errors can we live with, and what errors should make installation
+    fail?
+<li>storing dba passwords vs. prompting admin 
+<li>storing app user passwords vs. prompting admin 
+</ul>
+
+<h2>build-time and run-time tools</h2>
+<p>
+while not essential, a set of common tools for packaging and
+configuring these applications can make the life of the maintainer
+as well as the adminsitrator much easier. <i><b>note: this is probably
+the portion of the document most subject to change</b></i>
+</p>
+
+<p>
+work in-progress packages can be found at the following uris:
+</p>
+<pre>
+deb http://people.debian.org/~seanius/policy/examples/ ./
+deb-src http://people.debian.org/~seanius/policy/examples/ ./
+</pre>
+<p>the following packages (binary and source) are available</p>
+<ul>
+<li>database-common: common framework for database applications
+<li>db-test-mysql: an installable package to test database-common (mysql version)
+</ul>
+
+<h3>dh_installdb</h3>
+<p>is there need for a build-time helper?  clumps of common code could
+be plopped in via debhelper into maintainer scripts.  pre-translated
+templates of debconf could automatically be merged, though this is kind
+of clunky for the packages that would build-depend on it.
+
+<h3>database-common</h3>
+<p>the best method to provide templated questions as well as basic package&lt;-&gt;database interactions could be provided by a common package.  ideally, this package would provide something of hybrid between wwwconfig-common and module-assistant for the admin, as well as be used in postinst scripts of packages.
+
+<p>database-common should:
+<ul>
+<li>be as easy as possible for developers to use.  this may tie in to dh_installdb, but in any case it should only have to be a few lines added into the maintainer scripts for each package.
+<li>be as easy as possible for local admins to use but also as flexible
+    as possible for local admins who know what they're doing.
+    <ul>
+	<li>sharing cached debconf answers between packages (like the
+	    default host to use)
+    	<li>debconf priorities
+	<li>perhaps a way for the admin to completely opt-out of automatic 
+	    configuration
+    </ul>
+<li>be as error proof as possible
+<li>fail as gracefully as possible when it must
+<li>be idempotent and/or reconfigurable
+</ul>
+
+<h2>related threads/discussions</h2>
+<ul>
+<li><a href="http://lists.debian.org/debian-devel/2004/10/msg00340.html">RFC: best practice creating database</a>
+<li><a href="http://lists.debian.org/debian-devel/2004/10/msg00962.html">RFC: common database policy/infrastracture</a>
+</ul>
+
+</body>
+</html>

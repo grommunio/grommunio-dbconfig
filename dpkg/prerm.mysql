@@ -1,0 +1,60 @@
+###
+### divine the package name from argv[0]
+###
+package=`basename "$0" | sed -e 's/\.[^.]*$//'`
+
+if [ "$1" = "remove" ]; then
+	###
+	### get all the debconf settings we need
+	###
+
+	# get the db server
+	db_get $package/mysql/host && dbserver="$RET"
+
+	# get the name of the database created
+	db_get $package/mysql/dbname && dbname="$RET"
+
+	# get the admin user
+	db_get $package/mysql/admin-user && dbadmin="$RET"
+
+	# get the admin user password
+	db_get $package/mysql/admin-pass && dbadmpass="$RET"
+
+	# get the app user password
+	db_get $package/mysql/app-user && app_user="$RET"
+
+	# get the app user password
+	db_get $package/mysql/app-pass && app_pass="$RET"
+
+	###
+	### perform a few sanity checks on the data
+	###
+
+	# if dbserver is unset, that means localhost.  
+	if [ -z "$dbserver" ]; then 
+		# if the server is local, only allow connections from localhost
+		dbserver="localhost"
+		dballow="localhost"
+	else
+		# otherwise, only tell the remote database to allow from us
+		dballow=`hostname`
+	fi
+	
+	###
+	### ask the admin if the database should be purged
+	###
+	db_input high $package/purge || true
+	db_go || true
+	db_get $package/purge
+	purge="$RET"
+
+	if [ "$purge" = "true" ]; then
+		# dump the database into /var/tmp/$package.sql.XXXXXX
+		dbfile=`mktemp /var/tmp/$package.sql.XXXXXX`
+		# XXX error checking here
+		mysqldump -h $dbserver -u $app_user --password=$app_pass $dbname > $dbfile || true
+		. /usr/share/wwwconfig-common/mysql.get
+		$mysqlcmd -e "drop database $dbname" || true
+		$mysqlcmd -e "revoke all privileges on $dbname from '$app_user'@$dballow" || true
+	fi
+fi

@@ -1,0 +1,12 @@
+Source: dbconfig-common
+Section: unknown
+Priority: optional
+Maintainer: sean finney <seanius@debian.org>
+Build-Depends: debhelper (>= 4.0.0)
+Standards-Version: 3.6.1
+
+Package: dbconfig-common
+Architecture: all
+Depends: wwwconfig-common, ${shlibs:Depends}, ${misc:Depends}
+Description: database common
+ common framework for database applications

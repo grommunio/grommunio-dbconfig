@@ -1,0 +1,175 @@
+<html>
+<head>
+<title>
+dbconfig-common: technical reference
+</title>
+</head>
+<body>
+
+<h1>
+dbconfig-common 
+</h1>
+<h2>
+technical reference
+</h2>
+<p>copyright &copy; 2004 sean finney &lt;seanius@debian.org&gt;</p>
+<p>this document is licensed under the <a href="http://www.opensource.org/licens
+es/afl-2.1.php">Academic Free License, Version 2.1</a>
+
+<h3> abstract </h3>
+
+<p>
+this document is a technical reference for developers who are curious
+regarding how dbconfig-common works.  before reading this document, it's
+highly recommended that you read the <a href="dbapp-policy">best practices for database applications</a> draft, as the implementation design is based on
+rationale detailed in that document.  if you are a developer looking to
+use dbconfig-common in your packages, you should read <a
+href="dbconfig-common-using.html">using dbconfig-common in debian
+packages</a> first, as it will probably contain the information in which
+you're interested in a more condensed and accessible form.
+
+<h3>global maintainer script includes</h3>
+<hr>
+<ul>
+<li> /usr/share/dbconfig-common/dpkg
+<li> /usr/share/dbconfig-common/dpkg/$script
+<li> /usr/share/dbconfig-common/dpkg/$script.$dbtype
+</ul>
+<hr>
+
+<p>
+for every maintainer script (.config, .postinst, et c) there are hunks
+of shell code which can be included by package maintainers.  this way
+whatever the "best practices" are deemed to be, the latest version of
+this package and their scripts will implement it transparently for the
+packages which use them.  for each maintainer script, there is (or will
+be, anyway) a generic script and a database-specific script.  that is,
+you will find scripts named:
+
+<ul>
+<li> /usr/share/dbconfig-common/dpkg/postinst
+<li> /usr/share/dbconfig-common/dpkg/postinst.mysql
+</ul>
+
+these scripts are sourced (not executed), so the lines in the package
+maintainer scripts should look like this
+
+<pre>
+<code>
+#!/bin/sh
+# postinst maintainer script for foo-mysql
+
+# source debconf stuff
+. /usr/share/debconf/confmodule
+# source dbconfig-common stuff
+. /usr/share/dbconfig-common/dpkg/postinst.mysql
+
+# ... rest of code ...
+</code>
+</pre>
+
+<p>
+<b>TODO:</b> really, the maintainer script being executed could also
+be derived from the source scriplet, so perhaps the line would be the
+same in every maintainer script.
+
+<h3> per-package database installation code </h3>
+<hr>
+<li> /usr/share/dbconfig-common/data/$package/install/$dbtype
+<li> /usr/share/dbconfig-common/scripts/$package/install/$dbtype
+</ul>
+<hr>
+
+<p>
+the skeletons for the underlying databases are found under
+this directory, in per-package subdirectories, underneath
+which are files specific to each of the individual supported
+database types.  these scripts do not need to include the code
+necessary for creating database users or the databases themselves
+(this is taken care of elsewhere), only the data used to create
+the necessary tables and/or otherwise populate the database is
+needed here.
+
+<p>
+this code should not assume that it has administrative control over
+anything other than the database in question (that is, it is run
+as the database user, not the database admin)
+
+<h3> per-package database upgrade code </h3>
+<hr>
+<li> /usr/share/dbconfig-common/data/$package/upgrade/$dbtype
+<li> /usr/share/dbconfig-common/scripts/$package/upgrade/$dbtype
+<li> /usr/share/dbconfig-common/data/$package/upgrade/$dbtype/$vers
+<li> /usr/share/dbconfig-common/scripts/$package/upgrade/$dbtype/$vers
+</ul>
+<hr>
+
+<p>
+upgrades are probably the most complicated part of this common
+infrastructure.  often in the life of a database application the
+underlying database needs to be altered in some way.  in this
+implementation, for every file that matches the form
+
+<pre>
+<code>
+/usr/share/dbconfig-common/data/$package/upgrade/$dbtype/$vers
+</code>
+</pre>
+
+<p>
+if $vers is more recent than the most recently configured version of
+the package (as passed to $2 in the postinst), then they are applied,
+in sorted order.
+
+<p>
+<i>
+* if additional stuff needs to be done that can't be handled by
+  a system like this, we'll probably handle it with a scripts
+  directory.
+</i>
+
+
+<h3> global and per-package configuration </h3>
+<hr>
+<ul>
+<li> * /etc/dbconfig-common/sources
+<li> /etc/dbconfig-common/config
+<li> /etc/dbconfig-common/$package.conf
+</ul>
+<br>
+<i>
+* == not yet implemented
+</i>
+<hr>
+
+<p>
+sources contains a listof known/previously used database resources.  these
+will probably be in a url format similar to the dsn's used in many
+applications.  for example:
+
+<pre>
+<code>
+mysql://dbuser:secretpass@localhost/somedb
+pgsql://anotheruser:passpass@dbserver:1337/anotherdb
+</code>
+</pre>
+
+<p>
+config will contain the default settings to be used during per-package
+configuration.
+
+<p>
+$package.conf will contain the per-package settings for database applications.
+while changing these settings might not be all that practical, Debconf Is Not A Registry(TM) so these should be stored somewhere on the filesystem.
+
+<p>
+all of these files will probably be of the shell-script include format,
+such that they can be easily read and written by the common configuration
+scripts.  this means they will not be flagged as conffiles.  perhaps managed
+by something like ucf, or perhaps there will be something up at the top of
+the file informing the user that their settings will be preserved but
+formatting and commenting lost, or perhaps there will be a begin/end
+debconf clause.
+
+</body>
+</html>

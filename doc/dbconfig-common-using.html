@@ -1,0 +1,114 @@
+<html>
+<head>
+<title>
+using dbconfig-common in debian packages
+</title>
+</head>
+<body>
+
+<h1>
+dbconfig-common 
+</h1>
+<h2>
+packager's reference
+</h2>
+<p>copyright &copy; 2004 sean finney &lt;seanius@debian.org&gt;</p>
+<p>this document is licensed under the <a href="http://www.opensource.org/licens
+es/afl-2.1.php">Academic Free License, Version 2.1</a>
+
+<h3> abstract </h3>
+
+<p>
+this document is a packager's reference for developers who want to use
+dbconfig-common to help them manage databases used by the debian
+packages they maintain.  before reading this document, it's
+highly recommended that you read the <a href="dbapp-policy.html">best practices for database applications</a> draft, as the implementation design is based on
+rationale detailed in that document.  if you are a developer who
+is curious in how dbconfig-common works or want to possibly work on
+dbconfig-common itself, you should read the <a href="dbconfig-common-design.html">technical reference</a> for dbconfig-common.
+
+<h3> quick and dirty: what to do </h3>
+
+<p>
+there are two things you will have to do as a package maintainer if you
+want to use dbconfig-common: source the maintainer script libraries and
+provide the database code/scripts to create the database.  dbconfig-common
+will take care of everything else, include all debconf related questions,
+database/database-user creation, upgrade/remove/purge logic, et c.  after
+all, the goal of dbconfig-common is to make life easier for both the local
+admin <i>and</i> the package maintainer :)
+
+<h4> putting hooks into the maintainer scripts </h4>
+
+<p>
+in the postinst, preinst, prerm, and postrm scripts for your package,
+you will need to source the libraries which perform most of the work
+for you.  if you are not currently using debconf in your package,
+you will be now, and the debconf libraries need to be sourced first.
+for example, here's an what it should look like in a postinst script
+for an imaginary "foo-mysql" package:
+
+<pre>
+<code>
+#!/bin/sh
+# postinst maintainer script for foo-mysql
+
+# source debconf stuff
+. /usr/share/debconf/confmodule
+# source dbconfig-common stuff
+. /usr/share/dbconfig-common/dpkg/postinst.mysql
+
+# ... rest of your code ...
+
+</code>
+</pre>
+
+<h4> supplying the data/code for your databases </h4>
+
+<p>
+there are two directories in which you can place code for
+installing the databases of your package.  the first directory is for
+the majority of situations, in which the database can be constructed
+from it's native language (SQL for mysql/postgresql, for example),
+and the second is for databases that require a more robust solution,
+in which executable shell scripts can be placed.  these directories can
+be found under the following format:
+
+<ul>
+<li>/usr/share/dbconfig-common/data/PACKAGE/install/DBTYPE
+<li>/usr/share/dbconfig-common/scripts/PACKAGE/install/DBTYPE
+</ul>
+
+<p>
+where PACKAGE is the name of the package, DBTYPE is the type of data
+(mysql, postgresql, et c).  in the case of sql databases, you would find
+the simple create and insert statements needed to create and populate
+the database.  this code will only be executed on new installs.  if files
+exist in both data and scripts, they will both be executed in an unspecified
+order.
+
+<p>
+occassionaly, the upstream authors will modify the underlying databases
+between versions of their software.  in order to cope with this, a second
+set of directories exists for providing packagers ways to modify the
+databases during package upgrades:
+
+<ul>
+<li>/usr/share/dbconfig-common/data/PACKAGE/upgrade/DBTYPE/VERSION
+<li>/usr/share/dbconfig-common/scripts/PACKAGE/upgrade/DBTYPE/VERSION
+</ul>
+
+<p>
+where VERSION is the version at which the upgrade should be applied.
+when a package upgrade occurs, all instances of VERSION which are newer
+than the previously installed version will be applied, in order.  there
+is also an automatically included set of safeguards and behaviour provided
+by dbconfig-common, so as the packager you shouldn't need to worry about
+most of the error-handling.
+
+<p>
+that's it!  the rest of what needs to be done is handled by dbconfig-common,
+which should keep all the work (and bugs) in one place.  happy packaging!
+
+</body>
+</html>
