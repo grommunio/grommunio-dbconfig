@@ -18,6 +18,17 @@ eval set -- "$TEMP"
 
 while true; do
 	case "$1" in
+	-a|--all)
+		use_all="yes"
+		shift
+	;;
+	-d|--dsn)
+		use_dsn="yes"
+		if [ ! -z "$2" ]; then
+			dsn_varname="$2"
+		fi
+		shift 2
+	;;
 	-u|--dbuser)
 		use_dbuser="yes"
 		if [ ! -z "$2" ]; then
@@ -44,8 +55,12 @@ while true; do
 	esac
 done
 
+usage(){
+	echo "$0 - "
+}
+
 if [ ! $# = 1 ]; then
-	echo "$@ XXX usage..." >&2
+	echo "$@ usage:" >&2
 	exit 1
 fi
 

@@ -39,6 +39,38 @@ dbc_logline(){
 _dbc_sanity_check(){
 	while [ "$1" ]; do
 		case "$1" in
+		"package")
+			if [ -z "$dbc_package" ]; then
+				dbc_error="dbconfig-common can not determine the
+					name of the package it is configuring."
+				dbc_logline "sanity check failed for dbc_package"
+				return 1
+			fi
+		;;
+		"packageconfig")
+			if [ -z "$dbc_packageconfig" ]; then
+				dbc_error="dbconfig-common can not determine the
+					name of the package configuration file."
+				dbc_logline "sanity check failed for dbc_packageconfig"
+				return 1
+			fi
+		;;
+		"dbtype")
+			if [ -z "$dbc_dbtype" ]; then
+				dbc_error="dbconfig-common can not determine the
+					database type."
+				dbc_logline "sanity check failed for dbc_dbtype"
+				return 1
+			fi
+		;;
+		"command")
+			if [ -z "$dbc_command" ]; then
+				dbc_error="dbconfig-common can not determine the
+					maintainer script running it."
+				dbc_logline "sanity check failed for dbc_command"
+				return 1
+			fi
+		;;
 		"dbname")
 			if [ -z "$dbc_dbname" ]; then
 				dbc_error="No database name specified. Have
@@ -126,6 +158,7 @@ _dbc_sanity_check(){
 			fi
 		;;
 		*)
+			dbc_error="don't know how to sanity check for $1"
 			dbc_logline "don't know how to sanity check for $1"
 			return 1
 		;;

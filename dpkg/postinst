@@ -4,6 +4,9 @@
 dbc_go(){
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_config $@
+	# read in debconf responses (which are seeded from the config)
+	dbc_read_package_debconf $@
+	dbc_write_package_config
 
 	###
 	### begin main code execution
@@ -19,28 +22,8 @@ dbc_go(){
 		# we need to remember this, so synchronize this to disk before anything
 		dbc_write_package_config
 
-		# gracefully fetch this to support multi-dbtype packages
-		db_get $dbc_package/database-type && dbc_prompted_dbtype="$RET"
-		# reload the common config to set some extra defaults
-		dbc_config $@
-
-		# get app user
-		db_get $dbc_package/$dbc_dbtype/app-user && dbc_dbuser="$RET"
-
-		# get the db server
-		db_get $dbc_package/$dbc_dbtype/host && dbc_dbserver="$RET"
-
-		# get the name of the database to be created
-		db_get $dbc_package/$dbc_dbtype/dbname && dbc_dbname="$RET"
-
-		# get the app user password
-		db_get $dbc_package/$dbc_dbtype/app-pass && dbc_dbpass="$RET"
-
-		# get the database administrator name
-		db_get $dbc_package/$dbc_dbtype/admin-user && dbc_dbadmin="$RET"
-
-		# get the database administrator pass
-		db_get $dbc_package/$dbc_dbtype/admin-pass && dbc_dbadmpass="$RET"
+		# read in admin input from debconf
+		dbc_read_package_debconf $@
 
 		###
 		### perform a few sanity checks on the data
@@ -152,18 +135,6 @@ dbc_go(){
 
 				# and if they don't want our help, we'll go away
 				if [ "$dbc_upgrade" != "true" ]; then exit 0; fi
-
-				# get app user
-				db_get $dbc_package/$dbc_dbtype/app-user && dbc_dbuser="$RET"
-
-				# get the app user password
-				db_get $dbc_package/$dbc_dbtype/app-pass && dbc_dbpass="$RET"
-
-				# get the db server
-				db_get $dbc_package/$dbc_dbtype/host && dbc_dbserver="$RET"
-
-				# get the name of the database to be backed up
-				db_get $dbc_package/$dbc_dbtype/dbname && dbc_dbname="$RET"
 
 				###
 				### perform a few sanity checks on the data

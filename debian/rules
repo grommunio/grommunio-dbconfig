@@ -37,7 +37,6 @@ install: build
 	dh_clean -k 
 	dh_installdirs
 	mkdir -p debian/dbconfig-common/etc/dbconfig-common
-	touch debian/dbconfig-common/etc/dbconfig-common/config
 	cp -Pr dpkg debian/dbconfig-common/usr/share/dbconfig-common/
 	cp -Pr internal debian/dbconfig-common/usr/share/dbconfig-common/
 	cp -P dbconfig-generate-include debian/dbconfig-common/usr/sbin/

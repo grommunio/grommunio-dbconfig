@@ -1,14 +1,14 @@
 ###
-### source common for variables, functions, et c
+### config hook
 ###
 
 dbc_go(){
+	local db happy default_dbtype host newhost port oldhosts authmethod_user authmethod_admin do_config need_adminpw need_userpw
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_config $@
 
 	if [ "$dbc_command" = "configure" -o "$dbc_command" = "reconfigure" ]; 
 	then
-		local db happy default_dbtype host newhost port oldhosts
 		##
 		## register all the dbconfig-common questions
 		##
@@ -30,8 +30,8 @@ dbc_go(){
 		###
 		# check to see if there's an answer in debconf
 		db_get $dbc_package/database-type && dbc_prompted_dbtype="$RET"
-
-		# if the dbtype is hardcoded (config.mysql, etc), use that
+		
+		# if the dbtype is hardcoded (using config.mysql, etc), use that
 		if [ "$dbc_hardcoded_dbtype" ]; then
 			dbc_dbtype=$dbc_hardcoded_dbtype
 		# if the dbtype is already set, don't bother
@@ -40,8 +40,10 @@ dbc_go(){
 		# else see if they've already told us what to use, use that
 		elif [ "$dbc_prompted_dbtype" ]; then
 			dbc_dbtype=$dbc_prompted_dbtype
-		# else if the package supports multiple dbtypes, help them pick one
-		elif [ "$dbc_dbtypes" ]; then
+		fi
+
+		# if the package supports multiple dbtypes, help them pick one
+		if [ "$dbc_dbtypes" ]; then
 			# loop through all available dbtypes
 			for db in $dbc_all_supported_dbtypes; do
 				# check to see $db is supported
@@ -71,9 +73,11 @@ dbc_go(){
 			dbc_prompted_dbtype="$RET"
 
 			# now that we have a dbtype, reload common to set other defaults
-			. /usr/share/dbconfig-common/dpkg/common
 			dbc_config $@
 		fi
+		###
+		### end multi-db support section
+		###
 
 		# there's a bit more to do with client/server rdbms
 		if [ "$dbc_dbtype" = "mysql" -o "$dbc_dbtype" = "pgsql" ]; then
@@ -95,13 +99,13 @@ dbc_go(){
 		fi
 		if [ "$dbc_remove" ]; then
 			db_set $dbc_package/dbconfig-remove "$dbc_remove"
-		fi
-		if [ "$dbc_dbuser" ]; then
+		fi      
+		if [ "$dbc_dbuser" ]; then 
 			db_set $dbc_package/$dbc_dbtype/app-user "$dbc_dbuser"
-		fi
-		if [ "$dbc_dbname" ]; then
+		fi      
+		if [ "$dbc_dbname" ]; then 
 			db_set $dbc_package/$dbc_dbtype/dbname "$dbc_dbname"
-		fi
+		fi      
 		if [ "$dbc_dbserver" ]; then
 			db_set $dbc_package/$dbc_dbtype/host "$dbc_dbserver"
 		fi
@@ -117,11 +121,8 @@ dbc_go(){
 		db_go || true
 		db_get $dbc_package/$dbc_dbtype/method
 
-		if [ "$RET" = "unix socket" ]; then
-			# TODO: check for non-existant database server
-			true
-		# else if package/method == tcp/ip or tcp/ip + ssl
-		else
+		# if package/method == tcp/ip 
+		if [ "$RET" != "unix socket" ]; then
 			# if no hosts have ever been selected, 
 			# this would be set to '${hosts}' (literally)
 			db_metaget $dbc_package/$dbc_dbtype/host hosts
@@ -157,15 +158,66 @@ dbc_go(){
 			fi
 		fi
 
+		# postgresql provides multiple auth types
+		if [ "$dbc_dbtype" = "pgsql" ]; then
+			# get the admin auth method
+			db_input low $dbc_package/$dbc_dbtype/authmethod-admin || true
+
+			# default the user auth method to the admin method
+			db_go || true
+			db_get $dbc_package/$dbc_dbtype/authmethod-admin
+			authmethod_admin="$RET"
+
+			db_set $dbc_package/$dbc_dbtype/authmethod-user "$authmethod_admin"
+			db_input low $dbc_package/$dbc_dbtype/authmethod-user || true
+			db_go || true
+			db_get $dbc_package/$dbc_dbtype/authmethod-admin
+			authmethod_user="$RET"
+
+			# if we're connecting to localhost and the method is
+			# not ident, we need to change config.
+			if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ] && [ "$authmethod_user" != "ident" -o "$authmethod_admin" != "ident" ]; then
+				db_input high $dbc_package/$dbc_dbtype/changeconf || true
+
+				# if they don't want us to muck with their 
+				# config give them a pointer.
+				db_go || true
+				db_get $dbc_package/$dbc_dbtype/changeconf
+				do_config="$RET"
+
+				if [ "$do_config" != "true" ]; then
+					db_input high $dbc_package/$dbc_dbtype/manualconf || true
+				fi
+			fi
+
+			# if we are using ident, we don't need passwords
+			if [ "$authmethod_admin" = "ident" ]; then
+				need_adminpw="false"
+			fi
+
+			if [ "$authmethod_user" = "ident" ]; then
+				need_userpw="false"
+			fi
+		fi
+
 		# get the name of the database to use
 		db_input low $dbc_package/$dbc_dbtype/dbname || true
 
 		# who's the admin user (is there any reason to even ask this?)
 		# TODO: should there be a difference between the local and remote admin?
 		db_input low $dbc_package/$dbc_dbtype/admin-user || true
+		dbc_dbadmin="$RET"
 
-		dbc_dbadmpass=`dbc_get_admin_pass $dbc_package $dbc_dbtype`
-		dbc_dbpass=`dbc_get_app_pass $dbc_package $dbc_dbtype`
+		db_input low $dbc_package/$dbc_dbtype/app-user || true
+		dbc_dbuser="$RET"
+
+		if [ "$need_adminpw" != "false" ]; then
+			dbc_dbadmpass=`dbc_get_admin_pass $dbc_package $dbc_dbtype`
+		fi
+
+		if [ "$need_userpw" != "false" ]; then
+			dbc_dbpass=`dbc_get_app_pass $dbc_package $dbc_dbtype`
+		fi
 
 		db_go || true
 	fi

@@ -1,3 +1,11 @@
+dbconfig-common (1.2) experimental; urgency=low
+
+  * config file / debconf interaction fixes
+  * additional support for different postgres authentication methods
+  * debconf template updates 
+
+ -- sean finney <seanius@debian.org>  Wed, 02 Feb 2005 23:56:09 -0500
+
 dbconfig-common (1.1) experimental; urgency=low
 
   * huge re-write of internal db management code.  this fixes a lot

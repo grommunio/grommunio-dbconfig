@@ -1,7 +1,22 @@
 ###
-### get some common functions / variables
+### what happens in this script:
 ###
+### the debconf settings aquired in the previous config run
+### are written out to the package configuration file.  this
+### way when the config script is re-run before postinst it
+### doesn't overwrite debconf variables that may have changed from
+### the first config run.  otherwise the contents of the configuration
+### file will never be changed.
+###	
 dbc_go(){
 	. /usr/share/dbconfig-common/dpkg/common
+	set -x
 	dbc_config $@
+
+	case $dbc_command in
+	"upgrade"|"install")
+		dbc_read_package_debconf $@
+		dbc_write_package_config
+	;;
+	esac
 }

@@ -80,7 +80,7 @@ _Description: Deconfigure database for ${pkg} with dbconfig-common?
 Template: dbconfig-common/database-type
 Type: select
 Choices: ${database_types}
-Default: ${database_type}
+Default: 
 _Description: What database type should ${pkg} use?
  ${pkg} can be configured to use one of many database types.
  Below, you will be presented with the available choices. 
@@ -317,3 +317,67 @@ Template: dbconfig-common/pgsql/admin-pass2
 Type: password
 _Description: Please re-enter the administrative password
  Please re-enter the administrative password.
+
+Template: dbconfig-common/pgsql/authmethod-admin
+Type: select
+Choices: ident, password
+Default: ident
+_Description: How should the PostgreSQL admin authenticate to the server?
+ PostgreSQL servers provide several different mechanisms for authenticating
+ connections.  Please select what method the administrative user should use
+ when connecting to the server.
+ .
+ With "ident" authentication on the local machine, the
+ server will check that the owner of the unix socket is allowed to connect.
+ .
+ With "ident" authentication to remote hosts, RFC 1413 based ident is
+ used (note this can be considered a security risk).  
+ .
+ With "password" authentication, a password will be passed to the server
+ for use with some authentication backend (such as "md5" or "pam").  Note
+ that the password is still passed in the clear across network-based
+ connections if your server is not configured to use SSL.
+ .
+ For a default debian PostgreSQL installation running on the same host,
+ you probably want "ident". 
+
+Template: dbconfig-common/pgsql/authmethod-user
+Type: select
+Choices: ident, password
+Default: ident
+_Description: How should the PostgreSQL user authenticate to the server?
+ PostgreSQL servers provide several different mechanisms for authenticating
+ connections.  Please select what method the database user should use
+ when connecting to the server.
+ .
+ With "ident" authentication on the local machine, the
+ server will check that the owner of the unix socket is allowed to connect.
+ .
+ With "ident" authentication to remote hosts, RFC 1413 based ident is
+ used (note this can be considered a security risk).  
+ .
+ With "password" authentication, a password will be passed to the server
+ for use with some authentication backend (such as "md5" or "pam").  Note
+ that the password is still passed in the clear across network-based
+ connections if your server is not configured to use SSL.
+ .
+ For a default debian PostgreSQL installation running on the same host,
+ you probably want "ident". 
+
+Template: dbconfig-common/pgsql/changeconf
+Type: boolean
+Default: false
+_Description: Change PostgreSQL configuration automatically?
+ To enable bootstrapping the PostgreSQL database for ${pkg}, the
+ configuration of PostgreSQL has to be changed.  It is suggested that
+ this is done by dbconfig-common when your package is
+ installed.  If you answer here with "No" make sure you read
+ /usr/share/doc/${pkg}/README.Debian.
+
+Template: dbconfig-common/pgsql/manualconf
+Type: note
+_Description: Please change /etc/postgresql/pg_hba.conf
+ To get the database for package ${pkg} bootstrapped you have
+ to edit the configuration of your PostgreSQL server. You may be able to
+ find help in the file /usr/share/doc/${pkg}/README.Debian.
+

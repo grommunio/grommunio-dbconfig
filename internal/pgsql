@@ -8,46 +8,95 @@
 # get some common functions
 . /usr/share/dbconfig-common/internal/common
 
+_dbc_psql_cmd_setup(){
+	_dbc_pgsql_tmpdir=`mktemp -dt dbconfig-common.psql_home.XXXXXX`
+	if [ $? -ne 0 ]; then return 1; fi
+	if [ "$dbc_authmethod_admin" = "password" ]; then
+		cat << EOF > ${_dbc_pgsql_tmpdir}/.pgpass
+*:*:*:$dbc_dbadmin:$dbc_dbadmpass
+EOF
+		chown postgres $_dbc_pgsql_tmpdir
+		chown postgres ${_dbc_pgsql_tmpdir}/.pgpass
+		chmod 600 ${_dbc_pgsql_tmpdir}/.pgpass
+	fi
+}
+
+_dbc_psql_cmd_cleanup(){
+	if [ "$_dbc_pgsql_tmpdir" -a -d "$_dbc_pgsql_tmpdir" ]; then
+		rm -f ${_dbc_pgsql_tmpdir}/.pgpass
+		rmdir $_dbc_pgsql_tmpdir
+	fi
+}
+
 _dbc_psql(){
-	local extra
+	local extra retval
+	_dbc_psql_cmd_setup
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	su - postgres -c "psql -q $extra $*"
+	su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' psql -q $extra $*"
+	retval=$?
+	_dbc_psql_cmd_cleanup
+	return $retval
 }
 
 _dbc_createdb(){
-	local extra
+	local extra retval
+	_dbc_psql_cmd_setup
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	su - postgres -c "createdb -q -O $dbc_dbuser $extra $*"
+	su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' createdb -q -O $dbc_dbuser $extra $*"
+	retval=$?
+	_dbc_psql_cmd_cleanup
+	return $retval
 }
 
 _dbc_dropdb(){
-	local extra
+	local extra retval
+	_dbc_psql_cmd_setup
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	su - postgres -c "dropdb -q $extra $*"
+	su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' dropdb -q $extra $*"
+	retval=$?
+	_dbc_psql_cmd_cleanup
+	return $retval
 }
 
 _dbc_createuser(){
-	local extra
+	local extra dbc_dbname retval
+	_dbc_psql_cmd_setup
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	su - postgres -c "createuser -A -D -q $extra $*"
+	if [ "$dbc_authmethod_user" != "ident" ]; then 
+		dbc_dbname="template1" _dbc_pgsql_exec_command "CREATE USER \"$dbc_dbuser\" WITH PASSWORD '$dbc_dbpass'"
+		retval=$?
+	else
+		su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' createuser -A -D -q $extra $dbc_dbuser"
+		retval=$?
+	fi
+	_dbc_psql_cmd_cleanup
+	return $retval
 }
 
 _dbc_dropuser(){
-	local extra
+	local extra retval
+	_dbc_psql_cmd_setup
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	su - postgres -c "dropuser -q $extra $*"
+	su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' dropuser -q $extra $*"
+	retval=$?
+	_dbc_psql_cmd_cleanup
+	return $retval
 }
 
 _dbc_pg_dump(){
-	local extra
+	local extra retval
+	_dbc_psql_cmd_setup
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	su - postgres -c "pg_dump $extra $*"
+	su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' pg_dump $extra $*"
+	retval=$?
+	_dbc_psql_cmd_cleanup
+	return $retval
 }
 
 ##
@@ -92,14 +141,16 @@ dbc_pgsql_exec_file(){
 ##	including the sql command itself
 ##
 _dbc_pgsql_exec_command(){
-	local statement l_sqlfile
+	local statement l_sqlfile retval
 	statement=$@
 	l_sqlfile=`mktemp -t dbconfig-common_sqlfile.XXXXXX`
 	cat << EOF > $l_sqlfile
 $statement
 EOF
 	_dbc_psql $dbc_dbname < $l_sqlfile
+	retval=$?
 	rm -f $l_sqlfile
+	return $retval
 }
 
 ##
@@ -120,7 +171,7 @@ _dbc_pgsql_check_database(){
 ##
 _dbc_pgsql_check_user(){
 	local extra dbc_dbname
-	dbc_dbname=template1 extra="-A" _dbc_pgsql_exec_command "select usename from pg_shadow where usename='$dbc_dbuser'" | grep -q "^$dbc_dbuser\$"
+	dbc_dbname=template1 extra="-A" _dbc_pgsql_exec_command "select usename from pg_user where usename='$dbc_dbuser'" | grep -q "^$dbc_dbuser\$"
 	return $?
 }
 
@@ -169,6 +220,7 @@ dbc_pgsql_createdb(){
 			dbc_logline "failed"
 		fi
 	fi
+
 }
 
 # File:		pgsql-dropdb.sh
@@ -223,12 +275,13 @@ dbc_pgsql_dropdb(){
 #		$dbc_error = error message (if $dbc_status = error)
 
 dbc_pgsql_createuser(){
-	local l_dballow 
+	local l_dballow dbc_dbname
 
+	dbc_dbname=template1
 	dbc_status=error
 	dbc_error=""
 
-	_dbc_sanity_check dbuser dbname dbadmin createuser || return 1
+	_dbc_sanity_check dbuser dbadmin createuser || return 1
 	_dbc_pgsql_check_connect || return 1
 
 	if [ ! "$dbc_dballow" ]; then 
@@ -246,12 +299,23 @@ dbc_pgsql_createuser(){
 	if _dbc_pgsql_check_user; then
 		dbc_status=nothing
 		dbc_logline "already exists"
-	elif _dbc_createuser $dbc_dbuser; then
+		if [ "$dbc_dbpass" ]; then
+			dbc_logpart "resetting password: "
+			if _dbc_pgsql_exec_command "ALTER USER \"$dbc_dbuser\" WITH PASSWORD '$dbc_dbpass'"; then
+				dbc_logline "success"
+			else
+				dbc_error="unable to reset pass for $dbc_dbuser"
+				dbc_logline "failed"
+				return 1
+			fi
+		fi
+	elif _dbc_createuser; then
 		dbc_logline "success"
 		dbc_logpart "verifying creation of user:"
 		if ! _dbc_pgsql_check_user ; then
-			dbc_error="unable to grant privileges to user $dbc_dbuser."
+			dbc_error="unable to create user $dbc_dbuser."
 			dbc_logline "failed"
+			return 1
 		else
 			dbc_status=create
 			dbc_logline "success"
@@ -259,6 +323,7 @@ dbc_pgsql_createuser(){
 	else
 		dbc_error="unable to grant privileges to $dbc_dbuser, createuser error $?"
 		dbc_logline "failed"
+		return 1
 	fi
 }
 

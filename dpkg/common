@@ -6,6 +6,9 @@
 
 #set -x
 
+# get some internal helper functions, like _dbc_sanity_check
+. /usr/share/dbconfig-common/internal/common
+
 dbc_config(){
 	###
 	### some global variables
@@ -14,14 +17,14 @@ dbc_config(){
 	dbc_package="$1"
 	dbc_command="$2"
 	dbc_oldversion="$3"
+
+	if ! _dbc_sanity_check package command; then
+		dbc_install_error "determining package or command";
+	fi
+
 	dbc_confdir="/etc/dbconfig-common"
 	dbc_globalconfig="$dbc_confdir/config"
 	dbc_packageconfig="$dbc_confdir/$dbc_package.conf"
-
-	###
-	### get some internal functions
-	###
-	. /usr/share/dbconfig-common/internal/common
 
 	###
 	### some internal variables
@@ -33,7 +36,7 @@ dbc_config(){
 	dbc_mysql_templates="mysql/dbname mysql/method mysql/host mysql/newhost mysql/app-user mysql/app-pass mysql/app-pass2 mysql/admin-user mysql/admin-pass mysql/admin-pass2 mysql/port"
 
 	# templates common to postgresql database types
-	dbc_pgsql_templates="pgsql/dbname pgsql/method pgsql/host pgsql/newhost pgsql/app-user pgsql/app-pass pgsql/app-pass2 pgsql/admin-user pgsql/admin-pass pgsql/admin-pass2 pgsql/port"
+	dbc_pgsql_templates="pgsql/dbname pgsql/method pgsql/host pgsql/newhost pgsql/app-user pgsql/app-pass pgsql/app-pass2 pgsql/admin-user pgsql/admin-pass pgsql/admin-pass2 pgsql/port pgsql/authmethod-admin pgsql/authmethod-user pgsql/changeconf pgsql/manualconf"
 
 	# all dbtypes supported by dbconfig-common
 	dbc_all_supported_dbtypes="mysql pgsql"
@@ -44,9 +47,8 @@ dbc_config(){
 	if [ -f $dbc_globalconfig ]; then
 		. $dbc_globalconfig
 	fi
-	if [ -f $dbc_packageconfig ]; then
-		. $dbc_packageconfig
-	fi
+	# and the package config
+	dbc_read_package_config
 
 	###
 	### dbtype-specific variable section
@@ -120,10 +122,71 @@ dbc_remember_app_pass="$dbc_remember_app_pass"
 EOF
 }
 
+dbc_read_package_config(){
+	_dbc_sanity_check package packageconfig || dbc_install_error
+	if [ -f $dbc_packageconfig ]; then
+		. $dbc_packageconfig
+	fi
+}
+
+###
+### this function is responsible for reading in everything 
+### with respect to the package's configuration and dbconfig-common.  
+###
+dbc_read_package_debconf(){
+	_dbc_sanity_check package || dbc_install_error
+
+	# gracefully fetch this to support multi-dbtype packages
+	db_get $dbc_package/database-type && dbc_prompted_dbtype="$RET"
+	# dbconfig needs to be reloaded at this point for multi-dbtype apps
+	dbc_config $@
+
+	# just to make sure...
+	_dbc_sanity_check dbtype || dbc_install_error
+
+	# get app user
+	db_get $dbc_package/$dbc_dbtype/app-user && dbc_dbuser="$RET"
+
+	# get the db server
+	db_get $dbc_package/$dbc_dbtype/host && dbc_dbserver="$RET"
+
+	# get the name of the database to be created
+	db_get $dbc_package/$dbc_dbtype/dbname && dbc_dbname="$RET"
+
+	# get the database administrator name
+	db_get $dbc_package/$dbc_dbtype/admin-user && dbc_dbadmin="$RET"
+
+	# a few db-specific things
+	case $dbc_dbtype in
+	"mysql")
+		# get the database administrator pass
+		db_get $dbc_package/$dbc_dbtype/admin-pass && dbc_dbadmpass="$RET"
+		# get the app user password
+		db_get $dbc_package/$dbc_dbtype/app-pass && dbc_dbpass="$RET"
+	;;
+	"pgsql")
+		# get the psql authentication method
+		db_get $dbc_package/pgsql/authmethod-admin && dbc_authmethod_admin="$RET"
+		db_get $dbc_package/pgsql/authmethod-user && dbc_authmethod_user="$RET"
+
+		# ident based auth doesn't need a password
+		if [ "$dbc_authmethod_admin" != "ident" ]; then
+			# get the database administrator pass
+			db_get $dbc_package/pgsql/admin-pass && dbc_dbadmpass="$RET"
+		fi
+		if [ "$dbc_authmethod_user" != "ident" ]; then
+			# get the database user pass
+			db_get $dbc_package/pgsql/app-pass && dbc_dbpass="$RET"
+		fi
+	;;
+	esac
+}
+
 ###
 ### dump package configuration to a config file
 ###
 dbc_write_package_config(){
+	_dbc_sanity_check packageconfig || dbc_install_error
 	echo "dbconfig-common: writing config to $dbc_packageconfig" >&2
 
 	# a quick check if this is a multi-dbtype app
@@ -180,7 +243,24 @@ dbc_dbport="$dbc_dbport"
 #	this is the name of your application's database.
 dbc_dbname="$dbc_dbname"
 
+##
+## postgresql specific settings.  if you don't use postgresql,
+## you can safely ignore all of these
+##
+
+# dbc_authmethod_admin: authentication method for admin
+# dbc_authmethod_user: authentication method for dbuser
+#	see the section titled "AUTHENTICATION METHODS" in
+#	/usr/share/doc/dbconfig-common/README.pgsql for more info
+dbc_authmethod_admin="$dbc_authmethod_admin"
+dbc_authmethod_user="$dbc_authmethod_user"
+
+##
+## end postgresql specific settings
+##
+
 EOF
+	cp $dbc_packageconfig `mktemp -t dbconfig-foo.XXXXXX`
 }
 
 ##

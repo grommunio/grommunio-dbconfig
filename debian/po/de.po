@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-12-29 23:11-0800\n"
+"POT-Creation-Date: 2005-01-30 23:07-0500\n"
 "PO-Revision-Date: 2005-01-20 20:30+0100\n"
 "Last-Translator: Andreas Tille <tille@debian.org>\n"
 "Language-Team: German <debian-l10n-german@lists.debian.org>\n"
@@ -728,3 +728,98 @@ msgstr "Bitte wiederholen Sie die Eingabe des Administrator-Passworts."
 #: ../dbconfig-common.templates:318
 msgid "Please re-enter the administrative password."
 msgstr "Bitte wiederholen Sie die Eingabe des Administrator-Passworts."
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:325
+msgid "How should the PostgreSQL admin authenticate to the server?"
+msgstr ""
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:325
+msgid ""
+"PostgreSQL servers provide several different mechanisms for authenticating "
+"connections.  Please select what method the administrative user should use "
+"when connecting to the server."
+msgstr ""
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:348
+msgid "How should the PostgreSQL user authenticate to the server?"
+msgstr ""
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:348
+msgid ""
+"PostgreSQL servers provide several different mechanisms for authenticating "
+"connections.  Please select what method the database user should use when "
+"connecting to the server."
+msgstr ""
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:348
+msgid ""
+"With \"ident\" authentication on the local machine, the server will check "
+"that the owner of the unix socket is allowed to connect."
+msgstr ""
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:348
+msgid ""
+"With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
+"(note this can be considered a security risk)."
+msgstr ""
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:348
+msgid ""
+"With \"password\" authentication, a password will be passed to the server "
+"for use with some authentication backend (such as \"md5\" or \"pam\").  Note "
+"that the password is still passed in the clear across network-based "
+"connections if your server is not configured to use SSL."
+msgstr ""
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:348
+msgid ""
+"For a default debian PostgreSQL installation running on the same host, you "
+"probably want \"ident\"."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:370
+msgid "Change PostgreSQL configuration automatically?"
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:370
+msgid ""
+"To enable bootstrapping the PostgreSQL database for ${pkg}, the "
+"configuration of PostgreSQL has to be changed.  It is suggested that this is "
+"done by dbconfig-common when your package is installed.  If you answer here "
+"with \"No\" make sure you read /usr/share/doc/${pkg}/README.Debian."
+msgstr ""
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:379
+msgid "Please change /etc/postgresql/pg_hba.conf"
+msgstr ""
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:379
+msgid ""
+"To get the database for package ${pkg} bootstrapped you have to edit the "
+"configuration of your PostgreSQL server. You may be able to find help in the "
+"file /usr/share/doc/${pkg}/README.Debian."
+msgstr ""

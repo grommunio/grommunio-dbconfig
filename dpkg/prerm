@@ -2,8 +2,12 @@
 ### some global variables etc
 ###
 dbc_go(){
+	local need_admin_pw
+
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_config $@
+
+	need_admin_pw="yup"
 
 	if [ "$dbc_command" = "remove" ]; then
 		###
@@ -59,12 +63,17 @@ dbc_go(){
 		db_get $dbc_package/purge
 		dbc_purge="$RET"
 
+		if [ "$dbc_dbtype" = "pgsql" ] && \
+		   [ "$dbc_authmethod_admin" = "ident" ]; 
+		then
+			need_admin_pw=""
+		fi
+
 		if [ "$dbc_purge" = "true" ]; then
 			# get the admin user password
-			dbc_dbadmpass=`dbc_get_admin_pass "$dbc_package" "$dbc_dbtype"`
-
-			# get the app user password
-			# dbc_dbpass=`dbc_get_app_pass "$dbc_package" "$dbc_dbtype"`
+			if [ "$need_admin_pw" ]; then
+				dbc_dbadmpass=`dbc_get_admin_pass "$dbc_package" "$dbc_dbtype"`
+			fi
 
 			# dump the database into a temporary file
 			_dbc_now=`date +%Y-%m-%d-%H.%M`
