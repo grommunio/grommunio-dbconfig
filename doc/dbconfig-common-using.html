@@ -27,16 +27,22 @@ rationale detailed in that document.  if you are a developer who
 is curious in how dbconfig-common works or want to possibly work on
 dbconfig-common itself, you should read the <a href="dbconfig-common-design.html">technical reference</a> for dbconfig-common.
 
+<p>
+this document is divided into two sections: 
+<a href="#quickndirty">"quick and dirty"</a>, and 
+<a href="#advanced">"advanced usage"</a>.
+
+<a name="quickndirty">
 <h3> quick and dirty: what to do </h3>
+</a>
 
 <p>
-there are two things you will have to do as a package maintainer if you
-want to use dbconfig-common: source the maintainer script libraries and
-provide the database code/scripts to create the database.  dbconfig-common
-will take care of everything else, include all debconf related questions,
-database/database-user creation, upgrade/remove/purge logic, et c.  after
-all, the goal of dbconfig-common is to make life easier for both the local
-admin <i>and</i> the package maintainer :)
+there are three things you will have to do as a package maintainer if you
+want to use dbconfig-common: provide the database code/scripts to setup the database, source the maintainer script libraries and launch dbconfig-common.
+dbconfig-common will take care of everything else, include all debconf
+related questions, database/database-user creation, upgrade/remove/purge
+logic, et c.  after all, the goal of dbconfig-common is to make life
+easier for both the local admin <i>and</i> the package maintainer :)
 
 <h4> putting hooks into the maintainer scripts </h4>
 
@@ -56,17 +62,20 @@ for an imaginary "foo-mysql" package:
 # source debconf stuff
 . /usr/share/debconf/confmodule
 # source dbconfig-common stuff
-. /usr/share/dbconfig-common/dpkg/postinst.mysql foo-mysql $@
+. /usr/share/dbconfig-common/dpkg/postinst.mysql 
+dbc_go foo-mysql $@
 
 # ... rest of your code ...
 
 </code>
 </pre>
 
-<p> note that the script is passed two arguments. <code>foo-mysql</code>,
-the name of the package (there's sadly no clean way to figure this out
-automatically), and <code>$@</code> the arguments which were passed to
-the maintainer script.
+<p> <code>dbc_go</code> is a function defined in every maintainer
+script include to execute the appropriate code based on which
+maintainer script is being run.  note that it is passed two
+arguments. <code>foo-mysql</code>, the name of the package (there's
+sadly no clean way to figure this out automatically), and <code>$@</code>
+the arguments which were passed to the maintainer script.
 
 <h4> supplying the data/code for your databases </h4>
 
@@ -116,6 +125,64 @@ most of the error-handling.
 <p>
 that's it!  the rest of what needs to be done is handled by dbconfig-common,
 which should keep all the work (and bugs) in one place.  happy packaging!
+
+<a name="advanced">
+<h3> advanced usage </h3>
+</a>
+
+<h4> packages that support multiple types of databases </h4>
+
+<p>
+sometimes, a particular package may support multiple database types.  this is
+quite common with perl or php based web applications.  dbconfig-common provides
+support for such applications in a relatively straightforward fashion, allowing
+the local admin to select which database type to use when configuring
+a database for a package
+
+<p>
+to take advantage of this feature, you will want to use the "generic"
+maintainer script hooks, and additionally hint the debconf pre-config
+script with the types of databases your package supports.  for example,
+the postinst script would now look like this:
+
+<pre>
+<code>
+#!/bin/sh
+# postinst maintainer script for foo-mysql
+
+# source debconf stuff
+. /usr/share/debconf/confmodule
+# source dbconfig-common stuff
+. /usr/share/dbconfig-common/dpkg/postinst 
+dbc_go foo-mysql $@
+
+# ... rest of your code ...
+
+</code>
+</pre>
+
+and the config script would contain an additional variable called
+"dbc_dbtypes", which is a comma-seperated list of supported database
+types:
+
+<pre>
+<code>
+#!/bin/sh
+# config maintainer script for foo-mysql
+
+# source debconf stuff
+. /usr/share/debconf/confmodule
+# we support mysql and pgsql
+dbc_dbtypes="mysql, pgsql"
+# source dbconfig-common stuff
+. /usr/share/dbconfig-common/dpkg/config 
+dbc_go foo-mysql $@
+
+# ... rest of your code ...
+
+</code>
+</pre>
+
 
 </body>
 </html>

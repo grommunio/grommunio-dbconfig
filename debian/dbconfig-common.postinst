@@ -6,13 +6,14 @@ set -e
 
 # get some of our helper functions
 . /usr/share/dbconfig-common/dpkg/common
+dbc_config 
 
 db_get dbconfig-common/remember-admin-pass
-remember_admin_pass="$RET"
+dbc_remember_admin_pass="$RET"
 
 db_get dbconfig-common/remember-app-pass
-remember_app_pass="$RET"
+dbc_remember_app_pass="$RET"
 
-write_global_config
+dbc_write_global_config
 
 #DEBHELPER#

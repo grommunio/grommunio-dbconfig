@@ -5,13 +5,13 @@ this is the general state of things:
 - database support
   - mysql
     - installation
-      - does not honor alternate port setting (requires hacking wwwconfig)
-      - does not honor ssl setting (ditto)
+      - can't do ssl (see bug #291945)
+      - removing user issues
   - pgsql
     - installation
-      - haven't verified that it works on remote hosts
       - haven't verified that the script method works
       - support the various forms of pgsql authentication
+      - whatever new debconf templates we need
     - upgrading
       - haven't verified that the script method works
 
@@ -30,3 +30,6 @@ this is the general state of things:
      
 - security related
   - don't send passwords on the cmdline (requires hacking/replacing wwwconfig)
+
+- unresolved issues
+  - mysql does not support ssl for the time being

@@ -4,83 +4,96 @@
 # usage: /usr/share/dbconfig-common/dpkg/common $package $dpkg_argv
 # (where $dpkg_argv is $@ as passed to the maintainer scripts)
 
-###
-### some global variables
-###
-share="/usr/share/dbconfig-common"
-package="$1"
-command="$2"
-oldversion="$3"
-confdir="/etc/dbconfig-common"
-globalconfig="$confdir/config"
-packageconfig="$confdir/$package.conf"
+#set -x
 
-###
-### some internal variables
-###
-# templates common to all database types
-standard_templates="database-type dbconfig-install dbconfig-upgrade dbconfig-remove purge upgrade-backup passwords-do-not-match install-error upgrade-error remove-error"
+dbc_config(){
+	###
+	### some global variables
+	###
+	dbc_share="/usr/share/dbconfig-common"
+	dbc_package="$1"
+	dbc_command="$2"
+	dbc_oldversion="$3"
+	dbc_confdir="/etc/dbconfig-common"
+	dbc_globalconfig="$dbc_confdir/config"
+	dbc_packageconfig="$dbc_confdir/$dbc_package.conf"
 
-# templates common to mysql database types
-mysql_templates="mysql/dbname mysql/method mysql/host mysql/newhost mysql/app-user mysql/app-pass mysql/app-pass2 mysql/admin-user mysql/admin-pass mysql/admin-pass2 mysql/port"
+	###
+	### get some internal functions
+	###
+	. /usr/share/dbconfig-common/internal/common
 
-# templates common to postgresql database types
-pgsql_templates="pgsql/dbname pgsql/method pgsql/host pgsql/newhost pgsql/app-user pgsql/app-pass pgsql/app-pass2 pgsql/admin-user pgsql/admin-pass pgsql/admin-pass2 pgsql/port"
+	###
+	### some internal variables
+	###
+	# templates common to all database types
+	dbc_standard_templates="database-type dbconfig-install dbconfig-upgrade dbconfig-remove purge upgrade-backup passwords-do-not-match install-error upgrade-error remove-error"
 
-# all dbtypes supported by dbconfig-common
-dbconfig_all_supported_dbtypes="mysql pgsql"
+	# templates common to mysql database types
+	dbc_mysql_templates="mysql/dbname mysql/method mysql/host mysql/newhost mysql/app-user mysql/app-pass mysql/app-pass2 mysql/admin-user mysql/admin-pass mysql/admin-pass2 mysql/port"
 
-###
-### source the pre-existing config, if it exists
-###
-if [ -f $globalconfig ]; then
-        . $globalconfig
-fi
-if [ -f $packageconfig ]; then
-	. $packageconfig
-fi
+	# templates common to postgresql database types
+	dbc_pgsql_templates="pgsql/dbname pgsql/method pgsql/host pgsql/newhost pgsql/app-user pgsql/app-pass pgsql/app-pass2 pgsql/admin-user pgsql/admin-pass pgsql/admin-pass2 pgsql/port"
 
-###
-### dbtype-specific variable section
-###
+	# all dbtypes supported by dbconfig-common
+	dbc_all_supported_dbtypes="mysql pgsql"
 
-# if dbtype isn't set, but hardcoded_dbtype is set, set dbtype to that
-if [ "$hardcoded_dbtype" ]; then
-	dbtype="$hardcoded_dbtype"
-# likewise for prompted_dbtype (result from debconf not yet written to disk)
-elif [ "$prompted_dbtype" ]; then
-	dbtype="$prompted_dbtype"
-fi
+	###
+	### source the pre-existing config, if it exists
+	###
+	if [ -f $dbc_globalconfig ]; then
+		. $dbc_globalconfig
+	fi
+	if [ -f $dbc_packageconfig ]; then
+		. $dbc_packageconfig
+	fi
 
-# now set some variables based on the dbtype
-case $dbtype in
-mysql)
-        createuser_cmd='/usr/share/wwwconfig-common/mysql-createuser.sh'
-        createdb_cmd='/usr/share/wwwconfig-common/mysql-createdb.sh'
-        dropdb_cmd='/usr/share/wwwconfig-common/mysql-dropdb.sh'
-        dropuser_cmd='/usr/share/wwwconfig-common/mysql-dropuser.sh'
-        sqlexec_cmd='/usr/share/wwwconfig-common/mysql-exec.sh'
-        dump_cmd=mysql_dump_cmd
-	register_templates="$standard_templates $mysql_templates"
-	default_admin="root"
-	default_dbuser=`echo $package | tr -d +.`;
-;;
-pgsql)
-        createuser_cmd='/usr/share/wwwconfig-common/pgsql-createuser.sh'
-        createdb_cmd='/usr/share/wwwconfig-common/pgsql-createdb.sh'
-        dropdb_cmd='/usr/share/wwwconfig-common/pgsql-dropdb.sh'
-        dropuser_cmd='/usr/share/wwwconfig-common/pgsql-dropuser.sh'
-        sqlexec_cmd='/usr/share/dbconfig-common/internal/pgsql-exec.sh'
-        dump_cmd=pgsql_dump_cmd
-	register_templates="$standard_templates $pgsql_templates"
-	default_admin="postgres"
-	default_dbuser=`echo $package | tr -d +-.`;
-	use_dbuser="false"
-;;
-*)
-	register_templates="$standard_templates $mysql_templates $pgsql_templates"
-;;
-esac
+	###
+	### dbtype-specific variable section
+	###
+
+	# if dbtype isn't set, but dbc_hardcoded_dbtype is set, set dbtype to that
+	if [ "$dbc_hardcoded_dbtype" ]; then
+		dbc_dbtype="$dbc_hardcoded_dbtype"
+	# likewise for dbc_prompted_dbtype (result from debconf not yet written to disk)
+	elif [ "$dbc_prompted_dbtype" ]; then
+		dbc_dbtype="$dbc_prompted_dbtype"
+	fi
+
+	# now set some variables based on the dbtype
+	case $dbc_dbtype in
+	mysql)
+		. /usr/share/dbconfig-common/internal/mysql
+		dbc_createuser_cmd='dbc_mysql_createuser'
+		dbc_createdb_cmd='dbc_mysql_createdb'
+		dbc_dropdb_cmd='dbc_mysql_dropdb'
+		dbc_dropuser_cmd='dbc_mysql_dropuser'
+		dbc_sqlexec_cmd='dbc_mysql_exec_command'
+		dbc_sqlfile_cmd='dbc_mysql_exec_file'
+		dbc_dump_cmd='dbc_mysql_dump'
+		dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates"
+		dbc_default_admin="root"
+		dbc_default_dbuser=`echo $dbc_package | tr -d +.`;
+	;;
+	pgsql)
+		. /usr/share/dbconfig-common/internal/pgsql
+		dbc_createuser_cmd='dbc_pgsql_createuser'
+		dbc_createdb_cmd='dbc_pgsql_createdb'
+		dbc_dropdb_cmd='dbc_pgsql_dropdb'
+		dbc_dropuser_cmd='dbc_pgsql_dropuser'
+		dbc_sqlexec_cmd='dbc_pgsql_exec_command'
+		dbc_sqlfile_cmd='dbc_pgsql_exec_file'
+		dbc_dump_cmd='dbc_pgsql_dump'
+		dbc_register_templates="$dbc_standard_templates $dbc_pgsql_templates"
+		dbc_default_admin="postgres"
+		dbc_default_dbuser=`echo $dbc_package | tr -d +-.`;
+		dbc_use_dbuser="false"
+	;;
+	*)
+		dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates $dbc_pgsql_templates"
+	;;
+	esac
+}
 
 
 ###
@@ -90,19 +103,19 @@ esac
 ###
 ### dump global configuration to a config file
 ###
-write_global_config(){
-	cat << EOF > $globalconfig
+dbc_write_global_config(){
+	cat << EOF > $dbc_globalconfig
 # automatically generated by the maintainer scripts of dbconfig-common
 # any changes you make to configuration options in this file will be
 # preserved, though your comments will be lost!  
 
-# remember_admin_pass: should we cache administrative passwords?
+# dbc_remember_admin_pass: should we cache administrative passwords?
 #	set to "true" to keep admin passwords cached in debconf
-remember_admin_pass="$remember_admin_pass"
+dbc_remember_admin_pass="$dbc_remember_admin_pass"
 
-# remember_app_pass: should we cache application passwords?
+# dbc_remember_app_pass: should we cache application passwords?
 #	set to "true" to keep application passwords cached in debconf
-remember_app_pass="$remember_app_pass"
+dbc_remember_app_pass="$dbc_remember_app_pass"
 
 EOF
 }
@@ -110,151 +123,145 @@ EOF
 ###
 ### dump package configuration to a config file
 ###
-write_package_config(){
-	echo "dbconfig-common: writing config to $packageconfig" >&2
+dbc_write_package_config(){
+	echo "dbconfig-common: writing config to $dbc_packageconfig" >&2
 
 	# a quick check if this is a multi-dbtype app
-	if [ "$prompted_dbtype" ]; then
-		chosen_dbtype=$prompted_dbtype; 
-	elif [ "$hardcoded_dbtype" ]; then
-		chosen_dbtype=""
+	if [ "$dbc_prompted_dbtype" ]; then
+		dbc_chosen_dbtype=$dbc_prompted_dbtype; 
+	elif [ "$dbc_hardcoded_dbtype" ]; then
+		dbc_chosen_dbtype=""
+	fi
+	# yes, the single quotes here are intentional
+	if [ "$dbc_chosen_dbtype" = '${database_type}' ]; then
+		dbc_chosen_dbtype=""
 	fi
 
-	cat << EOF > $packageconfig
-# automatically generated by the maintainer scripts of $package
+	cat << EOF > $dbc_packageconfig
+# automatically generated by the maintainer scripts of $dbc_package
 # any changes you make will be preserved, though your comments
 # will be lost!  to change your settings you should edit this
-# file and then run "dpkg-reconfigure $package"
+# file and then run "dpkg-reconfigure $dbc_package"
 
-# dbconfig_install: configure database with dbconfig-common?
-#                   set to anything but "true" to opt out of assistance
-dbconfig_install="$dbconfig_install"
+# dbc_install: configure database with dbconfig-common?
+#              set to anything but "true" to opt out of assistance
+dbc_install="$dbc_install"
 
-# dbconfig_upgrade: upgrade database with dbconfig-common?
-#                  set to anything but "true" to opt out of assistance
-dbconfig_upgrade="$dbconfig_upgrade"
+# dbc_upgrade: upgrade database with dbconfig-common?
+#              set to anything but "true" to opt out of assistance
+dbc_upgrade="$dbc_upgrade"
 
-# dbconfig_remove: deconfigure database with dbconfig-common?
-#	set to anything but "true" to opt out of assistance
-dbconfig_remove="$dbconfig_remove"
+# dbc_remove: deconfigure database with dbconfig-common?
+#             set to anything but "true" to opt out of assistance
+dbc_remove="$dbc_remove"
 
-# dbtype: type of underlying database to use
-#	this exists primarily to let dbconfig-common know what to
-#	use when a package supports multiple database types.  if
-#	this option is blank, you probably want to leave it that way.
-dbtype="$chosen_dbtype"
+# dbc_dbtype: type of underlying database to use
+#	this exists primarily to let dbconfig-common know what database
+#	type to use when a package supports multiple database types.  if this
+#	option is blank, you probably want to leave it that way because your
+#	package may not support other database types at all.
+dbc_dbtype="$dbc_chosen_dbtype"
 
-# dbuser: database user
+# dbc_dbuser: database user
 #	the name of the user who we will use to connect to the database.
-dbuser="$dbuser"
+dbc_dbuser="$dbc_dbuser"
 
-# dbserver: database host.  
+# dbc_dbserver: database host.  
 #	leave unset to use localhost (or a more efficient local method
 #	if it exists).
-dbserver="$dbserver"
+dbc_dbserver="$dbc_dbserver"
 
-# dbport: remote database port
+# dbc_dbport: remote database port
 #	leave unset to use the default.  only applicable if you are
-#	using a remote database.  THIS DOES NOT WORK YET.
-dbport="$dbport"
+#	using a remote database.
+dbc_dbport="$dbc_dbport"
 
-# dbname: name of database
+# dbc_dbname: name of database
 #	this is the name of your application's database.
-dbname="$dbname"
+dbc_dbname="$dbc_dbname"
 
 EOF
-}
-
-# dump function for mysql
-mysql_dump_cmd(){
-	mysqldump -h $dbserver -u $dbuser --password="$app_pass" $dbname > $dbfile
-}
-
-# dump function for postgresql
-pgsql_dump_cmd(){
-	if [ "$dbserver" = "localhost" ]; then
-		su - postgres -c "pg_dump $dbname" > $dbfile
-	else
-		su - postgres -c "pg_dump -h $dbserver $dbname" > $dbfile
-	fi
 }
 
 ##
 ## what to do when something goes wrong during install
 ##
-install_error(){
+dbc_install_error(){
 	echo "error encountered $1:" >&2
-	echo $error >&2
-	db_fset $package/install-error seen false
-	db_subst $package/install-error error $error
-	db_input critical $package/install-error || true
+	echo $dbc_error >&2
+	db_fset $dbc_package/install-error seen false
+	db_subst $dbc_package/install-error error $dbc_error
+	db_input critical $dbc_package/install-error || true
 	db_go || true
-	postinst_cleanup
+	dbc_postinst_cleanup
 	exit 1
 }
 
 ##
 ## what to do when something goes wrong during upgrade
 ##
-upgrade_error(){
+dbc_upgrade_error(){
 	echo "error encountered $1:" >&2
-	echo $error >&2
-	db_fset $package/upgrade-error seen false
-	db_subst $package/upgrade-error error $error
-	db_subst $package/upgrade-error dbfile $dbfile
-	db_input critical $package/upgrade-error || true
+	echo $dbc_error >&2
+	db_fset $dbc_package/upgrade-error seen false
+	db_subst $dbc_package/upgrade-error error $dbc_error
+	db_subst $dbc_package/upgrade-error dbfile $dbc_dbfile
+	db_input critical $dbc_package/upgrade-error || true
 	db_go || true
-	postinst_cleanup
+	dbc_postinst_cleanup
 	exit 1
 }
 
 ##
 ## what to do when something goes wrong during upgrade
 ##
-remove_error(){
+dbc_remove_error(){
 	echo "error encountered $1:" >&2
-	echo $error >&2
-	db_fset $package/remove-error seen false
-	db_subst $package/remove-error error $error
-	db_input critical $package/remove-error || true
+	echo $dbc_error >&2
+	db_fset $dbc_package/remove-error seen false
+	db_subst $dbc_package/remove-error error $dbc_error
+	db_input critical $dbc_package/remove-error || true
 	db_go || true
-	postinst_cleanup
+	dbc_postinst_cleanup
 	exit 1
 }
 
 ##
 ## exactly what you'd think
 ##
-forget_dbadmin_password(){
-	db_fget $package/$dbtype/admin-pass seen || true
+dbc_forget_dbadmin_password(){
+	db_fget $dbc_package/$dbc_dbtype/admin-pass seen || true
 	if [ "$RET" = "true" ]; then
 		echo dbconfig-common: flushing administrative password >&2
-		db_reset $package/$dbtype/admin-pass 
-		db_fset $package/$dbtype/admin-pass seen false 
-		db_reset $package/$dbtype/admin-pass2 
-		db_fset $package/$dbtype/admin-pass2 seen false 
+		db_reset $dbc_package/$dbc_dbtype/admin-pass 
+		db_fset $dbc_package/$dbc_dbtype/admin-pass seen false 
+		db_reset $dbc_package/$dbc_dbtype/admin-pass2 
+		db_fset $dbc_package/$dbc_dbtype/admin-pass2 seen false 
 	fi
 }
 
 ##
 ## exactly what you'd think
 ##
-forget_app_password(){
+dbc_forget_app_password(){
 	echo dbconfig-common: flushing database application password >&2
-	db_reset $package/$dbtype/app-pass || true
-	db_fset $package/$dbtype/app-pass seen false || true
-	db_reset $package/$dbtype/app-pass2 || true
-	db_fset $package/$dbtype/app-pass2 seen false || true
+	db_reset $dbc_package/$dbc_dbtype/app-pass || true
+	db_fset $dbc_package/$dbc_dbtype/app-pass seen false || true
+	db_reset $dbc_package/$dbc_dbtype/app-pass2 || true
+	db_fset $dbc_package/$dbc_dbtype/app-pass2 seen false || true
 }
 
 ##
 ## exactly what you'd think
 ##
-get_admin_pass(){
-	if [ "$1" ]; then package=$1; fi
-	if [ "$2" ]; then dbtype=$2; fi
+##	usage: dbc_get_admin_pass package dbtype
+##
+dbc_get_admin_pass(){
+	local have_admin_pass pass1 pass2 dbc_package dbc_dbtype
+	if [ "$1" ]; then dbc_package=$1; fi
+	if [ "$2" ]; then dbc_dbtype=$2; fi
 
-	db_fget $package/$dbtype/admin-pass seen 
+	db_fget $dbc_package/$dbc_dbtype/admin-pass seen 
 	if [ "$RET" = "true" ]; then
 		have_admin_pass="yes"
 	fi
@@ -262,19 +269,19 @@ get_admin_pass(){
 	# make sure the passwords are the same, safely
 	while [ ! "$have_admin_pass" ]; do
 		# get the administrative password
-		db_input high $package/$dbtype/admin-pass || true
+		db_input high $dbc_package/$dbc_dbtype/admin-pass || true
 
 		# actually get the info
 		db_go || true
-		db_get $package/$dbtype/admin-pass
+		db_get $dbc_package/$dbc_dbtype/admin-pass
 		pass1="$RET"
 
 		# get the password again
-		db_input high $package/$dbtype/admin-pass2 || true
+		db_input high $dbc_package/$dbc_dbtype/admin-pass2 || true
 
 		# again, actually get it
 		db_go || true
-		db_get $package/$dbtype/admin-pass2
+		db_get $dbc_package/$dbc_dbtype/admin-pass2
 		pass2="$RET"
 
 		# test to see if the passwords match
@@ -282,27 +289,31 @@ get_admin_pass(){
 			have_admin_pass="yes"
 		else
 			# tell them the passwords didn't match, loop again
-			db_reset $package/$dbtype/admin-pass
-			db_reset $package/$dbtype/admin-pass2
-			db_fset $package/$dbtype/admin-pass seen false
-			db_fset $package/$dbtype/admin-pass2 seen false
-			db_input high $package/passwords-do-not-match || true
+			db_reset $dbc_package/$dbc_dbtype/admin-pass
+			db_reset $dbc_package/$dbc_dbtype/admin-pass2
+			db_fset $dbc_package/$dbc_dbtype/admin-pass seen false
+			db_fset $dbc_package/$dbc_dbtype/admin-pass2 seen false
+			db_input high $dbc_package/passwords-do-not-match || true
 			db_go || true
 		fi
 	done
 
-	db_get $package/$dbtype/admin-pass
-	admin_pass="$RET";
+	db_get $dbc_package/$dbc_dbtype/admin-pass
+	echo $RET;
 }
 
 ##
 ## exactly what you'd think
 ##
-get_app_pass(){
-	if [ "$1" ]; then package=$1; fi
-	if [ "$2" ]; then dbtype=$2; fi
+##	usage: dbc_get_app_pass package dbtype
+##
+dbc_get_app_pass(){
+	local have_app_pass pass1 pass2 dbc_package dbc_dbtype
+	[ $# = 2 ] || return 1
+	if [ "$1" ]; then dbc_package=$1; fi
+	if [ "$2" ]; then dbc_dbtype=$2; fi
 
-	db_fget $package/$dbtype/app-pass seen 
+	db_fget $dbc_package/$dbc_dbtype/app-pass seen 
 	if [ "$RET" = "true" ]; then
 		have_app_pass="yes"
 	fi
@@ -310,19 +321,19 @@ get_app_pass(){
 	# make sure the passwords are the same, safely
 	while [ ! "$have_app_pass" ]; do
 		# get the appistrative password
-		db_input high $package/$dbtype/app-pass || true
+		db_input high $dbc_package/$dbc_dbtype/app-pass || true
 
 		# actually get the info
 		db_go || true
-		db_get $package/$dbtype/app-pass
+		db_get $dbc_package/$dbc_dbtype/app-pass
 		pass1="$RET"
 
 		# get the password again
-		db_input high $package/$dbtype/app-pass2 || true
+		db_input high $dbc_package/$dbc_dbtype/app-pass2 || true
 
 		# again, actually get it
 		db_go || true
-		db_get $package/$dbtype/app-pass2
+		db_get $dbc_package/$dbc_dbtype/app-pass2
 		pass2="$RET"
 
 		# test to see if the passwords match
@@ -330,54 +341,55 @@ get_app_pass(){
 			have_app_pass="yes"
 		else
 			# tell them the passwords didn't match, loop again
-			db_reset $package/$dbtype/app-pass
-			db_reset $package/$dbtype/app-pass2
-			db_fset $package/$dbtype/app-pass seen false
-			db_fset $package/$dbtype/app-pass2 seen false
-			db_input high $package/passwords-do-not-match || true
+			db_reset $dbc_package/$dbc_dbtype/app-pass
+			db_reset $dbc_package/$dbc_dbtype/app-pass2
+			db_fset $dbc_package/$dbc_dbtype/app-pass seen false
+			db_fset $dbc_package/$dbc_dbtype/app-pass2 seen false
+			db_input high $dbc_package/passwords-do-not-match || true
 			db_go || true
 		fi
 	done
 
-	db_get $package/$dbtype/app-pass
-	app_pass="$RET";
+	db_get $dbc_package/$dbc_dbtype/app-pass
+	echo $RET;
 }
 
 ##
 ## perform any necessary cleanup before exiting the postinst
 ##
-postinst_cleanup(){
-	if [ "$remember_admin_pass" != "true" ]; then
-		forget_dbadmin_password
+dbc_postinst_cleanup(){
+	if [ "$dbc_remember_admin_pass" != "true" ]; then
+		dbc_forget_dbadmin_password
 	fi
-	if [ "$remember_app_pass" != "true" ]; then
-		forget_app_password
+	if [ "$dbc_remember_app_pass" != "true" ]; then
+		dbc_forget_app_password
 	fi
 }
 
 ##
 ## determine whether a db is supported by a package and installed on the system
 ##
-detect_dbtype(){
+dbc_detect_dbtype(){
+	local query_dbtype
 	query_dbtype=$1
-	dbtype_supported="no"
-	dbtype_installed="no"
+	dbc_dbtype_supported="no"
+	dbc_dbtype_installed="no"
 	# see if the package says it's supported
-	if echo $dbtypes | grep -qE "(^|,[[:space:]]*)$query_dbtype(\$|,)"; then
-		dbtype_supported="yes"
+	if echo $dbc_dbconfig_dbtypes | grep -qE "(^|,[[:space:]]*)$query_dbtype(\$|,)"; then
+		dbc_dbtype_supported="yes"
 	fi
 
 	# see if the dbtype is already installed.  this is not 100% accurate
-	if [ "$dbtype_supported" = "yes" ]; then
+	if [ "$dbc_dbtype_supported" = "yes" ]; then
 		 case $query_dbtype in 
 		 "mysql")
 		 	if [ -f /usr/bin/mysql ]; then
-				dbtype_installed="yes"
+				dbc_dbtype_installed="yes"
 			fi
 		 ;;
 		 "pgsql")
 		 	if [ -f /usr/bin/psql ]; then
-				dbtype_installed="yes"
+				dbc_dbtype_installed="yes"
 			fi
 		 ;;
 		 "")
@@ -389,10 +401,11 @@ detect_dbtype(){
 ###
 ### register all the necessary debconf templates
 ###
-register_debconf(){
-	for f in $register_templates; do
+dbc_register_debconf(){
+	local f
+	for f in $dbc_register_templates; do
 		# perform some basic customizing substitutions
-		db_register dbconfig-common/$f $package/$f
-		db_subst $package/$f pkg $package
+		db_register dbconfig-common/$f $dbc_package/$f
+		db_subst $dbc_package/$f pkg $dbc_package
 	done
 }

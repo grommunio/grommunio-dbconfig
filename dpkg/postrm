@@ -1,8 +1,11 @@
 ###
 ### source common stuff
 ###
-. /usr/share/dbconfig-common/dpkg/common
+dbc_go(){
+	. /usr/share/dbconfig-common/dpkg/common
+	dbc_config $@
 
-if [ "$command" = "purge" ]; then
-	rm -f /etc/dbconfig-common/$package.conf || true
-fi
+	if [ "$dbc_command" = "purge" ]; then
+		rm -f /etc/dbconfig-common/$dbc_package.conf || true
+	fi
+}

@@ -1,4 +1,7 @@
 ###
 ### get some common functions / variables
 ###
-. /usr/share/dbconfig-common/dpkg/common
+dbc_go(){
+	. /usr/share/dbconfig-common/dpkg/common
+	dbc_config $@
+}

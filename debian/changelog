@@ -1,3 +1,15 @@
+dbconfig-common (1.1) experimental; urgency=low
+
+  * huge re-write of internal db management code.  this fixes a lot
+    of things from the TODO that couldn't be done with dbconfig-common,
+    as well as addressing some security concerns presented (passing
+    passwords and other data on the cmdline).
+  * api change, so the major version number does as well.
+  * updated documentation for api changes
+  * german debconf translations, thanks to andreas tille.
+
+ -- sean finney <seanius@debian.org>  Wed, 19 Jan 2005 18:16:33 -0500
+
 dbconfig-common (0.9) experimental; urgency=low
 
   * we now support for packages that support multiple underlying
@@ -22,6 +34,7 @@ dbconfig-common (0.9) experimental; urgency=low
   * initial version of dbconfig-generate-include, for taking db
     configuration to generate code scriptlets (php, perl, et c) with
     the db configuration needed to use the database. 
+  * documentation updated to reflect changes
 
  -- sean finney <seanius@debian.org>  Fri, 24 Dec 2004 01:25:58 -0800
 

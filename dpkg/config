@@ -1,165 +1,172 @@
 ###
 ### source common for variables, functions, et c
 ###
-. /usr/share/dbconfig-common/dpkg/common
 
-if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
-	##
-	## register all the dbconfig-common questions
-	##
-	register_debconf
+dbc_go(){
+	. /usr/share/dbconfig-common/dpkg/common
+	dbc_config $@
 
-	# first, ask if they want our help at all (pre-seed if already defined)
-	if [ "$dbconfig_install" ]; then 
-		db_set $package/dbconfig-install "$dbconfig_install" 
-	fi
-	db_input medium $package/dbconfig-install || true
-	db_go || true
-	db_get $package/dbconfig-install
-	if [ "$RET" != "true" ]; then
-		exit 0;
-	fi
+	if [ "$dbc_command" = "configure" -o "$dbc_command" = "reconfigure" ]; 
+	then
+		local db happy default_dbtype host newhost port oldhosts
+		##
+		## register all the dbconfig-common questions
+		##
+		dbc_register_debconf
 
-	###
-	### multi dbtype support section
-	###
-	# check to see if there's an answer in debconf
-	db_get $package/database-type && prompted_dbtype="$RET"
+		# first, ask if they want our help at all (pre-seed if already defined)
+		if [ "$dbc_install" ]; then 
+			db_set $dbc_package/dbconfig-install "$dbc_install" 
+		fi
+		db_input medium $dbc_package/dbconfig-install || true
+		db_go || true
+		db_get $dbc_package/dbconfig-install
+		if [ "$RET" != "true" ]; then
+			exit 0;
+		fi
 
-	# if the dbtype is hardcoded (config.mysql, etc), use that
-	if [ "$hardcoded_dbtype" ]; then
-		dbtype=$hardcoded_dbtype
-	# if the dbtype is already set, don't bother
-	elif [ "$dbtype" ]; then
-		true
-	# else see if they've already told us what to use, use that
-	elif [ "$prompted_dbtype" ]; then
-		dbtype=$prompted_dbtype
-	# else if the package supports multiple dbtypes, help them pick one
-	elif [ "$dbtypes" ]; then
-		# loop through all available dbtypes
-		for db in $dbconfig_all_supported_dbtypes; do
-			# check to see $db is supported
-			detect_dbtype $db
-			# if we're already happy, we're already done
-			if [ "$happy" ]; then
-				true
-			# else, if it's installed and unpacked, we're happy
-			elif [ "$dbtype_installed" = "yes" ]; then
-				default_dbtype=$db	
-				happy="yes"
-			# else if it's supported and there's nothing better...
-			elif [ "$dbtype_supported" = "yes" ]; then
-				if [ ! "$default_dbtype" ]; then
+		###
+		### multi dbtype support section
+		###
+		# check to see if there's an answer in debconf
+		db_get $dbc_package/database-type && dbc_prompted_dbtype="$RET"
+
+		# if the dbtype is hardcoded (config.mysql, etc), use that
+		if [ "$dbc_hardcoded_dbtype" ]; then
+			dbc_dbtype=$dbc_hardcoded_dbtype
+		# if the dbtype is already set, don't bother
+		elif [ "$dbc_dbtype" ]; then
+			true
+		# else see if they've already told us what to use, use that
+		elif [ "$dbc_prompted_dbtype" ]; then
+			dbc_dbtype=$dbc_prompted_dbtype
+		# else if the package supports multiple dbtypes, help them pick one
+		elif [ "$dbc_dbtypes" ]; then
+			# loop through all available dbtypes
+			for db in $dbc_all_supported_dbtypes; do
+				# check to see $db is supported
+				dbc_detect_dbtype $db
+				# if we're already happy, we're already done
+				if [ "$happy" ]; then
+					true
+				# else, if it's installed and unpacked, we're happy
+				elif [ "$dbc_dbtype_installed" = "yes" ]; then
 					default_dbtype=$db	
+					happy="yes"
+				# else if it's supported and there's nothing better...
+				elif [ "$dbc_dbtype_supported" = "yes" ]; then
+					if [ ! "$default_dbtype" ]; then
+						default_dbtype=$db	
+					fi
 				fi
-			fi
-			# otherwise, there's no default yet, which is okay
-		done
+				# otherwise, there's no default yet, which is okay
+			done
 
-		# now that we're done with that, actually do the debconf stuff
-		db_subst $package/database-type database_types "$dbtypes"
-		db_set  $package/database-type "$default_dbtype"
-		db_input high $package/database-type || true
-		db_go || true
-		db_get  $package/database-type
-		prompted_dbtype="$RET"
-
-		# now that we have a dbtype, reload common to set other defaults
-		. /usr/share/dbconfig-common/dpkg/common
-	fi
-
-	# there's a bit more to do with client/server rdbms
-	if [ "$dbtype" = "mysql" -o "$dbtype" = "pgsql" ]; then
-		# if these haven't been specified, default to the... defaults.
-		if [ ! "$dbadmin" ]; then 
-			dbadmin="$default_admin"; 
-		fi
-		if [ ! "$dbuser" ]; then 
-			dbuser="$default_dbuser"
-		fi
-		if [ ! "$dbname" ]; then 
-			dbname=`echo $package | tr -d +-.`; 
-		fi
-	fi
-
-	# pre-seed any already defined values into debconf as defaults
-	if [ "$dbconfig_upgrade" ]; then
-		db_set $package/dbconfig-upgrade "$dbconfig_upgrade"
-	fi
-	if [ "$dbconfig_remove" ]; then
-		db_set $package/dbconfig-remove "$dbconfig_remove"
-	fi
-	if [ "$dbuser" ]; then
-		db_set $package/$dbtype/app-user "$dbuser"
-	fi
-	if [ "$dbname" ]; then
-		db_set $package/$dbtype/dbname "$dbname"
-	fi
-	if [ "$dbserver" ]; then
-		db_set $package/$dbtype/host "$dbserver"
-	fi
-	if [ "$dbport" ]; then
-		db_set $package/$dbtype/port "$dbport"
-	fi
-	if [ "$dbadmin" ]; then
-		db_set $package/$dbtype/admin-user "$dbadmin"
-	fi
-
-	# get the method (local socket, tcp/ip, tcp/ip + ssl)
-	db_input low $package/$dbtype/method || true
-	db_go || true
-	db_get $package/$dbtype/method
-
-	if [ "$RET" = "unix socket" ]; then
-		# TODO: check for non-existant database server
-		true
-	# else if package/method == tcp/ip or tcp/ip + ssl
-	else
-		# if no hosts have ever been selected, 
-		# this would be set to '${hosts}' (literally)
-		db_metaget $package/$dbtype/host hosts
-		if [ "$RET" = '${hosts}' ]; then
-			db_subst $package/$dbtype/host hosts "new host"
-		fi
-
-		# choose from a list of remote hosts (if the list exists)
-		db_input high $package/$dbtype/host || true
-		db_go || true
-		db_get $package/$dbtype/host 
-		host=$RET
-
-		# if they've chosen "new host" or the host list was empty
-		if [ "$host" = "new host" ]; then
-			# prompt them for a new hostname
-			db_input high $package/$dbtype/newhost || true
+			# now that we're done with that, actually do the debconf stuff
+			db_subst $dbc_package/database-type database_types "$dbc_dbtypes"
+			db_set  $dbc_package/database-type "$default_dbtype"
+			db_input high $dbc_package/database-type || true
 			db_go || true
-			db_get $package/$dbtype/newhost 
-			newhost="$RET"
+			db_get  $dbc_package/database-type
+			dbc_prompted_dbtype="$RET"
 
-			# prompt them for a new hostname
-			db_input low $package/$dbtype/port || true
-			#db_go || true
-			#db_get $package/$dbtype/port 
-			#port=$RET
-
-			# get the existing list of hosts
-			db_metaget $package/$dbtype/host choices
-			oldhosts="$RET"
-			db_subst $package/$dbtype/host hosts "$oldhosts, $newhost"
-			db_set $package/$dbtype/host "$newhost"
+			# now that we have a dbtype, reload common to set other defaults
+			. /usr/share/dbconfig-common/dpkg/common
+			dbc_config $@
 		fi
+
+		# there's a bit more to do with client/server rdbms
+		if [ "$dbc_dbtype" = "mysql" -o "$dbc_dbtype" = "pgsql" ]; then
+			# if these haven't been specified, default to the... defaults.
+			if [ ! "$dbc_dbadmin" ]; then 
+				dbadmin="$dbc_default_admin"; 
+			fi
+			if [ ! "$dbc_dbuser" ]; then 
+				dbc_dbuser="$dbc_default_dbuser"
+			fi
+			if [ ! "$dbc_dbname" ]; then 
+				dbc_dbname=`echo $dbc_package | tr -d +-.`; 
+			fi
+		fi
+
+		# pre-seed any already defined values into debconf as defaults
+		if [ "$dbc_upgrade" ]; then
+			db_set $dbc_package/dbconfig-upgrade "$dbc_upgrade"
+		fi
+		if [ "$dbc_remove" ]; then
+			db_set $dbc_package/dbconfig-remove "$dbc_remove"
+		fi
+		if [ "$dbc_dbuser" ]; then
+			db_set $dbc_package/$dbc_dbtype/app-user "$dbc_dbuser"
+		fi
+		if [ "$dbc_dbname" ]; then
+			db_set $dbc_package/$dbc_dbtype/dbname "$dbc_dbname"
+		fi
+		if [ "$dbc_dbserver" ]; then
+			db_set $dbc_package/$dbc_dbtype/host "$dbc_dbserver"
+		fi
+		if [ "$dbc_dbport" ]; then
+			db_set $dbc_package/$dbc_dbtype/port "$dbc_dbport"
+		fi
+		if [ "$dbc_dbadmin" ]; then
+			db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
+		fi
+
+		# get the method (local socket, tcp/ip, tcp/ip + ssl)
+		db_input low $dbc_package/$dbc_dbtype/method || true
+		db_go || true
+		db_get $dbc_package/$dbc_dbtype/method
+
+		if [ "$RET" = "unix socket" ]; then
+			# TODO: check for non-existant database server
+			true
+		# else if package/method == tcp/ip or tcp/ip + ssl
+		else
+			# if no hosts have ever been selected, 
+			# this would be set to '${hosts}' (literally)
+			db_metaget $dbc_package/$dbc_dbtype/host hosts
+			if [ ! "$RET" ]; then
+				db_subst $dbc_package/$dbc_dbtype/host hosts "new host"
+			fi
+
+			# choose from a list of remote hosts (if the list exists)
+			db_input high $dbc_package/$dbc_dbtype/host || true
+			db_go || true
+			db_get $dbc_package/$dbc_dbtype/host 
+			host=$RET
+
+			# if they've chosen "new host" or the host list was empty
+			if [ "$host" = "new host" ]; then
+				# prompt them for a new hostname
+				db_input high $dbc_package/$dbc_dbtype/newhost || true
+				db_go || true
+				db_get $dbc_package/$dbc_dbtype/newhost 
+				newhost="$RET"
+
+				# prompt them for a new hostname
+				db_input low $dbc_package/$dbc_dbtype/port || true
+				db_go || true
+				db_get $dbc_package/$dbc_dbtype/port 
+				port=$RET
+
+				# get the existing list of hosts
+				db_metaget $dbc_package/$dbc_dbtype/host choices
+				oldhosts="$RET"
+				db_subst $dbc_package/$dbc_dbtype/host hosts "$oldhosts, $newhost"
+				db_set $dbc_package/$dbc_dbtype/host "$newhost"
+			fi
+		fi
+
+		# get the name of the database to use
+		db_input low $dbc_package/$dbc_dbtype/dbname || true
+
+		# who's the admin user (is there any reason to even ask this?)
+		# TODO: should there be a difference between the local and remote admin?
+		db_input low $dbc_package/$dbc_dbtype/admin-user || true
+
+		dbc_dbadmpass=`dbc_get_admin_pass $dbc_package $dbc_dbtype`
+		dbc_dbpass=`dbc_get_app_pass $dbc_package $dbc_dbtype`
+
+		db_go || true
 	fi
-
-	# get the name of the database to use
-	db_input low $package/$dbtype/dbname || true
-
-	# who's the admin user (is there any reason to even ask this?)
-	# TODO: should there be a difference between the local and remote admin?
-	db_input low $package/mysql/admin-user || true
-
-	get_admin_pass $package $dbtype
-	get_app_pass $package $dbtype
-
-	db_go || true
-fi
+}

@@ -1,2 +1,2 @@
-hardcoded_dbtype=mysql
+dbc_hardcoded_dbtype=mysql
 . /usr/share/dbconfig-common/dpkg/postrm $@

@@ -1,0 +1,351 @@
+###
+### mysql bindings for dbconfig-common
+###
+###	all variables and functions fall under the namespace "dbc_foo" and
+###	"_dbc_foo", depending on whether or not they are "external"
+###
+
+# get some common functions
+. /usr/share/dbconfig-common/internal/common
+
+##
+## pass configuration options securely to the mysql client
+##
+_dbc_generate_mycnf(){
+	local mycnf l_date
+	mycnf=`mktemp -t dbconfig-common_my.cnf.XXXXXX`
+	[ ! "$mycnf" ] && return 1
+	l_date=`date`
+	cat << EOF > $mycnf
+# temporary my.cnf generated for usage by dbconfig-common 
+# generated on $l_date
+# if you're reading this, it probably means something went wrong and
+# for some strange reason dbconfig-common was not able to clean up after itself.
+# you can safely delete this file
+
+[client]
+user		= '$dbc_dbadmin'
+password	= '$dbc_dbadmpass'
+host		= '$dbc_dbserver'
+port		= '$dbc_dbport'
+socket	  = '/var/run/mysqld/mysqld.sock'
+
+EOF
+	echo $mycnf
+}
+
+##
+## check that we can actually connect to the specified mysql server
+##
+_dbc_mysql_check_connect(){
+	local constat mycnf
+	constat="bad"
+	mycnf=`_dbc_generate_mycnf $1`
+	mysql --defaults-extra-file="$mycnf" </dev/null && constat=good
+	rm -f $mycnf
+	if [ "$constat" = "bad" ]; then
+		dbc_error="Error when trying to connect to the mysql
+		database.  This error can occur if you have no database
+		to connect to, or if the password was incorrect.  use:
+		dpkg-reconfigure -plow packagename to reconfigure."
+		dbc_logline "unable to connect to mysql server"
+		return 1
+	fi
+}
+
+##
+## execute a file with mysql commands
+##
+##	note this is done without passing any sensitive info on the cmdline
+##
+dbc_mysql_exec_file(){
+	local l_sqlfile
+	l_sqlfile=$1
+
+	if [ ! "$l_sqlfile" ]; then
+		dbc_error="no file supplied to execute"
+		dbc_log="no file supplied to execute"
+		return 1
+	fi
+
+	mycnf=`_dbc_generate_mycnf`
+	mysql --defaults-extra-file="$mycnf" $dbc_dbname < $l_sqlfile 
+	rm -f $mycnf
+}
+
+##
+## execute a specific mysql command
+##
+##	note this is done without passing any sensitive info on the cmdline,
+##	including the mysql command itself
+##
+dbc_mysql_exec_command(){
+	local statement l_sqlfile
+	statement=$@
+	l_sqlfile=`mktemp -t dbconfig-common_sqlfile.XXXXXX`
+	cat << EOF > $l_sqlfile
+$statement
+EOF
+	mycnf=`_dbc_generate_mycnf`
+	mysql --defaults-extra-file="$mycnf" $dbc_dbname < $l_sqlfile
+	rm -f $mycnf $l_sqlfile
+}
+
+##
+## check for the existance of a specified database
+##
+_dbc_mysql_check_database(){
+	local dbc_dbname
+	dbc_dbname=$1
+	dbc_mysql_exec_command "SHOW DATABASES" 2>/dev/null | grep -q "^$dbc_dbname\$"
+	return $?
+}
+
+##
+## check for access for a specific user
+##
+##	this works by checking the grants for the user, so we can verify that
+##	not only does the user exist, but that it should be able to connect
+##
+_dbc_mysql_check_user(){
+	local l_dballow l_dbname
+	if [ ! "$dbc_dballow" ]; then
+		if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ]; then
+			l_dballow=localhost
+		else
+			l_dballow=`hostname`
+		fi
+	else
+		l_dballow="$dbc_dballow"
+	fi
+
+	l_dbname=$dbc_dbname
+	dbc_dbname='' dbc_mysql_exec_command "SHOW GRANTS FOR '$dbc_dbuser'@'$l_dballow'" | grep -qi "GRANT ALL PRIVILEGES ON \`$l_dbname\`"
+	return $?
+}
+
+###
+### externally supplied functions
+###
+###	included inline are some slightly modified / corrected comments from 
+###	the respective original	functions provided by wwwconfig-common, and
+###	comments of similar style for now functions
+###
+###	all functions return non-zero on error
+###
+
+# File:         mysql-createdb.sh
+# Description:  Creates a database.
+# Needs:        $dbc_dbname
+#               $dbc_dbadmin
+# Sets:         $dbc_status = {error, nothing, create}
+#               $dbc_error = error message (if $dbc_status = error)
+
+dbc_mysql_createdb(){
+	local ret l_dbname
+	dbc_status=error
+	dbc_error=''
+
+	_dbc_sanity_check dbname dbadmin mysql || return 1
+	_dbc_mysql_check_connect || return 1
+
+	dbc_logpart "creating database $dbc_dbname:"
+
+	if _dbc_mysql_check_database "$dbc_dbname"; then
+		dbc_logline "already exists"
+		dbc_status=nothing
+	else
+		l_dbname=$dbc_dbname
+		dbc_dbname=""
+		dbc_mysql_exec_command "CREATE DATABASE $l_dbname"
+		ret=$?
+		dbc_dbname=$l_dbname
+		if [ "$ret" = "0" ]; then
+			dbc_logline "success"
+			dbc_logpart "verifying database $dbc_dbname exists:"
+			if ! _dbc_mysql_check_database "$dbc_dbname"; then
+				dbc_logline "failed"
+				dbc_error="unable to create database $dbc_dbname."
+			else
+				dbc_logline "success"
+				dbc_status=create
+			fi
+		else
+			dbc_logline "failed"
+			dbc_error="unable to create database, mysql exit status $?"
+		fi
+	fi
+}
+
+# File:		mysql-dropdb.sh
+# Needs:	$dbc_dbname    - the database that user should have access to.
+#		$dbc_dbserver  - the server to connect to.
+#		$dbc_dbadmin   - the administrator name.
+#		$dbc_dbadmpass - the administrator password.
+# Description:	drops a database.
+# Sets:		$dbc_status = {error, nothing, drop}
+#		$dbc_error = error message (if dbc_status = error).
+
+dbc_mysql_dropdb(){
+	dbc_status=error
+	dbc_error=""
+
+	_dbc_sanity_check dbname dbadmin mysql || return 1
+	_dbc_mysql_check_connect || return 1
+
+	dbc_logpart "dropping database $dbc_dbname:"
+
+	if _dbc_mysql_check_database "$dbc_dbname"; then
+		if dbc_mysql_exec_command "DROP DATABASE $dbc_dbname"; then
+			dbc_logline "success"
+			dbc_logpart "verifying database $dbc_dbname was dropped:"
+			if _dbc_mysql_check_database "$dbc_dbname"; then
+				dbc_logline "failed"
+				dbc_error="could not drop database $dbc_dbname"
+			else
+				dbc_logline "success"
+				dbc_status=drop
+			fi
+		else
+			dbc_error="unable to drop database, mysql exit code $?"
+			dbc_logline "does not exist"
+		fi
+	else
+		dbc_status=nothing
+		dbc_logline "database does not exist"
+	fi
+}
+
+# File:		mysql-createuser.sh
+# Description:	Creates or replaces a database user.
+# Needs:	$dbc_dbuser    - the user name to create (or replace).
+#		$dbc_dballow   - what hosts to allow. defaults to localhost/hostname
+#		$dbc_dbname    - the database that user should have access to.
+#		$dbc_dbpass    - the password to use.
+#		$dbc_dbserver  - the server to connect to (defaults to localhost).
+#		$dbc_dbadmin   - the administrator name.
+#		$dbc_dbadmpass - the administrator password.
+# Sets:		$dbc_status = {error, create, nothing}
+#		$dbc_error = error message (if $dbc_status = error)
+
+dbc_mysql_createuser(){
+	local l_dballow l_sqlfile l_dbname l_ret
+
+	dbc_status=error
+	dbc_error=""
+
+	_dbc_sanity_check dbuser dbname dbadmin mysql || return 1
+	_dbc_mysql_check_connect || return 1
+
+	if [ ! "$dbc_dballow" ]; then 
+		if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ]; then
+			l_dballow=localhost
+		else
+			l_dballow=`hostname`
+		fi
+	else
+		l_dballow="$dbc_dballow" 
+	fi
+
+	dbc_logpart "granting access to database $dbc_dbname for $dbc_dbuser@$l_dballow:"
+
+	l_sqlfile=`mktemp -t dbconfig-common.sql.XXXXXX`
+	[ -f "$l_sqlfile" ] || return 1
+
+	cat << EOF > $l_sqlfile
+GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTIFIED BY '$dbc_dbpass';
+FLUSH PRIVILEGES;
+EOF
+	if _dbc_mysql_check_user; then
+		dbc_status=nothing
+		dbc_logline "already exists"
+		# XXX
+	else
+		l_dbname=$dbc_dbname
+		dbc_dbname=""
+		dbc_mysql_exec_file "$l_sqlfile"
+		l_ret=$?
+		dbc_dbname=$l_dbname
+
+		if [ "$l_ret" = "0" ]; then
+			dbc_logline "success"
+			dbc_logpart "verifying access for $dbc_dbuser@$l_dballow:"
+			if ! _dbc_mysql_check_user ; then
+				dbc_error="unable to grant privileges to user $dbc_dbuser."
+				dbc_logline "failed"
+			else
+				dbc_status=create
+				dbc_logline "success"
+			fi
+		else
+			dbc_error="unable to grant privileges to $dbc_dbuser, mysql error $?"
+			dbc_logline "failed"
+		fi
+	fi
+	rm -f $l_sqlfile
+}
+
+# File:		mysql-dropuser.sh
+# Needs:	$dbc_dbuser    - the user name to create (or replace).
+#		$dbc_dballow   - what hosts to allow (defaults to %).
+#		$dbc_dbname    - the database that user should have access to.
+#		$dbc_dbserver  - the server to connect to.
+#		$dbc_dbadmin   - the administrator name.
+#		$dbc_dbadmpass - the administrator password.
+# Description:	drops a database user.
+# Sets:		$dbc_status = {error, nothing, drop }
+#		$dbc_error = error message (if dbc_status = error).
+
+dbc_mysql_dropuser(){
+	local l_sqlfile l_dballow
+
+	dbc_status=error
+	dbc_error=""
+
+	_dbc_sanity_check dbuser dbname dbadmin mysql || return 1
+	_dbc_mysql_check_connect || return 1
+
+	if [ ! "$dbc_dballow" ]; then
+		if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ]; then
+			l_dballow=localhost
+		else
+			l_dballow=`hostname`
+		fi
+	else
+		l_dballow="$dbc_dballow"
+	fi
+
+	dbc_logpart "revoking access to database $dbc_dbname from $dbc_dbuser@$l_dballow:"
+	if ! _dbc_mysql_check_user; then
+		dbc_status="nothing"
+		dbc_logline "access does not exist"
+	else
+		l_sqlfile=`mktemp -t dbconfig-common.sql.XXXXXX`
+		[ -f "$l_sqlfile" ] || return 1
+
+		cat << EOF > $l_sqlfile
+REVOKE ALL PRIVILEGES ON \`$dbc_dbname\`.* FROM '$dbc_dbuser'@'$l_dballow';
+FLUSH PRIVILEGES;
+EOF
+		if dbc_dbname='' dbc_mysql_exec_file "$l_sqlfile" 2>/dev/null; then
+			dbc_status=drop
+			dbc_logline "success"
+		else
+			dbc_error="unable to revoke privileges, mysql error $?."
+			dbc_logline "failed"
+		fi
+		rm -f $l_sqlfile
+	fi
+}
+
+##
+## perform mysqldump
+##
+dbc_mysql_dump(){
+	local mycnf	
+	local db
+	_dbc_sanity_check dbname dbadmin mysql || return 1
+	_dbc_mysql_check_connect || return 1
+	mycnf=`_dbc_generate_mycnf`
+	mysqldump --defaults-extra-file="$mycnf" $dbc_dbname
+}
