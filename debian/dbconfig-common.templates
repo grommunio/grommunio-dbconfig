@@ -108,6 +108,10 @@ _Description: Do you want to backup the database for ${pkg} before upgrading?
  before this is done, so that if something goes wrong, you can revert
  to the previous package version and repopulate your database.
 
+Template: dbconfig-common/password-confirm
+Type: password
+_Description: Password confirmation:
+
 Template: dbconfig-common/passwords-do-not-match
 Type: note
 _Description: Passwords do not match.
@@ -209,10 +213,6 @@ _Description: MySQL application password for ${pkg}:
  Please provide a password for ${pkg} to register with the
  database server.  This may be left blank if no password is required.
 
-Template: dbconfig-common/mysql/app-pass2
-Type: password
-_Description: Password confirmation:
-
 Template: dbconfig-common/mysql/admin-user
 Type: string
 Default: root
@@ -229,10 +229,6 @@ Type: password
 _Description: Password of your database's administrative user:
  What is the password for the administrative account with which this
  package should create its MySQL database and user?
-
-Template: dbconfig-common/mysql/admin-pass2
-Type: password
-_Description: Password confirmation:
 
 Template: dbconfig-common/pgsql/method
 Type: select
@@ -293,10 +289,6 @@ _Description: PostgreSQL application password for ${pkg}:
  database server.  PostgreSQL access may need to be reconfigured
  to allow password-authenticated access.
 
-Template: dbconfig-common/pgsql/app-pass2
-Type: password
-_Description: Password confirmation:
-
 Template: dbconfig-common/pgsql/admin-user
 Type: string
 Default: postgres
@@ -312,10 +304,6 @@ _Description: Password of your database's administrative user:
  administrative actions?  (For a normal Debian PostgreSQL installation,
  a database password is not required, since authentication is done at the
  system level.)
-
-Template: dbconfig-common/pgsql/admin-pass2
-Type: password
-_Description: Password confirmation:
 
 Template: dbconfig-common/pgsql/authmethod-admin
 Type: select

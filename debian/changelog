@@ -1,3 +1,15 @@
+dbconfig-common (1.5.1) experimental; urgency=low
+
+  * add a depends on ucf, and a suggests for mysql-client or
+    postgresql-client.  thanks to Miguel Gea Milvaques <debian@miguelgea.com>
+    for pointing this out (closes: #301497).
+  * many, many debconf style corrections and suggestions from 
+    Christian Perrier <bubulle@debian.org>.  thanks!
+  * consolidation of some more or less duplicated debconf questions
+    to make translators' jobs a little easier.
+
+ -- sean finney <seanius@debian.org>  Wed, 30 Mar 2005 22:50:59 -0500
+
 dbconfig-common (1.5) experimental; urgency=low
 
   * debconf config questions support "back".
