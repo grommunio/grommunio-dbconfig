@@ -303,8 +303,8 @@ deb-src http://people.debian.org/~seanius/policy/examples/ ./
 </pre>
 <p>the following packages (binary and source) are available</p>
 <ul>
-<li>database-common: common framework for database applications
-<li>db-test-mysql: an installable package to test database-common (mysql version)
+<li>dbconfig-common: common framework for database applications
+<li>db-test-mysql: an installable package to test dbconfig-common (mysql version)
 </ul>
 
 <h3>dh_installdb</h3>
@@ -313,10 +313,10 @@ be plopped in via debhelper into maintainer scripts.  pre-translated
 templates of debconf could automatically be merged, though this is kind
 of clunky for the packages that would build-depend on it.
 
-<h3>database-common</h3>
+<h3>dbconfig-common</h3>
 <p>the best method to provide templated questions as well as basic package&lt;-&gt;database interactions could be provided by a common package.  ideally, this package would provide something of hybrid between wwwconfig-common and module-assistant for the admin, as well as be used in postinst scripts of packages.
 
-<p>database-common should:
+<p>dbconfig-common should:
 <ul>
 <li>be as easy as possible for developers to use.  this may tie in to dh_installdb, but in any case it should only have to be a few lines added into the maintainer scripts for each package.
 <li>be as easy as possible for local admins to use but also as flexible

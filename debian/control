@@ -8,5 +8,7 @@ Standards-Version: 3.6.1
 Package: dbconfig-common
 Architecture: all
 Depends: wwwconfig-common, ${shlibs:Depends}, ${misc:Depends}
-Description: database common
- common framework for database applications
+Description: common framework for packaging database applications
+ dbconfig-common presents a policy and implementation for
+ managing various databases used by applications included in
+ debian packages.

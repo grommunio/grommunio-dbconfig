@@ -1,3 +1,12 @@
+dbconfig-common (0.6) unstable; urgency=low
+
+  * package has been renamed dbconfig-common
+  * added/modified debconf templates
+  * now shipping with much needed documentation
+  * now managed within alioth
+
+ -- sean finney <seanius@debian.org>  Sun, 21 Nov 2004 19:14:38 -0500
+
 dbconfig-common (0.5) unstable; urgency=low
 
   * reworked how this package interacts with maintainer scripts. now
@@ -5,9 +14,6 @@ dbconfig-common (0.5) unstable; urgency=low
   * added mysql script helpers for config, preinst, postinst, and prerm.
     not yet complete, but more or less designed.
   * intial support for mysql upgrades and removal
-  * added/modified debconf templates
-  * now shipping with much needed documentation
-  * now managed within alioth
 
  -- sean finney <seanius@debian.org>  Tue, 02 Nov 2004 00:08:40 -0500
 
