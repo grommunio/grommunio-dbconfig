@@ -1,3 +1,10 @@
+dbconfig-common (1.5.2) UNRELEASED; urgency=low
+
+  * spanish translation from Javier Fernández-Sanguino Peña <jfs@computer.org>.
+  * minor typographical corrections from Javier.
+
+ -- sean finney <seanius@debian.org>  Fri, 01 Apr 2005 18:16:24 -0500
+
 dbconfig-common (1.5.1) experimental; urgency=low
 
   * add a depends on ucf, and a suggests for mysql-client or

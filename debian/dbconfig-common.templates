@@ -164,7 +164,7 @@ Default: unix socket
 _Description: Connection method for MySQL database of ${pkg}:
  By default, ${pkg} will be configured to use a MySQL server
  through a local unix socket (this provides the best performance).
- however, if you would like to connect with a different method, or to a
+ However, if you would like to connect with a different method, or to a
  different server entirely, select an option from the choices below.
 
 Template: dbconfig-common/mysql/host
@@ -178,7 +178,7 @@ Template: dbconfig-common/mysql/port
 Type: string
 _Description: Port number for the MySQL service:
  If the MySQL database on the remote host is running on a non-standard
- port, this is your oppurtunity to specify what it is.  To use the
+ port, this is your opportunity to specify what it is.  To use the
  default port, leave this field blank.
 
 Template: dbconfig-common/mysql/newhost
@@ -186,7 +186,7 @@ Type: string
 _Description: Host running the MySQL server for ${pkg}:
  Please provide the hostname of a remote MySQL server.
  .
- Note: you must have already arranged for the adminstrative
+ Note: you must have already arranged for the administrative
  account to be able to remotely create databases and grant
  privileges.
 
@@ -237,7 +237,7 @@ Default: unix socket
 _Description: Connection method for PostgreSQL database of ${pkg}:
  By default, ${pkg} will be configured to use a PostgreSQL server
  through a local unix socket (this provides the best performance).
- however, if you would like to connect with a different method, or to a
+ However, if you would like to connect with a different method, or to a
  different server entirely, select an option from the choices below.
 
 Template: dbconfig-common/pgsql/host
@@ -250,8 +250,8 @@ _Description: Host name of the PostgreSQL database server for ${pkg}:
 Template: dbconfig-common/pgsql/port
 Type: string
 _Description: Port number for the PostgreSQL service:
- If the postgresql database on the remote host is running on a
- non-standard port, this is your oppurtunity to specify what it is.
+ If the PostgreSQL database on the remote host is running on a
+ non-standard port, this is your opportunity to specify what it is.
  To use the default port, leave this field blank.
 
 Template: dbconfig-common/pgsql/newhost
@@ -259,7 +259,7 @@ Type: string
 _Description: Host running the PostgreSQL server for ${pkg}:
  Please provide the hostname of remote PostgreSQL server.
  .
- Note: you must have already arranged for the adminstrative
+ Note: you must have already arranged for the administrative
  account to be able to remotely create databases and grant
  privileges.
 
@@ -325,7 +325,7 @@ _Description: Method for authenticating PostgreSQL administrator:
  that the password is still passed in the clear across network-based
  connections if your connection is not configured to use SSL.
  .
- For a default debian PostgreSQL installation running on the same host,
+ For a default Debian PostgreSQL installation running on the same host,
  you probably want "ident".
 
 Template: dbconfig-common/pgsql/authmethod-user
@@ -348,7 +348,7 @@ _Description: Method for authenticating PostgreSQL user:
  that the password is still passed in the clear across network-based
  connections if your connection is not configured to use SSL.
  .
- For a default debian PostgreSQL installation running on the same host,
+ For a default Debian PostgreSQL installation running on the same host,
  you probably want "ident".
 
 Template: dbconfig-common/pgsql/changeconf
