@@ -20,6 +20,11 @@ this is the general state of things:
 - general
   - some debconf responses could be shared globally
   - oliver elphick's suggestion of storing previously used configurations
+    - i believe i have both of these taken care of.  when config runs,
+      it sources all the configs and adds them to a list of config
+      choices.
+  - how we handle admin passwords should differ based on remote/local.
+  - permissions should be more restrictive on the generated conf files
 
 - dbconfig-generate-include
   - source config file, and if something is needed that's not in there

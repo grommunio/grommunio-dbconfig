@@ -1,3 +1,4 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
 <title>
@@ -27,10 +28,21 @@ rationale detailed in that document.  if you are a developer who
 is curious in how dbconfig-common works or want to possibly work on
 dbconfig-common itself, you should read the <a href="dbconfig-common-design.html">technical reference</a> for dbconfig-common.
 
-<p>
-this document is divided into two sections: 
-<a href="#quickndirty">"quick and dirty"</a>, and 
-<a href="#advanced">"advanced usage"</a>.
+<h3> table of contents </h3>
+
+<ul>
+<li><a href="#quickndirty">quick and dirty: what to do</a>
+  <ul>
+  <li><a href="#hooks">putting hooks into the maintainer scripts</a>
+  <li><a href="#bootstrap">supplying the data/code for your databases</a>
+  </ul>
+<li><a href="#advanced">advanced usage</a>.
+  <ul>
+  <li><a href="#updates"> database changes in new versions of your package </a>
+  <li><a href="#multidb"> packages that support multiple types of databases </a>
+  <li><a href="#defaults"> hinting other defaults to the configuration process </a>
+  </ul>
+</ul>
 
 <a name="quickndirty">
 <h3> quick and dirty: what to do </h3>
@@ -44,6 +56,7 @@ related questions, database/database-user creation, upgrade/remove/purge
 logic, et c.  after all, the goal of dbconfig-common is to make life
 easier for both the local admin <i>and</i> the package maintainer :)
 
+<a name="hooks">
 <h4> putting hooks into the maintainer scripts </h4>
 
 <p>
@@ -71,12 +84,13 @@ dbc_go foo-mysql $@
 </pre>
 
 <p> <code>dbc_go</code> is a function defined in every maintainer
-script include to execute the appropriate code based on which
+script hook to execute the appropriate code based on which
 maintainer script is being run.  note that it is passed two
 arguments. <code>foo-mysql</code>, the name of the package (there's
 sadly no clean way to figure this out automatically), and <code>$@</code>
-the arguments which were passed to the maintainer script.
+(the arguments which were passed to the maintainer script).
 
+<a name="bootstrap">
 <h4> supplying the data/code for your databases </h4>
 
 <p>
@@ -85,8 +99,8 @@ installing the databases of your package.  the first directory is for
 the majority of situations, in which the database can be constructed
 from it's native language (SQL for mysql/postgresql, for example),
 and the second is for databases that require a more robust solution,
-in which executable shell scripts can be placed.  these directories can
-be found under the following format:
+in which executable shell scripts (or anything else) can be placed.
+these directories can be found under the following format:
 
 <ul>
 <li>/usr/share/dbconfig-common/data/PACKAGE/install/DBTYPE
@@ -102,12 +116,27 @@ exist in both data and scripts, they will both be executed in an unspecified
 order.  Note: if the database in question already exists, dbconfig-common
 will not process any installation code/data.
 
+<p>
+that's it!  the rest of what needs to be done is handled by dbconfig-common,
+which should keep all the work (and bugs) in one place.  happy packaging!
+
+<a name="advanced">
+<h3> advanced usage </h3>
+</a>
+
+<a name="updates">
 <h4> database changes in new versions of your package </h4>
 <p>
 occassionaly, the upstream authors will modify the underlying databases
-between versions of their software.  in order to cope with this, a second
-set of directories exists for providing packagers ways to modify the
-databases during package upgrades:
+between versions of their software.  for example, in mysql applications
+column names may change, move to new tables, or the data itself may need
+to be modified in newer upstream versions of a package.
+</p>
+
+<p>
+in order to cope with this, a second set of directories exists for
+providing packagers ways to modify the databases during package upgrades:
+</p>
 
 <ul>
 <li>/usr/share/dbconfig-common/data/PACKAGE/upgrade/DBTYPE/VERSION
@@ -122,28 +151,28 @@ is also an automatically included set of safeguards and behaviour provided
 by dbconfig-common, so as the packager you shouldn't need to worry about
 most of the error-handling.
 
-<p>
-that's it!  the rest of what needs to be done is handled by dbconfig-common,
-which should keep all the work (and bugs) in one place.  happy packaging!
 
-<a name="advanced">
-<h3> advanced usage </h3>
-</a>
-
+<a name="multidb">
 <h4> packages that support multiple types of databases </h4>
 
 <p>
 sometimes, a particular package may support multiple database types.  this is
-quite common with perl or php based web applications.  dbconfig-common provides
-support for such applications in a relatively straightforward fashion, allowing
-the local admin to select which database type to use when configuring
-a database for a package
+common with perl or php based web applications, which frequently use some
+form of database abstraction layer (pear DB for php, DBD::MySQL for perl).
+</p>
+
+<p>
+dbconfig-common provides support for such applications in a relatively
+straightforward fashion, allowing the local admin to select which database
+type to use when configuring a database for a package
+</p>
 
 <p>
 to take advantage of this feature, you will want to use the "generic"
 maintainer script hooks, and additionally hint the debconf pre-config
 script with the types of databases your package supports.  for example,
 the postinst script would now look like this:
+</p>
 
 <pre>
 <code>
@@ -183,6 +212,37 @@ dbc_go foo-mysql $@
 </code>
 </pre>
 
+<a name="defaults">
+<h4> hinting other defaults to the configuration process </h4>
+
+<p>
+dbconfig-common has a set of pre-defined default values for most of the
+questions with which it prompts the user, most of which are variations
+on the name of the package.  however, as a packager you can override
+these values and set defaults that you feel are more appropriate.  the
+following table lists the variables you can hint in your config
+script. <b>do not set these variables in anything other than the
+.config script</b>
+</p>
+
+<table>
+<tr>
+<th>variable name
+<th>purpose
+<th>default value
+<tr>
+<td>dbc_dbuser
+<td>name to use when connecting to database
+<td>package name
+<tr>
+<td>dbc_dbname
+<td>name of database resource to which to connect
+<td>package name
+<tr>
+<td>dbc_dbtypes
+<td>database types supported by the package
+<td>empty
+</table>
 
 </body>
 </html>

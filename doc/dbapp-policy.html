@@ -64,15 +64,16 @@ of this document primarily addresses the former.
 <p> all information required for configuration must be obtained automatically,
 or via debconf. there should be a consistent scheme for how/when these
 questions are asked.  some of these questions may have input, choices,
-or output that is dependant on the database type.  see the table below.
+or output that is dependant on the database type.  see the table below
+for a list of example questions.
 </p>
 
 <p>
 no matter what, it must be assumed that the local admin knows more than
 any automated system, so he/she must be given the ability to opt out
-of any "assistance".  with this in mind, directions on installing and
-upgrading the database should be included in the documentation for
-the package.
+of any "assistance" on the part of the package maintainer.  with this
+in mind, directions on installing and upgrading the database must be
+included in the documentation for the package.
 </p>
 
 <table border="1">
@@ -80,73 +81,61 @@ the package.
 	<th>question
 	<th>priority
 	<th>default
-	<th>db specific?
 	<th>notes
 <tr>
 	<td>automatically configure database?
 	<td>high
 	<td>yes
-	<td>no
 	<td>the local admin must have a way of opting out of "assistance"
 <tr>
 	<td>what database type?
 	<td>medium
 	<td>maintainer script should determine reasonable default
-	<td>no
 	<td>only applicable for apps that support multiple database types.  
 <tr>
 	<td>what how to connect (unix socket, tcp/ip, etc)
 	<td>low
 	<td>maintainer script should determine reasonable default
-	<td>yes
 	<td>depends on the default for the database provider package.  in some cases it may not be appropriate to ask at all.
 <tr>
 	<td>remote host
 	<td>high
 	<td>
-	<td>no
 	<td>only prompted if user has selected a connection method requiring it
 <tr>
 	<td>database administrative user/password?
 	<td>high
 	<td>possibly determinable in maintainer script
-	<td>yes
 	<td>client-server apps only. if possible to automatically determine this, no need to ask.  it should either not be stored or user should be able specify they don't want this stored.
 <tr>
 	<td>database name / database user?
 	<td>low
 	<td>package name
-	<td>yes
 	<td>client-server apps only. 
 <tr>
 	<td>database user's password?
 	<td>low
 	<td>random or none at all
-	<td>yes
 	<td>client-server apps only. 
 <tr>
 	<td>automatically upgrade database?
 	<td>high
 	<td>yes
-	<td>no
 	<td>the local admin must have a way of opting out of "assistance".  only ask if there are upgrades that actually need to be applied.
 <tr>
 	<td>back up database before upgrade?
 	<td>low
 	<td>true
-	<td>no
 	<td>only ask during upgrades.  user should be notified where to find backups and possibly how to restore.  
 <tr>
 	<td>automatically deconfigure/remove database?
 	<td>high
 	<td>yes
-	<td>no
 	<td>the local admin must have a way of opting out of "assistance".  only ask during removal.
 <tr>
 	<td>purge database?
 	<td>high
 	<td>true
-	<td>no
 	<td>only ask during package removal.  
 </table>
 
@@ -168,71 +157,46 @@ package installation is broken into two steps, preconfiguration
 and configuration.  with the exception of a "try again" question,
 all installation related questions should be asked in the preconfiguration
 stage.  this keeps all questions asked in the same time, as well as
-guaranteeing maintainer scripts access to the values.  
+guaranteeing that all maintainer scripts have access to the values.  
+</p>
 
 <p>
 anything requiring creating or modifying files should be addressed
-in the post-configuration.  post-configuration should be idempotent,
-such that re-installation and re-configuration can work as the admin
-would expect from a nice package.
+in the post-configuration.  post-configuration should behave exactly
+the same every invocation (though it may take different actions based
+upon the input from the admin).  re-installation and re-configuration
+should work just as the admin would expect from any other package. if
+the admin wishes to reconfigure/reinstall the database for the package,
+the should not need to do anything other than reconfigure/reinstall
+the package that provides the database.
+</p>
 
-<pre>
-<code>
-pre-configuration (package.config $newversion):
-  DEBCONF INPUT: package/configure-automatically
-  if admin has opted out 
-    exit
-  DEBCONF INPUT: package/database-name
-  if package can use multiple databases
-    DEBCONF INPUT: package/database-type
-  if database-type is a client/server (mysql, postgresql, etc)
-    DEBCONF INPUT: package/method
-    if package/method == local socket
-      if database is not installed yet, exit (run again before postinst)
-    else if package/method == tcp/ip or tcp/ip + ssl
-      DEBCONF INPUT: package/host
-      if package/host == new host
-        DEBCONF INPUT: package/newhost (will be added to hosts list)
-    DEBCONF INPUT: package/admin_user
-    DEBCONF INPUT: package/admin_pass
-    DEBCONF INPUT: package/admin_pass2
-    if paswords don't match, repeat
-    DEBCONF INPUT: package/app_user
-    DEBCONF INPUT: package/app_password
-    DEBCONF INPUT: package/app_password2
-
-(package is unpacked)
-
-package (re-)configuration (package.postinst configure $oldversion):
-  if admin has opted out
-    exit
-  attempt to create app user with admin credentials
-    if local and failed because of auth credentials, try again
-    else if local and failed for some other reason
-      DEBCONF NOTE: inform user of problem
-    else if remote and failed
-      DEBCONF NOTE: inform user of problem
-      DEBCONF INPUT: package/try-again (give them a chance to go do something)
-      if try-again == yes
-        try again!
-      else 
-        DEBCONF NOTE: how to fix situation (sql code)
-    else
-      create database with app user credentials
-    if local and failed
-      DEBCONF NOTE: inform user of problem (shouldn't happen)
-    else if remote and failed
-      DEBCONF NOTE: inform user of problem (more likely to happen)
-</code>
-</pre>
-
+<ul>
+<li>config script is unpacked
+<li>pre-configuration (package.config $newversion)
+  <ul>
+  <li>admin prompted with offer for assistance
+  <li>if they answer postively, get all necessary information
+  </ul>
+<li>package is unpacked
+<li>package (re-)configuration (package.postinst configure $oldversion)
+  <ul>
+  <li>if admin has opted out, exit
+  <li>else create database, user, config files
+  <li>if failure occurs, either exit w/error or provide a way to try again
+  </ul>
+</ul>
 
 <h3>upgrading</h3>
 <p>
-before a package is upgraded, it makes a backup of itself.  the backup
-is performed early, ahead of the new package being unpacked, in case
-the package specifically needs tools/data from the old package not
-present or incompatible in the new package.
+before a package is upgraded, it should make a backup of any database
+in the case of error.  the backup should be performed early, ahead of
+the new package being unpacked.  this ensures that the versions of the
+software necessary to interact with the previous version of the database
+are present, since newer versions of the tools might not necessarily
+be compatible.  this also helps the error to occur as soon as possible,
+giving the most flexibility for upgrading. XXX i don't think i'm doing this,
+is it even feasible?
 
 <p>
 all upgrading involving modifying contents or format of the database

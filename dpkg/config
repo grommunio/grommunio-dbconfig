@@ -14,6 +14,16 @@ dbc_go(){
 		##
 		dbc_register_debconf
 
+		# no, first check to see that we're upgrading from a previous
+		# version that didn't have dbc support.  if so, return
+		# immediately.  otherwise, onward!
+		# XXX this does not yet work
+		if [ "$dbc_first_version" ]; then
+			if dpkg --compare-versions "$dbc_oldversion" le "$dbc_not_before" ]; then
+				return 0;
+			fi
+		fi
+
 		# first, ask if they want our help at all (pre-seed if already defined)
 		if [ "$dbc_install" ]; then 
 			db_set $dbc_package/dbconfig-install "$dbc_install" 
@@ -22,8 +32,19 @@ dbc_go(){
 		db_go || true
 		db_get $dbc_package/dbconfig-install
 		if [ "$RET" != "true" ]; then
-			exit 0;
+			return 0;
 		fi
+
+		###
+		### pre-configured choices selection section
+		###
+		# local _dsn
+		# for f in /etc/dbconfig-common/*.conf; do
+		#	eval `dbconfig-generate-include -D _dsn $f | grep -v'^#'`
+		# 	add selection to set of choices
+		# done
+		# prompt for a pre-selected server, if at least one was found
+		# if they choose one, use it, else continue
 
 		###
 		### multi dbtype support section
@@ -115,14 +136,17 @@ dbc_go(){
 		if [ "$dbc_dbadmin" ]; then
 			db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
 		fi
+		if [ "$dbc_ssl" = "true" -a "$dbc_dbtype" = "pgsql" ]; then
+			db_set $dbc_package/pgsql/method "tcp/ip + ssl"
+		fi
 
 		# get the method (local socket, tcp/ip, tcp/ip + ssl)
 		db_input low $dbc_package/$dbc_dbtype/method || true
 		db_go || true
-		db_get $dbc_package/$dbc_dbtype/method
+		db_get $dbc_package/$dbc_dbtype/method && dbc_method="$RET"
 
-		# if package/method == tcp/ip 
-		if [ "$RET" != "unix socket" ]; then
+		# if package/method == tcp/ip or tcp/ip + ssl
+		if [ "$dbc_connection_method" != "unix socket" ]; then
 			# if no hosts have ever been selected, 
 			# this would be set to '${hosts}' (literally)
 			db_metaget $dbc_package/$dbc_dbtype/host hosts
@@ -158,7 +182,7 @@ dbc_go(){
 			fi
 		fi
 
-		# postgresql provides multiple auth types
+		# postgresql provides multiple auth types, and ssl
 		if [ "$dbc_dbtype" = "pgsql" ]; then
 			# get the admin auth method
 			db_input low $dbc_package/$dbc_dbtype/authmethod-admin || true
@@ -176,19 +200,20 @@ dbc_go(){
 
 			# if we're connecting to localhost and the method is
 			# not ident, we need to change config.
-			if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ] && [ "$authmethod_user" != "ident" -o "$authmethod_admin" != "ident" ]; then
-				db_input high $dbc_package/$dbc_dbtype/changeconf || true
-
-				# if they don't want us to muck with their 
-				# config give them a pointer.
-				db_go || true
-				db_get $dbc_package/$dbc_dbtype/changeconf
-				do_config="$RET"
-
-				if [ "$do_config" != "true" ]; then
-					db_input high $dbc_package/$dbc_dbtype/manualconf || true
-				fi
-			fi
+			# no point in doing this for now
+#			if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ] && [ "$authmethod_user" != "ident" -o "$authmethod_admin" != "ident" ]; then
+#				db_input high $dbc_package/$dbc_dbtype/changeconf || true
+#
+#				# if they don't want us to muck with their 
+#				# config give them a pointer.
+#				db_go || true
+#				db_get $dbc_package/$dbc_dbtype/changeconf
+#				do_config="$RET"
+#
+#				if [ "$do_config" != "true" ]; then
+#					db_input high $dbc_package/$dbc_dbtype/manualconf || true
+#				fi
+#			fi
 
 			# if we are using ident, we don't need passwords
 			if [ "$authmethod_admin" = "ident" ]; then
@@ -205,12 +230,12 @@ dbc_go(){
 		db_input low $dbc_package/$dbc_dbtype/admin-user || true
 		dbc_dbadmin="$RET"
 
-		db_input low $dbc_package/$dbc_dbtype/app-user || true
-		dbc_dbuser="$RET"
-
 		if [ "$need_adminpw" != "false" ]; then
 			dbc_dbadmpass=`dbc_get_admin_pass $dbc_package $dbc_dbtype`
 		fi
+
+		db_input low $dbc_package/$dbc_dbtype/app-user || true
+		dbc_dbuser="$RET"
 
 		if [ "$need_userpw" != "false" ]; then
 			dbc_dbpass=`dbc_get_app_pass $dbc_package $dbc_dbtype`

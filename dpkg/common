@@ -178,6 +178,12 @@ dbc_read_package_debconf(){
 			# get the database user pass
 			db_get $dbc_package/pgsql/app-pass && dbc_dbpass="$RET"
 		fi
+
+		# get whether or not they want to force SSL
+		db_get $dbc_package/pgsql/method && dbc_method="$RET"
+		if [ "$dbc_method" = "tcp/ip + ssl" ]; then
+			dbc_ssl="true"
+		fi
 	;;
 	esac
 }
@@ -186,6 +192,7 @@ dbc_read_package_debconf(){
 ### dump package configuration to a config file
 ###
 dbc_write_package_config(){
+	local iformat ofile
 	_dbc_sanity_check packageconfig || dbc_install_error
 	echo "dbconfig-common: writing config to $dbc_packageconfig" >&2
 
@@ -198,6 +205,10 @@ dbc_write_package_config(){
 	# yes, the single quotes here are intentional
 	if [ "$dbc_chosen_dbtype" = '${database_type}' ]; then
 		dbc_chosen_dbtype=""
+	fi
+	# and a check for ssl
+	if [ "$dbc_method" = "tcp/ip + ssl" ]; then
+		dbc_ssl="true"
 	fi
 
 	cat << EOF > $dbc_packageconfig
@@ -229,6 +240,11 @@ dbc_dbtype="$dbc_chosen_dbtype"
 #	the name of the user who we will use to connect to the database.
 dbc_dbuser="$dbc_dbuser"
 
+# dbc_dbpass: database user password
+#	the password to use with the above username when connecting
+#	to a database, if one is required
+dbc_dbpass="$dbc_dbpass"
+
 # dbc_dbserver: database host.  
 #	leave unset to use localhost (or a more efficient local method
 #	if it exists).
@@ -248,6 +264,10 @@ dbc_dbname="$dbc_dbname"
 ## you can safely ignore all of these
 ##
 
+# dbc_ssl: should we require ssl?
+#	set to "true" to require that connections use ssl
+dbc_ssl="$dbc_ssl"
+
 # dbc_authmethod_admin: authentication method for admin
 # dbc_authmethod_user: authentication method for dbuser
 #	see the section titled "AUTHENTICATION METHODS" in
@@ -260,7 +280,16 @@ dbc_authmethod_user="$dbc_authmethod_user"
 ##
 
 EOF
-	cp $dbc_packageconfig `mktemp -t dbconfig-foo.XXXXXX`
+	if [ "$dbc_generate_include" ]; then
+		if echo $dbc_generate_include | grep -q -E "^[^:]*:"; then
+			iformat=`echo $dbc_generate_include | cut -d: -f1`
+			ofile=`echo $dbc_generate_include | cut -d: -f2`
+			dbconfig-generate-include -a -f "$iformat" "$dbc_packageconfig" "$ofile"
+		else
+			dbc_error="maintainer did not properly set dbc_generate_include"
+			dbc_install_error "writing package config"
+		fi
+	fi
 }
 
 ##

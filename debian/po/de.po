@@ -197,6 +197,8 @@ msgid ""
 "If you know that you do want to keep this database, or if you want to handle "
 "the removal of this database manually, answer \"no\"."
 msgstr ""
+"Falls Sie wissen, daß Sie diese Datenbank erhalten wollen oder wenn Sie"
+"das Löschen manuell durchführen wollen, antworten Sie mit \"nein\"."
 
 #. Type: boolean
 #. Description
@@ -733,7 +735,7 @@ msgstr "Bitte wiederholen Sie die Eingabe des Administrator-Passworts."
 #. Description
 #: ../dbconfig-common.templates:325
 msgid "How should the PostgreSQL admin authenticate to the server?"
-msgstr ""
+msgstr "Wie soll sich der PostgreSQL Administrator am Server anmelden?"
 
 #. Type: select
 #. Description
@@ -743,12 +745,15 @@ msgid ""
 "connections.  Please select what method the administrative user should use "
 "when connecting to the server."
 msgstr ""
+"PostgreSQL server bieten verschiedene unterschiedliche Mechanismen für die "
+"Anmeldung. Bitte wählen Sie die Methode aus, mit der sich der "
+"Administrator am Server anmelden soll."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:348
 msgid "How should the PostgreSQL user authenticate to the server?"
-msgstr ""
+msgstr "Wie soll sich der PostgreSQL Administrator am Server anmelden?"
 
 #. Type: select
 #. Description
@@ -758,6 +763,9 @@ msgid ""
 "connections.  Please select what method the database user should use when "
 "connecting to the server."
 msgstr ""
+"PostgreSQL server bieten verschiedene unterschiedliche Mechanismen für die "
+"Anmeldung. Bitte wählen Sie die Methode aus, mit der sich der "
+"Administrator am Server anmelden soll."
 
 #. Type: select
 #. Description
@@ -766,6 +774,9 @@ msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
 msgstr ""
+"Bei der \"ident\" Methode zur Anmeldung an der lokalen Maschine prüft "
+"der Server ob der Eigentümer des UNIX Sockets eine Erlaubnis zum Verbinden "
+"hat."
 
 #. Type: select
 #. Description
@@ -774,6 +785,9 @@ msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
 msgstr ""
+"Bei der \"ident\" Methode zur Anmeldung zu entfernten Rechnern wird eine "
+"RFC 1413 basierte ident Methode benutzt. (Beachten Sie, daß dieses ein "
+"Sicherheitsrisiko darstellen kann.)"
 
 #. Type: select
 #. Description
@@ -784,6 +798,10 @@ msgid ""
 "that the password is still passed in the clear across network-based "
 "connections if your server is not configured to use SSL."
 msgstr ""
+"Bei der \"Password\"-Anmeldung wird ein Passwort zum Server übermittelt "
+"und dort einem Anmeldungs-Backend (z.B. \"md5\" oder \"pam\") übergeben. "
+"Beachten Sie, daß das Password im Klartext über das Netzwerk gesendet "
+"wird, falls der Server nicht für die Benutzung von SSL konfiguriert wurde."
 
 #. Type: select
 #. Description
@@ -792,12 +810,14 @@ msgid ""
 "For a default debian PostgreSQL installation running on the same host, you "
 "probably want \"ident\"."
 msgstr ""
+"Für eine Standard PostgreSQL Installation, die auf ein und dem selben "
+"Rechner läuft, ist sehr wahrscheinlich \"ident\" die Methode der Wahl."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:370
 msgid "Change PostgreSQL configuration automatically?"
-msgstr ""
+msgstr "Soll die PostgreSQL Konfiguration automatisch geändert werden?"
 
 #. Type: boolean
 #. Description
@@ -808,12 +828,18 @@ msgid ""
 "done by dbconfig-common when your package is installed.  If you answer here "
 "with \"No\" make sure you read /usr/share/doc/${pkg}/README.Debian."
 msgstr ""
+"Um die PostgreSQL Datenbank für ${pkg} zu initialisieren, muß die "
+"Konfiguration von PostgreSQL geändert werden. Es wird empfohlen, diesen "
+"Schritt während der Installation des Paketes durch dbconfig-common "
+"durchführen zu lassen.  Falls Sie sich für die Antwort \"Nein\" "
+"entscheiden, sollten Sie /usr/share/doc/${pkg}/README.Debian sorgfältig "
+"lesen."
 
 #. Type: note
 #. Description
 #: ../dbconfig-common.templates:379
 msgid "Please change /etc/postgresql/pg_hba.conf"
-msgstr ""
+msgstr "Bitte passen Sie die Datei /etc/postgresql/pg_hba.conf selbst an."
 
 #. Type: note
 #. Description
@@ -823,3 +849,6 @@ msgid ""
 "configuration of your PostgreSQL server. You may be able to find help in the "
 "file /usr/share/doc/${pkg}/README.Debian."
 msgstr ""
+"Um die PostgreSQL Datenbank für ${pkg} zu initialisieren, muß die "
+"Konfiguration Ihres PostgreSQL Servers geändert werden. Eine detailierte "
+"Anleitung dazu finden Sie unter /usr/share/doc/${pkg}/README.Debian."

@@ -235,7 +235,7 @@ _Description: Please re-enter the administrative password
 
 Template: dbconfig-common/pgsql/method
 Type: select
-Choices: unix socket, tcp/ip
+Choices: unix socket, tcp/ip, tcp/ip + ssl
 Default: unix socket
 _Description: How should ${pkg} connect to its PostgreSQL database?
  By default, ${pkg} will be configured to use a PostgreSQL server
@@ -336,7 +336,7 @@ _Description: How should the PostgreSQL admin authenticate to the server?
  With "password" authentication, a password will be passed to the server
  for use with some authentication backend (such as "md5" or "pam").  Note
  that the password is still passed in the clear across network-based
- connections if your server is not configured to use SSL.
+ connections if your connection is not configured to use SSL.
  .
  For a default debian PostgreSQL installation running on the same host,
  you probably want "ident". 
@@ -359,7 +359,7 @@ _Description: How should the PostgreSQL user authenticate to the server?
  With "password" authentication, a password will be passed to the server
  for use with some authentication backend (such as "md5" or "pam").  Note
  that the password is still passed in the clear across network-based
- connections if your server is not configured to use SSL.
+ connections if your connection is not configured to use SSL.
  .
  For a default debian PostgreSQL installation running on the same host,
  you probably want "ident". 

@@ -25,6 +25,9 @@ based connections.
 
 USING SSL
 
-the postgres command-line client has no way of enforcing that connections
-use ssl, this is something you must configure on your server.
+you must also configure your server to use SSL, which is beyond the
+scope of this document.  see:
 
+http://developer.postgresql.org/docs/postgres/ssl-tcp.html
+
+for directions on how to do that.
