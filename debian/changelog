@@ -10,7 +10,6 @@ dbconfig-common (1.3) experimental; urgency=low
   * updates to documentation, though parts are still incomplete.
   * simplified some error checking in postinst hook.
 
-
  -- sean finney <seanius@debian.org>  Wed, 09 Feb 2005 22:17:29 -0500
 
 dbconfig-common (1.2) experimental; urgency=low

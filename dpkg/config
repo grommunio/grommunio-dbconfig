@@ -3,7 +3,7 @@
 ###
 
 dbc_go(){
-	local db happy default_dbtype host newhost port oldhosts authmethod_user authmethod_admin do_config need_adminpw need_userpw
+	local db happy default_dbtype host newhost port oldhosts authmethod_user authmethod_admin do_config need_adminpw need_userpw f _preconf_list _s _t
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_config $@
 
@@ -34,17 +34,6 @@ dbc_go(){
 		if [ "$RET" != "true" ]; then
 			return 0;
 		fi
-
-		###
-		### pre-configured choices selection section
-		###
-		# local _dsn
-		# for f in /etc/dbconfig-common/*.conf; do
-		#	eval `dbconfig-generate-include -D _dsn $f | grep -v'^#'`
-		# 	add selection to set of choices
-		# done
-		# prompt for a pre-selected server, if at least one was found
-		# if they choose one, use it, else continue
 
 		###
 		### multi dbtype support section
@@ -146,39 +135,53 @@ dbc_go(){
 		db_get $dbc_package/$dbc_dbtype/method && dbc_method="$RET"
 
 		# if package/method == tcp/ip or tcp/ip + ssl
-		if [ "$dbc_connection_method" != "unix socket" ]; then
-			# if no hosts have ever been selected, 
-			# this would be set to '${hosts}' (literally)
-			db_metaget $dbc_package/$dbc_dbtype/host hosts
-			if [ ! "$RET" ]; then
-				db_subst $dbc_package/$dbc_dbtype/host hosts "new host"
+		if [ "$dbc_method" != "unix socket" ]; then
+			# look at the hosts used in any other dbconfig-using
+			# package, and create a list of hosts.
+			_preconf_list=` (
+			for f in /etc/dbconfig-common/*.conf; do
+				eval \`dbconfig-generate-include --dbserver=_s $f | grep -v '^#'\`
+				[ "$_s" ] && echo $_s
+			done
+			) | sort | uniq`
+			# turn the list into a comma separated list if it exists
+			# and then substitute it into the list of available hosts
+			# and then ask them for one
+			if [ "$_preconf_list" ]; then
+				_preconf_list=`echo $_preconf_list | sed -e 's/ /, /g'`
+				_preconf_list="new host, $_preconf_list"
+				db_subst $dbc_package/$dbc_dbtype/host hosts "$_preconf_list"
+				# choose from a list of remote hosts 
+				db_input high $dbc_package/$dbc_dbtype/host || true
+				db_go || true
+				db_get $dbc_package/$dbc_dbtype/host 
+				host=$RET
 			fi
 
-			# choose from a list of remote hosts (if the list exists)
-			db_input high $dbc_package/$dbc_dbtype/host || true
-			db_go || true
-			db_get $dbc_package/$dbc_dbtype/host 
-			host=$RET
-
 			# if they've chosen "new host" or the host list was empty
-			if [ "$host" = "new host" ]; then
+			if [ ! "$host" -o "$host" = "new host" ]; then
 				# prompt them for a new hostname
 				db_input high $dbc_package/$dbc_dbtype/newhost || true
 				db_go || true
 				db_get $dbc_package/$dbc_dbtype/newhost 
 				newhost="$RET"
 
-				# prompt them for a new hostname
+				# on what port?
 				db_input low $dbc_package/$dbc_dbtype/port || true
 				db_go || true
 				db_get $dbc_package/$dbc_dbtype/port 
 				port=$RET
 
-				# get the existing list of hosts
+				# add the new host to the existing list of hosts
 				db_metaget $dbc_package/$dbc_dbtype/host choices
 				oldhosts="$RET"
 				db_subst $dbc_package/$dbc_dbtype/host hosts "$oldhosts, $newhost"
 				db_set $dbc_package/$dbc_dbtype/host "$newhost"
+			else
+				# set the "newhost" to the selected host, because
+				# the second time through the configure script we'll
+				# need this set
+				db_set $dbc_package/$dbc_dbtype/newhost "$host"
 			fi
 		fi
 

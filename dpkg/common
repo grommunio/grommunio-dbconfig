@@ -192,7 +192,7 @@ dbc_read_package_debconf(){
 ### dump package configuration to a config file
 ###
 dbc_write_package_config(){
-	local iformat ofile
+	local iformat ofile warn
 	_dbc_sanity_check packageconfig || dbc_install_error
 	echo "dbconfig-common: writing config to $dbc_packageconfig" >&2
 
@@ -200,7 +200,8 @@ dbc_write_package_config(){
 	if [ "$dbc_prompted_dbtype" ]; then
 		dbc_chosen_dbtype=$dbc_prompted_dbtype; 
 	elif [ "$dbc_hardcoded_dbtype" ]; then
-		dbc_chosen_dbtype=""
+		dbc_chosen_dbtype="$dbc_hardcoded_dbtype"
+		warn="yes"
 	fi
 	# yes, the single quotes here are intentional
 	if [ "$dbc_chosen_dbtype" = '${database_type}' ]; then
@@ -232,8 +233,8 @@ dbc_remove="$dbc_remove"
 # dbc_dbtype: type of underlying database to use
 #	this exists primarily to let dbconfig-common know what database
 #	type to use when a package supports multiple database types.  if this
-#	option is blank, you probably want to leave it that way because your
-#	package may not support other database types at all.
+#	don't change this value unless you know for certain that this
+#	package supports multiple database types
 dbc_dbtype="$dbc_chosen_dbtype"
 
 # dbc_dbuser: database user
