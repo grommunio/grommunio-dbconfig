@@ -24,7 +24,7 @@ if [ "$command" = "configure" -o "$command" = "reconfigure" ]; then
 	### multi dbtype support section
 	###
 	# check to see if there's an answer in debconf
-	db_get $package/database-type && $prompted_dbtype="$RET"
+	db_get $package/database-type && prompted_dbtype="$RET"
 
 	# if the dbtype is hardcoded (config.mysql, etc), use that
 	if [ "$hardcoded_dbtype" ]; then
