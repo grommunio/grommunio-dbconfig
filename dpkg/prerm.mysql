@@ -1,9 +1,25 @@
 ###
-### divine the package name from argv[0]
+### some global variables etc
 ###
-package=`basename "$0" | sed -e 's/\.[^.]*$//'`
+. /usr/share/dbconfig-common/dpkg/common
 
-if [ "$1" = "remove" ]; then
+if [ "$command" = "remove" ]; then
+	###
+	### ask the admin if we should help with removal
+	###
+	
+	if [ "$dbconfig_remove" ]; then 
+		db_set $package/dbconfig-remove "$dbconfig_remove"
+	fi
+	db_input high $package/dbconfig-remove || true
+	db_go || true
+	db_get $package/dbconfig-remove
+	dbconfig_remove="$RET"
+
+	if [ "$dbconfig_remove" != "true" ]; then
+		exit 0;
+	fi
+
 	###
 	### get all the debconf settings we need
 	###
@@ -50,11 +66,16 @@ if [ "$1" = "remove" ]; then
 
 	if [ "$purge" = "true" ]; then
 		# dump the database into /var/tmp/$package.sql.XXXXXX
-		dbfile=`mktemp /var/tmp/$package.sql.XXXXXX`
+		now=`date +%Y-%m-%d-%H.%M`
+		dbfile=`mktemp /var/tmp/$package.$dbname.$now.sql.XXXXXX`
 		# XXX error checking here
-		mysqldump -h $dbserver -u $app_user --password=$app_pass $dbname > $dbfile || true
+		echo dbconfig-common: dumping mysql database \'$dbname\' > /dev/stderr
+		mysqldump -h $dbserver -u $app_user --password="$app_pass" $dbname > $dbfile
+		# XXX debconf note
 		. /usr/share/wwwconfig-common/mysql.get
-		$mysqlcmd -e "drop database $dbname" || true
-		$mysqlcmd -e "revoke all privileges on $dbname from '$app_user'@$dballow" || true
+		echo dbconfig-common: dropping mysql database $dbname > /dev/stderr
+		$mysqlcmd -e "DROP database $dbname" 
+		echo dbconfig-common: revoking privileges for user $dbuser on $dbname > /dev/stderr
+		$mysqlcmd -e "REVOKE ALL PRIVILEGES ON ${dbname}.* FROM '$app_user'@'$dballow'" || true
 	fi
 fi

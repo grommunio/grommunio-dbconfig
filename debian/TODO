@@ -1,27 +1,12 @@
 lots!
 
-a few things i can actually think of:
-
-
-- stabilize the proposed pre-config process
-	- oliver elphick's idea of having a generated list of configurations
-	  is really nice.  
-	- abstract code as much as possible
-- lots more work for postinst
-	- abstract db installing
-		- common scripts
-	- abstract error handling
-		- more templates?
-		- common scripts
-	- see also the example package
-- lots more work for *rm
-	- purging data
-	- removing database user
-	- do we prompt here or in config?
-	- see also the example package
-- provide a way for maintainer scripts to run scripts as well as install data
-	- /usr/share/dbconfig-common/data/upgrades et c
-	- /usr/share/dbconfig-common/scripts/upgrades et c
-	- or??
-- think of other things to add to the TODO
-- design doc: backups and purge files 
+- oliver elphick's idea of having a generated list of configurations
+  could still be done
+- postgresql support
+- abstract code as much as possible between mysql and postgresql
+- better error handling and notification
+- template translations
+- purge password and upgrade responses from debconf
+- wwwconfig-common stuff sends passwords on the cmdline
+- actually test tcp/ip over ssl
+- making some debconf responses shared globally (like remote host)

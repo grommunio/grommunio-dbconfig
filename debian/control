@@ -1,5 +1,5 @@
 Source: dbconfig-common
-Section: unknown
+Section: admin
 Priority: optional
 Maintainer: sean finney <seanius@debian.org>
 Build-Depends: debhelper (>= 4.0.0)

@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-11-02 02:05-0500\n"
+"POT-Creation-Date: 2004-11-26 18:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,15 +24,98 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:4
+msgid "Configure database for ${pkg} with dbconfig-common?"
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:4
+msgid ""
+"${pkg} must have a database installed and configured before it can be used.  "
+"If you like, this can be handled with dbconfig-common."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:4
+msgid ""
+"If you are an advanced database administrator and know that you want to "
+"perform this configuration manually, or if you database has already been "
+"installed and configured, answer \"no\".  Details on what needs to be done "
+"should most likely be provided in /usr/share/doc/${pkg}."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:19
+msgid "Perform upgrade on database for ${pkg} with dbconfig-common?"
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:19
+msgid ""
+"According to the maintainer for this package, database upgrade operations "
+"need to be formed on ${pkg}.  Typically this is due to changes in how a new "
+"upstream version of the package needs to store its data."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:19
+msgid ""
+"If you want to handle this process manually, choose \"no\".  Otherwise, you "
+"should choose \"yes\".  During the upgrade a backup of your database will be "
+"made in /var/cache/dbconfig-common/backups, from which which  the database "
+"can be restored in the case of problems."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:33
+msgid "Deconfigure database for ${pkg} with dbconfig-common?"
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:33
+msgid ""
+"Since you are removing ${pkg}, it's possible that you no longer want the "
+"underlying database that it has been configured to use."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:33
+msgid "If you like, database removal can be handled with dbconfig-common."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:33
+msgid ""
+"If you know that you do want to keep this database, or if you want to handle "
+"the removal of this database manually, answer \"no\"."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:33
+msgid "Otherwise, you should answer \"yes\" to this question."
+msgstr ""
+
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:5
+#: ../dbconfig-common.templates:48
 msgid "What database type should ${pkg} use?"
 msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:5
+#: ../dbconfig-common.templates:48
 msgid ""
 "${pkg} can be configured to use one of many database types. Below, you will "
 "be presented with the available choices."
@@ -40,29 +123,36 @@ msgstr ""
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:12
+#: ../dbconfig-common.templates:55
 msgid "Do you want to purge the database for ${pkg}?"
 msgstr ""
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:12
+#: ../dbconfig-common.templates:55
 msgid ""
-"By default, databases are removed when a package is purged.  However, if you "
-"would like to retain the database for ${pkg}, this is your last chance.  "
-"Purging the database means that all the data will be irrevocably lost!  "
-"You've been warned!"
+"If you no longer nead the database for ${pkg}, this is your chance to remove "
+"them."
 msgstr ""
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:21
+#: ../dbconfig-common.templates:55
+msgid ""
+"If no longer have need of the data being stored by ${pkg}, you should answer "
+"\"yes\".  If you want to hold this data for another time, or if you would "
+"rather handle this process manually, anwer \"no\"."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:67
 msgid "Do you want to backup the database for ${pkg} before upgrading?"
 msgstr ""
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:21
+#: ../dbconfig-common.templates:67
 msgid ""
 "The underlying database for ${pkg} needs to be upgraded as part of the "
 "installation progress.  Just in case, the database can be backed up before "
@@ -72,25 +162,25 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:29
+#: ../dbconfig-common.templates:75
 msgid "Passwords do not match!"
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:29
+#: ../dbconfig-common.templates:75
 msgid "Sorry, the passwords you supplied do not match.  Please try again!"
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:34
+#: ../dbconfig-common.templates:80
 msgid "Error upgrading database!"
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:34
+#: ../dbconfig-common.templates:80
 msgid ""
 "Sorry, there seems to have been an error upgrading the database! "
 "fortunately, there should be a backup of the database made just before the "
@@ -99,7 +189,7 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:34
+#: ../dbconfig-common.templates:80
 msgid ""
 "at this point, you will need to either downgrade or reinstall the version of "
 "this package to continue using this package.  if it's of any help, this was "
@@ -108,19 +198,19 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:34
+#: ../dbconfig-common.templates:80
 msgid "${error}"
 msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:49
+#: ../dbconfig-common.templates:95
 msgid "How should ${pkg} connect to its mysql database?"
 msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:49
+#: ../dbconfig-common.templates:95
 msgid ""
 "By default, ${pkg} will be configured to use a mysql server through a local "
 "unix socket (this provides the best performance). however, if you would like "
@@ -130,37 +220,37 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:65
+#: ../dbconfig-common.templates:111
 msgid "what host is running the mysql server for ${pkg}?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:65
+#: ../dbconfig-common.templates:111
 msgid "Please provide the hostname of remote mysql server"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:71
+#: ../dbconfig-common.templates:117
 msgid "What should be the mysql database name for ${pkg}?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:71
+#: ../dbconfig-common.templates:117
 msgid "Please provide a name for the mysql database to be used by ${pkg}."
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:76
+#: ../dbconfig-common.templates:122
 msgid "What mysql username should ${pkg} use?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:76
+#: ../dbconfig-common.templates:122
 msgid ""
 "Please provide a mysql username for ${pkg} to register with the database "
 "server.  A mysql user is not necessarily the same as a system login, "
@@ -169,7 +259,7 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:76
+#: ../dbconfig-common.templates:122
 msgid ""
 "This is the user which will own the database, tables and other objects to be "
 "created by this installation.  This user will have complete freedom to "
@@ -178,13 +268,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:87
+#: ../dbconfig-common.templates:133
 msgid "What mysql password should ${pkg} use?"
 msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:87
+#: ../dbconfig-common.templates:133
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "This may be left blank if no password is required."
@@ -192,7 +282,7 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:99
+#: ../dbconfig-common.templates:145
 msgid ""
 "For mysql, this is almost always \"root\".  Note that this is NOT the same "
 "as the UNIX login 'root'."
@@ -200,21 +290,21 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:109
+#: ../dbconfig-common.templates:155
 msgid ""
-"What is the password for the account with which this package should perform "
-"administrative actions?"
+"What is the password for the administrative account with which this package "
+"should create its mysql database and user?"
 msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:122
+#: ../dbconfig-common.templates:168
 msgid "How should ${pkg} connect to its PostgreSQL database?"
 msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:122
+#: ../dbconfig-common.templates:168
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through a "
 "local unix socket (this provides the best performance). however, if you "
@@ -224,7 +314,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:131
+#: ../dbconfig-common.templates:177
 msgid ""
 "Please select the remote hostname to use, or select \"new host\" to enter a "
 "new host."
@@ -232,37 +322,37 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:139
+#: ../dbconfig-common.templates:185
 msgid "what host is running the PostgreSQL server for ${pkg}?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:139
+#: ../dbconfig-common.templates:185
 msgid "Please provide the hostname of remote PostgreSQL server"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:145
+#: ../dbconfig-common.templates:191
 msgid "What should be the PostgreSQL database name for ${pkg}?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:145
+#: ../dbconfig-common.templates:191
 msgid "Please provide a name for the PostgreSQL database to be used by ${pkg}."
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:151
+#: ../dbconfig-common.templates:197
 msgid "What PostgreSQL username should ${pkg} use?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:151
+#: ../dbconfig-common.templates:197
 msgid ""
 "Please provide a username for ${pkg} to register with the database server.  "
 "A PostgreSQL user is not necessarily the same as a system login, especially "
@@ -271,7 +361,7 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:151
+#: ../dbconfig-common.templates:197
 msgid ""
 "This is the user which will own the database, schemas, tables and other "
 "objects to be created by this installation.  This user will have complete "
@@ -281,13 +371,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:164
+#: ../dbconfig-common.templates:210
 msgid "What PostgreSQL password should ${pkg} use?"
 msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:164
+#: ../dbconfig-common.templates:210
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "PostgreSQL access may need to be reconfigured to allow password-"
@@ -296,25 +386,25 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:171
+#: ../dbconfig-common.templates:217
 msgid "Please re-enter the password"
 msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:171
+#: ../dbconfig-common.templates:217
 msgid "Please re-enter the password."
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:177
+#: ../dbconfig-common.templates:223
 msgid "What is the name of your database's administrative user?"
 msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:177
+#: ../dbconfig-common.templates:223
 msgid ""
 "What is the name of the account with which this package should perform "
 "administrative actions?  This user is the one which is able to create new "
@@ -323,13 +413,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:184
+#: ../dbconfig-common.templates:230
 msgid "What is the password of your database's administrative user?"
 msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:184
+#: ../dbconfig-common.templates:230
 msgid ""
 "What is the password for the account with which this package should perform "
 "administrative actions?  (For a normal Debian PostgreSQL installation, a "
@@ -339,12 +429,12 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:192
+#: ../dbconfig-common.templates:238
 msgid "Please re-enter the administrative password"
 msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:192
+#: ../dbconfig-common.templates:238
 msgid "Please re-enter the administrative password."
 msgstr ""

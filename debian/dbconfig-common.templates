@@ -1,4 +1,4 @@
-Template: dbconfig-common/use-dbconfig-common
+Template: dbconfig-common/dbconfig-install
 Type: boolean
 Default: true
 _Description: Configure database for ${pkg} with dbconfig-common?
@@ -7,9 +7,39 @@ _Description: Configure database for ${pkg} with dbconfig-common?
  dbconfig-common.
  .
  If you are an advanced database administrator and know that you want
- to perform this configuration manually, answer "no" (Details on what
+ to perform this configuration manually, or if you database has already
+ been installed and configured, answer "no".  Details on what
  needs to be done should most likely be provided in /usr/share/doc/${pkg}.
- Otherwise, you should answer "yes".
+ .
+ Otherwise, you should answer "yes" to this question.
+
+Template: dbconfig-common/dbconfig-upgrade
+Type: boolean
+Default: true
+_Description: Perform upgrade on database for ${pkg} with dbconfig-common?
+ According to the maintainer for this package, database upgrade
+ operations need to be formed on ${pkg}.  Typically this is due to
+ changes in how a new upstream version of the package needs to store
+ its data.  
+ .
+ If you want to handle this process manually, choose "no".  Otherwise,
+ you should choose "yes".  During the upgrade a backup of your database
+ will be made in /var/cache/dbconfig-common/backups, from which which 
+ the database can be restored in the case of problems.
+
+Template: dbconfig-common/dbconfig-remove
+Type: boolean
+Default: true
+_Description: Deconfigure database for ${pkg} with dbconfig-common?
+ Since you are removing ${pkg}, it's possible that you no longer
+ want the underlying database that it has been configured to use.
+ .
+ If you like, database removal can be handled with dbconfig-common.
+ .
+ If you know that you do want to keep this database, or if you want
+ to handle the removal of this database manually, answer "no".
+ .
+ Otherwise, you should answer "yes" to this question.
 
 Template: dbconfig-common/database-type
 Type: select
@@ -21,12 +51,15 @@ _Description: What database type should ${pkg} use?
 
 Template: dbconfig-common/purge
 Type: boolean
-Default: true
+Default: false
 _Description: Do you want to purge the database for ${pkg}?
- By default, databases are removed when a package is purged.  However, if
- you would like to retain the database for ${pkg}, this is your last
- chance.  Purging the database means that all the data will be irrevocably
- lost!  You've been warned!
+ If you no longer nead the database for ${pkg}, this is your
+ chance to remove them.
+ .
+ If no longer have need of the data being stored by ${pkg}, you
+ should answer "yes".  If you want to hold this data for another
+ time, or if you would rather handle this process manually,
+ anwer "no".
 
 Template: dbconfig-common/upgrade-backup
 Type: boolean
@@ -67,16 +100,19 @@ _Description: How should ${pkg} connect to its mysql database?
 
 Template: dbconfig-common/mysql/host
 Type: select
-Choices: new host
+Choices: ${hosts}
 _Description: what host is running the mysql server for ${pkg}?
  Please select the remote hostname to use, or select "new host" to
  enter a new host.
 
 Template: dbconfig-common/mysql/newhost
 Type: string
-Default: localhost
 _Description: what host is running the mysql server for ${pkg}?
- Please provide the hostname of remote mysql server
+ Please provide the hostname of a remote mysql server.
+ .
+ Note: you must have already arranged for the adminstrative
+ account to be able to remotely create databases and grant
+ privileges.  
 
 Template: dbconfig-common/mysql/dbname
 Type: string
@@ -120,8 +156,8 @@ _Description: What is the name of your database's administrative user?
 Template: dbconfig-common/mysql/admin-pass
 Type: password
 _Description: What is the password of your database's administrative user?
- What is the password for the account with which this package should perform
- administrative actions?
+ What is the password for the administrative account with which this
+ package should create its mysql database and user?
 
 Template: dbconfig-common/mysql/admin-pass2
 Type: password
@@ -140,17 +176,19 @@ _Description: How should ${pkg} connect to its PostgreSQL database?
 
 Template: dbconfig-common/postgresql/host
 Type: select
-Choices: new host
+Choices: ${hosts}
 _Description: what host is running the PostgreSQL server for ${pkg}?
  Please select the remote hostname to use, or select "new host" to
  enter a new host.
 
 Template: dbconfig-common/postgresql/newhost
 Type: string
-Choices: ${hosts}
-Default: localhost
 _Description: what host is running the PostgreSQL server for ${pkg}?
- Please provide the hostname of remote PostgreSQL server
+ Please provide the hostname of remote PostgreSQL server.
+ .
+ Note: you must have already arranged for the adminstrative
+ account to be able to remotely create databases and grant
+ privileges.  
 
 Template: dbconfig-common/postgresql/dbname
 Type: string

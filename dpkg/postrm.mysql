@@ -1,8 +1,8 @@
 ###
-### divine the package name from argv[0]
+### source common stuff
 ###
-package=`basename "$0" | sed -e 's/\.[^.]*$//'`
+. /usr/share/dbconfig-common/dpkg/common
 
-if [ "$1" = "purge" ]; then
+if [ "$command" = "purge" ]; then
 	rm -f /etc/dbconfig-common/$package.conf || true
 fi

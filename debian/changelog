@@ -1,8 +1,16 @@
 dbconfig-common (0.7) experimental; urgency=low
 
+  * slight change to the api.  see updated docs.
   * incorporated debconf related suggestions from andreas tille
   * updated policy and documentation about "opting out" by the
-    local administrator
+    local administrator for install, upgrade, and remove operations.
+  * debconf responses were being overrided by contents of config
+    files instead of being pre-seeded with them.  fixed.
+  * support for install, upgrade, and removal in mysql
+    nearly complete.
+  * support for (cleartext) tcp/ip nearly complete.
+  * misc debconf template changes
+  * misc lintian fixes.
 
  -- sean finney <seanius@debian.org>  Tue, 23 Nov 2004 21:02:12 -0500
 

@@ -56,12 +56,17 @@ for an imaginary "foo-mysql" package:
 # source debconf stuff
 . /usr/share/debconf/confmodule
 # source dbconfig-common stuff
-. /usr/share/dbconfig-common/dpkg/postinst.mysql
+. /usr/share/dbconfig-common/dpkg/postinst.mysql foo-mysql $@
 
 # ... rest of your code ...
 
 </code>
 </pre>
+
+<p> note that the script is passed two arguments. <code>foo-mysql</code>,
+the name of the package (there's sadly no clean way to figure this out
+automatically), and <code>$@</code> the arguments which were passed to
+the maintainer script.
 
 <h4> supplying the data/code for your databases </h4>
 
@@ -85,7 +90,7 @@ where PACKAGE is the name of the package, DBTYPE is the type of data
 the simple create and insert statements needed to create and populate
 the database.  this code will only be executed on new installs.  if files
 exist in both data and scripts, they will both be executed in an unspecified
-order.
+order. 
 
 <p>
 occassionaly, the upstream authors will modify the underlying databases
