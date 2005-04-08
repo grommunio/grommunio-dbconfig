@@ -5,6 +5,7 @@ dbconfig-common (1.6) UNRELEASED; urgency=low
   * drastically shrank a number of similar mysql/pgsql questions :)
   * added a neat little script to credit the translators.
   * spanish translation from Javier Fernández-Sanguino Peña <jfs@computer.org>.
+  * french translation from Steve <dlist@bluewin.ch> (closes: #303005).
   * minor typographical corrections from Javier.
 
  -- sean finney <seanius@debian.org>  Fri, 01 Apr 2005 18:50:49 -0500
