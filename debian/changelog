@@ -8,6 +8,7 @@ dbconfig-common (1.6) UNRELEASED; urgency=low
   * french translation from Steve <dlist@bluewin.ch> (closes: #303005).
   * Danish translation by Claus Hindsgaul <claus_h@image.dk>
   * minor typographical corrections from Javier.
+  * updated german translations from Andreas Tille <tillea@rki.de>.
 
  -- sean finney <seanius@debian.org>  Fri, 01 Apr 2005 18:50:49 -0500
 
