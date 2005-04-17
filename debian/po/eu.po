@@ -12,20 +12,6 @@
 #         or http://www.debian.org/intl/l10n/po-debconf/README-trans
 #
 #    Developers do not need to manually edit POT or PO files.
-# , 2005.
-# , 2005.
-# , 2005.
-# , 2005.
-# , 2005.
-# , 2005.
-# , 2005.
-# , 2005.
-# , 2005.
-# , 2005.
-# , 2005.
-# , 2005.
-# , 2005.
-# , 2005.
 #
 msgid ""
 msgstr ""
@@ -404,9 +390,8 @@ msgstr "${error}"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:163
-#, fuzzy
 msgid "Host name of the ${dbvendor} database server for ${pkg}:"
-msgstr "${pkg}-ren MySQL zerbitzariaren ostalari izena:"
+msgstr "${pkg}-ren ${dbvendor} zerbitzariaren ostalari izena:"
 
 #. Type: select
 #. Description
@@ -421,14 +406,12 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:169
-#, fuzzy
 msgid "Port number for the ${dbvendor} service:"
-msgstr "PostgreSQL zerbitzuaren ataka zenbakia:"
+msgstr "${dbvendor} zerbitzuaren ataka zenbakia:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:169
-#, fuzzy
 msgid ""
 "If the ${dbvendor} database on the remote host is running on a non-standard "
 "port, this is your opportunity to specify what it is.  To use the default "
@@ -441,21 +424,18 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:176
-#, fuzzy
 msgid "Host running the ${dbvendor} server for ${pkg}:"
-msgstr "${pkg}-ren MySQL zerbitzaria duen  ostalari izena:"
+msgstr "${pkg}-ren ${dbvendor} zerbitzaria duen  ostalari izena:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:176
-#, fuzzy
 msgid "Please provide the hostname of a remote ${dbvendor} server."
-msgstr "Ezarri urruneko MySQL zerbitzariaren ostalari izena."
+msgstr "Ezarri urruneko ${dbvendor} zerbitzariaren ostalari izena."
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:176
-#, fuzzy
 msgid ""
 "Note: you must have already arranged for the administrative account to be "
 "able to remotely create databases and grant privileges."
@@ -466,36 +446,33 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:186
-#, fuzzy
 msgid "${dbvendor} database name for ${pkg}:"
-msgstr "${pkg}-ren PostgreSQL database izena:"
+msgstr "${pkg}-ren ${dbvendor} database izena:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:186
-#, fuzzy
 msgid ""
 "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
-msgstr "Mesedez ezarri ${pkg}-ek erabiliko duen MySQL databasearen izena."
+msgstr ""
+"Mesedez ezarri ${pkg}-ek erabiliko duen ${dbvendor} databasearen izena."
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:191
-#, fuzzy
 msgid "${dbvendor} username for ${pkg}:"
-msgstr "${pkg}-ren PostgreSQL erabiltzaile izena:"
+msgstr "${pkg}-ren ${dbvendor} erabiltzaile izena:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:191
-#, fuzzy
 msgid ""
 "Please provide a ${dbvendor} username for ${pkg} to register with the "
 "database server.  A ${dbvendor} user is not necessarily the same as a system "
 "login, especially if the database is on a remote server."
 msgstr ""
 "Mesedez eman ${pkg} database zerbitzarian erregistratzeko MySQL erabiltzaile "
-"izena.  PostgreSQL erabiltzailea ez da halabearrez sisteman sartzeko "
+"izena.  ${dbvendor} erabiltzailea ez da halabearrez sisteman sartzeko "
 "erabiltzaile berdina izan behar, bereiziki databasea urruneko zerbitzari "
 "batetan badago."
 
@@ -520,7 +497,6 @@ msgstr "${pkg}-ren MySQL-rekiko konexio metodoa:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:204
-#, fuzzy
 msgid ""
 "By default, ${pkg} will be configured to use a MySQL server through a local "
 "unix socket (this provides the best performance). However, if you would like "
@@ -577,7 +553,6 @@ msgstr "${pkg}-ren PostgreSQL-rekiko konexio metodoa:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:237
-#, fuzzy
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through a "
 "local unix socket (this provides the best performance). However, if you "
@@ -718,7 +693,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:293
-#, fuzzy
 msgid ""
 "For a default Debian PostgreSQL installation running on the same host, you "
 "probably want \"ident\"."

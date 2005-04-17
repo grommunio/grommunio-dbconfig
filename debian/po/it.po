@@ -11,7 +11,7 @@ msgstr ""
 "Last-Translator: Giuseppe Sacco <eppesuig@debian.org>\n"
 "Language-Team: italian <tp@lists.linux.it>\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf8\n"
+"Content-Type: text/plain; charset=ISO-8859-15\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #. Type: boolean
@@ -28,7 +28,10 @@ msgid ""
 "passwords when you configure, upgrade, or remove applications with dbconfig-"
 "common.  These passwords will not be stored in debconf for any longer than "
 "they are needed."
-msgstr "Durante la configurazione, l'aggiornamento o la rimozione di applicazioni che usano dbconfig-common, si dovranno fornire le password dei vari livelli di amministrazione."
+msgstr ""
+"Durante la configurazione, l'aggiornamento o la rimozione di applicazioni "
+"che usano dbconfig-common, si dovranno fornire le password dei vari livelli "
+"di amministrazione."
 
 #. Type: boolean
 #. Description
@@ -37,7 +40,10 @@ msgid ""
 "If you would rather not be bothered by for an administrative password every "
 "time you upgrade a database application with dbconfig-common, you should "
 "choose this option.  Otherwise, you should refuse this option."
-msgstr "Nel caso si voglia evitare di doverle inserire ogni volta che si aggiorna una applicazione che usa dbconfig-common, è necessario selezionare questa opzione. Altrimenti la si deve rifiutare."
+msgstr ""
+"Nel caso si voglia evitare di doverle inserire ogni volta che si aggiorna "
+"una applicazione che usa dbconfig-common, è necessario selezionare questa "
+"opzione. Altrimenti la si deve rifiutare."
 
 #. Type: boolean
 #. Description
@@ -53,7 +59,11 @@ msgid ""
 "passwords whenever they are needed (which is not very frequent outside of "
 "the initial configuration) by dbconfig-common.  These passwords will not be "
 "stored in debconf for any longer than they are needed."
-msgstr "Di norma dovranno essere inserite tutte le password a livello applicativo ogni volta che siano richieste da dbconfig-common (che non è molto frequente al di fuori della configurazione iniziale). Queste password non sono memorizzate per più del tempo necessario."
+msgstr ""
+"Di norma dovranno essere inserite tutte le password a livello applicativo "
+"ogni volta che siano richieste da dbconfig-common (che non è molto frequente "
+"al di fuori della configurazione iniziale). Queste password non sono "
+"memorizzate per più del tempo necessario."
 
 #. Type: boolean
 #. Description
@@ -63,7 +73,11 @@ msgid ""
 "the debconf password database.  The debconf password database is protected "
 "by unix file permissions, though this is less secure and thus not the "
 "default setting."
-msgstr "Questo comportamento può essere disabilitato, nel qual caso le password rimarranno nel database di debconf. Il database delle password di debconf è protetto con i permessi del file system di unix, ma è meno sicuro del comportamento predefinito."
+msgstr ""
+"Questo comportamento può essere disabilitato, nel qual caso le password "
+"rimarranno nel database di debconf. Il database delle password di debconf è "
+"protetto con i permessi del file system di unix, ma è meno sicuro del "
+"comportamento predefinito."
 
 #. Type: boolean
 #. Description
@@ -71,7 +85,9 @@ msgstr "Questo comportamento può essere disabilitato, nel qual caso le password 
 msgid ""
 "If you would rather not be bothered to remember application passwords, you "
 "should choose this option.  Otherwise, you should refuse this option."
-msgstr "Se non si vuole dover inserire le password applicative, si deve scegliere questa opzione. Altrimenti la si rifiuti."
+msgstr ""
+"Se non si vuole dover inserire le password applicative, si deve scegliere "
+"questa opzione. Altrimenti la si rifiuti."
 
 #. Type: boolean
 #. Description
@@ -85,7 +101,9 @@ msgstr "Configurare il database di ${pkg} con dbconfig-common?"
 msgid ""
 "${pkg} must have a database installed and configured before it can be used.  "
 "If you like, this can be handled with dbconfig-common."
-msgstr "Prima di poter essere utilizzato, ${pkg} deve avere installato e configurato un database. È possibile farlo tramite dbconfig-common."
+msgstr ""
+"Prima di poter essere utilizzato, ${pkg} deve avere installato e configurato "
+"un database. È possibile farlo tramite dbconfig-common."
 
 #. Type: boolean
 #. Description
@@ -95,7 +113,11 @@ msgid ""
 "perform this configuration manually, or if you database has already been "
 "installed and configured, you should refuse this option.  Details on what "
 "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
-msgstr "Nel caso si sia amministratori avanzati di database e si voglia fare questa configurazione in maniera manuale, oppure se il database è preesistente, rifiutare questa opzione. I dettagli sulle operazioni da svolgere saranno molto probabilmente descritti in /usr/share/doc/${pkg}."
+msgstr ""
+"Nel caso si sia amministratori avanzati di database e si voglia fare questa "
+"configurazione in maniera manuale, oppure se il database è preesistente, "
+"rifiutare questa opzione. I dettagli sulle operazioni da svolgere saranno "
+"molto probabilmente descritti in /usr/share/doc/${pkg}."
 
 #. Type: boolean
 #. Description
@@ -116,7 +138,10 @@ msgid ""
 "According to the maintainer for this package, database upgrade operations "
 "need to be formed on ${pkg}.  Typically this is due to changes in how a new "
 "upstream version of the package needs to store its data."
-msgstr "Secondo il curatore del pacchetto ${pkg}, vanno eseguite alcune operazioni durante l'aggiornamento del database. Normalmente questo è richiesto se una nuova versione del pacchetto memorizza diversamente i propri dati."
+msgstr ""
+"Secondo il curatore del pacchetto ${pkg}, vanno eseguite alcune operazioni "
+"durante l'aggiornamento del database. Normalmente questo è richiesto se una "
+"nuova versione del pacchetto memorizza diversamente i propri dati."
 
 #. Type: boolean
 #. Description
@@ -126,7 +151,11 @@ msgid ""
 "Otherwise, you should choose this option. During the upgrade a backup of "
 "your database will be made in /var/cache/dbconfig-common/backups, from which "
 "which the database can be restored in the case of problems."
-msgstr "Se si volesse effettuare questa operazione manualmente si deve rifiutare questa opzione, altrimenti sceglierla. Durante l'aggiornamento verrà creata una copia di backup del database nella directory /var/cache/dbconfig-common/backups, dalla quale si può ripartire in caso di problemi."
+msgstr ""
+"Se si volesse effettuare questa operazione manualmente si deve rifiutare "
+"questa opzione, altrimenti sceglierla. Durante l'aggiornamento verrà creata "
+"una copia di backup del database nella directory /var/cache/dbconfig-common/"
+"backups, dalla quale si può ripartire in caso di problemi."
 
 #. Type: boolean
 #. Description
@@ -140,13 +169,16 @@ msgstr "Eliminare la configurazione di dbconfig-common per ${pkg}?"
 msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database that it has been configured to use."
-msgstr "Poiché si sta rimuovendo ${pkg}, è possibile che non si voglia neppure mantenere il database che era stato appositamente configurato."
+msgstr ""
+"Poiché si sta rimuovendo ${pkg}, è possibile che non si voglia neppure "
+"mantenere il database che era stato appositamente configurato."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:70
 msgid "If you like, database removal can be handled with dbconfig-common."
-msgstr "Volendo, la rimozione del database puà essere gestita con dbconfig-common."
+msgstr ""
+"Volendo, la rimozione del database puà essere gestita con dbconfig-common."
 
 #. Type: boolean
 #. Description
@@ -154,7 +186,9 @@ msgstr "Volendo, la rimozione del database puà essere gestita con dbconfig-commo
 msgid ""
 "If you know that you do want to keep this database, or if you want to handle "
 "the removal of this database manually, you should refuse this option."
-msgstr "Se si volesse mantenere il database, o nel caso lo si volesse eliminare manualmente, rifiutare questa opzione."
+msgstr ""
+"Se si volesse mantenere il database, o nel caso lo si volesse eliminare "
+"manualmente, rifiutare questa opzione."
 
 #. Type: boolean
 #. Description
@@ -174,7 +208,9 @@ msgstr "Tipo di database da usare con ${pkg}:"
 msgid ""
 "${pkg} can be configured to use one of many database types. Below, you will "
 "be presented with the available choices."
-msgstr "${pkg} può essere configurato per usare uno qualsiasi di vari database. Sotto verrà mostrato l'elenco di quelli disponibili."
+msgstr ""
+"${pkg} può essere configurato per usare uno qualsiasi di vari database. "
+"Sotto verrà mostrato l'elenco di quelli disponibili."
 
 #. Type: boolean
 #. Description
@@ -188,7 +224,9 @@ msgstr "Si vuole eliminare il database di ${pkg}?"
 msgid ""
 "If you no longer need the database for ${pkg}, this is your chance to remove "
 "them."
-msgstr "Se non si ha più la necessità del database di ${pkg}, questo è il momento per rimuoverlo."
+msgstr ""
+"Se non si ha più la necessità del database di ${pkg}, questo è il momento "
+"per rimuoverlo."
 
 #. Type: boolean
 #. Description
@@ -197,13 +235,17 @@ msgid ""
 "If no longer have need of the data being stored by ${pkg}, you should choose "
 "this option.  If you want to hold this data for another time, or if you "
 "would rather handle this process manually, you should refuse this option."
-msgstr "Se non si ha più la necessità dei dati memorizzati da ${pkg} si dovrebbe accettare questa opzione. Se si vogliono mantenere i dati per un uso futuro o se si vuole gestire la cosa manualmente, si rifiuti questa opzione."
+msgstr ""
+"Se non si ha più la necessità dei dati memorizzati da ${pkg} si dovrebbe "
+"accettare questa opzione. Se si vogliono mantenere i dati per un uso futuro "
+"o se si vuole gestire la cosa manualmente, si rifiuti questa opzione."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:105
 msgid "Do you want to backup the database for ${pkg} before upgrading?"
-msgstr "Si vuol fare una copia del database di ${pkg} prima dell'aggiornamento?"
+msgstr ""
+"Si vuol fare una copia del database di ${pkg} prima dell'aggiornamento?"
 
 #. Type: boolean
 #. Description
@@ -213,7 +255,11 @@ msgid ""
 "installation progress.  Just in case, the database can be backed up before "
 "this is done, so that if something goes wrong, you can revert to the "
 "previous package version and repopulate your database."
-msgstr "Uno dei passi dell'installazione prevede l'aggiornamento del database che contiene i dati di ${pkg}. Per maggiore sicurezza si può fare la copia del database in modo tale che se qualcosa va male, si possa reinstallare l'attuale pacchetto e ripopolare il database."
+msgstr ""
+"Uno dei passi dell'installazione prevede l'aggiornamento del database che "
+"contiene i dati di ${pkg}. Per maggiore sicurezza si può fare la copia del "
+"database in modo tale che se qualcosa va male, si possa reinstallare "
+"l'attuale pacchetto e ripopolare il database."
 
 #. Type: password
 #. Description
@@ -251,7 +297,9 @@ msgstr "Ci deve essere stato un errore durante l'aggiornamento del database."
 msgid ""
 "Fortunately, there should be a backup of the database made just before the "
 "upgrade in ${dbfile}."
-msgstr "Per fortuna ci dovrebbe essere una copia del database fatta proprio prima dell'aggiornamento in ${dbfile}."
+msgstr ""
+"Per fortuna ci dovrebbe essere una copia del database fatta proprio prima "
+"dell'aggiornamento in ${dbfile}."
 
 #. Type: note
 #. Description
@@ -260,7 +308,10 @@ msgid ""
 "At this point, you will need to downgrade, reinstall, or reconfigure this "
 "package, or otherwise manually intervene to continue using ${pkg} If it's of "
 "any help, this was the error encountered:"
-msgstr "A questo punto si deve reinstallare e configurare la precedente versione di questo pacchetto, o comunque intervenire manualmente usando ${pkg}. Se può essere d'aiuto l'errore incontrato è:"
+msgstr ""
+"A questo punto si deve reinstallare e configurare la precedente versione di "
+"questo pacchetto, o comunque intervenire manualmente usando ${pkg}. Se può "
+"essere d'aiuto l'errore incontrato è:"
 
 #. Type: note
 #. Description

@@ -427,9 +427,8 @@ msgstr "${error}"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:163
-#, fuzzy
 msgid "Host name of the ${dbvendor} database server for ${pkg}:"
-msgstr "Nombre del servidor de base de datos MySQL para ${pkg}:"
+msgstr "Nombre del servidor de base de datos ${dbvendor} para ${pkg}:"
 
 #. Type: select
 #. Description
@@ -444,14 +443,12 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:169
-#, fuzzy
 msgid "Port number for the ${dbvendor} service:"
-msgstr "Número de puerto del servicio PostgreSQL:"
+msgstr "Número de puerto del servicio ${dbvendor}:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:169
-#, fuzzy
 msgid ""
 "If the ${dbvendor} database on the remote host is running on a non-standard "
 "port, this is your opportunity to specify what it is.  To use the default "
@@ -464,22 +461,20 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:176
-#, fuzzy
 msgid "Host running the ${dbvendor} server for ${pkg}:"
-msgstr "Servidor dónde se ejecuta el servidor MySQL para ${pkg}:"
+msgstr "Servidor dónde se ejecuta el servidor ${dbvendor} para ${pkg}:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:176
-#, fuzzy
 msgid "Please provide the hostname of a remote ${dbvendor} server."
 msgstr ""
-"Por favor, indique el nombre del servidor que tiene el servidor remoto MySQL."
+"Por favor, indique el nombre del servidor que tiene el servidor remoto "
+"${dbvendor}."
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:176
-#, fuzzy
 msgid ""
 "Note: you must have already arranged for the administrative account to be "
 "able to remotely create databases and grant privileges."
@@ -490,38 +485,34 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:186
-#, fuzzy
 msgid "${dbvendor} database name for ${pkg}:"
-msgstr "Nombre de la base de datos PostgreSQL para ${pkg}:"
+msgstr "Nombre de la base de datos ${dbvendor} para ${pkg}:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:186
-#, fuzzy
 msgid ""
 "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
 msgstr ""
-"Por favor, indique el nombre de la base de datos MySQL que va a utilizar "
-"${pkg}."
+"Por favor, indique el nombre de la base de datos ${dbvendor} que va a "
+"utilizar ${pkg}."
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:191
-#, fuzzy
 msgid "${dbvendor} username for ${pkg}:"
-msgstr "Nombre de usuario PostgreSQL para ${pkg}:"
+msgstr "Nombre de usuario ${dbvendor} para ${pkg}:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:191
-#, fuzzy
 msgid ""
 "Please provide a ${dbvendor} username for ${pkg} to register with the "
 "database server.  A ${dbvendor} user is not necessarily the same as a system "
 "login, especially if the database is on a remote server."
 msgstr ""
-"Por favor, indique el nombre de un usuario de PostgreSQLpara que ${pkg} se "
-"registre con el servidor de base de datos. El usuario PostgreSQL no tiene "
+"Por favor, indique el nombre de un usuario de ${dbvendor} para que ${pkg} se "
+"registre con el servidor de base de datos. El usuario ${dbvendor} no tiene "
 "por qué coincidir con un usuario local, en especial si la base de datos está "
 "en un servidor remoto."
 
@@ -546,7 +537,6 @@ msgstr "Método de conexión para la base de datos MySQL de ${pkg}:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:204
-#, fuzzy
 msgid ""
 "By default, ${pkg} will be configured to use a MySQL server through a local "
 "unix socket (this provides the best performance). However, if you would like "
@@ -604,7 +594,6 @@ msgstr "Método de conexión para la base de datos PostgreSQL de ${pkg}:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:237
-#, fuzzy
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through a "
 "local unix socket (this provides the best performance). However, if you "
@@ -746,7 +735,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:293
-#, fuzzy
 msgid ""
 "For a default Debian PostgreSQL installation running on the same host, you "
 "probably want \"ident\"."

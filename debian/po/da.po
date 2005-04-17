@@ -180,8 +180,8 @@ msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database that it has been configured to use."
 msgstr ""
-"Da du er ved at fjerne ${pkg}, er det muligt at du ikke længere har brug "
-"for den underliggende database, som den har klargjort og brugt."
+"Da du er ved at fjerne ${pkg}, er det muligt at du ikke længere har brug for "
+"den underliggende database, som den har klargjort og brugt."
 
 #. Type: boolean
 #. Description
@@ -196,8 +196,8 @@ msgid ""
 "If you know that you do want to keep this database, or if you want to handle "
 "the removal of this database manually, you should refuse this option."
 msgstr ""
-"Hvis du ved at du vil beholde denne database, eller hvis du fil fjerne databasen "
-"selv, skal du afvise denne valgmulighed."
+"Hvis du ved at du vil beholde denne database, eller hvis du fil fjerne "
+"databasen selv, skal du afvise denne valgmulighed."
 
 #. Type: boolean
 #. Description
@@ -266,9 +266,9 @@ msgid ""
 "previous package version and repopulate your database."
 msgstr ""
 "Den underliggende database for ${pkg} skal opgraderes som en del af "
-"installationsprocessen. For en sikkerheds skyld kan databasen sikkerhedskopieres "
-"før det sker, så du kan gå tilbage til den gamle pakkeversion og genskabe din "
-"database, hvis noget skulle gå galt."
+"installationsprocessen. For en sikkerheds skyld kan databasen "
+"sikkerhedskopieres før det sker, så du kan gå tilbage til den gamle "
+"pakkeversion og genskabe din database, hvis noget skulle gå galt."
 
 #. Type: password
 #. Description
@@ -307,8 +307,8 @@ msgid ""
 "Fortunately, there should be a backup of the database made just before the "
 "upgrade in ${dbfile}."
 msgstr ""
-"Heldigvis ligger der en sikkerhedskopi af databasen i ${dbfile}, som blev lavet "
-"umiddelbart før opgraderingen."
+"Heldigvis ligger der en sikkerhedskopi af databasen i ${dbfile}, som blev "
+"lavet umiddelbart før opgraderingen."
 
 #. Type: note
 #. Description
@@ -319,8 +319,8 @@ msgid ""
 "any help, this was the error encountered:"
 msgstr ""
 "Du vil nu være nødt til at nedgradere, geninstallere eller genopsætte denne "
-"pakke, eller på anden måde gribe ind for at kunne fortsætte med at bruge ${pkg}. "
-"Hvis det er til nogen hjælp, er den opståede fejl følgende:"
+"pakke, eller på anden måde gribe ind for at kunne fortsætte med at bruge "
+"${pkg}. Hvis det er til nogen hjælp, er den opståede fejl følgende:"
 
 #. Type: note
 #. Description
@@ -368,10 +368,11 @@ msgid ""
 "offer for help removing the database (the latter implies you will have to "
 "remove the database manually)."
 msgstr ""
-"Af en eller anden grund var nogle af de handlinger, der skulle udføres for at "
-"fjerne ${pkg}s database, umulige at gennemføre. Du har nu to muligheder: du kan "
-"finde årsagen til denne fejl og rette den, eller du kan afvise tilbuddet om hjælp "
-"til at fjerne databasen (den sidste medfører, at du selv må fjerne databasen)."
+"Af en eller anden grund var nogle af de handlinger, der skulle udføres for "
+"at fjerne ${pkg}s database, umulige at gennemføre. Du har nu to muligheder: "
+"du kan finde årsagen til denne fejl og rette den, eller du kan afvise "
+"tilbuddet om hjælp til at fjerne databasen (den sidste medfører, at du selv "
+"må fjerne databasen)."
 
 #. Type: note
 #. Description
@@ -415,8 +416,9 @@ msgid ""
 "port, this is your opportunity to specify what it is.  To use the default "
 "port, leave this field blank."
 msgstr ""
-"Hvis ${dbvendor}-databasen på den fjerne vært kører på en ikke-standard port, "
-"kan du her angive, hvad den er. Lad feltet stå tomt for at benytte standardporten."
+"Hvis ${dbvendor}-databasen på den fjerne vært kører på en ikke-standard "
+"port, kan du her angive, hvad den er. Lad feltet stå tomt for at benytte "
+"standardporten."
 
 #. Type: string
 #. Description
@@ -437,8 +439,8 @@ msgid ""
 "Note: you must have already arranged for the administrative account to be "
 "able to remotely create databases and grant privileges."
 msgstr ""
-"Bemærk: du skal i forvejen have klargjort administrationskontoen, der skal kunne "
-"oprette database og tildele rettigheder udefra."
+"Bemærk: du skal i forvejen have klargjort administrationskontoen, der skal "
+"kunne oprette database og tildele rettigheder udefra."
 
 #. Type: string
 #. Description
@@ -449,7 +451,8 @@ msgstr "${dbvendor}-databasenavn for ${pkg}:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:186
-msgid "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
+msgid ""
+"Please provide a name for the ${dbvendor} database to be used by ${pkg}."
 msgstr "Angiv navnet på den ${dbvendor}-database, der skal bruges af ${pkg}."
 
 #. Type: string
@@ -478,9 +481,9 @@ msgid ""
 "created by this installation.  This user will have complete freedom to "
 "insert, change or delete data in the database."
 msgstr ""
-"Det er denne bruger, der kommer til at eje databasen, tabeller og andre objekter, "
-"der bliver oprettet under denne installation. Denne bruger vil have fuld mulighed "
-"for at indsætte, ændre og slette data i databasen."
+"Det er denne bruger, der kommer til at eje databasen, tabeller og andre "
+"objekter, der bliver oprettet under denne installation. Denne bruger vil "
+"have fuld mulighed for at indsætte, ændre og slette data i databasen."
 
 #. Type: select
 #. Description
@@ -498,9 +501,9 @@ msgid ""
 "select an option from the choices below."
 msgstr ""
 "Som udgangspunkt vil ${pkg} blive sat op til at bruge en MySQL-server gennem "
-"en lokal unix-sokkel (det giver den bedste ydelse). Hvis du ønsker "
-"at forbindelsen sker på en anden måde, eller til en helt anden server, så "
-"vælg en af nedenstående muligheder."
+"en lokal unix-sokkel (det giver den bedste ydelse). Hvis du ønsker at "
+"forbindelsen sker på en anden måde, eller til en helt anden server, så vælg "
+"en af nedenstående muligheder."
 
 #. Type: password
 #. Description
@@ -535,8 +538,8 @@ msgid ""
 "What is the password for the administrative account with which this package "
 "should create its MySQL database and user?"
 msgstr ""
-"Hvad er adgangskoden til administrationskontoen, som denne pakke skal oprette sin "
-"MySQL-database og -bruger med?"
+"Hvad er adgangskoden til administrationskontoen, som denne pakke skal "
+"oprette sin MySQL-database og -bruger med?"
 
 #. Type: select
 #. Description
@@ -609,8 +612,9 @@ msgid ""
 "system level.)"
 msgstr ""
 "Hvad er adgangskoden til den konto, som denne pakke skal udføre "
-"administrationsarbejde gennem? (For en almindelig Debian PostgreSQL-installation "
-"kræves ingen adgangskode, da autentifikationen sker på systemniveau.)"
+"administrationsarbejde gennem? (For en almindelig Debian PostgreSQL-"
+"installation kræves ingen adgangskode, da autentifikationen sker på "
+"systemniveau.)"
 
 #. Type: select
 #. Description
@@ -627,8 +631,8 @@ msgid ""
 "when connecting to the server."
 msgstr ""
 "PostgreSQL-servere har flere forskellige måder at autentificere forbindelser "
-"på. Vælg hvilken metode, den administrative bruger skal benytte for at forbinde "
-"sig til serveren."
+"på. Vælg hvilken metode, den administrative bruger skal benytte for at "
+"forbinde sig til serveren."
 
 #. Type: select
 #. Description
@@ -645,8 +649,8 @@ msgid ""
 "connecting to the server."
 msgstr ""
 "PostgreSQL-servere har flere forskellige måder at autentificere forbindelser "
-"på. Vælg hvilken metode, databasebrugeren skal benytte for at forbinde "
-"sig til serveren."
+"på. Vælg hvilken metode, databasebrugeren skal benytte for at forbinde sig "
+"til serveren."
 
 #. Type: select
 #. Description
@@ -655,8 +659,8 @@ msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
 msgstr ""
-"Med \"ident\"-autentificering på den lokale maskine vil serveren tjekke "
-"om ejeren af unix-soklen har ret til at forbinde sig."
+"Med \"ident\"-autentificering på den lokale maskine vil serveren tjekke om "
+"ejeren af unix-soklen har ret til at forbinde sig."
 
 #. Type: select
 #. Description
@@ -690,8 +694,8 @@ msgid ""
 "For a default Debian PostgreSQL installation running on the same host, you "
 "probably want \"ident\"."
 msgstr ""
-"For en almindelig Debian PostgreSQL-installation, der kører på samme maskine, "
-"bør du nok vælge \"ident\"."
+"For en almindelig Debian PostgreSQL-installation, der kører på samme "
+"maskine, bør du nok vælge \"ident\"."
 
 #. Type: boolean
 #. Description
@@ -707,9 +711,9 @@ msgid ""
 "configuration of PostgreSQL has to be changed.  It is suggested that this is "
 "done by dbconfig-common when your package is installed."
 msgstr ""
-"For at aktivere opstarten af PostgreSQL-databasen for ${pkg}, skal PostgreSQLs "
-"opsætning ændres. Det foreslås at det gøres af dbconfig-common, når din pakke "
-"er installeret."
+"For at aktivere opstarten af PostgreSQL-databasen for ${pkg}, skal "
+"PostgreSQLs opsætning ændres. Det foreslås at det gøres af dbconfig-common, "
+"når din pakke er installeret."
 
 #. Type: note
 #. Description
@@ -725,7 +729,6 @@ msgid ""
 "configuration of your PostgreSQL server. You may be able to find help in the "
 "file /usr/share/doc/${pkg}/README.Debian."
 msgstr ""
-"For at få databasen for pakken ${pkg} startet op, skal du rette i opsætningen "
-"af din PostgreSQL-server. Du kan muligvis finde hjælp i filen "
-"/usr/share/doc/${pkg}/README.Debian."
-
+"For at få databasen for pakken ${pkg} startet op, skal du rette i "
+"opsætningen af din PostgreSQL-server. Du kan muligvis finde hjælp i filen /"
+"usr/share/doc/${pkg}/README.Debian."
