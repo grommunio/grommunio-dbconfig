@@ -1,4 +1,4 @@
-dbconfig-common (1.6) UNRELEASED; urgency=low
+dbconfig-common (1.6) experimental; urgency=low
 
   * added a substitutable ${dbvendor} variable in the questions, which allows
     me to drastically shrink a number of similar mysql/pgsql questions.
@@ -11,8 +11,10 @@ dbconfig-common (1.6) UNRELEASED; urgency=low
   * updated german translations from Andreas Tille <tillea@rki.de>.
   * the consolidation in 1.5.1 missed a question or two it seems.  fixed.
     thanks to Miguel Gea Milvaques <debian@miguelgea.com> (closes: #305092).
+  * better error detection/notification for mysql database creation.
+  * better error detection/notification and misc bug fixes for pgsql code
 
- -- sean finney <seanius@debian.org>  Sun, 17 Apr 2005 20:46:32 -0400
+ -- sean finney <seanius@debian.org>  Sun, 17 Apr 2005 23:23:18 -0400
 
 dbconfig-common (1.5.1) experimental; urgency=low
 

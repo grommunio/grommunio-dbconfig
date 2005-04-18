@@ -111,14 +111,14 @@ dbc_go(){
 			db_set $dbc_package/dbconfig-remove "$dbc_remove"
 		fi      
 		if [ "$dbc_dbuser" ]; then 
-			db_set $dbc_packagedb/app-user "$dbc_dbuser"
+			db_set $dbc_package/$dbc_dbtype/app-user "$dbc_dbuser"
 		fi      
 		if [ "$dbc_dbpass" ]; then 
 			db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
 			db_fset $dbc_package/$dbc_dbtype/app-pass seen true
 		fi      
 		if [ "$dbc_dbname" ]; then 
-			db_set $dbc_packagedb/dbname "$dbc_dbname"
+			db_set $dbc_package/$dbc_dbtype/dbname "$dbc_dbname"
 		fi      
 		if [ "$dbc_dbserver" ]; then
 			db_set $dbc_package/remote/host "$dbc_dbserver"
@@ -244,14 +244,14 @@ dbc_go(){
 			dbc_dbadmpass=`dbc_get_admin_pass $dbc_package $dbc_dbtype`
 		fi
 
-		db_input low $dbc_packagedb/app-user || true
+		db_input low $dbc_package/$dbc_dbtype/app-user || true
 
 		if [ "$need_userpw" != "false" ]; then
 			dbc_dbpass=`dbc_get_app_pass $dbc_package $dbc_dbtype`
 		fi
 
 		# get the name of the database to use
-		db_input low $dbc_packagedb/dbname || true
+		db_input low $dbc_package/$dbc_dbtype/dbname || true
 	;;
 	# * - end state
 	*)

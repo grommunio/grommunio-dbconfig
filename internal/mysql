@@ -59,7 +59,7 @@ _dbc_mysql_check_connect(){
 ##	note this is done without passing any sensitive info on the cmdline
 ##
 dbc_mysql_exec_file(){
-	local l_sqlfile
+	local l_sqlfile l_retval l_error
 	l_sqlfile=$1
 
 	if [ ! "$l_sqlfile" ]; then
@@ -69,8 +69,13 @@ dbc_mysql_exec_file(){
 	fi
 
 	mycnf=`_dbc_generate_mycnf`
-	mysql --defaults-extra-file="$mycnf" $dbc_dbname < $l_sqlfile 
+	l_error=`mysql --defaults-extra-file="$mycnf" $dbc_dbname < $l_sqlfile 2>&1`
+	l_retval=$?
 	rm -f $mycnf
+	if [ $l_retval -ne 0 ]; then
+		dbc_error="mysql said: $l_error"
+		return $l_retval
+	fi
 }
 
 ##

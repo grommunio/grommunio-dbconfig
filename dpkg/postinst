@@ -73,23 +73,14 @@ dbc_go(){
 		dbc_sqlfile=$dbc_share/data/$dbc_package/install/$dbc_dbtype
 		dbc_scriptfile=$dbc_share/scripts/$dbc_package/install/$dbc_dbtype
 		if [ -f $dbc_sqlfile -a ! "$dbc_dbstatus" = "nothing" ]; then
-			$dbc_sqlfile_cmd $dbc_sqlfile
-			# check for errors
-			if [ "$status" = "error" ]; then
-				install_error "creating database"
-			fi
+			$dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
 		fi
 
 		if [ -f $dbc_scriptfile -a ! "$dbc_dbstatus" = "nothing" ]; then
 			# temporarily ignore non-zero exit vals so we can handle them
-			set +e
-			sh -c "$dbc_scriptfile $*"
-			_dbc_retval=$?
-			set -e
-			# check for errors
-			if [ $_dbc_retval -ne 0 ]; then
+			if ! sh -c "$dbc_scriptfile $*"; then
 				dbc_error="$dbc_scriptfile exited with non-zero status"
-				dbc_install_error "creating database"
+				dbc_install_error "populating database"
 			fi
 		fi
 

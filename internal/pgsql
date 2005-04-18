@@ -36,7 +36,7 @@ _dbc_psql(){
 	if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	dbc_dberror=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' psql -q $extra $*" 2>&1` || retval=$?
+	dbc_error=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' psql --set "ON_ERROR_STOP=1" -q $extra $*" 2>&1` || retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
 }
@@ -49,7 +49,7 @@ _dbc_createdb(){
 	if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	dbc_dberror=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' createdb -q -O $dbc_dbuser $extra $*" 2>&1` || retval=$?
+	dbc_error=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' createdb -q -O $dbc_dbuser $extra $*" 2>&1` || retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
 }
@@ -62,7 +62,7 @@ _dbc_dropdb(){
 	if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	dbc_dberror=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' dropdb -q $extra $*" 2>&1` || retval=$?
+	dbc_error=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' dropdb -q $extra $*" 2>&1` || retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
 }
@@ -79,7 +79,7 @@ _dbc_createuser(){
 		dbc_dbname="template1" _dbc_pgsql_exec_command "CREATE USER \"$dbc_dbuser\" WITH PASSWORD '$dbc_dbpass'"
 		retval=$?
 	else
-		dbc_dberror=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' createuser -A -D -q $extra $dbc_dbuser" 2>&1` || retval=$?
+		dbc_error=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' createuser -A -D -q $extra $dbc_dbuser" 2>&1` || retval=$?
 	fi
 	_dbc_psql_cmd_cleanup
 	return $retval
@@ -93,7 +93,7 @@ _dbc_dropuser(){
 	if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	dbc_dberror=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' dropuser -q $extra $*" 2>&1` || retval=$?
+	dbc_error=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' dropuser -q $extra $*" 2>&1` || retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
 }
@@ -106,7 +106,7 @@ _dbc_pg_dump(){
 	if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	dbc_dberror=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' pg_dump $extra $*" 2>&1` || retval=$?
+	dbc_error=`su - postgres -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' pg_dump $extra $*" 2>&1` || retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
 }
@@ -117,12 +117,7 @@ _dbc_pg_dump(){
 _dbc_pgsql_check_connect(){
 	local constat
 	constat="bad"
-	_dbc_psql template1 < /dev/null && constat=good
-	if [ "$constat" = "bad" ]; then
-		dbc_error="Error when trying to connect to the postgresql
-		database.  This error can occur if you have no database
-		to connect to, or if the password was incorrect.  use:
-		dpkg-reconfigure -plow packagename to reconfigure. $dbc_dberror"
+	if ! _dbc_psql template1 < /dev/null; then
 		dbc_logline "unable to connect to postgresql server"
 		return 1
 	fi
@@ -159,8 +154,7 @@ _dbc_pgsql_exec_command(){
 	cat << EOF > $l_sqlfile
 $statement
 EOF
-	_dbc_psql $dbc_dbname < $l_sqlfile
-	retval=$?
+	_dbc_psql $dbc_dbname < $l_sqlfile || retval=$?
 	rm -f $l_sqlfile
 	return $retval
 }
@@ -182,9 +176,10 @@ _dbc_pgsql_check_database(){
 ##	not only does the user exist, but that it should be able to connect
 ##
 _dbc_pgsql_check_user(){
-	local extra dbc_dbname
-	dbc_dbname=template1 extra="-A" _dbc_pgsql_exec_command "select usename from pg_user where usename='$dbc_dbuser'" | grep -q "^$dbc_dbuser\$"
-	return $?
+	local dbc_dbname l_retval
+	dbc_dbname=template1 _dbc_pgsql_exec_command "ALTER USER \"$dbc_dbuser\""
+	l_retval=$?
+	return $l_retval
 }
 
 ###
@@ -206,7 +201,6 @@ _dbc_pgsql_check_user(){
 
 dbc_pgsql_createdb(){
 	dbc_status=error
-	dbc_error=''
 
 	_dbc_sanity_check dbname dbadmin psql dbuser createdb || return 1
 	_dbc_pgsql_check_connect || return 1
@@ -221,14 +215,12 @@ dbc_pgsql_createdb(){
 			dbc_logline "success"
 			dbc_logpart "verifying database $dbc_dbname exists:"
 			if ! _dbc_pgsql_check_database "$dbc_dbname"; then
-				dbc_error="unable to create database $dbc_dbname."
 				dbc_logline "failed"
 			else
 				dbc_status=create
 				dbc_logline "success"
 			fi
 		else
-			dbc_error="unable to create database, pgsql exit status $?"
 			dbc_logline "failed"
 		fi
 	fi
@@ -246,7 +238,6 @@ dbc_pgsql_createdb(){
 
 dbc_pgsql_dropdb(){
 	dbc_status=error
-	dbc_error=""
 
 	_dbc_sanity_check dbname dbadmin dropdb || return 1
 	_dbc_pgsql_check_connect || return 1
@@ -259,13 +250,11 @@ dbc_pgsql_dropdb(){
 			dbc_logpart "verifying database $dbc_dbname was dropped:"
 			if _dbc_pgsql_check_database "$dbc_dbname"; then
 				dbc_logline "failed"
-				dbc_error="could not drop database $dbc_dbname"
 			else
 				dbc_logline "success"
 				dbc_status=drop
 			fi
 		else
-			dbc_error="unable to drop database, dropdb exit code $?"
 			dbc_logline "does not exist"
 		fi
 	else
@@ -291,7 +280,6 @@ dbc_pgsql_createuser(){
 
 	dbc_dbname=template1
 	dbc_status=error
-	dbc_error=""
 
 	_dbc_sanity_check dbuser dbadmin createuser || return 1
 	_dbc_pgsql_check_connect || return 1
@@ -316,7 +304,6 @@ dbc_pgsql_createuser(){
 			if _dbc_pgsql_exec_command "ALTER USER \"$dbc_dbuser\" WITH PASSWORD '$dbc_dbpass'"; then
 				dbc_logline "success"
 			else
-				dbc_error="unable to reset pass for $dbc_dbuser"
 				dbc_logline "failed"
 				return 1
 			fi
@@ -325,7 +312,6 @@ dbc_pgsql_createuser(){
 		dbc_logline "success"
 		dbc_logpart "verifying creation of user:"
 		if ! _dbc_pgsql_check_user ; then
-			dbc_error="unable to create user $dbc_dbuser."
 			dbc_logline "failed"
 			return 1
 		else
@@ -333,7 +319,6 @@ dbc_pgsql_createuser(){
 			dbc_logline "success"
 		fi
 	else
-		dbc_error="unable to grant privileges to $dbc_dbuser, createuser error $?"
 		dbc_logline "failed"
 		return 1
 	fi
@@ -354,7 +339,6 @@ dbc_pgsql_dropuser(){
 	local l_dballow
 
 	dbc_status=error
-	dbc_error=""
 
 	_dbc_sanity_check dbuser dbname dbadmin dropuser || return 1
 	_dbc_pgsql_check_connect || return 1
@@ -378,7 +362,6 @@ dbc_pgsql_dropuser(){
 			dbc_status=drop
 			dbc_logline "success"
 		else
-			dbc_error="unable to revoke privileges, pgsql error $?."
 			dbc_logline "failed"
 		fi
 	fi

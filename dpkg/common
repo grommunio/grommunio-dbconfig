@@ -147,13 +147,13 @@ dbc_read_package_debconf(){
 	_dbc_sanity_check dbtype || dbc_install_error
 
 	# get app user
-	db_get $dbc_packagedb/app-user && dbc_dbuser="$RET"
+	db_get $dbc_package/$dbc_dbtype/app-user && dbc_dbuser="$RET"
 
 	# get the db server
 	db_get $dbc_package/remote/host && dbc_dbserver="$RET"
 
 	# get the name of the database to be created
-	db_get $dbc_packagedb/dbname && dbc_dbname="$RET"
+	db_get $dbc_package/$dbc_dbtype/dbname && dbc_dbname="$RET"
 
 	# get the database administrator name
 	db_get $dbc_package/$dbc_dbtype/admin-user && dbc_dbadmin="$RET"
