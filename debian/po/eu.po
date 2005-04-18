@@ -1,5 +1,4 @@
 # translation of dbconfig-common-templates-eu.po to 
-# translation of dbconfig-common-templates-eu.po to
 #
 #    Translators, if you are not familiar with the PO format, gettext
 #    documentation is worth reading, especially sections dedicated to

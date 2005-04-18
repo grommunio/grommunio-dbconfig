@@ -352,7 +352,7 @@ dbc_forget_dbadmin_password(){
 		db_reset $dbc_package/$dbc_dbtype/admin-pass 
 		db_fset $dbc_package/$dbc_dbtype/admin-pass seen false 
 		db_reset $dbc_package/password-confirm
-		db_fset $dbc_package/$dbc_dbtype/password-confirm seen false 
+		db_fset $dbc_package/password-confirm seen false 
 	fi
 }
 
