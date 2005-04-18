@@ -9,8 +9,10 @@ dbconfig-common (1.6) UNRELEASED; urgency=low
   * Danish translation by Claus Hindsgaul <claus_h@image.dk>
   * minor typographical corrections from Javier.
   * updated german translations from Andreas Tille <tillea@rki.de>.
+  * the consolidation in 1.5.1 missed a question or two it seems.  fixed.
+    thanks to Miguel Gea Milvaques <debian@miguelgea.com> (closes: #305092).
 
- -- sean finney <seanius@debian.org>  Fri, 01 Apr 2005 18:50:49 -0500
+ -- sean finney <seanius@debian.org>  Sun, 17 Apr 2005 20:46:32 -0400
 
 dbconfig-common (1.5.1) experimental; urgency=low
 
