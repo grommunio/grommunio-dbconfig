@@ -1,10 +1,13 @@
 dbconfig-common (1.7) UNRELEASED; urgency=low
 
   * dbconfig-generate-include now honors the owner/perms arguments.
+  * fixes for more breakage from shrinking the similar debconf
+    questions.  thanks to Tobias Grimm <tobias.grimm@e-tobi.net> for
+    pointing these out.
   * Translations:
     - French updated by Steve Petruzzello
 
- -- Christian Perrier <bubulle@kheops.frmug.org>  Sat, 23 Apr 2005 11:49:23 +0200
+ -- sean finney <seanius@debian.org>  Sun, 24 Apr 2005 18:03:33 -0400
 
 dbconfig-common (1.6) experimental; urgency=low
 

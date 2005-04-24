@@ -111,20 +111,20 @@ dbc_go(){
 			db_set $dbc_package/dbconfig-remove "$dbc_remove"
 		fi      
 		if [ "$dbc_dbuser" ]; then 
-			db_set $dbc_package/$dbc_dbtype/app-user "$dbc_dbuser"
+			db_set $dbc_package/db/app-user "$dbc_dbuser"
 		fi      
 		if [ "$dbc_dbpass" ]; then 
 			db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
 			db_fset $dbc_package/$dbc_dbtype/app-pass seen true
 		fi      
 		if [ "$dbc_dbname" ]; then 
-			db_set $dbc_package/$dbc_dbtype/dbname "$dbc_dbname"
+			db_set $dbc_package/db/dbname "$dbc_dbname"
 		fi      
 		if [ "$dbc_dbserver" ]; then
 			db_set $dbc_package/remote/host "$dbc_dbserver"
 		fi
 		if [ "$dbc_dbport" ]; then
-			db_set $dbc_packageremote/port "$dbc_dbport"
+			db_set $dbc_package/remote/port "$dbc_dbport"
 		fi
 		if [ "$dbc_dbadmin" ]; then
 			db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
@@ -171,8 +171,8 @@ dbc_go(){
 			# if they've chosen "new host" or the host list was empty
 			if [ ! "$host" -o "$host" = "new host" ]; then
 				# prompt them for a new hostname
-				db_input high $dbc_packageremote/newhost || true
-				db_input high $dbc_packageremote/newhost || true
+				db_input high $dbc_package/remote/newhost || true
+				db_input high $dbc_package/remote/newhost || true
 			fi
 		fi
 	;;
@@ -180,8 +180,8 @@ dbc_go(){
 	6)
 		if [ "$dbc_method" != "unix socket" ]; then
 			if [ ! "$host" -o "$host" = "new host" ]; then
-				db_get $dbc_packageremote/newhost 
-				db_get $dbc_packageremote/newhost 
+				db_get $dbc_package/remote/newhost 
+				db_get $dbc_package/remote/newhost 
 				newhost="$RET"
 
 				# add the new host to the existing list of hosts
@@ -193,12 +193,12 @@ dbc_go(){
 				# set the "newhost" to the selected host, because
 				# the second time through the configure script we'll
 				# need this set
-				db_set $dbc_packageremote/newhost "$host"
-				db_set $dbc_packageremote/newhost "$host"
+				db_set $dbc_package/remote/newhost "$host"
+				db_set $dbc_package/remote/newhost "$host"
 			fi
 
 			# on what port?
-			db_input low $dbc_packageremote/port || true
+			db_input low $dbc_package/remote/port || true
 		fi
 	;;
 	# state 7 - pgsql specific auth stuff, part 1
@@ -244,14 +244,14 @@ dbc_go(){
 			dbc_dbadmpass=`dbc_get_admin_pass $dbc_package $dbc_dbtype`
 		fi
 
-		db_input low $dbc_package/$dbc_dbtype/app-user || true
+		db_input low $dbc_package/db/app-user || true
 
 		if [ "$need_userpw" != "false" ]; then
 			dbc_dbpass=`dbc_get_app_pass $dbc_package $dbc_dbtype`
 		fi
 
 		# get the name of the database to use
-		db_input low $dbc_package/$dbc_dbtype/dbname || true
+		db_input low $dbc_package/db/dbname || true
 	;;
 	# * - end state
 	*)

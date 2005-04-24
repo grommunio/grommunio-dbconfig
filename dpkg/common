@@ -33,10 +33,10 @@ dbc_config(){
 	dbc_standard_templates="database-type dbconfig-install dbconfig-upgrade dbconfig-remove password-confirm purge upgrade-backup passwords-do-not-match install-error upgrade-error remove-error"
 
 	# templates common to mysql database types
-	dbc_mysql_templates="mysql/dbname mysql/method remote/host mysql/newhost mysql/app-user mysql/app-pass mysql/admin-user mysql/admin-pass mysql/port"
+	dbc_mysql_templates="mysql/method remote/host remote/newhost mysql/app-pass mysql/admin-user mysql/admin-pass remote/port db/dbname db/app-user"
 
 	# templates common to postgresql database types
-	dbc_pgsql_templates="pgsql/dbname pgsql/method remote/host pgsql/newhost pgsql/app-user pgsql/app-pass pgsql/admin-user pgsql/admin-pass pgsql/port pgsql/authmethod-admin pgsql/authmethod-user pgsql/changeconf pgsql/manualconf"
+	dbc_pgsql_templates="pgsql/method remote/host remote/newhost pgsql/app-pass pgsql/admin-user pgsql/admin-pass remote/port pgsql/authmethod-admin pgsql/authmethod-user pgsql/changeconf pgsql/manualconf db/dbname db/app-user"
 
 	# all dbtypes supported by dbconfig-common
 	dbc_all_supported_dbtypes="mysql pgsql"
@@ -147,13 +147,13 @@ dbc_read_package_debconf(){
 	_dbc_sanity_check dbtype || dbc_install_error
 
 	# get app user
-	db_get $dbc_package/$dbc_dbtype/app-user && dbc_dbuser="$RET"
+	db_get $dbc_package/db/app-user && dbc_dbuser="$RET"
 
 	# get the db server
 	db_get $dbc_package/remote/host && dbc_dbserver="$RET"
 
 	# get the name of the database to be created
-	db_get $dbc_package/$dbc_dbtype/dbname && dbc_dbname="$RET"
+	db_get $dbc_package/db/dbname && dbc_dbname="$RET"
 
 	# get the database administrator name
 	db_get $dbc_package/$dbc_dbtype/admin-user && dbc_dbadmin="$RET"
