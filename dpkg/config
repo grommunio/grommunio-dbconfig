@@ -2,6 +2,8 @@
 ### config hook
 ###
 
+PATH=$PATH:/usr/sbin
+
 dbc_go(){
 	local db happy default_dbtype host newhost port oldhosts authmethod_user authmethod_admin do_config need_adminpw need_userpw f _preconf_list _s _t STATE
 	. /usr/share/dbconfig-common/dpkg/common
