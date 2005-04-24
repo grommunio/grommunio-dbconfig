@@ -8,7 +8,7 @@ dbname_varname="dbname"
 dbserver_varname="dbserver"
 dbtype_varname="dbtype"
 
-VERSION="1.5"
+VERSION="1.6"
 
 version(){
 	prog=`basename $0`
@@ -35,7 +35,7 @@ usage: $prog [-hv] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]]
 	-u|--dbuser       include the dbuser in the output
 	-t|--dbtype       include the dbtype in the output
 	-O|--owner        set the owner:group of the output file
-	-M|--mask         set the permissions on the output file
+	-P|--perms        set the permissions on the output file
 	-U|--ucf          register the outputfile with ucf
 	-h|--help         display this helpful message
 	-v|--version      output the version and exit
@@ -50,7 +50,7 @@ usage: $prog [-hv] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]]
 EOF
 }
 
-TEMP=`getopt -o af:hd::p::u::s::t::O:M:Uv --long help,dbuser::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,owner:,mask:,ucf,version -n $0 -- "$@"`
+TEMP=`getopt -o af:hd::p::u::s::t::O:P:Uv --long help,dbuser::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,owner:,perms:,ucf,version -n $0 -- "$@"`
 
 if [ $? != 0 ] ; then usage >&2 ; exit 1 ; fi
 
@@ -60,11 +60,6 @@ while true; do
 	case "$1" in
 	-a|--all)
 		use_all="yes"
-		use_dbuser="yes"
-		use_dbpass="yes"
-		use_dbname="yes"
-		use_dbserver="yes"
-		use_dbtype="yes"
 		shift
 	;;
 	-d|--dbname)
@@ -110,7 +105,7 @@ while true; do
 		owner="$2"
 		shift 2
 	;;		
-	-M|--mask)
+	-P|--perms)
 		perms="$2"
 		shift 2
 	;;	
@@ -137,7 +132,14 @@ while true; do
 	esac
 done
 
-
+# if they asked for all vars, or didn't ask for anything (which defaults to all)
+if [ "$use_all" ] || [ ! "$use_dbuser" -a ! "$use_dbpass" -a ! "$use_dbname" -a ! "$use_dbserver" -a ! "$use_dbtype" ]; then
+		use_dbuser="yes"
+		use_dbpass="yes"
+		use_dbname="yes"
+		use_dbserver="yes"
+		use_dbtype="yes"
+fi
 
 inputfile=$1
 outputfile=$2
@@ -277,4 +279,6 @@ if [ "$outputfile" ]; then
 	else
 		mv "$tmpout" "$outputfile"
 	fi
+	[ "$owner" ] && chown $owner $outputfile
+	[ "$perms" ] && chmod $perms $outputfile
 fi

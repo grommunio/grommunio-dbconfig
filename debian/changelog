@@ -1,5 +1,6 @@
 dbconfig-common (1.7) UNRELEASED; urgency=low
 
+  * dbconfig-generate-include now honors the owner/perms arguments.
   * Translations:
     - French updated by Steve Petruzzello
 
