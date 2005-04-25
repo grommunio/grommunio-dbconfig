@@ -1,8 +1,6 @@
 # Portuguese translation for dbconfig-common
 # Miguel Figueiredo <elmig@debianpt.org>, 2005
-
 # 17-05-2005 - Miguel Figueiredo - <elmig@debianpt.org> - Fixed some dbvendor variable issues.
-
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.6\n"
@@ -417,9 +415,9 @@ msgid ""
 "port, this is your opportunity to specify what it is.  To use the default "
 "port, leave this field blank."
 msgstr ""
-"Se a base de dados ${dbvendor} no host remoto está a correr num port "
-"não-standard, esta é a sua oportunidade de especificar qual é.  "
-"Para utilizar o port por omissão, deixe este campo em branco."
+"Se a base de dados ${dbvendor} no host remoto está a correr num port não-"
+"standard, esta é a sua oportunidade de especificar qual é.  Para utilizar o "
+"port por omissão, deixe este campo em branco."
 
 #. Type: string
 #. Description
@@ -474,10 +472,10 @@ msgid ""
 "database server.  A ${dbvendor} user is not necessarily the same as a system "
 "login, especially if the database is on a remote server."
 msgstr ""
-"Por favor disponibilize um nome de utilizador ${dbvendor} para ${pkg} "
-"para registar com o servidor de bases de dados.  Um utilizador de "
-"${dbvendor} não é necessariamente os mesmo que um login de sistema, "
-"especialmente se a base de dados está num servidor remoto."
+"Por favor disponibilize um nome de utilizador ${dbvendor} para ${pkg} para "
+"registar com o servidor de bases de dados.  Um utilizador de ${dbvendor} não "
+"é necessariamente os mesmo que um login de sistema, especialmente se a base "
+"de dados está num servidor remoto."
 
 #. Type: string
 #. Description

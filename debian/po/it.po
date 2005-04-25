@@ -332,7 +332,10 @@ msgid ""
 "At this point, you will need to reinstall or reconfigure ${pkg}, or "
 "otherwise manually intervene before it will be of any use. If it's of any "
 "help, this was the error encountered:"
-msgstr "A questo punto è necessario reinstallare o riconfigurare ${pkg} oppure intervenire manualmente prima che sia possibile utilizzarlo. Se può essere d'aiuto l'errore incontrato è:"
+msgstr ""
+"A questo punto è necessario reinstallare o riconfigurare ${pkg} oppure "
+"intervenire manualmente prima che sia possibile utilizzarlo. Se può essere "
+"d'aiuto l'errore incontrato è:"
 
 #. Type: note
 #. Description
@@ -355,7 +358,13 @@ msgid ""
 "can find out what has caused this error and fix it, or you can refuse the "
 "offer for help removing the database (the latter implies you will have to "
 "remove the database manually)."
-msgstr "Per qualche motivo non è stato possibile completare alcune delle azioni necessarie per eliminare il database di ${pkg}. Ora rimangono due possibilità: è possibile trovare e risolvere il problema che ha causato l'errore; oppure si può evitare la possibilità di rimuovere automaticamente il database (la quale scelta implica che l'eliminiazione va fatta manualmente)."
+msgstr ""
+"Per qualche motivo non è stato possibile completare alcune delle azioni "
+"necessarie per eliminare il database di ${pkg}. Ora rimangono due "
+"possibilità: è possibile trovare e risolvere il problema che ha causato "
+"l'errore; oppure si può evitare la possibilità di rimuovere automaticamente "
+"il database (la quale scelta implica che l'eliminiazione va fatta "
+"manualmente)."
 
 #. Type: note
 #. Description
@@ -381,7 +390,9 @@ msgstr "Nome dell'host del server ${dbvendor} per il database di ${pkg}:"
 msgid ""
 "Please select the remote hostname to use, or select \"new host\" to enter a "
 "new host."
-msgstr "Selezionare il nome dell'host remoto da usare, oppure \"new host\" per inserirne uno nuovo."
+msgstr ""
+"Selezionare il nome dell'host remoto da usare, oppure \"new host\" per "
+"inserirne uno nuovo."
 
 #. Type: string
 #. Description
@@ -396,7 +407,10 @@ msgid ""
 "If the ${dbvendor} database on the remote host is running on a non-standard "
 "port, this is your opportunity to specify what it is.  To use the default "
 "port, leave this field blank."
-msgstr "Se il server ${dbvendor} sulla macchina remota è in ascolto su una porta non standard, si può qui specificare il numero di quella porta. Nel caso la porta sia quella predefinita si lasci questo campo vuoto."
+msgstr ""
+"Se il server ${dbvendor} sulla macchina remota è in ascolto su una porta non "
+"standard, si può qui specificare il numero di quella porta. Nel caso la "
+"porta sia quella predefinita si lasci questo campo vuoto."
 
 #. Type: string
 #. Description
@@ -416,7 +430,9 @@ msgstr "Inserire il nome dell'host remoto che ospita il server ${dbvendor}."
 msgid ""
 "Note: you must have already arranged for the administrative account to be "
 "able to remotely create databases and grant privileges."
-msgstr "Nota: si deve avere un account con diritti di amministrazione per la creazione remota di database e per assegnare i privilegi."
+msgstr ""
+"Nota: si deve avere un account con diritti di amministrazione per la "
+"creazione remota di database e per assegnare i privilegi."
 
 #. Type: string
 #. Description
@@ -444,7 +460,10 @@ msgid ""
 "Please provide a ${dbvendor} username for ${pkg} to register with the "
 "database server.  A ${dbvendor} user is not necessarily the same as a system "
 "login, especially if the database is on a remote server."
-msgstr "Inserire uno username ${dbvendor} da fare usare a ${pkg} per la connessione al database. Uno username ${dbvendor} non è necessariamente un utente di sistema, soprattutto se il database è su una macchina remota."
+msgstr ""
+"Inserire uno username ${dbvendor} da fare usare a ${pkg} per la connessione "
+"al database. Uno username ${dbvendor} non è necessariamente un utente di "
+"sistema, soprattutto se il database è su una macchina remota."
 
 #. Type: string
 #. Description
@@ -453,7 +472,10 @@ msgid ""
 "This is the user which will own the database, tables and other objects to be "
 "created by this installation.  This user will have complete freedom to "
 "insert, change or delete data in the database."
-msgstr "Questo è l'utente che sarà proprietario di database, tabelle e altri oggetti che verranno creati durante questa installazione. Questo utente avrà massima libertà di inserire, cambiare o cancellare i dati nel database."
+msgstr ""
+"Questo è l'utente che sarà proprietario di database, tabelle e altri oggetti "
+"che verranno creati durante questa installazione. Questo utente avrà massima "
+"libertà di inserire, cambiare o cancellare i dati nel database."
 
 #. Type: select
 #. Description
@@ -469,7 +491,11 @@ msgid ""
 "unix socket (this provides the best performance). However, if you would like "
 "to connect with a different method, or to a different server entirely, "
 "select an option from the choices below."
-msgstr "Normalmente il pacchetto ${pkg} verrà configurato per accedere a MySQL tramite un socket unix locale (questo è il metodo che garantisce le performance migliori). Se però si vuole usare un metodo diverso o se il server è un altro, selezionare un'opzione tra quelle presentate."
+msgstr ""
+"Normalmente il pacchetto ${pkg} verrà configurato per accedere a MySQL "
+"tramite un socket unix locale (questo è il metodo che garantisce le "
+"performance migliori). Se però si vuole usare un metodo diverso o se il "
+"server è un altro, selezionare un'opzione tra quelle presentate."
 
 #. Type: password
 #. Description

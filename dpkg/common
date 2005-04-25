@@ -9,8 +9,6 @@
 # get some internal helper functions, like _dbc_sanity_check
 . /usr/share/dbconfig-common/internal/common
 
-PATH=$PATH:/usr/sbin
-
 dbc_config(){
 	###
 	### some global variables

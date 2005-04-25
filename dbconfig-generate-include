@@ -282,3 +282,5 @@ if [ "$outputfile" ]; then
 	[ "$owner" ] && chown $owner $outputfile
 	[ "$perms" ] && chmod $perms $outputfile
 fi
+
+exit 0
