@@ -1,4 +1,4 @@
-dbconfig-common (1.7) UNRELEASED; urgency=low
+dbconfig-common (1.7) experimental; urgency=low
 
   * dbconfig-generate-include now honors the owner/perms arguments.
   * fixes for more breakage from shrinking the similar debconf
