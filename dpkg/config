@@ -116,6 +116,8 @@ dbc_go(){
 		if [ "$dbc_dbpass" ]; then 
 			db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
 			db_fset $dbc_package/$dbc_dbtype/app-pass seen true
+			db_set $dbc_package/app-password-confirm "$dbc_dbpass"
+			db_fset $dbc_package/app-password-confirm seen true
 		fi      
 		if [ "$dbc_dbname" ]; then 
 			db_set $dbc_package/db/dbname "$dbc_dbname"
@@ -247,7 +249,7 @@ dbc_go(){
 		db_input low $dbc_package/db/app-user || true
 
 		if [ "$need_userpw" != "false" ]; then
-			dbc_dbpass=`dbc_get_app_pass $dbc_package $dbc_dbtype`
+			dbc_get_app_pass
 		fi
 
 		# get the name of the database to use

@@ -7,7 +7,7 @@ Standards-Version: 3.6.1
 
 Package: dbconfig-common
 Architecture: all
-Depends: ucf, ${misc:Depends}
+Depends: ucf, pwgen, ${misc:Depends}
 Suggests: virtual-mysql-client | mysql-client | postgresl-client
 Description: common framework for packaging database applications
  dbconfig-common presents a policy and implementation for

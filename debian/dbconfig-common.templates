@@ -16,24 +16,6 @@ _Description: Keep "administrative" database passwords in debconf?
  every time you upgrade a database application with dbconfig-common,
  you should choose this option.  Otherwise, you should refuse this option.
 
-Template: dbconfig-common/remember-app-pass
-Type: boolean
-Default: false
-_Description: Keep "application" database passwords in debconf?
- By default, you will be prompted for all application-level database
- passwords whenever they are needed (which is not very frequent
- outside of the initial configuration) by dbconfig-common.  These
- passwords will not be stored in debconf for any longer than they
- are needed.
- .
- This behavior can be disabled, in which case the passwords will
- remain in the debconf password database.  The debconf password
- database is protected by unix file permissions, though this is
- less secure and thus not the default setting.
- .
- If you would rather not be bothered to remember application passwords,
- you should choose this option.  Otherwise, you should refuse this option.
-
 Template: dbconfig-common/dbconfig-install
 Type: boolean
 Default: true
@@ -109,6 +91,10 @@ _Description: Do you want to backup the database for ${pkg} before upgrading?
  to the previous package version and repopulate your database.
 
 Template: dbconfig-common/password-confirm
+Type: password
+_Description: Password confirmation:
+
+Template: dbconfig-common/app-password-confirm
 Type: password
 _Description: Password confirmation:
 

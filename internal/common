@@ -93,6 +93,13 @@ _dbc_sanity_check(){
 				return 1
 				fi
 				;;
+		"dbpass")
+			if [ -z "$dbc_dbpass" ]; then
+				dbc_error="No database password specified."
+				dbc_logline "sanity check failed for dbc_dbpass"
+				return 1
+				fi
+				;;
 		"mysql")
 			if ! which mysql >/dev/null; then
 				dbc_error="No mysql client to execute.  (have
