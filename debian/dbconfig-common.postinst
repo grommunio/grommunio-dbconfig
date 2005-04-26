@@ -11,9 +11,6 @@ dbc_config dbconfig-common $@
 db_get dbconfig-common/remember-admin-pass
 dbc_remember_admin_pass="$RET"
 
-db_get dbconfig-common/remember-app-pass
-dbc_remember_app_pass="$RET"
-
 dbc_write_global_config
 
 #DEBHELPER#
