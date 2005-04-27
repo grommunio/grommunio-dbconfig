@@ -9,9 +9,10 @@
 ## dbc_logpart: log interal messages (without newline)
 ##
 dbc_logpart(){
-	if [ "$dbc_debug" ]; then
+	# for the time being, at least, let's default to verbose
+	#if [ "$dbc_debug" ]; then
 		echo -n "$@ " > /dev/stderr
-	fi
+	#fi
 	if [ "$dbc_log" ]; then
 		dbc_log="$dbc_log $@"
 	else
@@ -23,9 +24,10 @@ dbc_logpart(){
 ## dbc_logline: log interal messages
 ##
 dbc_logline(){
-	if [ "$dbc_debug" ]; then
+	# for the time being, at least, let's default to verbose
+	#if [ "$dbc_debug" ]; then
 		echo "$@." > /dev/stderr
-	fi
+	#fi
 	if [ "$dbc_log" ]; then
 		dbc_log="$dbc_log $@."
 	else

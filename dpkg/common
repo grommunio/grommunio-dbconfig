@@ -75,7 +75,7 @@ dbc_config(){
 		dbc_dump_cmd='dbc_mysql_dump'
 		dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates"
 		dbc_default_admin="root"
-		dbc_default_dbuser=`echo $dbc_package | tr -d +.`;
+		dbc_default_dbuser=`echo $dbc_package | tr -d +. | cut -c -16`;
 		dbc_dbvendor="MySQL"
 	;;
 	pgsql)

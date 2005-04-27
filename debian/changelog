@@ -9,6 +9,10 @@ dbconfig-common (1.7.1) UNRELEASED; urgency=low
   * the manpage for dbconfig-generate-include was never built into
     the binary.  d'oh!
   * character encoding fix in the changelog to make lintian happy.
+  * limit mysql usernames to 16 characters long, as that's a built
+    in limit.
+  * the dbc_log functions now always produce output, as it's actually
+    helpful to see what's going on.
 
  -- sean finney <seanius@debian.org>  Mon, 25 Apr 2005 19:39:09 -0400
 
