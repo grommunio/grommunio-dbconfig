@@ -197,7 +197,8 @@ Template: dbconfig-common/mysql/app-pass
 Type: password
 _Description: MySQL application password for ${pkg}:
  Please provide a password for ${pkg} to register with the
- database server.  This may be left blank if no password is required.
+ database server.  If left blank, a random password will be
+ generated for you.
 
 Template: dbconfig-common/mysql/admin-user
 Type: string

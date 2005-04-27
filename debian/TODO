@@ -4,19 +4,8 @@ this is the general state of things:
 
 - database support
   - general
-    - should we remove users completely at purge?
-    - pass the config file to any install/upgrade scripts
-  - mysql
-  - pgsql
-    - installation
-      - haven't verified that the script method works
-    - upgrading
-      - haven't verified that the script method works
-
-- translations
-  - still need to stabilize (primarily pgsql) templates
-  - still need to find volunteers
-  - incorporate christian perrier's debconf suggestions
+    - some kind of support for multi-db applications
+    - support for other database types (sqlite, others?)
 
 - general
   - how we handle admin passwords should differ based on remote/local.
@@ -24,3 +13,4 @@ this is the general state of things:
 
 - unresolved issues
   - mysql does not support ssl for the time being (see bug #291945)
+  - should we remove users completely at purge?

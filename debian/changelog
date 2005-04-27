@@ -4,6 +4,7 @@ dbconfig-common (1.7.1) UNRELEASED; urgency=low
     admin wants a random password (this makes automatic installations
     even easier) thanks to Tobias Grimm <tobias.grimm@e-tobi.net> for
     the inspiration.
+  * the admin is prompted only once if the app. password is blank
   * added dependency on pwgen for generating passwords.
   * the manpage for dbconfig-generate-include was never built into
     the binary.  d'oh!

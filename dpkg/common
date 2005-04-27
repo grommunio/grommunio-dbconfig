@@ -436,16 +436,17 @@ dbc_get_app_pass(){
 
 		# get the appistrative password
 		db_input high $dbc_package/$dbc_dbtype/app-pass || true
-
-		# get the password again
-		db_input high $dbc_package/app-password-confirm || true
-
-		# get the info
 		db_go || true
 		db_get $dbc_package/$dbc_dbtype/app-pass
 		pass1="$RET"
-		db_get $dbc_package/app-password-confirm
-		pass2="$RET"
+
+		# get the password again, if it is not empty
+		if [ "$pass1" ]; then
+			db_input high $dbc_package/app-password-confirm || true
+			db_go || true
+			db_get $dbc_package/app-password-confirm
+			pass2="$RET"
+		fi
 
 		# test to see if the passwords match
 		if [ "$pass1" = "$pass2" ]; then
