@@ -305,6 +305,11 @@ dbc_install_error(){
 	db_subst $dbc_package/install-error error $dbc_error
 	db_input critical $dbc_package/install-error || true
 	db_go || true
+	# forget that we've seen all the debconf questions
+	set -x
+	for f in $dbc_register_templates; do
+		db_fset $dbc_package/$f seen false
+	done
 	dbc_postinst_cleanup
 	exit 1
 }
@@ -325,7 +330,7 @@ dbc_upgrade_error(){
 }
 
 ##
-## what to do when something goes wrong during upgrade
+## what to do when something goes wrong during remove
 ##
 dbc_remove_error(){
 	echo "error encountered $1:" >&2

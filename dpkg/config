@@ -152,14 +152,18 @@ dbc_go(){
 			) | sort | uniq`
 			# turn the list into a comma separated list if it exists
 			# and then substitute it into the list of available hosts
-			# and then ask them for one
 			if [ "$_preconf_list" ]; then
 				_preconf_list=`echo $_preconf_list | sed -e 's/ /, /g'`
 				_preconf_list="new host, $_preconf_list"
 				db_subst $dbc_package/remote/host hosts "$_preconf_list"
-				# choose from a list of remote hosts 
+				# and then ask them for one
 				db_input high $dbc_package/remote/host || true
 			fi
+		# but if it is unix socket, forget all the host stuff
+		else
+			db_reset $dbc_package/remote/host || true
+			db_reset $dbc_package/remote/newhost || true
+			db_reset $dbc_package/remote/port || true
 		fi
 	;;
 	# state 5 - get host / port info if necessary
@@ -174,7 +178,6 @@ dbc_go(){
 			if [ ! "$host" -o "$host" = "new host" ]; then
 				# prompt them for a new hostname
 				db_input high $dbc_package/remote/newhost || true
-				db_input high $dbc_package/remote/newhost || true
 			fi
 		fi
 	;;
@@ -183,7 +186,6 @@ dbc_go(){
 		if [ "$dbc_method" != "unix socket" ]; then
 			if [ ! "$host" -o "$host" = "new host" ]; then
 				db_get $dbc_package/remote/newhost 
-				db_get $dbc_package/remote/newhost 
 				newhost="$RET"
 
 				# add the new host to the existing list of hosts
@@ -191,11 +193,11 @@ dbc_go(){
 				oldhosts="$RET"
 				db_subst $dbc_package/remote/host hosts "$oldhosts, $newhost"
 				db_set $dbc_package/remote/host "$newhost"
+				db_fset $dbc_package/remote/host seen true
 			else
 				# set the "newhost" to the selected host, because
 				# the second time through the configure script we'll
 				# need this set
-				db_set $dbc_package/remote/newhost "$host"
 				db_set $dbc_package/remote/newhost "$host"
 			fi
 

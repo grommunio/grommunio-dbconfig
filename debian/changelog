@@ -1,10 +1,11 @@
-dbconfig-common (1.7.1) UNRELEASED; urgency=low
+dbconfig-common (1.8) experimental; urgency=low
 
   * dbconfig-common now defaults to blank passwords implying the
     admin wants a random password (this makes automatic installations
     even easier) thanks to Tobias Grimm <tobias.grimm@e-tobi.net> for
     the inspiration.
-  * the admin is prompted only once if the app. password is blank
+  * the admin is prompted only once if the app. password is blank.  thanks
+    to tobias for the idea.
   * added dependency on pwgen for generating passwords.
   * the manpage for dbconfig-generate-include was never built into
     the binary.  d'oh!
@@ -13,8 +14,16 @@ dbconfig-common (1.7.1) UNRELEASED; urgency=low
     in limit.
   * the dbc_log functions now always produce output, as it's actually
     helpful to see what's going on.
+  * dbconfig-generate-include has changed behavior.  -P/--dbport is now for 
+    port and -m/--mode is for mode (was -P/--perms, but i can't think of
+    a good name for port otherwise!).
+  * forget the host/port responses if reconfigured to use a local connection.
+    otherwise that causes confusion.
+  * better error notification in the internal mysql code.
+  * if something goes wrong in the install process, forget that we've
+    seen the relevant debconf questions (so they will be asked again).
 
- -- sean finney <seanius@debian.org>  Mon, 25 Apr 2005 19:39:09 -0400
+ -- sean finney <seanius@debian.org>  Wed, 27 Apr 2005 19:42:01 -0400
 
 dbconfig-common (1.7) experimental; urgency=low
 

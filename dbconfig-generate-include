@@ -6,9 +6,11 @@ dbuser_varname="dbuser"
 dbpass_varname="dbpass"
 dbname_varname="dbname"
 dbserver_varname="dbserver"
+dbport_varname="dbport"
 dbtype_varname="dbtype"
 
-VERSION="1.6"
+# the version will always be < the package version
+VERSION="1.7"
 
 version(){
 	prog=`basename $0`
@@ -23,7 +25,7 @@ EOF
 usage(){
 	version
 	cat << EOF
-usage: $prog [-hv] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]] [-t [varname]] [-O owner[:group]] [-M perms] [-U] infile [outfile]
+usage: $prog [-hv] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]] [-s [varname]] [-P [varname]] [-t [varname]] [-O owner[:group]] [-m mode] [-U] infile [outfile]
 
 	infile            use the given dbconfig-common config file as input
 	outfile           use the given file as input (default: stdout)
@@ -31,11 +33,12 @@ usage: $prog [-hv] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]]
 	-a|--all          include all information in output (default)
 	-d|--dbname       include the dbname in the output
 	-p|--dbpass       include the dbpass in the output
-	-s|--dbserver     include the dbserver and dbport in the output
+	-s|--dbserver     include the dbserver in the output
+	-P|--dbport       include the dbport in the output
 	-u|--dbuser       include the dbuser in the output
 	-t|--dbtype       include the dbtype in the output
 	-O|--owner        set the owner:group of the output file
-	-P|--perms        set the permissions on the output file
+	-m|--mode         set the permissions on the output file
 	-U|--ucf          register the outputfile with ucf
 	-h|--help         display this helpful message
 	-v|--version      output the version and exit
@@ -50,7 +53,7 @@ usage: $prog [-hv] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]]
 EOF
 }
 
-TEMP=`getopt -o af:hd::p::u::s::t::O:P:Uv --long help,dbuser::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,owner:,perms:,ucf,version -n $0 -- "$@"`
+TEMP=`getopt -o af:hd::m:p::u::s::t::O:P::Uv --long help,dbuser::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,owner:,mode:,ucf,version -n $0 -- "$@"`
 
 if [ $? != 0 ] ; then usage >&2 ; exit 1 ; fi
 
@@ -90,6 +93,13 @@ while true; do
 		fi
 		shift 2
 	;;
+	-P|--dbport)
+		use_dbport="yes"
+		if [ ! -z "$2" ]; then
+			dbport_varname="$2"
+		fi
+		shift 2
+	;;
 	-t|--dbtype)
 		use_dbtype="yes"
 		if [ ! -z "$2" ]; then
@@ -105,7 +115,7 @@ while true; do
 		owner="$2"
 		shift 2
 	;;		
-	-P|--perms)
+	-m|--mode)
 		perms="$2"
 		shift 2
 	;;	
@@ -133,11 +143,12 @@ while true; do
 done
 
 # if they asked for all vars, or didn't ask for anything (which defaults to all)
-if [ "$use_all" ] || [ ! "$use_dbuser" -a ! "$use_dbpass" -a ! "$use_dbname" -a ! "$use_dbserver" -a ! "$use_dbtype" ]; then
+if [ "$use_all" ] || [ ! "${use_dbuser}${use_dbpass}${use_dbname}${use_dbserver}${use_dbtype}${use_dbport}" ]; then
 		use_dbuser="yes"
 		use_dbpass="yes"
 		use_dbname="yes"
 		use_dbserver="yes"
+		use_dbport="yes"
 		use_dbtype="yes"
 fi
 
@@ -169,10 +180,6 @@ if ! . $inputfile ; then
 	exit 1
 fi
 
-if [ "$dbc_dbport" ]; then
-	dbc_dbserver="$dbc_dbserver:$dbc_dbport"
-fi
-
 case $format in
 sh)
 	cat << EOF 
@@ -193,6 +200,7 @@ EOF
 	[ "$use_dbpass" ] && echo "$dbpass_varname='$dbc_dbpass'"
 	[ "$use_dbname" ] && echo "$dbname_varname='$dbc_dbname'"
 	[ "$use_dbserver" ] && echo "$dbserver_varname='$dbc_dbserver'"
+	[ "$use_dbport" ] && echo "$dbport_varname='$dbc_dbport'"
 	[ "$use_dbtype" ] && echo "$dbtype_varname='$dbc_dbtype'"
 ;;
 
@@ -215,6 +223,7 @@ EOF
 	[ "$use_dbpass" ] && echo "\$$dbpass_varname='$dbc_dbpass';"
 	[ "$use_dbname" ] && echo "\$$dbname_varname='$dbc_dbname';"
 	[ "$use_dbserver" ] && echo "\$$dbserver_varname='$dbc_dbserver';"
+	[ "$use_dbport" ] && echo "\$$dbport_varname='$dbc_dbport';"
 	[ "$use_dbtype" ] && echo "\$$dbtype_varname='$dbc_dbtype';"
 	cat << EOF 
 ?>
@@ -239,6 +248,7 @@ EOF
 	[ "$use_dbpass" ] && echo "our \$$dbpass_varname='$dbc_dbpass';"
 	[ "$use_dbname" ] && echo "our \$$dbname_varname='$dbc_dbname';"
 	[ "$use_dbserver" ] && echo "our \$$dbserver_varname='$dbc_dbserver';"
+	[ "$use_dbport" ] && echo "our \$$dbport_varname='$dbc_dbport';"
 	[ "$use_dbtype" ] && echo "our \$$dbtype_varname='$dbc_dbtype';"
 	cat << EOF 
 1;
@@ -266,6 +276,7 @@ EOF
 	[ "$use_dbpass" ] && echo " #define $dbpass_varname \"$dbc_dbpass\";"
 	[ "$use_dbname" ] && echo " #define $dbname_varname \"$dbc_dbname\";"
 	[ "$use_dbserver" ] && echo " #define $dbserver_varname \"$dbc_dbserver\";"
+	[ "$use_dbport" ] && echo " #define $dbport_varname \"$dbc_dbport\";"
 	[ "$use_dbtype" ] && echo " #define $dbtype_varname \"$dbc_dbtype\";"
 	cat << EOF 
 #endif /* _DBCONFIG_COMMON_CONFIG_ */

@@ -3,7 +3,7 @@
 dbconfig-generate-include \- generate custom format db include files
 
 .SH SYNOPSIS
-.B dbconfig\-generate\-include [-hv] [-f format] [\-a] [\-d [varname]] [\-u [varname]] [\-p [varname]] [\-t [varname]] [\-O owner[:group]] [\-P perms] [\-U] infile [outfile]
+.B dbconfig\-generate\-include [-hv] [-f format] [\-a] [\-d [varname]] [\-u [varname]] [\-p [varname]] [\-s [varname]] [\-P [varname]] [\-t [varname]] [\-O owner[:group]] [\-m mode] [\-U] infile [outfile]
 .br
 .Xc
 
@@ -33,7 +33,10 @@ include the dbname in the output
 include the dbpass in the output
 .TP
 \fB\-s\fR|\-\-dbserver
-include the dbserver and dbport in the output
+include the dbserver in the output
+.TP
+\fB\-P\fR|\-\-dbport
+include the dbport in the output
 .TP
 \fB\-u\fR|\-\-dbuser
 include the dbuser in the output
@@ -44,7 +47,7 @@ include the dbtype in the output
 \fB\-O\fR|\-\-owner
 set the owner:group of the output file
 .TP
-\fB\-P\fR|\-\-perms
+\fB\-m\fR|\-\-mode
 set the permissions on the output file
 .TP
 \fB\-U\fR|\-\-ucf
