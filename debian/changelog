@@ -1,3 +1,11 @@
+dbconfig-common (1.8.1) experimental; urgency=low
+
+  * updated THANKS.
+  * Translations:
+    - Catalan translations from Miguel Gea Milvaques.
+
+ -- sean finney <seanius@debian.org>  Sat, 30 Apr 2005 13:32:49 -0400
+
 dbconfig-common (1.8) experimental; urgency=low
 
   * dbconfig-common now defaults to blank passwords implying the

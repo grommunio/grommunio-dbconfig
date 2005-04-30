@@ -14,5 +14,8 @@ to oliver elphick for much postgres specific knowledge, and a few other ideas
 to christian perrier for many suggestions on the debconf templates
 concerning grammar, punctuation, and translator friendliness.
 
+to tobias grimm, julien blache, and miguel gea milvaques for testing,
+ideas, and patches.
+
 all the other list members of debian-devel who shared their ideas and thoughts
 

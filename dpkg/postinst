@@ -64,7 +64,7 @@ dbc_go(){
 		###
 		### create the database
 		###
-		$dbc_createdb_cmd || dbc_install_error "creating database:"
+		$dbc_createdb_cmd || dbc_install_error "creating database"
 
 		###
 		### populate the database
