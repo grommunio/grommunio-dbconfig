@@ -20,6 +20,7 @@ dbconfig-common (1.8.1) experimental; urgency=low
   * updated THANKS.
   * Translations:
     - Catalan translations from Miguel Gea Milvaques.
+    - New Czech translations from Miroslav Kure (closes: #307160).
 
  -- sean finney <seanius@debian.org>  Sat, 30 Apr 2005 13:32:49 -0400
 
