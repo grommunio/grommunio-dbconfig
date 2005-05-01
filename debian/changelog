@@ -1,5 +1,8 @@
 dbconfig-common (1.8.1) experimental; urgency=low
 
+  * changed a couple references of upgrade_error to dbc_upgraded error,
+    as pointed out by tobias.  there was also an remove_error that should
+    be dbc_remove_error
   * various fixes for postgresql remote connections
   * don't allow empty admin passwords in pgsql, since they don't work anyway.
   * don't repeat asking for the admin password.

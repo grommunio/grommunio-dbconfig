@@ -82,7 +82,7 @@ dbc_go(){
 			echo dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $_dbc_dbfile >&2
 			$dbc_dump_cmd > $_dbc_dbfile
 			echo dbconfig-common: dropping $dbc_dbtype database $dbc_dbname >&2
-			$dbc_dropdb_cmd || remove_error "dropping database"
+			$dbc_dropdb_cmd || dbc_remove_error "dropping database"
 
 			echo dbconfig-common: revoking privileges for user $dbc_dbuser on $dbc_dbname > /dev/stderr
 			$dbc_dropuser_cmd
