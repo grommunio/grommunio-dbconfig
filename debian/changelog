@@ -1,5 +1,10 @@
 dbconfig-common (1.8.1) experimental; urgency=low
 
+  * use the return status of the execute sql/script functions, not the
+    value of dbc_status, which is not consistant and probably on its way
+    out.  thanks to tobias for pointing this out.
+  * return 0, not exit 0 in dbc_go functions, as it will otherwise
+    halt the entire maintainer script.
   * added three new maintainer-specifiable variables: 
       - dbc_generate_include_owner 
       - dbc_generate_include_perms
