@@ -1,5 +1,11 @@
 dbconfig-common (1.8.1) experimental; urgency=low
 
+  * added three new maintainer-specifiable variables: 
+      - dbc_generate_include_owner 
+      - dbc_generate_include_perms
+      - dbc_generate_include_args
+    which are passed to dbconfig-generate-include and do just what you'd
+    expect.  Thanks to Miguel Gea Milvaques for the idea and initial patch.
   * updated THANKS.
   * Translations:
     - Catalan translations from Miguel Gea Milvaques.
