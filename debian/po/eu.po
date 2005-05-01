@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common-templates-eu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-04-26 22:05-0400\n"
+"POT-Creation-Date: 2005-04-30 23:06-0400\n"
 "PO-Revision-Date: 2005-04-01 00:08+0200\n"
 "Last-Translator: \n"
 "Language-Team:  <eu@li.org>\n"
@@ -706,6 +706,12 @@ msgstr ""
 "${pkg} paketearen databasea autoabiarazgarri egiteko, PostgreSQL "
 "zerbitzariaren konfiguraketa editatu behar duzu. /usr/share/doc/${pkg}/"
 "README.Debian fitxategian argibideak aurkitu beharko zenituzke."
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:317
+msgid "PostgreSQL does not support empty passwords."
+msgstr ""
 
 #~ msgid "Keep \"application\" database passwords in debconf?"
 #~ msgstr "Mantendu database \"aplikazio\" pasahitzak debconf-en?"

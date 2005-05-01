@@ -245,7 +245,7 @@ dbc_go(){
 		db_input low $dbc_package/$dbc_dbtype/admin-user || true
 
 		if [ "$need_adminpw" != "false" ]; then
-			dbc_dbadmpass=`dbc_get_admin_pass $dbc_package $dbc_dbtype`
+			dbc_get_admin_pass
 		fi
 
 		db_input low $dbc_package/db/app-user || true

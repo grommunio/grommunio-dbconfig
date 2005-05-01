@@ -312,3 +312,6 @@ _Description: Please change /etc/postgresql/pg_hba.conf
  to edit the configuration of your PostgreSQL server. You may be able to
  find help in the file /usr/share/doc/${pkg}/README.Debian.
 
+Template: dbconfig-common/pgsql/no-empty-passwords
+Type: note
+_Description: PostgreSQL does not support empty passwords.

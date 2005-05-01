@@ -1,5 +1,8 @@
 dbconfig-common (1.8.1) experimental; urgency=low
 
+  * various fixes for postgresql remote connections
+  * don't allow empty admin passwords in pgsql, since they don't work anyway.
+  * don't repeat asking for the admin password.
   * use the return status of the execute sql/script functions, not the
     value of dbc_status, which is not consistant and probably on its way
     out.  thanks to tobias for pointing this out.

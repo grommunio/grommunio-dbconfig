@@ -36,7 +36,7 @@ dbc_config(){
 	dbc_mysql_templates="mysql/method remote/host remote/newhost mysql/app-pass mysql/admin-user mysql/admin-pass remote/port db/dbname db/app-user"
 
 	# templates common to postgresql database types
-	dbc_pgsql_templates="pgsql/method remote/host remote/newhost pgsql/app-pass pgsql/admin-user pgsql/admin-pass remote/port pgsql/authmethod-admin pgsql/authmethod-user pgsql/changeconf pgsql/manualconf db/dbname db/app-user"
+	dbc_pgsql_templates="pgsql/method remote/host remote/newhost pgsql/app-pass pgsql/admin-user pgsql/admin-pass remote/port pgsql/authmethod-admin pgsql/authmethod-user pgsql/changeconf pgsql/manualconf db/dbname db/app-user pgsql/no-empty-passwords"
 
 	# all dbtypes supported by dbconfig-common
 	dbc_all_supported_dbtypes="mysql pgsql"
@@ -260,6 +260,10 @@ dbc_dbport="$dbc_dbport"
 #	this is the name of your application's database.
 dbc_dbname="$dbc_dbname"
 
+# dbc_dbadmin: name of the administrative user
+#	this is the administrative user that is used to create all of the above
+dbc_dbadmin="$dbc_dbadmin"
+
 ##
 ## postgresql specific settings.  if you don't use postgresql,
 ## you can safely ignore all of these
@@ -313,10 +317,12 @@ dbc_install_error(){
 	db_input critical $dbc_package/install-error || true
 	db_go || true
 	# forget that we've seen all the debconf questions
-	set -x
 	for f in $dbc_register_templates; do
 		db_fset $dbc_package/$f seen false
 	done
+	# and blank the password
+	dbc_forget_dbadmin_password
+	dbc_forget_app_password
 	dbc_postinst_cleanup
 	exit 1
 }
@@ -354,14 +360,11 @@ dbc_remove_error(){
 ## exactly what you'd think
 ##
 dbc_forget_dbadmin_password(){
-	db_fget $dbc_package/$dbc_dbtype/admin-pass seen || true
-	if [ "$RET" = "true" ]; then
-		echo dbconfig-common: flushing administrative password >&2
-		db_reset $dbc_package/$dbc_dbtype/admin-pass 
-		db_fset $dbc_package/$dbc_dbtype/admin-pass seen false 
-		db_reset $dbc_package/password-confirm
-		db_fset $dbc_package/password-confirm seen false 
-	fi
+	echo dbconfig-common: flushing administrative password >&2
+	db_reset $dbc_package/$dbc_dbtype/admin-pass 
+	db_fset $dbc_package/$dbc_dbtype/admin-pass seen false 
+	db_reset $dbc_package/password-confirm
+	db_fset $dbc_package/password-confirm seen false 
 }
 
 ##
@@ -381,9 +384,7 @@ dbc_forget_app_password(){
 ##	usage: dbc_get_admin_pass package dbtype
 ##
 dbc_get_admin_pass(){
-	local have_admin_pass pass1 pass2 dbc_package dbc_dbtype
-	if [ "$1" ]; then dbc_package=$1; fi
-	if [ "$2" ]; then dbc_dbtype=$2; fi
+	local have_admin_pass pass1
 
 	db_fget $dbc_package/$dbc_dbtype/admin-pass seen 
 	if [ "$RET" = "true" ]; then
@@ -392,37 +393,24 @@ dbc_get_admin_pass(){
 
 	# make sure the passwords are the same, safely
 	while [ ! "$have_admin_pass" ]; do
-		# forget the password-confirm question first, as it's shared
-		db_reset $dbc_package/password-confirm
-		db_fset $dbc_package/password-confirm seen false
-
 		# get the administrative password
 		db_input high $dbc_package/$dbc_dbtype/admin-pass || true
-
-		# get the password again
-		db_input high $dbc_package/password-confirm || true
-
-		# actually get the passwords
 		db_go || true
 		db_get $dbc_package/$dbc_dbtype/admin-pass
 		pass1="$RET"
-		db_get $dbc_package/password-confirm
-		pass2="$RET"
 
-		# test to see if the passwords match
-		if [ "$pass1" = "$pass2" ]; then
-			have_admin_pass="yes"
-		else
-			# tell them the passwords didn't match, loop again
+		if [ "$dbc_dbtype" = "pgsql" -a ! "$pass1" ]; then
+			db_input high $dbc_package/pgsql/no-empty-passwords || true
 			db_reset $dbc_package/$dbc_dbtype/admin-pass
 			db_fset $dbc_package/$dbc_dbtype/admin-pass seen false
-			db_input high $dbc_package/passwords-do-not-match || true
 			db_go || true
+		else
+			have_admin_pass="yes"
 		fi
 	done
 
 	db_get $dbc_package/$dbc_dbtype/admin-pass
-	echo $RET;
+	dbc_dbadmpass="$RET"
 }
 
 ##

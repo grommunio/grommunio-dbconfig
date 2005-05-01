@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-04-26 22:05-0400\n"
+"POT-Creation-Date: 2005-04-30 23:06-0400\n"
 "PO-Revision-Date: 2005-04-17 08:16+0000\n"
 "Last-Translator: Miguel Figueiredo <elmig@debianpt.org>\n"
 "Language-Team: Portuguese <traduz@debianpt.org>\n"
@@ -706,6 +706,12 @@ msgstr ""
 "Para obter a base de dados para o pacote ${pkg} iniciado você tem de editar "
 "a configuração do seu servidor PostgreSQL. Você poderá encontrar ajuda no "
 "ficheiro /usr/share/doc/${pkg}/README.Debian."
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:317
+msgid "PostgreSQL does not support empty passwords."
+msgstr ""
 
 #~ msgid "Keep \"application\" database passwords in debconf?"
 #~ msgstr "Manter as passwords da bases de dados da \"aplicação\" no debconf?"

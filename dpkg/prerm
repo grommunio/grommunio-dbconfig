@@ -72,7 +72,7 @@ dbc_go(){
 		if [ "$dbc_purge" = "true" ]; then
 			# get the admin user password
 			if [ "$need_admin_pw" ]; then
-				dbc_dbadmpass=`dbc_get_admin_pass "$dbc_package" "$dbc_dbtype"`
+				dbc_get_admin_pass
 			fi
 
 			# dump the database into a temporary file

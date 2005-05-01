@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-04-26 22:05-0400\n"
+"POT-Creation-Date: 2005-04-30 23:06-0400\n"
 "PO-Revision-Date: 2005-04-10 20:30+0100\n"
 "Last-Translator: Andreas Tille <tille@debian.org>\n"
 "Language-Team: German <debian-l10n-german@lists.debian.org>\n"
@@ -729,6 +729,12 @@ msgstr ""
 "Um die PostgreSQL Datenbank für ${pkg} zu initialisieren, muß die "
 "Konfiguration Ihres PostgreSQL Servers geändert werden. Eine detailierte "
 "Anleitung dazu finden Sie unter /usr/share/doc/${pkg}/README.Debian."
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:317
+msgid "PostgreSQL does not support empty passwords."
+msgstr ""
 
 #~ msgid "Keep \"application\" database passwords in debconf?"
 #~ msgstr "\"Annwendungs\" Datenbank Passwörter in debconf speichern?"
