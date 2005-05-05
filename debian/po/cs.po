@@ -447,8 +447,8 @@ msgid ""
 "insert, change or delete data in the database."
 msgstr ""
 "Tento uživatel, bude vlastnit databázi, tabulky a ostatní objekty vytvořené "
-"během instalace. Zadaný uživatel bude mít také úplnou kontrolu nad vkládáním, "
-"úpravou a mazáním dat v databázi."
+"během instalace. Zadaný uživatel bude mít také úplnou kontrolu nad "
+"vkládáním, úpravou a mazáním dat v databázi."
 
 #. Type: select
 #. Description
@@ -465,9 +465,9 @@ msgid ""
 "to connect with a different method, or to a different server entirely, "
 "select an option from the choices below."
 msgstr ""
-"Implicitně bude ${pkg} nastaven tak, aby používal MySQL server skrze "
-"lokální unixový socket (což přináší největší rychlost). Nicméně pokud se "
-"chcete připojit jiným způsobem nebo dokonce k jinému serveru, vyberte si z "
+"Implicitně bude ${pkg} nastaven tak, aby používal MySQL server skrze lokální "
+"unixový socket (což přináší největší rychlost). Nicméně pokud se chcete "
+"připojit jiným způsobem nebo dokonce k jinému serveru, vyberte si z "
 "nabízených možností."
 
 #. Type: password
@@ -503,8 +503,8 @@ msgid ""
 "What is the password for the administrative account with which this package "
 "should create its MySQL database and user?"
 msgstr ""
-"Jaké je heslo administrativního účtu, skrze který má balíček vytvořit "
-"svou MySQL databázi a uživatele?"
+"Jaké je heslo administrativního účtu, skrze který má balíček vytvořit svou "
+"MySQL databázi a uživatele?"
 
 #. Type: select
 #. Description
@@ -541,8 +541,8 @@ msgid ""
 "authenticated access."
 msgstr ""
 "Zadejte heslo pro balík ${pkg}, které se zaregistruje s databázovým "
-"serverem. Možná bute potřeba upravit přístup k PostgreSQL tak, aby "
-"umožňoval autentizaci heslem."
+"serverem. Možná bute potřeba upravit přístup k PostgreSQL tak, aby umožňoval "
+"autentizaci heslem."
 
 #. Type: string
 #. Description
@@ -674,8 +674,8 @@ msgid ""
 "done by dbconfig-common when your package is installed."
 msgstr ""
 "Abyste rozjeli PostgreSQL databázi pro balík ${pkg}, musíte upravit "
-"nastavení PostgreSQL serveru. Navrhujeme, aby tuto práci provedl "
-"dbconfig-common po instalaci balíčku."
+"nastavení PostgreSQL serveru. Navrhujeme, aby tuto práci provedl dbconfig-"
+"common po instalaci balíčku."
 
 #. Type: note
 #. Description
@@ -692,8 +692,8 @@ msgid ""
 "file /usr/share/doc/${pkg}/README.Debian."
 msgstr ""
 "Abyste rozjeli databázi pro balík ${pkg}, musíte upravit nastavení svého "
-"PostgreSQL serveru. Pomoc často naleznete v souboru "
-"/usr/share/doc/${pkg}/README.Debian."
+"PostgreSQL serveru. Pomoc často naleznete v souboru /usr/share/doc/${pkg}/"
+"README.Debian."
 
 #. Type: note
 #. Description
