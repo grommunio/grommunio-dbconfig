@@ -289,10 +289,10 @@ EOF
 	rm -f "$tfile"
 	if [ "$dbc_generate_include" ]; then
 		if [ "$dbc_generate_include_owner" ]; then
-			dbc_generate_include_args="$dbc_generate_include_args -O '$dbc_generate_include_owner'"
+			dbc_generate_include_args="$dbc_generate_include_args -O $dbc_generate_include_owner"
 		fi
 		if [ "$dbc_generate_include_perms" ]; then
-			dbc_generate_include_args="$dbc_generate_include_args -m '$dbc_generate_include_perms'"
+			dbc_generate_include_args="$dbc_generate_include_args -m $dbc_generate_include_perms"
 		fi
 
 		if echo $dbc_generate_include | grep -q -E "^[^:]*:"; then
