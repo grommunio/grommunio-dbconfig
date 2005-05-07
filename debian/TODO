@@ -2,6 +2,9 @@ lots!
 
 this is the general state of things:
 
+- bugs
+  - the "back" functionality doesn't quite work
+
 - database support
   - general
     - some kind of support for multi-db applications
@@ -9,7 +12,10 @@ this is the general state of things:
 
 - general
   - how we handle admin passwords should differ based on remote/local.
-  - even better error handling (a 'try again' maybe?)
+  - a "try again" functionality for install failures.
+  - ask if the user is to be completely deleted or only have privileges
+    revoked in mysql.  this is the default in pgsql, but in pgsql the drop
+    will fail if the user owns other databases (not so in mysql).
 
 - unresolved issues
   - mysql does not support ssl for the time being (see bug #291945)

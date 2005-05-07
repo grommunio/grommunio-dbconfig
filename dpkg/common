@@ -371,7 +371,6 @@ dbc_forget_dbadmin_password(){
 ## exactly what you'd think
 ##
 dbc_forget_app_password(){
-	echo dbconfig-common: flushing database application password >&2
 	db_reset $dbc_package/$dbc_dbtype/app-pass || true
 	db_fset $dbc_package/$dbc_dbtype/app-pass seen false || true
 	db_reset $dbc_package/app-password-confirm || true
