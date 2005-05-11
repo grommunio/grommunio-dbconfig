@@ -39,7 +39,7 @@ msgid ""
 "they are needed."
 msgstr ""
 "Standardmäßig werden alle administrativen Datenbank-Passwörter während der "
-"der Konfiguration, dem Aktualisieren oder dem Löschen von Anwendungen mit "
+"Konfiguration, dem Aktualisieren oder dem Löschen von Anwendungen mit "
 "dbconfig-common abgefragt.  Diese Passwörter werden von debconf nicht länger "
 "als nötig gespeichert."
 
@@ -52,7 +52,7 @@ msgid ""
 "by unix file permissions, though this is less secure and thus not the "
 "default setting."
 msgstr ""
-"Dieses Verhalten kann geändert werden indem die Passwörter in der debconf "
+"Dieses Verhalten kann geändert werden, indem die Passwörter in der debconf "
 "Passwort-Datenbank gespeichert bleiben.  Die debconf Passwort-Datenbank ist "
 "durch UNIX Dateirechte geschützt, doch jede Speicherung ist weniger sicher "
 "und daher ist dieses nicht die Standard-Einstellung. "
@@ -82,8 +82,8 @@ msgid ""
 "${pkg} must have a database installed and configured before it can be used.  "
 "If you like, this can be handled with dbconfig-common."
 msgstr ""
-"${pkg} muß eine Datenbank installieren und konfigurieren bevor es benutzt "
-"werden kann.  Falls Sie wünschen, kann das mit Hilfe von dbconfig-common "
+"${pkg} muss eine Datenbank installieren und konfigurieren bevor es benutzt "
+"werden kann.  Falls Sie es wünschen, kann das mit Hilfe von dbconfig-common "
 "geschehen."
 
 #. Type: boolean
@@ -91,15 +91,15 @@ msgstr ""
 #: ../dbconfig-common.templates:22
 msgid ""
 "If you are an advanced database administrator and know that you want to "
-"perform this configuration manually, or if you database has already been "
+"perform this configuration manually, or if your database has already been "
 "installed and configured, you should refuse this option.  Details on what "
 "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
 msgstr ""
-"Falls Sie ein erfahrener Datenbankadministrator sind und wissen, was Sie tun "
+"Falls Sie ein erfahrener Datenbankadministrator sind und wissen, was Sie tun, "
 "können Sie die Konfiguration auch manuell durchführen oder, wenn die "
 "Datenbank bereits installiert und konfiguriert ist, verwerfen Sie "
-"dieseOption.  Details, was zur manuellen Installation zu tun ist, sind "
-"üblicherweise in /usr/share/doc/${pkg} zu finden."
+"diese Option.  Details zur manuellen Installation sind üblicherweise in "
+"/usr/share/doc/${pkg} zu finden."
 
 #. Type: boolean
 #. Description
@@ -121,8 +121,8 @@ msgid ""
 "need to be formed on ${pkg}.  Typically this is due to changes in how a new "
 "upstream version of the package needs to store its data."
 msgstr ""
-"Der Betreuer des Paketes ${pkg} hält es für erforderlich, daß Operationen "
-"zur Aktualisierung der Datenbank durchgeführt werden. Typischer Weise ist "
+"Der Betreuer des Paketes ${pkg} hält es für erforderlich, dass Operationen "
+"zur Aktualisierung der Datenbank durchgeführt werden. Typischerweise ist "
 "das durch Änderungen, wie eine neue Version der Anwendung ihre Daten "
 "speichert, begründet."
 
@@ -154,7 +154,7 @@ msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database that it has been configured to use."
 msgstr ""
-"Da das Paket ${pkg} entfernt werden soll, ist es möglich, daß die benutzte "
+"Da das Paket ${pkg} entfernt werden soll, ist es möglich, dass die benutzte "
 "Datenbank nicht mehr benötigt wird."
 
 #. Type: boolean
@@ -172,7 +172,7 @@ msgid ""
 "If you know that you do want to keep this database, or if you want to handle "
 "the removal of this database manually, you should refuse this option."
 msgstr ""
-"Falls Sie wissen, daß Sie diese Datenbank erhalten wollen oder wenn Sie das "
+"Falls Sie wissen, dass Sie diese Datenbank erhalten wollen oder wenn Sie das "
 "Löschen manuell durchführen wollen, lehnen Sie diese Option ab."
 
 #. Type: boolean
@@ -185,7 +185,7 @@ msgstr "Andernfalls sollte diese Option gewählt werden."
 #. Description
 #: ../dbconfig-common.templates:68
 msgid "Database type to be used by ${pkg}:"
-msgstr "Datenbank Typ, der durch das Paket ${pkg} benutzt werden soll:"
+msgstr "Datenbanktyp, der durch das Paket ${pkg} benutzt werden soll:"
 
 #. Type: select
 #. Description
@@ -194,8 +194,9 @@ msgid ""
 "${pkg} can be configured to use one of many database types. Below, you will "
 "be presented with the available choices."
 msgstr ""
-"${pkg} kann derart konfiguriert werden, daß verschiedene Datenbank Typen zum "
-"Einsatz kommen können.  Unten ist eine Liste der Möglichkeiten aufgelistet."
+"${pkg} kann derart konfiguriert werden, dass verschiedene Datenbanktypen zum "
+"Einsatz kommen können.  Unten sind die verschiednenen Möglichkeiten "
+"aufgelistet."
 
 #. Type: boolean
 #. Description
@@ -223,7 +224,7 @@ msgid ""
 msgstr ""
 "Falls es keine Verwendung mehr für die durch ${pkg} gespeicherten Daten "
 "geben sollte, wählen Sie diese Option.  Wenn die Daten für spätere "
-"Verwednung aufgehoben werden sollen oder dieser Prozess manunell "
+"Verwendung aufgehoben werden sollen oder dieser Prozess manuell "
 "durchgeführt werden soll, lehnen Sie diese Option ab."
 
 #. Type: boolean
@@ -243,9 +244,9 @@ msgid ""
 "this is done, so that if something goes wrong, you can revert to the "
 "previous package version and repopulate your database."
 msgstr ""
-"Die dem Paket ${pkg} zu Grunde liegende Datenbank muß während des "
+"Die dem Paket ${pkg} zu Grunde liegende Datenbank muss während des "
 "Installationsprozesses aktualisiert werden.  Für den Fall der Fälle kann "
-"vorher ein Backup der Datenbank erstellt werden, so daß zu der alten Version "
+"vorher ein Backup der Datenbank erstellt werden, so dass zu der alten Version "
 "des Paketes zurückgegangen werden kann und die alten Daten wieder "
 "eingespielt werden können."
 
@@ -325,7 +326,7 @@ msgid ""
 "otherwise manually intervene before it will be of any use. If it's of any "
 "help, this was the error encountered:"
 msgstr ""
-"An dieser Stelle muß das Paket ${pkg} reinstalliert, rekonfiguriert oder "
+"An dieser Stelle muss das Paket ${pkg} reinstalliert, rekonfiguriert oder "
 "andernfalls durch manuelle Intervention repariert werden, bevor es "
 "einsatzbereit ist. Falls es helfen sollte, so ist dieses die erzeugte "
 "Fehlermeldung:"
@@ -356,8 +357,8 @@ msgstr ""
 "erforderlichen Aktionen durchzuführen.  An diesem Punkt gibt es zwei "
 "Möglichkeiten: Sie können herausfinden, was das Problem verursacht hat und "
 "dieses lösen oder die Hilfe zum automatischen Löschen der Datenbank generell "
-"ablehnen (natürlich bedeutet letzteres, daß die Datenbank manuell entfernt "
-"werden muß)."
+"ablehnen (natürlich bedeutet letzteres, dass die Datenbank manuell entfernt "
+"werden muss)."
 
 #. Type: note
 #. Description
@@ -461,7 +462,7 @@ msgid ""
 msgstr ""
 "Bitte geben Sie einen ${dbvendor} Nutzernamen ein, als der sich das Programm "
 "${pkg} am Datenbank Server anmelden soll.  Ein ${dbvendor} Nutzer ist nicht "
-"notwendig ein System-Loginname, insbesondere wenn die Datenbank auf einem "
+"unbedingt ein System-Loginname, insbesondere wenn die Datenbank auf einem "
 "entfernten Server läuft."
 
 #. Type: string
@@ -507,13 +508,13 @@ msgstr "MySQL Anwendungspasswort für ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:198
-#, fuzzy
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "If left blank, a random password will be generated for you."
 msgstr ""
-"Bitte geben Sie ein Password ein, mit dem sich ${pkg} beim Datenbankserver "
-"anmelden kann.  Lassen Sie das Feld frei, wenn kein Password benötigt wird."
+"Bitte geben Sie ein Passwort ein, mit dem sich ${pkg} beim Datenbankserver "
+"anmelden kann.  Wenn Sie das Feld frei lassen, wird automatisch ein "
+"zufälliges Passwort erzeugt."
 
 #. Type: string
 #. Description
@@ -522,8 +523,8 @@ msgid ""
 "For MySQL, this is almost always \"root\".  Note that this is NOT the same "
 "as the UNIX login 'root'."
 msgstr ""
-"Für MySQL ist das fast immer \"root\".  Beachten Sie, daß das NICHT das "
-"selbe ist wie das UNIX login 'root'."
+"Für MySQL ist dies fast immer \"root\".  Beachten Sie, dass dies NICHT "
+"dasselbe ist wie der UNIX login 'root'."
 
 #. Type: password
 #. Description
@@ -570,9 +571,9 @@ msgid ""
 "PostgreSQL access may need to be reconfigured to allow password-"
 "authenticated access."
 msgstr ""
-"Bitte geben Sie ein Password ein, mit dem sich ${pkg} beim Datenbankserver "
+"Bitte geben Sie ein Passwort ein, mit dem sich ${pkg} beim Datenbankserver "
 "anmelden kann.  Die Zugriffsrechte für PostgreSQL müssen eventuell so "
-"geändert werden, daß ein Passwort-basierter Zugriff erlaubt wird."
+"geändert werden, dass ein Passwort-basierter Zugriff erlaubt wird."
 
 #. Type: string
 #. Description
@@ -588,7 +589,7 @@ msgid ""
 "administrative actions?  This user is the one which is able to create new "
 "database users."
 msgstr ""
-"Was ist der Anmeldename des Nutzers mit dem das Paket administrative "
+"Was ist der Anmeldename des Nutzers, mit dem das Paket administrative "
 "Aktionen durchführen soll?  Dieser Nutzer ist derjenige, der berechtigt ist "
 "neue Datenbank-Nutzer anzulegen."
 
@@ -610,7 +611,7 @@ msgstr ""
 "Wie lautet das Passwort für den Zugang, mit dem das Paket administrative "
 "Aktionen durchführen soll? (Bei einer normalen Debian PostgreSQL "
 "Installation ist kein Datenbank Passwort erforderlich, da die "
-"Authentifizierung auf Systemebened erfolgt.)"
+"Authentifizierung auf Systemebene erfolgt.)"
 
 #. Type: select
 #. Description
@@ -626,9 +627,9 @@ msgid ""
 "connections.  Please select what method the administrative user should use "
 "when connecting to the server."
 msgstr ""
-"PostgreSQL server bieten verschiedene unterschiedliche Mechanismen für die "
-"Anmeldung. Bitte wählen Sie die Methode aus, mit der sich der Administrator "
-"am Server anmelden soll."
+"PostgreSQL Server bieten unterschiedliche Mechanismen für die Anmeldung. "
+"Bitte wählen Sie die Methode aus, mit der sich der Administrator am Server "
+"anmelden soll."
 
 #. Type: select
 #. Description
@@ -644,8 +645,8 @@ msgid ""
 "connections.  Please select what method the database user should use when "
 "connecting to the server."
 msgstr ""
-"PostgreSQL server bieten verschiedene unterschiedliche Mechanismen für die "
-"Anmeldung. Bitte wählen Sie die Methode aus, mit der sich der Administrator "
+"PostgreSQL Server bieten verschiedene unterschiedliche Mechanismen für die "
+"Anmeldung. Bitte wählen Sie die Methode aus, mit der sich der Datenbanknutzer "
 "am Server anmelden soll."
 
 #. Type: select
@@ -656,7 +657,7 @@ msgid ""
 "that the owner of the unix socket is allowed to connect."
 msgstr ""
 "Bei der \"ident\" Methode zur Anmeldung an der lokalen Maschine prüft der "
-"Server ob der Eigentümer des UNIX Sockets eine Erlaubnis zum Verbinden hat."
+"Server, ob der Eigentümer des UNIX Sockets eine Erlaubnis zum Verbinden hat."
 
 #. Type: select
 #. Description
@@ -666,7 +667,7 @@ msgid ""
 "(note this can be considered a security risk)."
 msgstr ""
 "Bei der \"ident\" Methode zur Anmeldung zu entfernten Rechnern wird eine RFC "
-"1413 basierte ident Methode benutzt. (Beachten Sie, daß dieses ein "
+"1413 basierte ident Methode benutzt. (Beachten Sie, dass dieses ein "
 "Sicherheitsrisiko darstellen kann.)"
 
 #. Type: select
@@ -680,7 +681,7 @@ msgid ""
 msgstr ""
 "Bei der \"Password\"-Anmeldung wird ein Passwort zum Server übermittelt und "
 "dort einem Anmeldungs-Backend (z.B. \"md5\" oder \"pam\") übergeben. "
-"Beachten Sie, daß das Password im Klartext über das Netzwerk gesendet wird, "
+"Beachten Sie, dass das Passwort im Klartext über das Netzwerk gesendet wird, "
 "falls der Server nicht für die Benutzung von SSL konfiguriert wurde."
 
 #. Type: select
@@ -707,7 +708,7 @@ msgid ""
 "configuration of PostgreSQL has to be changed.  It is suggested that this is "
 "done by dbconfig-common when your package is installed."
 msgstr ""
-"Um die PostgreSQL Datenbank für ${pkg} zu initialisieren, muß die "
+"Um die PostgreSQL Datenbank für ${pkg} zu initialisieren, muss die "
 "Konfiguration von PostgreSQL geändert werden. Es wird empfohlen, diesen "
 "Schritt während der Installation des Paketes durch dbconfig-common "
 "durchführen zu lassen."
@@ -726,7 +727,7 @@ msgid ""
 "configuration of your PostgreSQL server. You may be able to find help in the "
 "file /usr/share/doc/${pkg}/README.Debian."
 msgstr ""
-"Um die PostgreSQL Datenbank für ${pkg} zu initialisieren, muß die "
+"Um die PostgreSQL Datenbank für ${pkg} zu initialisieren, muss die "
 "Konfiguration Ihres PostgreSQL Servers geändert werden. Eine detailierte "
 "Anleitung dazu finden Sie unter /usr/share/doc/${pkg}/README.Debian."
 
@@ -734,7 +735,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:317
 msgid "PostgreSQL does not support empty passwords."
-msgstr ""
+msgstr "PostgreSQL unterstützt keine leeren Passwörter."
 
 #~ msgid "Keep \"application\" database passwords in debconf?"
 #~ msgstr "\"Annwendungs\" Datenbank Passwörter in debconf speichern?"

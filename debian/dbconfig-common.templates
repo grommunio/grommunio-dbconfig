@@ -25,7 +25,7 @@ _Description: Configure database for ${pkg} with dbconfig-common?
  dbconfig-common.
  .
  If you are an advanced database administrator and know that you want
- to perform this configuration manually, or if you database has already
+ to perform this configuration manually, or if your database has already
  been installed and configured, you should refuse this option.  Details on what
  needs to be done should most likely be provided in /usr/share/doc/${pkg}.
  .
