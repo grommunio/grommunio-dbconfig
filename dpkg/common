@@ -323,19 +323,16 @@ dbc_install_error(){
 	for f in $dbc_register_templates; do
 		db_fset $dbc_package/$f seen false
 	done
-	# and blank the password
-	# dbc_forget_dbadmin_password
-	# dbc_forget_app_password
 	
 	if [ "$_dbc_on_error_option" = "abort" ]; then
-	echo "$dbc_package $dbc_command: aborted." >&2
-        dbc_postinst_cleanup
-	exit 1
+		echo "dbconfig-common: $dbc_package $dbc_command: aborted." >&2
+		dbc_postinst_cleanup
+		return 1
 	fi
 	
 	if [ "$_dbc_on_error_option" = "retry" ]; then
-	echo "$dbc_package $dbc_command: retrying." >&2
-	dbc_go $dbc_package $dbc_command $dbc_oldversion 
+		echo "dbconfig-common: $dbc_package $dbc_command: retrying." >&2
+		dbc_go $dbc_package $dbc_command $dbc_oldversion 
 	fi
 }
 
@@ -357,22 +354,17 @@ dbc_upgrade_error(){
         for f in $dbc_register_templates; do
                db_fset $dbc_package/$f seen false
         done
-        # and blank the password
-        # dbc_forget_dbadmin_password
-        # dbc_forget_app_password
 	
         if [ "$_dbc_on_error_option" = "abort" ]; then
-        echo "$dbc_package $dbc_command: aborted." >&2
-        dbc_postinst_cleanup
-        exit 1
+		echo "dbconfig-common: $dbc_package $dbc_command: aborted." >&2
+		dbc_postinst_cleanup
+		return 1
         fi
 
         if [ "$_dbc_on_error_option" = "retry" ]; then
-        echo "$dbc_package $dbc_command: retrying." >&2
-        dbc_go $dbc_package $dbc_command $dbc_oldversion
+		echo "dbconfig-common: $dbc_package $dbc_command: retrying." >&2
+		dbc_go $dbc_package $dbc_command $dbc_oldversion
         fi
-
-	exit 1
 }
 
 ##
@@ -395,17 +387,14 @@ dbc_remove_error(){
         done
         
 	if [ "$_dbc_on_error_option" = "abort" ]; then
-        echo "$dbc_package $dbc_command: aborted." >&2
-        dbc_postinst_cleanup
-        exit 1
+		echo "dbconfig-common: $dbc_package $dbc_command: aborted." >&2
+		dbc_postinst_cleanup
         fi
 
         if [ "$_dbc_on_error_option" = "retry" ]; then
-        echo "$dbc_package $dbc_command: retrying." >&2
-        dbc_go $dbc_package $dbc_command $dbc_oldversion
+		echo "dbconfig-common: $dbc_package $dbc_command: retrying." >&2
+		dbc_go $dbc_package $dbc_command $dbc_oldversion
         fi
-	
-	exit 1
 }
 
 ##

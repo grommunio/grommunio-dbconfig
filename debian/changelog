@@ -1,5 +1,8 @@
 dbconfig-common (1.8.2) UNRELEASED; urgency=low
 
+  * Miguel Gea Milvaques:
+    - Initial support for an abort/retry option when something goes
+      wrong in the install, upgrade, or remove operations.
   * Translations:
     - typographical fix in one of the templates, thanks to Clytie Siddall
       (closes: #308423).
