@@ -104,7 +104,7 @@ _Description: Passwords do not match.
 
 Template: dbconfig-common/upgrade-error
 Type: select
-Choices: abort, retry
+Choices: abort, retry, retry (skip questions)
 Default: abort
 _Description: Error upgrading database for ${pkg}.  Retry?
  An error seems to have occurred while upgrading the database.
@@ -117,13 +117,14 @@ _Description: Error upgrading database for ${pkg}.  Retry?
  .
  At this point, you have the option to retry or abort the operation.
  If you choose "retry", another attempt will be made at performing the
- upgrade.  If you choose "abort", the upgrade will fail and you will
- need to downgrade, reinstall, or reconfigure this package, or otherwise
- manually intervene to continue using ${pkg}.
+ upgrade, "retry (skip questions)" to inmediately attempt the installation
+ skipping questions.  If you choose "abort", the upgrade will fail and 
+ you will need to downgrade, reinstall, or reconfigure this package, 
+ or otherwise manually intervene to continue using ${pkg}.
 
 Template: dbconfig-common/install-error
 Type: select
-Choices: abort, retry
+Choices: abort, retry, retry (skip questions)
 Default: abort
 _Description: Error installing database for ${pkg}.  Retry?
  An error seems to have occurred while installing the database.
@@ -132,7 +133,8 @@ _Description: Error installing database for ${pkg}.  Retry?
  ${error}
  .
  Choose "retry" if you would like to immediately attempt the installation
- again, or choose "abort" if you would like to try again later.
+ again, "retry (skip questions)" to inmediately attempt the installation 
+ skipping questions, or choose "abort" if you would like to try again later.
 
 Template: dbconfig-common/remove-error
 Type: select

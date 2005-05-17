@@ -319,19 +319,33 @@ dbc_install_error(){
 	db_get $dbc_package/install-error
 	_dbc_on_error_option="$RET"
 	
-	# forget that we've seen all the debconf questions
-	for f in $dbc_register_templates; do
-		db_fset $dbc_package/$f seen false
-	done
-	
 	if [ "$_dbc_on_error_option" = "abort" ]; then
+		# forget that we've seen all the debconf questions
+		for f in $dbc_register_templates; do
+			db_fset $dbc_package/$f seen false
+		done
+		
 		echo "dbconfig-common: $dbc_package $dbc_command: aborted." >&2
 		dbc_postinst_cleanup
 		return 1
 	fi
 	
 	if [ "$_dbc_on_error_option" = "retry" ]; then
-		echo "dbconfig-common: $dbc_package $dbc_command: retrying." >&2
+		# forget that we've seen all the debconf questions
+		for f in $dbc_register_templates; do
+			db_fset $dbc_package/$f seen false
+		done
+		
+		echo "dbconfig-common: $dbc_package $dbc_command: trying again." >&2
+                . /usr/share/dbconfig-common/dpkg/config
+                dbc_go $dbc_package configure $dbc_oldversion
+                . /usr/share/dbconfig-common/dpkg/postinst
+		dbc_go $dbc_package $dbc_command $dbc_oldversion 
+	fi
+	
+	if [ "$_dbc_on_error_option" = "retry (skip questions)" ]; then
+		echo "dbconfig-common: $dbc_package $dbc_command: trying again (skip questions)." >&2
+                . /usr/share/dbconfig-common/dpkg/postinst
 		dbc_go $dbc_package $dbc_command $dbc_oldversion 
 	fi
 }
@@ -350,21 +364,33 @@ dbc_upgrade_error(){
         db_get $dbc_package/upgrade-error
         _dbc_on_error_option="$RET"
 
-        # forget that we've seen all the debconf questions
-        for f in $dbc_register_templates; do
-               db_fset $dbc_package/$f seen false
-        done
-	
         if [ "$_dbc_on_error_option" = "abort" ]; then
+        	# forget that we've seen all the debconf questions
+        	for f in $dbc_register_templates; do
+               		db_fset $dbc_package/$f seen false
+        	done
 		echo "dbconfig-common: $dbc_package $dbc_command: aborted." >&2
 		dbc_postinst_cleanup
 		return 1
         fi
 
         if [ "$_dbc_on_error_option" = "retry" ]; then
+        	# forget that we've seen all the debconf questions
+        	for f in $dbc_register_templates; do
+               		db_fset $dbc_package/$f seen false
+        	done
 		echo "dbconfig-common: $dbc_package $dbc_command: retrying." >&2
+                . /usr/share/dbconfig-common/dpkg/config
+                dbc_go $dbc_package configure $dbc_oldversion
+                . /usr/share/dbconfig-common/dpkg/postinst
 		dbc_go $dbc_package $dbc_command $dbc_oldversion
         fi
+
+	if [ "$_dbc_on_error_option" = "retry (skip questions)" ]; then
+		echo "dbconfig-common: $dbc_package $dbc_command: trying again." >&2
+                . /usr/share/dbconfig-common/dpkg/postinst
+		dbc_go $dbc_package $dbc_command $dbc_oldversion 
+	fi
 }
 
 ##
@@ -381,18 +407,25 @@ dbc_remove_error(){
         db_get $dbc_package/remove-error
         _dbc_on_error_option="$RET"
 
-        # forget that we've seen all the debconf questions
-        for f in $dbc_register_templates; do
-               db_fset $dbc_package/$f seen false
-        done
-        
 	if [ "$_dbc_on_error_option" = "abort" ]; then
+        	# forget that we've seen all the debconf questions
+        	for f in $dbc_register_templates; do
+               		db_fset $dbc_package/$f seen false
+        	done
 		echo "dbconfig-common: $dbc_package $dbc_command: aborted." >&2
 		dbc_postinst_cleanup
+		return 1
         fi
 
         if [ "$_dbc_on_error_option" = "retry" ]; then
+        	# forget that we've seen all the debconf questions
+        	for f in $dbc_register_templates; do
+               		db_fset $dbc_package/$f seen false
+        	done
 		echo "dbconfig-common: $dbc_package $dbc_command: retrying." >&2
+		. /usr/share/dbconfig-common/dpkg/config
+		dbc_go $dbc_package configure $dbc_oldversion
+		. /usr/share/dbconfig-common/dpkg/postinst
 		dbc_go $dbc_package $dbc_command $dbc_oldversion
         fi
 }
