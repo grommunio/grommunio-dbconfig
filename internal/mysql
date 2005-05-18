@@ -113,7 +113,7 @@ _dbc_mysql_check_database(){
 ##	this works by checking the grants for the user, so we can verify that
 ##	not only does the user exist, but that it should be able to connect
 ##
-_dbc_mysql_check_user(){
+dbc_mysql_check_user(){
 	local l_dballow l_retval _dbc_nodb
 	if [ ! "$dbc_dballow" ]; then
 		if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ]; then
@@ -255,7 +255,7 @@ dbc_mysql_createuser(){
 GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTIFIED BY '$dbc_dbpass';
 FLUSH PRIVILEGES;
 EOF
-	if _dbc_mysql_check_user; then
+	if dbc_mysql_check_user; then
 		dbc_status=nothing
 		dbc_logline "already exists"
 	else
@@ -267,7 +267,7 @@ EOF
 		if [ "$l_ret" = "0" ]; then
 			dbc_logline "success"
 			dbc_logpart "verifying access for $dbc_dbuser@$l_dballow:"
-			if ! _dbc_mysql_check_user ; then
+			if ! dbc_mysql_check_user ; then
 				l_ret=1
 				dbc_logline "failed"
 			else
@@ -312,7 +312,7 @@ dbc_mysql_dropuser(){
 	fi
 
 	dbc_logpart "revoking access to database $dbc_dbname from $dbc_dbuser@$l_dballow:"
-	if ! _dbc_mysql_check_user; then
+	if ! dbc_mysql_check_user; then
 		dbc_status="nothing"
 		dbc_logline "access does not exist"
 	else

@@ -67,6 +67,7 @@ dbc_config(){
 	mysql)
 		. /usr/share/dbconfig-common/internal/mysql
 		dbc_createuser_cmd='dbc_mysql_createuser'
+		dbc_checkuser_cmd='dbc_mysql_check_user'
 		dbc_createdb_cmd='dbc_mysql_createdb'
 		dbc_dropdb_cmd='dbc_mysql_dropdb'
 		dbc_dropuser_cmd='dbc_mysql_dropuser'
@@ -81,6 +82,7 @@ dbc_config(){
 	pgsql)
 		. /usr/share/dbconfig-common/internal/pgsql
 		dbc_createuser_cmd='dbc_pgsql_createuser'
+		dbc_checkuser_cmd='dbc_pgsql_check_user'
 		dbc_createdb_cmd='dbc_pgsql_createdb'
 		dbc_dropdb_cmd='dbc_pgsql_dropdb'
 		dbc_dropuser_cmd='dbc_pgsql_dropuser'

@@ -86,6 +86,12 @@ dbc_go(){
 	# end install/reconfigure section
 
 	# begin upgrade section
+		if dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
+			if ! $dbc_checkuser_command; then
+				upgrade_error "importing dbconfig-settings"
+			fi
+		fi
+
 		if [ "$dbc_oldversion" ]; then
 			# check for new upgrades in these two locations
 			_dbc_upgradedir=$dbc_share/data/$dbc_package/upgrade/$dbc_dbtype

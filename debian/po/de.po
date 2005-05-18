@@ -273,18 +273,17 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:109
-#, fuzzy
 msgid "Error upgrading database for ${pkg}.  Retry?"
-msgstr "Fehler beim Aktualisieren der Datenbank von ${pkg}."
+msgstr "Fehler beim Aktualisieren der Datenbank von ${pkg}.  Wiederholen?"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:109
-#, fuzzy
 msgid ""
 "An error seems to have occurred while upgrading the database. If it's of any "
 "help, this was the error encountered:"
-msgstr "Es scheint ein Fehler beim Löschen der Datenbank aufgetreten zu sein."
+msgstr "Es scheint ein Fehler beim Aktualisieren der Datenbank aufgetreten zu "
+"sein. Diese ist die erzeugte Fehlermeldung:"
 
 #. Type: select
 #. Description
@@ -311,19 +310,18 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:129
-#, fuzzy
 msgid "Error installing database for ${pkg}.  Retry?"
-msgstr "Fehler bei der Installation der Datenbank für ${pkg}."
+msgstr "Fehler bei der Installation der Datenbank für ${pkg}.  Wiederholen?"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:129
-#, fuzzy
 msgid ""
 "An error seems to have occurred while installing the database. If it's of "
 "any help, this was the error encountered:"
 msgstr ""
-"Es scheint ein Fehler bei der Installation der Datenbank aufgetreten zu sein."
+"Es scheint ein Fehler bei der Installation der Datenbank aufgetreten zu sein. "
+"Diese ist die erzeugte Fehlermeldung:"
 
 #. Type: select
 #. Description
@@ -337,9 +335,8 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:143
-#, fuzzy
 msgid "Error removing database for ${pkg}.  Retry?"
-msgstr "Fehler beim Löschen der Datenbank von ${pkg}."
+msgstr "Fehler beim Löschen der Datenbank von ${pkg}.  Wiederholen?"
 
 #. Type: select
 #. Description
@@ -350,7 +347,6 @@ msgstr "Es scheint ein Fehler beim Löschen der Datenbank aufgetreten zu sein."
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:143
-#, fuzzy
 msgid ""
 "For some reason it was not possible to perform some of the actions necessary "
 "to remove the database for ${pkg}.  At this point you have two options: you "
@@ -364,7 +360,7 @@ msgstr ""
 "Möglichkeiten: Sie können herausfinden, was das Problem verursacht hat und "
 "dieses lösen oder die Hilfe zum automatischen Löschen der Datenbank generell "
 "ablehnen (natürlich bedeutet letzteres, dass die Datenbank manuell entfernt "
-"werden muss)."
+"werden muss). Diese ist die erzeugte Fehlermeldung:"
 
 #. Type: select
 #. Description

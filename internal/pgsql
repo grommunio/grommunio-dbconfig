@@ -182,7 +182,7 @@ _dbc_pgsql_check_database(){
 ##	this works by checking the grants for the user, so we can verify that
 ##	not only does the user exist, but that it should be able to connect
 ##
-_dbc_pgsql_check_user(){
+dbc_pgsql_check_user(){
 	local dbc_dbname l_retval
 	if [ "$dbc_dbadmin" ]; then extra="$extra -U '$dbc_dbadmin'"; fi
 	extra="$extra" dbc_dbname=template1 _dbc_pgsql_exec_command "ALTER USER \"$dbc_dbuser\""
@@ -304,7 +304,7 @@ dbc_pgsql_createuser(){
 
 	dbc_logpart "creating postgres user $dbc_dbuser: "
 
-	if _dbc_pgsql_check_user; then
+	if dbc_pgsql_check_user; then
 		dbc_status=nothing
 		dbc_logline "already exists"
 		if [ "$dbc_dbpass" ]; then
@@ -319,7 +319,7 @@ dbc_pgsql_createuser(){
 	elif _dbc_createuser; then
 		dbc_logline "success"
 		dbc_logpart "verifying creation of user:"
-		if ! _dbc_pgsql_check_user ; then
+		if ! dbc_pgsql_check_user ; then
 			dbc_logline "failed"
 			return 1
 		else
@@ -362,7 +362,7 @@ dbc_pgsql_dropuser(){
 	fi
 
 	dbc_logpart "revoking access to database $dbc_dbname from $dbc_dbuser@$l_dballow:"
-	if ! _dbc_pgsql_check_user; then
+	if ! dbc_pgsql_check_user; then
 		dbc_status="nothing"
 		dbc_logline "access does not exist"
 	else

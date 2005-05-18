@@ -3,7 +3,7 @@
 ###
 
 dbc_go(){
-	local db happy default_dbtype host newhost port oldhosts authmethod_user authmethod_admin do_config need_adminpw need_userpw f _preconf_list _s _t STATE
+	local db happy default_dbtype host newhost port oldhosts authmethod_user authmethod_admin do_config need_adminpw need_userpw f _preconf_list _s _t STATEiformat ifile
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_config $@
 
@@ -30,12 +30,49 @@ dbc_go(){
 		fi
 		db_input medium $dbc_package/dbconfig-install || true
 	;;
-	# state 2 - quit if they don't want help, else multidb support part 1
+	# state 2 - check to see if they do. 
+	#         - see if this is an upgrade newly supporting dbc
+	#         - multidb support step 1
 	2)
 		db_get $dbc_package/dbconfig-install
 		if [ "$RET" != "true" ]; then
 			return 0;
 		fi
+
+		##
+		## start new dbc upgrade section
+		##
+
+		if dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
+			db_input high $dbc_package/import-oldsettings || true
+			##
+			## if they want to import settings from a previous 
+			## non-dbc version, do that and mark the questions
+			## skipped 
+			##
+			if [ "$dbc_load_include" ]; then
+				iformat=`echo $dbc_load_include | cut -d: -f1`
+				ifile=`echo $dbc_load_include | cut -d: -f2-`
+				eval `dbconfig-load-include $dbc_load_include_args -f $iformat $ifile`
+				for f in $dbc_register_templates; do
+					db_fset $f seen true
+				done
+				db_set $dbc_package/database-type $dbc_dbtype
+				db_set $dbc_package/db/app-user "$dbc_dbuser"
+				db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
+				db_set $dbc_package/$dbc_dbtype/app-password-confirm "$dbc_dbpass"
+				db_set $dbc_package/db/dbname "$dbc_dbname"
+				db_set $dbc_package/remote/host "$dbc_dbserver"
+				db_set $dbc_package/remote/port "$dbc_dbport"
+				for f in $dbc_register_templates; do
+					db_fset $f seen true
+				done
+			fi
+		fi
+
+		##
+		## start multidb section
+		## 
 	
 		# check to see if there's a dbtype answer already in debconf
 		db_get $dbc_package/database-type && dbc_prompted_dbtype="$RET"

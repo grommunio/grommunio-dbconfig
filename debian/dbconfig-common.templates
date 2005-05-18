@@ -328,3 +328,11 @@ _Description: Please change /etc/postgresql/pg_hba.conf
 Template: dbconfig-common/pgsql/no-empty-passwords
 Type: note
 _Description: PostgreSQL does not support empty passwords.
+
+Template: dbconfig-common/import-oldsettings
+Type: note
+_Description: dbconfig-common will attempt to load existing settings
+ dbconfig-common will now attempt to load the pre-existing settings of
+ ${pkg}.  Later, these settings will be validated, and if there is
+ any problem with loading or using them you will be given the option to
+ enter them again later.

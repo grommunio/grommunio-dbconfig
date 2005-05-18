@@ -42,6 +42,7 @@ install: build
 	cp -Pr dpkg debian/dbconfig-common/usr/share/dbconfig-common/
 	cp -Pr internal debian/dbconfig-common/usr/share/dbconfig-common/
 	cp -P dbconfig-generate-include debian/dbconfig-common/usr/sbin/
+	cp -P dbconfig-load-include debian/dbconfig-common/usr/sbin/
 	rm -rf debian/dbconfig-common/usr/share/dbconfig-common/dpkg/CVS
 	rm -rf debian/dbconfig-common/usr/share/dbconfig-common/internal/CVS
 	install -m 644 AFL debian/dbconfig-common/usr/share/doc/dbconfig-common/
