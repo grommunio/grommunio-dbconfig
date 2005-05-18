@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common_1.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-05-18 15:54-0400\n"
+"POT-Creation-Date: 2005-05-18 16:07-0400\n"
 "PO-Revision-Date: 2005-05-16 08:03+0200\n"
 "Last-Translator: Steve Petruzzello <dlist@bluewin.ch>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -302,25 +302,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:109
-#, fuzzy
-msgid ""
-"At this point, you have the option to retry or abort the operation. If you "
-"choose \"retry\", another attempt will be made at performing the upgrade, "
-"\"retry (skip questions)\" to inmediately attempt the installation skipping "
-"questions.  If you choose \"abort\", the upgrade will fail and  you will "
-"need to downgrade, reinstall, or reconfigure this package,  or otherwise "
-"manually intervene to continue using ${pkg}."
-msgstr ""
-"Vous pouvez soit recommencer soit abandonner l'opération. Si vous choisissez "
-"« Recommencer », la mise à jour sera tentée à nouveau. Si vous choisissez "
-"« Abandonner », la mise à jour échouera et vous devrez revenir à la version "
-"précédente, désinstaller et reconfigurer ce paquet, à moins d'effectuer vous-"
-"même les opérations nécessaire pour continuer à utiliser ${pkg}."
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:129
+#: ../dbconfig-common.templates:130
 msgid "Error installing database for ${pkg}.  Retry?"
 msgstr ""
 "Erreur lors de l'installation de la base de données pour ${pkg}. Action "
@@ -328,7 +310,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:129
+#: ../dbconfig-common.templates:130
 msgid ""
 "An error seems to have occurred while installing the database. If it's of "
 "any help, this was the error encountered:"
@@ -338,19 +320,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:129
-#, fuzzy
-msgid ""
-"Choose \"retry\" if you would like to immediately attempt the installation "
-"again, \"retry (skip questions)\" to inmediately attempt the installation  "
-"skipping questions, or choose \"abort\" if you would like to try again later."
-msgstr ""
-"Vous pouvez choisir « Recommencer »pour tenter à nouveau l'installation ou "
-"« Abandonner »pour essayer à nouveau plus tard."
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:143
+#: ../dbconfig-common.templates:148
 msgid "Error removing database for ${pkg}.  Retry?"
 msgstr ""
 "Erreur lors de la suppression de la base de données de ${pkg}. Action "
@@ -358,7 +328,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:143
+#: ../dbconfig-common.templates:148
 msgid "An error seems to have occurred while removing the database."
 msgstr ""
 "Une erreur semble s'être produite lors de la suppression de la base de "
@@ -366,7 +336,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:143
+#: ../dbconfig-common.templates:148
 msgid ""
 "For some reason it was not possible to perform some of the actions necessary "
 "to remove the database for ${pkg}.  At this point you have two options: you "
@@ -384,31 +354,38 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:143
+#: ../dbconfig-common.templates:148
 msgid "${error}"
 msgstr "${error}"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:143
+#: ../dbconfig-common.templates:148
+#, fuzzy
 msgid ""
-"If you choose \"retry\", another attempt will be made at removing the "
-"package's database.  If you choose \"abort\", it will be up to you to remove "
-"anything left behind."
+"At this point, you have the option to retry or abort the operation. If you "
+"choose \"retry\", you will be prompted with all the configuration questions "
+"once more and another attempt will be made at performing the operation. "
+"\"retry (skip questions)\" will immediately attempt the operation again, "
+"skipping all questions.  If you choose \"abort\", the operation will fail "
+"and you will need to downgrade, reinstall, reconfigure this package, or "
+"otherwise manually intervene to continue using it."
 msgstr ""
-"Vous pouvez choisir « Recommencer »pour tenter à nouveau la suppression dela "
-"base de données. Si vous choisissez « Abandonner », vous devrez supprimer "
-"vous-même ce qui subsistera après la suppression du paquet."
+"Vous pouvez soit recommencer soit abandonner l'opération. Si vous choisissez "
+"« Recommencer », la mise à jour sera tentée à nouveau. Si vous choisissez "
+"« Abandonner », la mise à jour échouera et vous devrez revenir à la version "
+"précédente, désinstaller et reconfigurer ce paquet, à moins d'effectuer vous-"
+"même les opérations nécessaire pour continuer à utiliser ${pkg}."
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:162
+#: ../dbconfig-common.templates:171
 msgid "Host name of the ${dbvendor} database server for ${pkg}:"
 msgstr "Nom d'hôte du serveur de bases de données ${dbvendor} pour ${pkg} :"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:162
+#: ../dbconfig-common.templates:171
 msgid ""
 "Please select the remote hostname to use, or select \"new host\" to enter a "
 "new host."
@@ -418,13 +395,13 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:168
+#: ../dbconfig-common.templates:177
 msgid "Port number for the ${dbvendor} service:"
 msgstr "Numéro de port pour le service ${dbvendor} :"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:168
+#: ../dbconfig-common.templates:177
 msgid ""
 "If the ${dbvendor} database on the remote host is running on a non-standard "
 "port, this is your opportunity to specify what it is.  To use the default "
@@ -436,19 +413,19 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:175
+#: ../dbconfig-common.templates:184
 msgid "Host running the ${dbvendor} server for ${pkg}:"
 msgstr "Nom d'hôte du serveur ${dbvendor} pour ${pkg} :"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:175
+#: ../dbconfig-common.templates:184
 msgid "Please provide the hostname of a remote ${dbvendor} server."
 msgstr "Veuillez indiquer le nom d'hôte du serveur ${dbvendor} distant."
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:175
+#: ../dbconfig-common.templates:184
 msgid ""
 "Note: you must have already arranged for the administrative account to be "
 "able to remotely create databases and grant privileges."
@@ -458,13 +435,13 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:185
+#: ../dbconfig-common.templates:194
 msgid "${dbvendor} database name for ${pkg}:"
 msgstr "Nom de la base de données ${dbvendor} pour ${pkg} :"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:185
+#: ../dbconfig-common.templates:194
 msgid ""
 "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
 msgstr ""
@@ -473,13 +450,13 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:190
+#: ../dbconfig-common.templates:199
 msgid "${dbvendor} username for ${pkg}:"
 msgstr "Identifiant ${dbvendor} pour ${pkg} :"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:190
+#: ../dbconfig-common.templates:199
 msgid ""
 "Please provide a ${dbvendor} username for ${pkg} to register with the "
 "database server.  A ${dbvendor} user is not necessarily the same as a system "
@@ -492,7 +469,7 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:190
+#: ../dbconfig-common.templates:199
 msgid ""
 "This is the user which will own the database, tables and other objects to be "
 "created by this installation.  This user will have complete freedom to "
@@ -505,13 +482,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:203
+#: ../dbconfig-common.templates:212
 msgid "Connection method for MySQL database of ${pkg}:"
 msgstr "Méthode de connexion pour la base de données MySQL de ${pkg}:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:203
+#: ../dbconfig-common.templates:212
 msgid ""
 "By default, ${pkg} will be configured to use a MySQL server through a local "
 "unix socket (this provides the best performance). However, if you would like "
@@ -525,13 +502,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:211
+#: ../dbconfig-common.templates:220
 msgid "MySQL application password for ${pkg}:"
 msgstr "Mot de passe de connexion MySQL pour ${pkg} :"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:211
+#: ../dbconfig-common.templates:220
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "If left blank, a random password will be generated for you."
@@ -542,7 +519,7 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:219
+#: ../dbconfig-common.templates:228
 msgid ""
 "For MySQL, this is almost always \"root\".  Note that this is NOT the same "
 "as the UNIX login 'root'."
@@ -552,7 +529,7 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:229
+#: ../dbconfig-common.templates:238
 msgid ""
 "What is the password for the administrative account with which this package "
 "should create its MySQL database and user?"
@@ -562,13 +539,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:237
+#: ../dbconfig-common.templates:246
 msgid "Connection method for PostgreSQL database of ${pkg}:"
 msgstr "Méthode de connexion pour la base de données PostgreSQL de ${pkg} :"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:237
+#: ../dbconfig-common.templates:246
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through a "
 "local unix socket (this provides the best performance). However, if you "
@@ -582,13 +559,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:245
+#: ../dbconfig-common.templates:254
 msgid "PostgreSQL application password for ${pkg}:"
 msgstr "Mot de passe de connexion PostgreSQL pour ${pkg} :"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:245
+#: ../dbconfig-common.templates:254
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "PostgreSQL access may need to be reconfigured to allow password-"
@@ -600,13 +577,13 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:253
+#: ../dbconfig-common.templates:262
 msgid "Name of your database's administrative user:"
 msgstr "Nom de l'administrateur de la base de données :"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:253
+#: ../dbconfig-common.templates:262
 msgid ""
 "What is the name of the account with which this package should perform "
 "administrative actions?  This user is the one which is able to create new "
@@ -618,13 +595,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:260
+#: ../dbconfig-common.templates:269
 msgid "Password of your database's administrative user:"
 msgstr "Mot de passe de l'administrateur de la base de données :"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:260
+#: ../dbconfig-common.templates:269
 msgid ""
 "What is the password for the account with which this package should perform "
 "administrative actions?  (For a normal Debian PostgreSQL installation, a "
@@ -638,13 +615,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:270
+#: ../dbconfig-common.templates:279
 msgid "Method for authenticating PostgreSQL administrator:"
 msgstr "Méthode d'authentification de l'administrateur PostgreSQL :"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:270
+#: ../dbconfig-common.templates:279
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections.  Please select what method the administrative user should use "
@@ -656,13 +633,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:293
+#: ../dbconfig-common.templates:302
 msgid "Method for authenticating PostgreSQL user:"
 msgstr "Méthode d'authentification pour l'utilisateur de PostgreSQL :"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:293
+#: ../dbconfig-common.templates:302
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections.  Please select what method the database user should use when "
@@ -674,7 +651,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:293
+#: ../dbconfig-common.templates:302
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
@@ -684,7 +661,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:293
+#: ../dbconfig-common.templates:302
 msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
@@ -695,7 +672,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:293
+#: ../dbconfig-common.templates:302
 msgid ""
 "With \"password\" authentication, a password will be passed to the server "
 "for use with some authentication backend (such as \"md5\" or \"pam\").  Note "
@@ -708,7 +685,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:293
+#: ../dbconfig-common.templates:302
 msgid ""
 "For a default Debian PostgreSQL installation running on the same host, you "
 "probably want \"ident\"."
@@ -718,13 +695,13 @@ msgstr ""
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:315
+#: ../dbconfig-common.templates:324
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "Faut-il modifier la configuration de PostgreSQL automatiquement ?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:315
+#: ../dbconfig-common.templates:324
 msgid ""
 "To enable bootstrapping the PostgreSQL database for ${pkg}, the "
 "configuration of PostgreSQL has to be changed.  It is suggested that this is "
@@ -736,13 +713,13 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:323
+#: ../dbconfig-common.templates:332
 msgid "Please change /etc/postgresql/pg_hba.conf"
 msgstr "Modification de /etc/postgresql/pg_hba.conf"
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:323
+#: ../dbconfig-common.templates:332
 msgid ""
 "To get the database for package ${pkg} bootstrapped you have to edit the "
 "configuration of your PostgreSQL server. You may be able to find help in the "
@@ -754,22 +731,41 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:330
+#: ../dbconfig-common.templates:339
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL n'accepte pas les mots de passe vides."
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:334
+#: ../dbconfig-common.templates:343
 msgid "dbconfig-common will attempt to load existing settings"
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:334
+#: ../dbconfig-common.templates:343
 msgid ""
 "dbconfig-common will now attempt to load the pre-existing settings of "
 "${pkg}.  Later, these settings will be validated, and if there is any "
 "problem with loading or using them you will be given the option to enter "
 "them again later."
 msgstr ""
+
+#, fuzzy
+#~ msgid ""
+#~ "Choose \"retry\" if you would like to immediately attempt the "
+#~ "installation again, \"retry (skip questions)\" to inmediately attempt the "
+#~ "installation  skipping questions, or choose \"abort\" if you would like "
+#~ "to try again later."
+#~ msgstr ""
+#~ "Vous pouvez choisir « Recommencer »pour tenter à nouveau l'installation "
+#~ "ou « Abandonner »pour essayer à nouveau plus tard."
+
+#~ msgid ""
+#~ "If you choose \"retry\", another attempt will be made at removing the "
+#~ "package's database.  If you choose \"abort\", it will be up to you to "
+#~ "remove anything left behind."
+#~ msgstr ""
+#~ "Vous pouvez choisir « Recommencer »pour tenter à nouveau la suppression "
+#~ "dela base de données. Si vous choisissez « Abandonner », vous devrez "
+#~ "supprimer vous-même ce qui subsistera après la suppression du paquet."

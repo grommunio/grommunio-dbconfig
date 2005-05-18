@@ -116,11 +116,12 @@ _Description: Error upgrading database for ${pkg}.  Retry?
  the upgrade in ${dbfile}.
  .
  At this point, you have the option to retry or abort the operation.
- If you choose "retry", another attempt will be made at performing the
- upgrade, "retry (skip questions)" to inmediately attempt the installation
- skipping questions.  If you choose "abort", the upgrade will fail and 
- you will need to downgrade, reinstall, or reconfigure this package, 
- or otherwise manually intervene to continue using ${pkg}.
+ If you choose "retry", you will be prompted with all the configuration
+ questions once more and another attempt will be made at performing the
+ operation. "retry (skip questions)" will immediately attempt the operation
+ again, skipping all questions.  If you choose "abort", the operation will
+ fail and you will need to downgrade, reinstall, reconfigure this package,
+ or otherwise manually intervene to continue using it.
 
 Template: dbconfig-common/install-error
 Type: select
@@ -132,9 +133,13 @@ _Description: Error installing database for ${pkg}.  Retry?
  .
  ${error}
  .
- Choose "retry" if you would like to immediately attempt the installation
- again, "retry (skip questions)" to inmediately attempt the installation 
- skipping questions, or choose "abort" if you would like to try again later.
+ At this point, you have the option to retry or abort the operation.
+ If you choose "retry", you will be prompted with all the configuration
+ questions once more and another attempt will be made at performing the
+ operation. "retry (skip questions)" will immediately attempt the operation
+ again, skipping all questions.  If you choose "abort", the operation will
+ fail and you will need to downgrade, reinstall, reconfigure this package,
+ or otherwise manually intervene to continue using it.
 
 Template: dbconfig-common/remove-error
 Type: select
@@ -152,9 +157,13 @@ _Description: Error removing database for ${pkg}.  Retry?
  .
  ${error}
  .
- If you choose "retry", another attempt will be made at removing the
- package's database.  If you choose "abort", it will be up to you
- to remove anything left behind.
+ At this point, you have the option to retry or abort the operation.
+ If you choose "retry", you will be prompted with all the configuration
+ questions once more and another attempt will be made at performing the
+ operation. "retry (skip questions)" will immediately attempt the operation
+ again, skipping all questions.  If you choose "abort", the operation will
+ fail and you will need to downgrade, reinstall, reconfigure this package,
+ or otherwise manually intervene to continue using it.
 
 Template: dbconfig-common/remote/host
 Type: select
