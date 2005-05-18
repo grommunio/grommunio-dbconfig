@@ -59,12 +59,13 @@ dbc_go(){
 		### now, create the app user account
 		###
 		$dbc_createuser_cmd || dbc_install_error "creating user"
-		# that was easy, now, wasn't it? :)
+		[ "$dbc_tried_again" = "yes" ] && return 0
 
 		###
 		### create the database
 		###
 		$dbc_createdb_cmd || dbc_install_error "creating database"
+		[ "$dbc_tried_again" = "yes" ] && return 0
 
 		###
 		### populate the database
@@ -74,12 +75,14 @@ dbc_go(){
 		dbc_scriptfile=$dbc_share/scripts/$dbc_package/install/$dbc_dbtype
 		if [ -f "$dbc_sqlfile" ]; then
 			$dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
+			[ "$dbc_tried_again" = "yes" ] && return 0
 		fi
 
 		if [ -f "$dbc_scriptfile" ]; then
 			if ! sh -c "$dbc_scriptfile $*"; then
 				dbc_error="$dbc_scriptfile exited with non-zero status"
 				dbc_install_error "populating database"
+				[ "$dbc_tried_again" = "yes" ] && return 0
 			fi
 		fi
 
@@ -89,6 +92,7 @@ dbc_go(){
 		if dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
 			if ! $dbc_checkuser_command; then
 				upgrade_error "importing dbconfig-settings"
+				[ "$dbc_tried_again" = "yes" ] && return 0
 			fi
 		fi
 
@@ -146,6 +150,7 @@ dbc_go(){
 				# execute the script
 				echo dbconfig-common: upgrading with $_dbc_f >&2
 				$dbc_sqlfile_cmd $_dbc_f || dbc_upgrade_error "processing $_dbc_f"
+				[ "$dbc_tried_again" = "yes" ] && return 0
 			done
 
 			# likewise for any scripts
@@ -156,6 +161,7 @@ dbc_go(){
 				if !  sh -c "$_dbc_f $*"; then
 					dbc_error="$_dbc_f exited with non-zero status"
 					dbc_upgrade_error "processing $_dbc_f"
+					[ "$dbc_tried_again" = "yes" ] && return 0
 				fi
 			done
 		fi

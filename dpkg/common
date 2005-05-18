@@ -343,13 +343,16 @@ dbc_install_error(){
                 dbc_go $dbc_package configure $dbc_oldversion
                 . /usr/share/dbconfig-common/dpkg/postinst
 		dbc_go $dbc_package $dbc_command $dbc_oldversion 
+		dbc_tried_again="yes"
 	fi
 	
 	if [ "$_dbc_on_error_option" = "retry (skip questions)" ]; then
 		echo "dbconfig-common: $dbc_package $dbc_command: trying again (skip questions)." >&2
                 . /usr/share/dbconfig-common/dpkg/postinst
 		dbc_go $dbc_package $dbc_command $dbc_oldversion 
+		dbc_tried_again="yes"
 	fi
+
 }
 
 ##
@@ -386,12 +389,14 @@ dbc_upgrade_error(){
                 dbc_go $dbc_package configure $dbc_oldversion
                 . /usr/share/dbconfig-common/dpkg/postinst
 		dbc_go $dbc_package $dbc_command $dbc_oldversion
+		dbc_tried_again="yes"
         fi
 
 	if [ "$_dbc_on_error_option" = "retry (skip questions)" ]; then
 		echo "dbconfig-common: $dbc_package $dbc_command: trying again." >&2
                 . /usr/share/dbconfig-common/dpkg/postinst
 		dbc_go $dbc_package $dbc_command $dbc_oldversion 
+		dbc_tried_again="yes"
 	fi
 }
 
@@ -429,6 +434,7 @@ dbc_remove_error(){
 		dbc_go $dbc_package configure $dbc_oldversion
 		. /usr/share/dbconfig-common/dpkg/postinst
 		dbc_go $dbc_package $dbc_command $dbc_oldversion
+		dbc_tried_again="yes"
         fi
 }
 
