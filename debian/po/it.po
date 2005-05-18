@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-05-17 12:55+0200\n"
+"POT-Creation-Date: 2005-05-18 15:54-0400\n"
 "PO-Revision-Date: 2005-05-15 11:25+0200\n"
 "Last-Translator: Giuseppe Sacco <eppesuig@debian.org>\n"
 "Language-Team: italian <tp@lists.linux.it>\n"
@@ -712,6 +712,22 @@ msgstr ""
 #: ../dbconfig-common.templates:330
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL non permette le password vuote."
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:334
+msgid "dbconfig-common will attempt to load existing settings"
+msgstr ""
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:334
+msgid ""
+"dbconfig-common will now attempt to load the pre-existing settings of "
+"${pkg}.  Later, these settings will be validated, and if there is any "
+"problem with loading or using them you will be given the option to enter "
+"them again later."
+msgstr ""
 
 #~ msgid ""
 #~ "At this point, you will need to downgrade, reinstall, or reconfigure this "

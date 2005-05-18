@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 0.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-05-17 12:55+0200\n"
+"POT-Creation-Date: 2005-05-18 15:54-0400\n"
 "PO-Revision-Date: 2005-04-10 20:30+0100\n"
 "Last-Translator: Andreas Tille <tille@debian.org>\n"
 "Language-Team: German <debian-l10n-german@lists.debian.org>\n"
@@ -282,8 +282,9 @@ msgstr "Fehler beim Aktualisieren der Datenbank von ${pkg}.  Wiederholen?"
 msgid ""
 "An error seems to have occurred while upgrading the database. If it's of any "
 "help, this was the error encountered:"
-msgstr "Es scheint ein Fehler beim Aktualisieren der Datenbank aufgetreten zu "
-"sein. Diese ist die erzeugte Fehlermeldung:"
+msgstr ""
+"Es scheint ein Fehler beim Aktualisieren der Datenbank aufgetreten zu sein. "
+"Diese ist die erzeugte Fehlermeldung:"
 
 #. Type: select
 #. Description
@@ -320,8 +321,8 @@ msgid ""
 "An error seems to have occurred while installing the database. If it's of "
 "any help, this was the error encountered:"
 msgstr ""
-"Es scheint ein Fehler bei der Installation der Datenbank aufgetreten zu sein. "
-"Diese ist die erzeugte Fehlermeldung:"
+"Es scheint ein Fehler bei der Installation der Datenbank aufgetreten zu "
+"sein. Diese ist die erzeugte Fehlermeldung:"
 
 #. Type: select
 #. Description
@@ -741,6 +742,22 @@ msgstr ""
 #: ../dbconfig-common.templates:330
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL unterstützt keine leeren Passwörter."
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:334
+msgid "dbconfig-common will attempt to load existing settings"
+msgstr ""
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:334
+msgid ""
+"dbconfig-common will now attempt to load the pre-existing settings of "
+"${pkg}.  Later, these settings will be validated, and if there is any "
+"problem with loading or using them you will be given the option to enter "
+"them again later."
+msgstr ""
 
 #~ msgid ""
 #~ "At this point, you will need to downgrade, reinstall, or reconfigure this "
