@@ -167,11 +167,18 @@ leading <code>format:</code> stripped away for convenience.
 
 <p>
 if your package is already part of debian, dbconfig-common provides some
-support to load pre-existing settings from a specified config file via
-the program <code>dbconfig-load-include</code>.  specify the variable
-<code>dbconfig_load_include</code> as a <code>format:inputfile</code>
-value in your config script, and dbconfig-common will do the best it
-can to bootstrap itself with those options.
+support to load pre-existing settings from a specified config by setting
+two variables: <code>dbconfig_first_version</code> and <code>dbconfig_load_include</code>.  
+</p>
+
+<p>
+<code>dbconfig_load_include</code> should be
+specified in the config script and be of the format
+<code>format:inputfile</code>. <code>dbconfig_first_version</code> should
+be specified in both the config <i>and</i> postinst scripts, and should
+contain the first version in which dbconfig-common was introduced.
+when the package is installed, if it is being upgraded from a version less
+than this value it will attempt to bootstrap itself with the values.  
 </p>
 
 <a name="updates">
@@ -323,6 +330,11 @@ of control over dbconfig-common.  <b>you must use these variables exactly
 <td>dbc_generate_include_args
 <td>postinst
 <td>arguments passed directly to dbconfig-generate-include
+<td>empty
+<tr>
+<td>dbc_first_version
+<td>config,postinst
+<td>the first version in which dbconfig-common was introduced in the package
 <td>empty
 <tr>
 <td>dbc_load_include

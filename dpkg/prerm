@@ -17,6 +17,7 @@ dbc_go(){
 		if [ "$dbc_remove" ]; then 
 			db_set $dbc_package/dbconfig-remove "$dbc_remove"
 		fi
+		db_fset $dbc_package/dbconfig-remove seen false
 		db_input high $dbc_package/dbconfig-remove || true
 		db_go || true
 		db_get $dbc_package/dbconfig-remove
@@ -83,7 +84,7 @@ dbc_go(){
 			$dbc_dump_cmd > $_dbc_dbfile
 			echo dbconfig-common: dropping $dbc_dbtype database $dbc_dbname >&2
 			$dbc_dropdb_cmd || dbc_remove_error "dropping database"
-			[ "$dbc_tried_again" = "yes" ] && return 0
+			[ "$dbc_tried_again" ] && return 0
 
 			echo dbconfig-common: revoking privileges for user $dbc_dbuser on $dbc_dbname > /dev/stderr
 			$dbc_dropuser_cmd

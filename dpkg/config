@@ -54,19 +54,17 @@ dbc_go(){
 				iformat=`echo $dbc_load_include | cut -d: -f1`
 				ifile=`echo $dbc_load_include | cut -d: -f2-`
 				eval `dbconfig-load-include $dbc_load_include_args -f $iformat $ifile`
-				for f in $dbc_register_templates; do
-					db_fset $f seen true
+				for f in database-type $dbc_dbtype/method remote/host remote/newhost remote/port pgsql/authmethod-admin pgsql/authmethod-user $dbc_dbtype/admin-user db/app-user db/dbname; do
+					db_fset $dbc_package/$f seen true || true
 				done
+
 				db_set $dbc_package/database-type $dbc_dbtype
 				db_set $dbc_package/db/app-user "$dbc_dbuser"
-				db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
-				db_set $dbc_package/$dbc_dbtype/app-password-confirm "$dbc_dbpass"
 				db_set $dbc_package/db/dbname "$dbc_dbname"
 				db_set $dbc_package/remote/host "$dbc_dbserver"
 				db_set $dbc_package/remote/port "$dbc_dbport"
-				for f in $dbc_register_templates; do
-					db_fset $f seen true
-				done
+				db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
+				db_set $dbc_package/password-confirm "$dbc_dbpass"
 			fi
 		fi
 
