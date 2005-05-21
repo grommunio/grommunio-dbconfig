@@ -9,7 +9,7 @@ dbport_varname="dbport"
 dbtype_varname="dbtype"
 
 # the version will always be < the package version
-VERSION="1.7"
+VERSION="1.7.1"
 
 version(){
 	prog=`basename $0`
@@ -43,7 +43,7 @@ usage: $prog [-hv] [-a] [-d [varname]] [-u [varname]] [-p [varname]] [-s [varnam
 		sh - /bin/sh style include file
 		perl - perl parseable include file
 		php - php parseable include file
-
+		exec - run the file as a script and interpret its output.
 EOF
 }
 
@@ -210,6 +210,11 @@ print "dbc_dbport='\$$dbport_varname'\n" if("$use_dbport");
 print "dbc_dbtype='\$$dbtype_varname'\n" if("$use_dbtype");
 EOF
 ;;
+
+exec)
+	sh -c $inputfile
+;;
+
 esac
 
 exit 0
