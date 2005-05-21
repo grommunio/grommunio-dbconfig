@@ -43,6 +43,18 @@ dbc_go(){
 		## start new dbc upgrade section
 		##
 
+		# if dbc_load_include is set but the file doesn't exist
+		# then let's silently exit because that would imply
+		# we're running before the file is from the latest
+		# version of the package which has not yet been unpacked
+		if [ "$dbc_load_include" ]; then
+			iformat=`echo $dbc_load_include | cut -d: -f1`
+			ifile=`echo $dbc_load_include | cut -d: -f2-`
+			if [ ! -f "$ifile" ]; then
+				return 0
+			fi
+		fi
+
 		if dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
 			db_input high $dbc_package/import-oldsettings || true
 			##
@@ -51,8 +63,6 @@ dbc_go(){
 			## skipped 
 			##
 			if [ "$dbc_load_include" ]; then
-				iformat=`echo $dbc_load_include | cut -d: -f1`
-				ifile=`echo $dbc_load_include | cut -d: -f2-`
 				eval `dbconfig-load-include $dbc_load_include_args -f $iformat $ifile`
 				for f in database-type $dbc_dbtype/method remote/host remote/newhost remote/port pgsql/authmethod-admin pgsql/authmethod-user $dbc_dbtype/admin-user db/app-user db/dbname; do
 					db_fset $dbc_package/$f seen true || true
