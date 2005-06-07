@@ -4,6 +4,8 @@ dbconfig-common (1.8.2) UNRELEASED; urgency=low
     - Initial Support for importing configurations from packages that
       may have had pre-existing configs before using dbc.
     - removed a bunch of duplicate pgsql code in internal/common.
+	- su to $dbc_dbadmin if connecting to localhost via ident authentication,
+      instead of postgres.  for all others, don't change userid (stay as root).
   * Miguel Gea Milvaques:
     - Support for an abort/retry option when something goes
       wrong in the install, upgrade, or remove operations.
