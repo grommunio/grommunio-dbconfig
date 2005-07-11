@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-05-18 16:07-0400\n"
+"POT-Creation-Date: 2005-07-10 16:28-0400\n"
 "PO-Revision-Date: 2005-06-05 17:23+0200\n"
 "Last-Translator: Claus Hindsgaul <claus_h@image.dk>\n"
 "Language-Team: Danish <dansk@klid.dk>\n"
@@ -271,8 +271,8 @@ msgid ""
 "An error seems to have occurred while upgrading the database. If it's of any "
 "help, this was the error encountered:"
 msgstr ""
-"Det lader til, at der opstod en fejl under opgraderingen af databasen. Hvis det er til "
-"nogen hjælp, er det denne fejl, som opstod:"
+"Det lader til, at der opstod en fejl under opgraderingen af databasen. Hvis "
+"det er til nogen hjælp, er det denne fejl, som opstod:"
 
 #. Type: select
 #. Description
@@ -297,8 +297,8 @@ msgid ""
 "An error seems to have occurred while installing the database. If it's of "
 "any help, this was the error encountered:"
 msgstr ""
-"Det lader til at der opstod en fejl under installation af databasen. Hvis det er "
-"til nogen hjælp, var det denne fejl, der opstod:"
+"Det lader til at der opstod en fejl under installation af databasen. Hvis "
+"det er til nogen hjælp, var det denne fejl, der opstod:"
 
 #. Type: select
 #. Description
@@ -325,10 +325,9 @@ msgid ""
 msgstr ""
 "Af en eller anden grund var nogle af de handlinger, der skulle udføres for "
 "at fjerne ${pkg}s database, umulige at gennemføre. Du har nu to muligheder: "
-"du kan finde årsagen til fejlen og rette den, eller du kan afvise "
-"tilbuddet om hjælp til at fjerne databasen (den sidste medfører, at du selv "
-"må fjerne databasen). Hvis det er til nogen hjælp, var det denne fejl, der "
-"opstod:"
+"du kan finde årsagen til fejlen og rette den, eller du kan afvise tilbuddet "
+"om hjælp til at fjerne databasen (den sidste medfører, at du selv må fjerne "
+"databasen). Hvis det er til nogen hjælp, var det denne fejl, der opstod:"
 
 #. Type: select
 #. Description
@@ -350,11 +349,11 @@ msgid ""
 msgstr ""
 "Du har nu mulighed for at gentage eller afbryde handlingen. Hvis du vælger "
 "\"gentag\", vil du blive stillet alle opsætningsspørgsmålene en gang til, og "
-"det vil blive gjort et nyt forsøg på at gennemføre handlingen. \"gentag (ingen "
-"spørgsmål\") vil gøre et nyt forsøg med det samme uden at gentage spørgsmålene. "
-"Hvis du vælger \"afbryd\", vil handlingen mislykkes og du bliver nødt til at "
-"nedgradere, geninstallere eller sætte pakken op igen eller på anden måde "
-"manuelt tage hånd om den for fortsat at kunne bruge den."
+"det vil blive gjort et nyt forsøg på at gennemføre handlingen. \"gentag "
+"(ingen spørgsmål\") vil gøre et nyt forsøg med det samme uden at gentage "
+"spørgsmålene. Hvis du vælger \"afbryd\", vil handlingen mislykkes og du "
+"bliver nødt til at nedgradere, geninstallere eller sætte pakken op igen "
+"eller på anden måde manuelt tage hånd om den for fortsat at kunne bruge den."
 
 #. Type: select
 #. Description
@@ -421,7 +420,8 @@ msgstr "${dbvendor}-databasenavn for ${pkg}:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:194
-msgid "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
+msgid ""
+"Please provide a name for the ${dbvendor} database to be used by ${pkg}."
 msgstr "Angiv navnet på den ${dbvendor}-database, der skal bruges af ${pkg}."
 
 #. Type: string
@@ -488,8 +488,8 @@ msgid ""
 "If left blank, a random password will be generated for you."
 msgstr ""
 "Angiv en adgangskode, som ${pkg} kan registrere sig som på databaseserveren. "
-"Hvis du lader feltet stå tomt, vil det blive lavet en tilfældig adgangskode for "
-"dig."
+"Hvis du lader feltet stå tomt, vil det blive lavet en tilfældig adgangskode "
+"for dig."
 
 #. Type: string
 #. Description
@@ -540,10 +540,11 @@ msgstr "PostgreSQL-programadgangskode for ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:254
+#, fuzzy
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
-"PostgreSQL access may need to be reconfigured to allow password-"
-"authenticated access."
+"If left blank, a random password will be generated for you. PostgreSQL "
+"access may need to be reconfigured to allow password-authenticated access."
 msgstr ""
 "Angiv en adgangskode, som ${pkg} kan registrere sig som på databaseserveren. "
 "PostgreSQL-adgangen skal muligvis omkonfigureres for at tillade adgang med "
@@ -551,13 +552,13 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:262
+#: ../dbconfig-common.templates:263
 msgid "Name of your database's administrative user:"
 msgstr "Navnet på din databases administrationsbruger:"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:262
+#: ../dbconfig-common.templates:263
 msgid ""
 "What is the name of the account with which this package should perform "
 "administrative actions?  This user is the one which is able to create new "
@@ -568,13 +569,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:269
+#: ../dbconfig-common.templates:270
 msgid "Password of your database's administrative user:"
 msgstr "Din databases administrationsbrugers adgangskode:"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:269
+#: ../dbconfig-common.templates:270
 msgid ""
 "What is the password for the account with which this package should perform "
 "administrative actions?  (For a normal Debian PostgreSQL installation, a "
@@ -588,13 +589,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:279
+#: ../dbconfig-common.templates:280
 msgid "Method for authenticating PostgreSQL administrator:"
 msgstr "Måde at autentificere PostgreSQL-administratoren på:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:279
+#: ../dbconfig-common.templates:280
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections.  Please select what method the administrative user should use "
@@ -606,13 +607,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid "Method for authenticating PostgreSQL user:"
 msgstr "Måde at autentificere PostgreSQL-bruger på:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections.  Please select what method the database user should use when "
@@ -624,7 +625,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
@@ -634,7 +635,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
@@ -644,7 +645,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "With \"password\" authentication, a password will be passed to the server "
 "for use with some authentication backend (such as \"md5\" or \"pam\").  Note "
@@ -659,7 +660,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "For a default Debian PostgreSQL installation running on the same host, you "
 "probably want \"ident\"."
@@ -669,13 +670,13 @@ msgstr ""
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:324
+#: ../dbconfig-common.templates:325
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "Ret PostgreSQL-opsætningen automatisk?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:324
+#: ../dbconfig-common.templates:325
 msgid ""
 "To enable bootstrapping the PostgreSQL database for ${pkg}, the "
 "configuration of PostgreSQL has to be changed.  It is suggested that this is "
@@ -687,13 +688,13 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:332
+#: ../dbconfig-common.templates:333
 msgid "Please change /etc/postgresql/pg_hba.conf"
 msgstr "Ret venligst /etc/postgresql/pg_hba.conf"
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:332
+#: ../dbconfig-common.templates:333
 msgid ""
 "To get the database for package ${pkg} bootstrapped you have to edit the "
 "configuration of your PostgreSQL server. You may be able to find help in the "
@@ -705,19 +706,19 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:339
+#: ../dbconfig-common.templates:340
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL understøtter ikke tomme adgangskoder."
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:343
+#: ../dbconfig-common.templates:344
 msgid "dbconfig-common will attempt to load existing settings"
 msgstr "dbconfig-common vil forsøge at indlæse de eksisterende indstillinger"
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:343
+#: ../dbconfig-common.templates:344
 msgid ""
 "dbconfig-common will now attempt to load the pre-existing settings of "
 "${pkg}.  Later, these settings will be validated, and if there is any "
@@ -725,9 +726,9 @@ msgid ""
 "them again later."
 msgstr ""
 "Nu vil dbconfig-common prøve at indlæse ${pkg}s eksisterende indstillinger. "
-"Disse indstillinger vil senere blive valideret, og hvis er er nogen problemer "
-"med at indlæse eller benytte dem, vil du senere få mulighed for at angive dem "
-"igen."
+"Disse indstillinger vil senere blive valideret, og hvis er er nogen "
+"problemer med at indlæse eller benytte dem, vil du senere få mulighed for at "
+"angive dem igen."
 
 #~ msgid ""
 #~ "At this point, you will need to downgrade, reinstall, or reconfigure this "
@@ -770,4 +771,3 @@ msgstr ""
 #~ msgstr ""
 #~ "Hvis du ikke vil besværes med at huske programadgangskoder, kan du vælge "
 #~ "denne indstilling. Ellers bør du afvise den."
-

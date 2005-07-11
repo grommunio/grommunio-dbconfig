@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-05-18 16:07-0400\n"
+"POT-Creation-Date: 2005-07-10 16:28-0400\n"
 "PO-Revision-Date: 2005-05-27 16:25+0200\n"
 "Last-Translator: Giuseppe Sacco <eppesuig@debian.org>\n"
 "Language-Team: italian <tp@lists.linux.it>\n"
@@ -55,9 +55,9 @@ msgid ""
 "time you upgrade a database application with dbconfig-common, you should "
 "choose this option.  Otherwise, you should refuse this option."
 msgstr ""
-"Nel caso si voglia evitare di dover inserire una password ogni volta che si aggiorna "
-"una applicazione che usa dbconfig-common, è necessario selezionare questa "
-"opzione; altrimenti la si deve rifiutare."
+"Nel caso si voglia evitare di dover inserire una password ogni volta che si "
+"aggiorna una applicazione che usa dbconfig-common, è necessario selezionare "
+"questa opzione; altrimenti la si deve rifiutare."
 
 #. Type: boolean
 #. Description
@@ -86,8 +86,8 @@ msgid ""
 msgstr ""
 "Nel caso si sia amministratori esperti di database e si voglia fare questa "
 "configurazione in maniera manuale, oppure se il database è preesistente, "
-"rifiutare questa opzione. I dettagli sulle operazioni da svolgere sono "
-"molto probabilmente descritti in /usr/share/doc/${pkg}."
+"rifiutare questa opzione. I dettagli sulle operazioni da svolgere sono molto "
+"probabilmente descritti in /usr/share/doc/${pkg}."
 
 #. Type: boolean
 #. Description
@@ -179,8 +179,8 @@ msgid ""
 "${pkg} can be configured to use one of many database types. Below, you will "
 "be presented with the available choices."
 msgstr ""
-"${pkg} può essere configurato per usare uno qualsiasi di vari tipi di database. "
-"Sotto viene mostrato l'elenco di quelli disponibili."
+"${pkg} può essere configurato per usare uno qualsiasi di vari tipi di "
+"database. Sotto viene mostrato l'elenco di quelli disponibili."
 
 #. Type: boolean
 #. Description
@@ -228,8 +228,8 @@ msgid ""
 msgstr ""
 "Uno dei passi dell'installazione prevede l'aggiornamento del database che "
 "contiene i dati di ${pkg}. Per maggiore sicurezza si può fare la copia del "
-"database in modo tale che se qualcosa va male, si può ripristinare "
-"l'attuale pacchetto e ripopolare il database."
+"database in modo tale che se qualcosa va male, si può ripristinare l'attuale "
+"pacchetto e ripopolare il database."
 
 #. Type: password
 #. Description
@@ -320,8 +320,7 @@ msgstr ""
 "necessarie per eliminare il database di ${pkg}. Ora rimangono due "
 "possibilità: è possibile trovare e risolvere il problema che ha causato "
 "l'errore; oppure si può evitare la possibilità di rimuovere automaticamente "
-"il database (questo implica che l'eliminiazione va fatta "
-"manualmente)."
+"il database (questo implica che l'eliminiazione va fatta manualmente)."
 
 #. Type: select
 #. Description
@@ -425,8 +424,8 @@ msgid ""
 "database server.  A ${dbvendor} user is not necessarily the same as a system "
 "login, especially if the database is on a remote server."
 msgstr ""
-"Inserire un utente ${dbvendor} da fare usare a ${pkg} per la connessione "
-"al database. Uno username ${dbvendor} non è necessariamente un utente di "
+"Inserire un utente ${dbvendor} da fare usare a ${pkg} per la connessione al "
+"database. Uno username ${dbvendor} non è necessariamente un utente di "
 "sistema, soprattutto se il database è su una macchina remota."
 
 #. Type: string
@@ -526,10 +525,11 @@ msgstr "Password applicativa di ${pkg} per PostgreSQL:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:254
+#, fuzzy
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
-"PostgreSQL access may need to be reconfigured to allow password-"
-"authenticated access."
+"If left blank, a random password will be generated for you. PostgreSQL "
+"access may need to be reconfigured to allow password-authenticated access."
 msgstr ""
 "Inserire una password che ${pkg} userà per registrarsi sul database. Le "
 "modalità di accesso al server PostgreSQL potrebbero richiedere delle "
@@ -537,31 +537,31 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:262
+#: ../dbconfig-common.templates:263
 msgid "Name of your database's administrative user:"
 msgstr "Node dell'utente amministratore del database:"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:262
+#: ../dbconfig-common.templates:263
 msgid ""
 "What is the name of the account with which this package should perform "
 "administrative actions?  This user is the one which is able to create new "
 "database users."
 msgstr ""
-"Qual è il nome dell'account che questo pacchetto deve utilizzare per svolgere "
-"operazioni amministrative? È in genere l'utente che può creare nuovi utenti "
-"del database."
+"Qual è il nome dell'account che questo pacchetto deve utilizzare per "
+"svolgere operazioni amministrative? È in genere l'utente che può creare "
+"nuovi utenti del database."
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:269
+#: ../dbconfig-common.templates:270
 msgid "Password of your database's administrative user:"
 msgstr "Password per l'utente amministratore del database:"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:269
+#: ../dbconfig-common.templates:270
 msgid ""
 "What is the password for the account with which this package should perform "
 "administrative actions?  (For a normal Debian PostgreSQL installation, a "
@@ -575,13 +575,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:279
+#: ../dbconfig-common.templates:280
 msgid "Method for authenticating PostgreSQL administrator:"
 msgstr "Modalità di autenticazione dell'amministratore PostgreSQL:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:279
+#: ../dbconfig-common.templates:280
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections.  Please select what method the administrative user should use "
@@ -593,13 +593,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid "Method for authenticating PostgreSQL user:"
 msgstr "Modalità di autenticazione dell'utente PostgreSQL:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections.  Please select what method the database user should use when "
@@ -611,7 +611,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
@@ -621,7 +621,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
@@ -632,7 +632,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "With \"password\" authentication, a password will be passed to the server "
 "for use with some authentication backend (such as \"md5\" or \"pam\").  Note "
@@ -646,7 +646,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "For a default Debian PostgreSQL installation running on the same host, you "
 "probably want \"ident\"."
@@ -656,13 +656,13 @@ msgstr ""
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:324
+#: ../dbconfig-common.templates:325
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "Modificare la configurazione di PostgreSQL automaticamente?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:324
+#: ../dbconfig-common.templates:325
 msgid ""
 "To enable bootstrapping the PostgreSQL database for ${pkg}, the "
 "configuration of PostgreSQL has to be changed.  It is suggested that this is "
@@ -674,13 +674,13 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:332
+#: ../dbconfig-common.templates:333
 msgid "Please change /etc/postgresql/pg_hba.conf"
 msgstr "Modificare /etc/postgresql/pg_hba.conf"
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:332
+#: ../dbconfig-common.templates:333
 msgid ""
 "To get the database for package ${pkg} bootstrapped you have to edit the "
 "configuration of your PostgreSQL server. You may be able to find help in the "
@@ -692,19 +692,19 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:339
+#: ../dbconfig-common.templates:340
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL non permette le password vuote."
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:343
+#: ../dbconfig-common.templates:344
 msgid "dbconfig-common will attempt to load existing settings"
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:343
+#: ../dbconfig-common.templates:344
 msgid ""
 "dbconfig-common will now attempt to load the pre-existing settings of "
 "${pkg}.  Later, these settings will be validated, and if there is any "

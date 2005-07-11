@@ -96,31 +96,42 @@ sadly no clean way to figure this out automatically), and <code>$@</code>
 <h4> supplying the data/code for your databases </h4>
 
 <p>
-there are two directories in which you can place code for
+there are three directories in which you can place code for
 installing the databases of your package.  the first directory is for
 the majority of situations, in which the database can be constructed
-from it's native language (SQL for mysql/postgresql, for example),
-and the second is for databases that require a more robust solution,
-in which executable shell scripts (or anything else) can be placed.
-these directories can be found under the following format:
+from it's native language (SQL for mysql/postgresql, for example).  the
+data will be fed to the underlying database using the credentials
+of the database user.  the second directory is like the first directory,
+but will be run using the credentials of the database administrator.
+<b>Warning</b>: use of this second directory should only be done when
+there are excerpts of database code that <i>must</i> be run as the database
+administrator (such as some language constructs in postgresql) and should
+otherwise be avoided.  the third location is for databases that require a
+more robust solution, in which executable shell scripts (or anything else)
+can be placed.  these directories can be found under the following format:
 
 <ul>
 <li>/usr/share/dbconfig-common/data/PACKAGE/install/DBTYPE
+<li>/usr/share/dbconfig-common/data/PACKAGE/install-dbadmin/DBTYPE
 <li>/usr/share/dbconfig-common/scripts/PACKAGE/install/DBTYPE
 </ul>
 
 <p>
 where PACKAGE is the name of the package, DBTYPE is the type of data
 (mysql, postgresql, et c). this code will only be executed on new
-installs.   in the case of sql databases, in the data directory you
-would find the simple create and insert statements needed to create
-and populate the database.  the scripts directory contains 
-shell/perl/python/whatever scripts, which are passed the same arguments
-as dbc_go.  if you need database connection information (username,
-password, etc), you can source the /bin/sh format package config file, 
-or you can instruct dbconfig-common to generate one in your programming
-language of choice (see the advanced tips section).
+installs and reconfiguration of failed installs.   in the case of sql
+databases, in the data directory you would find the simple create
+and insert statements needed to create tables and populate the database.
+<b>you do not need to create the underlying database, only populate it</b>.
+the scripts directory contains shell/perl/python/whatever scripts, which
+are passed the same arguments as dbc_go.  if you need database connection
+information (username, password, etc) in your scripts, you can source
+the /bin/sh format package config file, or you can instruct
+dbconfig-common to generate one in your programming language of choice
+(see the advanced tips section).
+</p>
 
+<p>
 if files exist in both data and scripts,
 they will both be executed in an unspecified order.  
 </p>

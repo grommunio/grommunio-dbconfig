@@ -76,6 +76,7 @@ Note the arguments passed when sourcing the script.
 <h3> per-package database installation code </h3>
 <hr>
 <li> /usr/share/dbconfig-common/data/$package/install/$dbtype
+<li> /usr/share/dbconfig-common/data/$package/install-dbadmin/$dbtype
 <li> /usr/share/dbconfig-common/scripts/$package/install/$dbtype
 </ul>
 <hr>
@@ -89,11 +90,6 @@ necessary for creating database users or the databases themselves
 (this is taken care of elsewhere), only the data used to create
 the necessary tables and/or otherwise populate the database is
 needed here.
-
-<p>
-this code should not assume that it has administrative control over
-anything other than the database in question (that is, it may be run
-as the database user, not the database admin)
 
 <h3> per-package database upgrade code </h3>
 <hr>

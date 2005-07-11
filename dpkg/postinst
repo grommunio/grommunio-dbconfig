@@ -72,9 +72,16 @@ dbc_go(){
 		###
 		# sqlfile is the file to use for installing the database, this is
 		dbc_sqlfile=$dbc_share/data/$dbc_package/install/$dbc_dbtype
+		dbc_sqlfile_adm=$dbc_share/data/$dbc_package/install-dbadmin/$dbc_dbtype
 		dbc_scriptfile=$dbc_share/scripts/$dbc_package/install/$dbc_dbtype
 		if [ -f "$dbc_sqlfile" ]; then
+			_dbc_asuser="yes"
 			$dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
+			_dbc_asuser=""
+			[ "$dbc_tried_again" ] && return 0
+		fi
+		if [ -f "$dbc_sqlfile_adm" ]; then
+			$dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
 			[ "$dbc_tried_again" ] && return 0
 		fi
 

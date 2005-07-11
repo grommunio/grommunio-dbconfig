@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-05-18 16:07-0400\n"
+"POT-Creation-Date: 2005-07-10 16:28-0400\n"
 "PO-Revision-Date: 2005-05-04 21:01+0930\n"
 "Last-Translator: Clytie Siddall <clytie@riverland.net.au>\n"
 "Language-Team: Vietnamese <gnomevi-list@lists.sourceforge.net>\n"
@@ -517,10 +517,11 @@ msgstr "Mật khẩu ứng dụng PostgreSQL cho ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:254
+#, fuzzy
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
-"PostgreSQL access may need to be reconfigured to allow password-"
-"authenticated access."
+"If left blank, a random password will be generated for you. PostgreSQL "
+"access may need to be reconfigured to allow password-authenticated access."
 msgstr ""
 "Hãy nhập mật khẩu cho ${pkg} để đăng ký với máy chủ cơ sở dữ liệu. Có lẽ hãy "
 "định cấu hinh lại cách truy cập PostgreSQL để cho phép cách truy cập dùng "
@@ -528,13 +529,13 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:262
+#: ../dbconfig-common.templates:263
 msgid "Name of your database's administrative user:"
 msgstr "Tên người dùng quản lý cho cơ sở dữ liệu:"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:262
+#: ../dbconfig-common.templates:263
 msgid ""
 "What is the name of the account with which this package should perform "
 "administrative actions?  This user is the one which is able to create new "
@@ -545,13 +546,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:269
+#: ../dbconfig-common.templates:270
 msgid "Password of your database's administrative user:"
 msgstr "Mật khẩu người dùng quản lý cho cơ sở dữ liệu:"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:269
+#: ../dbconfig-common.templates:270
 msgid ""
 "What is the password for the account with which this package should perform "
 "administrative actions?  (For a normal Debian PostgreSQL installation, a "
@@ -564,13 +565,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:279
+#: ../dbconfig-common.templates:280
 msgid "Method for authenticating PostgreSQL administrator:"
 msgstr "Phương pháp xác thức quản trị PostgreSQL:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:279
+#: ../dbconfig-common.templates:280
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections.  Please select what method the administrative user should use "
@@ -581,13 +582,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid "Method for authenticating PostgreSQL user:"
 msgstr "Phương pháp xác thức người dùng PostgreSQL:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections.  Please select what method the database user should use when "
@@ -599,7 +600,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
@@ -609,7 +610,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
@@ -619,7 +620,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "With \"password\" authentication, a password will be passed to the server "
 "for use with some authentication backend (such as \"md5\" or \"pam\").  Note "
@@ -633,7 +634,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:302
+#: ../dbconfig-common.templates:303
 msgid ""
 "For a default Debian PostgreSQL installation running on the same host, you "
 "probably want \"ident\"."
@@ -643,13 +644,13 @@ msgstr ""
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:324
+#: ../dbconfig-common.templates:325
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "Tự động thay đổi cấu hình PostgreSQL không?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:324
+#: ../dbconfig-common.templates:325
 msgid ""
 "To enable bootstrapping the PostgreSQL database for ${pkg}, the "
 "configuration of PostgreSQL has to be changed.  It is suggested that this is "
@@ -661,13 +662,13 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:332
+#: ../dbconfig-common.templates:333
 msgid "Please change /etc/postgresql/pg_hba.conf"
 msgstr "Hãy thay đổi /etc/postgresql/pg_hba.conf"
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:332
+#: ../dbconfig-common.templates:333
 msgid ""
 "To get the database for package ${pkg} bootstrapped you have to edit the "
 "configuration of your PostgreSQL server. You may be able to find help in the "
@@ -679,19 +680,19 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:339
+#: ../dbconfig-common.templates:340
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL không hỗ trợ mật khẩu rỗng."
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:343
+#: ../dbconfig-common.templates:344
 msgid "dbconfig-common will attempt to load existing settings"
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:343
+#: ../dbconfig-common.templates:344
 msgid ""
 "dbconfig-common will now attempt to load the pre-existing settings of "
 "${pkg}.  Later, these settings will be validated, and if there is any "
