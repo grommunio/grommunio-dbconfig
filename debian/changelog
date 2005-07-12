@@ -4,7 +4,7 @@ dbconfig-common (1.8.2) unstable; urgency=low
   * Sean Finney
     - Initial Support for importing configurations from packages that
       may have had pre-existing configs before using dbc, via the
-		dbconfig-load-include script.
+      dbconfig-load-include script.
     - removed a bunch of duplicated pgsql code in internal/common.
     - su to $dbc_dbadmin if connecting to localhost via ident authentication,
       instead of postgres.  for all other methods, don't change userid
@@ -13,7 +13,7 @@ dbconfig-common (1.8.2) unstable; urgency=low
       like the "install" directory except it guarantees to be run as the
       database administrator (only really applicable for some pgsql
       applications currently).
-    - documentation update about install-dbadmin.
+    - various updates to documentation and "best-practices" policy draft.
     - removed unused empty directories from the list of directories to
       install.
     - added the note about random password generation to the postgres
@@ -31,7 +31,7 @@ dbconfig-common (1.8.2) unstable; urgency=low
     - French updated
     - Danish debconf updated by Claus Hindsgaul
 
- -- sean finney <seanius@debian.org>  Sun, 10 Jul 2005 17:41:30 -0400
+ -- sean finney <seanius@debian.org>  Mon, 11 Jul 2005 14:16:33 -0400
 
 dbconfig-common (1.8.1) experimental; urgency=low
 

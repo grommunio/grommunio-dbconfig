@@ -19,6 +19,8 @@ or planned work for the present and future of dbconfig-common
   - ask if the user is to be completely deleted or only have privileges
     revoked in mysql.  this is the default in pgsql, but in pgsql the drop
     will fail if the user owns other databases (not so in mysql).
+  - a test harness for testing all the features of this package for
+    qa purposes.   
   - support for other package formats, such as rpm.
     - should we still depend on debconf or extract the debconf questions
 	   manually?

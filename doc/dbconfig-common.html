@@ -27,7 +27,7 @@ packages.
 dbconfig-common can:
 
 <ul>
-<li>support mysql and postgresql applications
+<li>support mysql and postgresql based applications
 <li>create databases and database users
 <li>access local or remote databases
 <li>upgrade/modify databases when upstream changes database structure
@@ -49,7 +49,12 @@ dbconfig-common can:
 <h3>try it out!</h3>
 
 <p>
-work-in-progress packages can be found out the following uris:
+as of mid-july, dbconfig-common has been uploaded to debian's unstable
+archive.  if you're interested in trying it out, go ahead and check
+out the <a href="dbconfig-common-using.html">developers guide</a>, which
+will teach you how to get your packages working with dbconfig-common.  if
+you'd like to see some basic examples of dbconfig-common in action, check
+out the sample packages available at the following uris:
 </p>
 
 <pre>
@@ -64,8 +69,6 @@ at these uri's, you can find the following packages:
 </p>
 
 <dl>
-<dt>dbconfig-common
-<dd>the common framework package
 <dt>db-test-mysql
 <dd>a sample mysql using package.
 <dt>db-test-pgsql
@@ -99,17 +102,19 @@ currently, there's a fair amount of work left to be done:
 </p>
 
 <ul>
-<li>translators are needed for the templates
+<li>more translators/translations are needed for the templates
 <li>developers are needed to volunteer their packages with dbconfig-common
 <li>volunteers are needed to test the new packages
 <li>support for other database formats would be nice
+<li>more scheduled features are listed in /usr/share/doc/dbconfig-common/TODO
 </ul>
 
 <p>
-if you're interested in helping out, or just want to keep
-tabs on the state of the project, i've started an alioth site
-(used primarily for the mailing list and cvs repository) <a
-href="http://alioth.debian.org/projects/dbconfig-common">here</a>.
+if you're interested in helping out, or just want to keep tabs on the
+state of the project, you are invited to check out the dbconfig-common
+<a href="http://alioth.debian.org/projects/dbconfig-common">alioth
+project page</a>, which is used primarily for the mailing list and
+cvs repository).
 </p>
 
 </body>

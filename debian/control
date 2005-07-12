@@ -15,7 +15,7 @@ Description: common framework for packaging database applications
  debian packages.
  .
  dbconfig-common can:
-  * support mysql and postgresql applications
+  * support mysql and postgresql based applications
   * create databases and database users
   * access local or remote databases
   * upgrade/modify databases when upstream changes database structure
