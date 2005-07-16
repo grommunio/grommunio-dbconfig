@@ -1,5 +1,7 @@
 dbconfig-common (1.8.3) UNRELEASED; urgency=low
 
+  * Sean Finney:
+    - updated Standards-Version to 3.6.2
   * Translations:
     - updated german debconf translations from andreas tille.
     - updated czech debconf translations from miroslav kure (closes: #318321).
