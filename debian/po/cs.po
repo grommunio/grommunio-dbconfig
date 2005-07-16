@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2005-07-10 16:28-0400\n"
-"PO-Revision-Date: 2005-05-01 12:52+0200\n"
+"PO-Revision-Date: 2005-07-14 19:54+0200\n"
 "Last-Translator: Miroslav Kure <kurem@debian.cz>\n"
 "Language-Team: Czech <debian-l10n-czech@lists.debian.org>\n"
 "MIME-Version: 1.0\n"
@@ -256,18 +256,18 @@ msgstr "Zadaná hesla nesouhlasí. Zkuste to znovu."
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:109
-#, fuzzy
 msgid "Error upgrading database for ${pkg}.  Retry?"
-msgstr "Chyba při aktualizaci databáze pro ${pkg}."
+msgstr "Chyba při aktualizaci databáze pro ${pkg}. Zkusit znovu?"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:109
-#, fuzzy
 msgid ""
 "An error seems to have occurred while upgrading the database. If it's of any "
 "help, this was the error encountered:"
-msgstr "Zdá se, že se během aktualizace databáze objevila chyba."
+msgstr ""
+"Zdá se, že se během aktualizace databáze objevila chyba. Pokud to něčemu "
+"pomůže, tady je zaznamenaná chyba:"
 
 #. Type: select
 #. Description
@@ -282,36 +282,34 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:130
-#, fuzzy
 msgid "Error installing database for ${pkg}.  Retry?"
-msgstr "Chyba při instalaci databáze pro ${pkg}."
+msgstr "Chyba při instalaci databáze pro ${pkg}. Zkusit znovu?"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:130
-#, fuzzy
 msgid ""
 "An error seems to have occurred while installing the database. If it's of "
 "any help, this was the error encountered:"
-msgstr "Zdá se, že se při instalaci databáze objevila chyba."
+msgstr ""
+"Zdá se, že se při instalaci databáze objevila chyba. Pokud to něčemu pomůže, "
+"tady je zaznamenaná chyba:"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:148
-#, fuzzy
 msgid "Error removing database for ${pkg}.  Retry?"
-msgstr "Chyba při odstranění databáze ${pkg}."
+msgstr "Chyba při odstranění databáze ${pkg}. Zkusit znovu?"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:148
 msgid "An error seems to have occurred while removing the database."
-msgstr "Zdá se, že se při odstranování databáze objevila chyba."
+msgstr "Zdá se, že se při odstraňování databáze objevila chyba."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:148
-#, fuzzy
 msgid ""
 "For some reason it was not possible to perform some of the actions necessary "
 "to remove the database for ${pkg}.  At this point you have two options: you "
@@ -324,6 +322,7 @@ msgstr ""
 "databáze balíčku ${pkg}. V tomto okamžiku máte dvě možnosti: zjistíte, co "
 "chybu způsobilo a napravíte to, nebo můžete nabízenou pomoc s odstraněním "
 "databáze zamítnout (což znamená, že budete muset databázi odstranit ručně)."
+"Pokud to něčemu pomůže, tady je zaznamenaná chyba:"
 
 #. Type: select
 #. Description
@@ -343,6 +342,13 @@ msgid ""
 "and you will need to downgrade, reinstall, reconfigure this package, or "
 "otherwise manually intervene to continue using it."
 msgstr ""
+"V tomto okamžiku můžete operaci zkusit zopakovat nebo přerušit. Zvolíte-li "
+"\"retry\", budete znovu dotázáni na všechny konfigurační otázky a poté se "
+"pokusí znovu provést daná operace. Možnost \"retry (skip questions)\" se "
+"pokusí operaci provést okamžitě bez nového kolečka otázek. Zvolíte-li \"abort"
+"\", operace selže a abyste mohli používat balíček i nadále, musíte se vrátit "
+"ke starší verzi balíčku, nebo jej zkusit přeinstalovat, překonfigurovat nebo "
+"zasáhnout jiným způsobem."
 
 #. Type: select
 #. Description
@@ -529,15 +535,14 @@ msgstr "Aplikační PostgreSQL heslo pro balík ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:254
-#, fuzzy
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "If left blank, a random password will be generated for you. PostgreSQL "
 "access may need to be reconfigured to allow password-authenticated access."
 msgstr ""
 "Zadejte heslo pro balík ${pkg}, které se zaregistruje s databázovým "
-"serverem. Možná bute potřeba upravit přístup k PostgreSQL tak, aby umožňoval "
-"autentizaci heslem."
+"serverem. Ponecháte-li pole prázdné, vygeneruje se náhodné heslo. Možná bude "
+"potřeba upravit přístup k PostgreSQL tak, aby umožňoval autentizaci heslem."
 
 #. Type: string
 #. Description
@@ -554,7 +559,7 @@ msgid ""
 "database users."
 msgstr ""
 "Jaké je jméno účtu, pod kterým má tento balík provádět administrační úkony? "
-"Zadaný uživatel musí mít oprávnění vytvážet další databázové uživatele."
+"Zadaný uživatel musí mít oprávnění vytvářet další databázové uživatele."
 
 #. Type: password
 #. Description
@@ -700,7 +705,7 @@ msgstr "PostgreSQL nepodporuje prázdná hesla."
 #. Description
 #: ../dbconfig-common.templates:344
 msgid "dbconfig-common will attempt to load existing settings"
-msgstr ""
+msgstr "dbconfig-common se pokusí nahrát stávající nastavení"
 
 #. Type: note
 #. Description
@@ -711,6 +716,9 @@ msgid ""
 "problem with loading or using them you will be given the option to enter "
 "them again later."
 msgstr ""
+"dbconfig-common se nyní pokusí nahrát existující nastavení ${pkg}. Později "
+"budou tato nastavení ověřena a pokud se v nich vyskytne nějaký problém, "
+"dostanete možnost je zadat znovu."
 
 #~ msgid ""
 #~ "At this point, you will need to downgrade, reinstall, or reconfigure this "

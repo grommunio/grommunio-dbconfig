@@ -1,3 +1,11 @@
+dbconfig-common (1.8.3) UNRELEASED; urgency=low
+
+  * Translations:
+    - updated german debconf translations from andreas tille.
+    - updated czech debconf translations from miroslav kure (closes: #318321).
+
+ -- sean finney <seanius@debian.org>  Sat, 16 Jul 2005 13:59:19 -0400
+
 dbconfig-common (1.8.2) unstable; urgency=low
 
   * First release targeted at unstable.  w00t!

@@ -360,6 +360,14 @@ msgid ""
 "and you will need to downgrade, reinstall, reconfigure this package, or "
 "otherwise manually intervene to continue using it."
 msgstr ""
+"An diesem Punkt besteht die Möglichkeit, die Operation abzubrechen.  Falls "
+"die Option \"retry\" gewählt wird, werden alle Konfigurationsfragen noch "
+"einmal gestellt und ein erneuter Versuch vorgenommen, die Operation "
+"durchzuführen.  Die Option \"retry (skip questions)\" wird die Operation "
+"soffort starten und alle Fragen überspringen.  Wenn \"abort\" gewählt wird, "
+"bricht die Operation ab und der Nutzer muß dieses Packet per downgrade, "
+"reinstall, reconfigure oder sogar per manueller Intervention in Ordnung "
+"bringen, bevor es benutzt werden kann."
 
 #. Type: select
 #. Description
@@ -555,15 +563,15 @@ msgstr "PostgreSQL Anwendungspasswort für ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:254
-#, fuzzy
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "If left blank, a random password will be generated for you. PostgreSQL "
 "access may need to be reconfigured to allow password-authenticated access."
 msgstr ""
 "Bitte geben Sie ein Passwort ein, mit dem sich ${pkg} beim Datenbankserver "
-"anmelden kann.  Die Zugriffsrechte für PostgreSQL müssen eventuell so "
-"geändert werden, dass ein Passwort-basierter Zugriff erlaubt wird."
+"anmelden kann.  Sollte dieses Feld freigelassen werden, so wird ein "
+"zufälliges Passwort generiert.  Um den Zugriff mit Passwort zu erlauben, "
+"kann eventuell eine Änderung der PostgreSQL Konfiguration nötig werden."
 
 #. Type: string
 #. Description
@@ -731,7 +739,7 @@ msgstr "PostgreSQL unterstützt keine leeren Passwörter."
 #. Description
 #: ../dbconfig-common.templates:344
 msgid "dbconfig-common will attempt to load existing settings"
-msgstr ""
+msgstr "dbconfig-common wird versuchen, existierende Einstellungen zu setzen."
 
 #. Type: note
 #. Description
@@ -742,48 +750,7 @@ msgid ""
 "problem with loading or using them you will be given the option to enter "
 "them again later."
 msgstr ""
-
-#~ msgid ""
-#~ "At this point, you will need to downgrade, reinstall, or reconfigure this "
-#~ "package, or otherwise manually intervene to continue using ${pkg} If it's "
-#~ "of any help, this was the error encountered:"
-#~ msgstr ""
-#~ "An diesem Punkt ist es nötig, die vorhergehende Version zu "
-#~ "reinstallieren, dieses Paket erneut zu konfigurieren oder manuell "
-#~ "Maßnahmen vorzunehmen, um die Verwendung von ${pkg} weiterhin zu "
-#~ "ermöglichen. Falls es helfen sollte, so ist dieses die erzeugte "
-#~ "Fehlermeldung:"
-
-#~ msgid ""
-#~ "At this point, you will need to reinstall or reconfigure ${pkg}, or "
-#~ "otherwise manually intervene before it will be of any use. If it's of any "
-#~ "help, this was the error encountered:"
-#~ msgstr ""
-#~ "An dieser Stelle muss das Paket ${pkg} reinstalliert, rekonfiguriert oder "
-#~ "andernfalls durch manuelle Intervention repariert werden, bevor es "
-#~ "einsatzbereit ist. Falls es helfen sollte, so ist dieses die erzeugte "
-#~ "Fehlermeldung:"
-
-#~ msgid "If it's of any help, this was the error encountered:"
-#~ msgstr "Falls es helfen sollte, so ist dieses die erzeugte Fehlermeldung:"
-
-#~ msgid "Keep \"application\" database passwords in debconf?"
-#~ msgstr "\"Annwendungs\" Datenbank Passwörter in debconf speichern?"
-
-#~ msgid ""
-#~ "By default, you will be prompted for all application-level database "
-#~ "passwords whenever they are needed (which is not very frequent outside of "
-#~ "the initial configuration) by dbconfig-common.  These passwords will not "
-#~ "be stored in debconf for any longer than they are needed."
-#~ msgstr ""
-#~ "Standardmäßig werden alle administrativen Datenbank-Passwörter wenn sie "
-#~ "benötigt werden (was mit Ausnahme der erstmaligen Konfiguration nur "
-#~ "selten vorkommt) durch dbconfig-common abgefragt.  Diese Passwörter "
-#~ "werden von debconf nicht länger als nötig gespeichert."
-
-#~ msgid ""
-#~ "If you would rather not be bothered to remember application passwords, "
-#~ "you should choose this option.  Otherwise, you should refuse this option."
-#~ msgstr ""
-#~ "Für den Fall, daß Sie sich nicht an die Anwendungs-Paßwörter erinnern, so "
-#~ "wählen Sie diese Option.  Andernfalls sollten Sie es ablehnen."
+"dbconfig-common wird nun versuchen, die bereits existierenden Einstellungen "
+"voen ${pkg} zu laden.  Diese Einstellungen werden später validiert.  Falls "
+"ein Problem beim Laden auftritt, so wird die Möglichkeit sie dann zu "
+"korrigieren."
