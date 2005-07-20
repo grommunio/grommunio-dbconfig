@@ -4,8 +4,9 @@ dbconfig-common (1.8.3) UNRELEASED; urgency=low
     - updated Standards-Version to 3.6.2
     - typo in control, Suggests postgresl-client should be postgresql-client.
   * Translations:
-    - updated german debconf translations from andreas tille.
-    - updated czech debconf translations from miroslav kure (closes: #318321).
+    - updated German debconf translations from andreas tille.
+    - updated Czech debconf translations from miroslav kure (closes: #318321).
+    - updated French translation by Christian Perrier
 
  -- sean finney <seanius@debian.org>  Sat, 16 Jul 2005 13:59:19 -0400
 
