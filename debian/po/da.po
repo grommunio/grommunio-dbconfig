@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2005-07-10 16:28-0400\n"
-"PO-Revision-Date: 2005-06-05 17:23+0200\n"
+"PO-Revision-Date: 2005-07-19 12:53+0200\n"
 "Last-Translator: Claus Hindsgaul <claus_h@image.dk>\n"
 "Language-Team: Danish <dansk@klid.dk>\n"
 "MIME-Version: 1.0\n"
@@ -39,9 +39,9 @@ msgid ""
 "they are needed."
 msgstr ""
 "Du vil som udgangspunkt blive spurgt om alle databaseadgangskoder på "
-"administratorniveau, når du fjerner, opgraderer eller sætter programmer op "
-"med dbconfig-common. Disse adgangskoder vil ikke blive opbevaret i debconf "
-"længere end højst nødvendigt."
+"administratorniveau, når du afinstallerer, opgraderer eller sætter "
+"programmer op med dbconfig-common. Disse adgangskoder vil ikke blive "
+"opbevaret i debconf længere end højst nødvendigt."
 
 #. Type: boolean
 #. Description
@@ -150,8 +150,8 @@ msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database that it has been configured to use."
 msgstr ""
-"Da du er ved at fjerne ${pkg}, er det muligt at du ikke længere har brug for "
-"den underliggende database, som den har klargjort og brugt."
+"Da du er ved at afinstallere ${pkg}, er det muligt at du ikke længere har "
+"brug for den underliggende database, som den har klargjort og brugt."
 
 #. Type: boolean
 #. Description
@@ -204,8 +204,8 @@ msgid ""
 "If you no longer need the database for ${pkg}, this is your chance to remove "
 "them."
 msgstr ""
-"Hvis du ikke længere får brug for ${pkg}, har du nu mulighed for at fjerne "
-"dem."
+"Hvis du ikke længere får brug for databasen til ${pkg}, har du nu mulighed "
+"for at fjerne dem."
 
 #. Type: boolean
 #. Description
@@ -304,7 +304,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:148
 msgid "Error removing database for ${pkg}.  Retry?"
-msgstr "Fejl under fjernelsen af ${pkg}'s database. Forsøg igen?"
+msgstr "Fejl under afinstallation af ${pkg}'s database. Forsøg igen?"
 
 #. Type: select
 #. Description
@@ -540,15 +540,15 @@ msgstr "PostgreSQL-programadgangskode for ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:254
-#, fuzzy
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "If left blank, a random password will be generated for you. PostgreSQL "
 "access may need to be reconfigured to allow password-authenticated access."
 msgstr ""
-"Angiv en adgangskode, som ${pkg} kan registrere sig som på databaseserveren. "
-"PostgreSQL-adgangen skal muligvis omkonfigureres for at tillade adgang med "
-"adgangskode."
+"Angiv en adgangskode, som ${pkg} kan registrere sig med på databaseserveren. "
+"Hvis du lader den stå tom, vil der blive genereret en tilfældig adgangskode "
+"for dig. PostgreSQL-adgangen skal muligvis omkonfigureres for at tillade "
+"adgang med adgangskode."
 
 #. Type: string
 #. Description
