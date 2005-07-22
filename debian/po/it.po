@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: dbconfig-common 1.6\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2005-07-10 16:28-0400\n"
-"PO-Revision-Date: 2005-05-27 16:25+0200\n"
+"PO-Revision-Date: 2005-07-22 11:23+0200\n"
 "Last-Translator: Giuseppe Sacco <eppesuig@debian.org>\n"
 "Language-Team: italian <tp@lists.linux.it>\n"
 "MIME-Version: 1.0\n"
@@ -252,18 +252,16 @@ msgstr "Le password fornite non coincidono. Riprovare."
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:109
-#, fuzzy
 msgid "Error upgrading database for ${pkg}.  Retry?"
-msgstr "Errore aggiornando il database di ${pkg}."
+msgstr "Errore aggiornando il database di ${pkg}. Riprovare?"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:109
-#, fuzzy
 msgid ""
 "An error seems to have occurred while upgrading the database. If it's of any "
 "help, this was the error encountered:"
-msgstr "Ci deve essere stato un errore durante l'aggiornamento del database."
+msgstr "Ci deve essere stato un errore durante l'aggiornamento del database. Il dettaglio relativo è:"
 
 #. Type: select
 #. Description
@@ -278,25 +276,22 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:130
-#, fuzzy
 msgid "Error installing database for ${pkg}.  Retry?"
-msgstr "Errore nell'installazione del database di ${pkg}."
+msgstr "Errore nell'installazione del database di ${pkg}. Riprovare?"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:130
-#, fuzzy
 msgid ""
 "An error seems to have occurred while installing the database. If it's of "
 "any help, this was the error encountered:"
-msgstr "C'è stato un errore installando il database:"
+msgstr "C'è stato un errore installando il database. Il dettaglio dell'errore è:"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:148
-#, fuzzy
 msgid "Error removing database for ${pkg}.  Retry?"
-msgstr "Errore eliminando il database di ${pkg}."
+msgstr "Errore eliminando il database di ${pkg}. Riprovare?"
 
 #. Type: select
 #. Description
@@ -307,7 +302,6 @@ msgstr "C'è stato un errore durante l'eliminazione del database."
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:148
-#, fuzzy
 msgid ""
 "For some reason it was not possible to perform some of the actions necessary "
 "to remove the database for ${pkg}.  At this point you have two options: you "
@@ -315,12 +309,7 @@ msgid ""
 "offer for help removing the database (the latter implies you will have to "
 "remove the database manually).  If it's of any help, this was the error "
 "encountered:"
-msgstr ""
-"Per qualche motivo non è stato possibile completare alcune delle azioni "
-"necessarie per eliminare il database di ${pkg}. Ora rimangono due "
-"possibilità: è possibile trovare e risolvere il problema che ha causato "
-"l'errore; oppure si può evitare la possibilità di rimuovere automaticamente "
-"il database (questo implica che l'eliminiazione va fatta manualmente)."
+msgstr "Per qualche motivo non è stato possibile completare alcune delle azioni necessarie per eliminare il database di ${pkg}. Ora rimangono due possibilità: è possibile trovare e risolvere il problema che ha causato l'errore; oppure si può evitare la possibilità di rimuovere automaticamente il database (questo implica che l'eliminiazione va fatta manualmente). Il dettaglio dell'errore è:"
 
 #. Type: select
 #. Description
@@ -339,7 +328,7 @@ msgid ""
 "skipping all questions.  If you choose \"abort\", the operation will fail "
 "and you will need to downgrade, reinstall, reconfigure this package, or "
 "otherwise manually intervene to continue using it."
-msgstr ""
+msgstr "A questo punto si ha la possibilità di ritentare l'operazione. Se si seleziona «retry» verranno poste nuovamente tutte le comande sulla configurazione e poi verrà tentata l'operazione. Se invece si seleziona «retry (skip questions)» l'operazione verrà tentata senza riporre tutte le domande. Infine selezionando «abort» l'operazione fallisce e si dovrà ripristinare il vecchio pacchetto, reinstallarlo e riconfigurarlo oppure intervenire manualmente per continuare ad usarlo."
 
 #. Type: select
 #. Description
@@ -525,15 +514,11 @@ msgstr "Password applicativa di ${pkg} per PostgreSQL:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:254
-#, fuzzy
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "If left blank, a random password will be generated for you. PostgreSQL "
 "access may need to be reconfigured to allow password-authenticated access."
-msgstr ""
-"Inserire una password che ${pkg} userà per registrarsi sul database. Le "
-"modalità di accesso al server PostgreSQL potrebbero richiedere delle "
-"modifiche per permettere l'autenticazione tramite password."
+msgstr "Inserire una password che ${pkg} userà per registrarsi sul database. Se non venisse specificata allora ne verrebbe generata una casuale. Le modalità di accesso al server PostgreSQL potrebbero richiedere delle modifiche per permettere l'autenticazione tramite password."
 
 #. Type: string
 #. Description
@@ -700,7 +685,7 @@ msgstr "PostgreSQL non permette le password vuote."
 #. Description
 #: ../dbconfig-common.templates:344
 msgid "dbconfig-common will attempt to load existing settings"
-msgstr ""
+msgstr "dbconfig-common cercherà di carica le impostazioni esistenti"
 
 #. Type: note
 #. Description
@@ -710,7 +695,7 @@ msgid ""
 "${pkg}.  Later, these settings will be validated, and if there is any "
 "problem with loading or using them you will be given the option to enter "
 "them again later."
-msgstr ""
+msgstr "dbconfig-common cercherà di caricare le impostazioni preesistenti per ${pkg}. Successivamente queste impostazioni verranno controllate e se ci fossero dei problemi, anche durante il successivo utilizzo, verrà chiesto di modificarle successivamente."
 
 #~ msgid ""
 #~ "At this point, you will need to downgrade, reinstall, or reconfigure this "

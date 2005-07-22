@@ -8,6 +8,7 @@ dbconfig-common (1.8.3) UNRELEASED; urgency=low
     - updated Czech debconf translations from miroslav kure (closes: #318321).
     - updated French translation by Christian Perrier
 	- updated Danish translation by Claus Hindsgaul (closes: #319030).
+    - updated italian translation by Giuseppe Sacco
 
  -- sean finney <seanius@debian.org>  Sat, 16 Jul 2005 13:59:19 -0400
 
