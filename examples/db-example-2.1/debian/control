@@ -1,0 +1,43 @@
+Source: db-common-example
+Section: misc
+Priority: optional
+Maintainer: sean finney <seanius@debian.org>
+Build-Depends-Indep: debhelper (>> 3.0.0)
+Standards-Version: 3.5.9
+
+Package: db-test
+Architecture: all
+Depends: dbconfig-common
+Recommends: mysql-server | postgresql
+Description: a package to test dbconfig-common (generic version)
+ this is a package to test the dbconfig-common package.  
+ .
+ this version should work with any database supported by dbconfig-common.
+
+Package: db-test-mysql
+Architecture: all
+Depends: dbconfig-common
+Recommends: mysql-server
+Description: a package to test dbconfig-common (mysql version)
+ this is a package to test the dbconfig-common package.  
+ .
+ this version should work with mysql database servers.
+
+Package: db-test-mysql-perl
+Architecture: all
+Depends: dbconfig-common, libdbd-mysql-perl
+Recommends: mysql-server
+Description: a package to test dbconfig-common (mysql+perl version)
+ this is a package to test the dbconfig-common package.  
+ .
+ this version should work with mysql database servers, using a perl
+ script instead of just sql code.
+
+Package: db-test-pgsql
+Architecture: all
+Recommends: postgresql
+Depends: dbconfig-common
+Description: a package to test dbconfig-common (pgsql version)
+ this is a package to test the dbconfig-common package.  
+ .
+ this version should work with postgresql database servers.
