@@ -6,6 +6,8 @@ dbconfig-common (1.8.3) UNRELEASED; urgency=low
     - updated documentation for debugging.
     - don't use login shells for su in internal/pgsql.  thanks to andreas
       for pointing this out.
+    - now providing the source packages for the db-test family of
+      packages underneath /usr/share/doc/dbconfig-common/examples.
   * Translations:
     - updated German debconf translations from andreas tille.
     - updated Czech debconf translations from miroslav kure (closes: #318321).

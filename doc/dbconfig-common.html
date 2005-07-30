@@ -54,19 +54,15 @@ archive.  if you're interested in trying it out, go ahead and check
 out the <a href="dbconfig-common-using.html">developers guide</a>, which
 will teach you how to get your packages working with dbconfig-common.  if
 you'd like to see some basic examples of dbconfig-common in action, check
-out the sample packages available at the following uris:
+out the sample packages available in
+<code>/usr/share/doc/dbconfig-common/examples</code>.  in this directory
+you'll find debian source directories to build the binary packages, so you can
+see not only how the packages work when they are installed, but also how
+they are built.
 </p>
-
-<pre>
-<code>
-	deb http://people.debian.org/~seanius/policy/examples/ ./
-	deb-src http://people.debian.org/~seanius/policy/examples/ ./
-</code>
-</pre>
 
 <p>
-at these uri's, you can find the following packages:
-</p>
+the following packages are built from these sample directories:
 
 <dl>
 <dt>db-test-mysql
@@ -80,10 +76,9 @@ at these uri's, you can find the following packages:
 </dl>
 
 <p>
-furthermore, there are two versions of the db-test packages available
-in the above location  (though apt may only provide you with the later
-version).  the second set of packages (version 2.1) should illustrate
-the support for upgrading provided by dbconfig-common.
+furthermore, there are two versions of the db-test series of packages
+available in the above location;  the second set of packages (version 2.1)
+should illustrate the support for upgrading provided by dbconfig-common.
 
 <h3>more information</h3>
 
