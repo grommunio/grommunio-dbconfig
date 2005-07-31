@@ -1,6 +1,7 @@
 dbconfig-common (1.8.3) UNRELEASED; urgency=low
 
   * Miguel Gea Milvaques:
+    - Correct typo in dbconfig-load-include man page (closes: #320659)
     - changed populating order in internal/pgsql (1.scripts, 2.admin 3.user)
     - add support for an "upgrade-dbadmin" data directory, which functions
       like the "upgrade" directory except it guarantees to be run as the
