@@ -1,5 +1,10 @@
 dbconfig-common (1.8.3) UNRELEASED; urgency=low
 
+  * Miguel Gea Milvaques:
+    - changed populating order in internal/pgsql (1.scripts, 2.admin 3.user)
+    - add support for an "upgrade-dbadmin" data directory, which functions
+      like the "upgrade" directory except it guarantees to be run as the
+      database administrator).
   * Sean Finney:
     - updated Standards-Version to 3.6.2
     - typo in control, Suggests postgresl-client should be postgresql-client.
