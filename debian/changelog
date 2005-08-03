@@ -1,4 +1,4 @@
-dbconfig-common (1.8.3) UNRELEASED; urgency=low
+dbconfig-common (1.8.3) unstable; urgency=low
 
   * Miguel Gea Milvaques:
     - Correct typo in dbconfig-load-include man page (closes: #320659)
@@ -21,7 +21,7 @@ dbconfig-common (1.8.3) UNRELEASED; urgency=low
     - updated Danish translation by Claus Hindsgaul (closes: #319030).
     - updated italian translation by Giuseppe Sacco
 
- -- sean finney <seanius@debian.org>  Fri, 29 Jul 2005 02:19:29 -0400
+ -- sean finney <seanius@debian.org>  Wed, 03 Aug 2005 04:12:30 -0400
 
 dbconfig-common (1.8.2) unstable; urgency=low
 
