@@ -3,7 +3,7 @@
 dbconfig-generate-include \- generate custom format db include files
 
 .SH SYNOPSIS
-.B dbconfig\-generate\-include [-hv] [-f format] [\-a] [\-d [varname]] [\-u [varname]] [\-p [varname]] [\-s [varname]] [\-P [varname]] [\-t [varname]] [\-O owner[:group]] [\-m mode] [\-U] infile [outfile]
+.B dbconfig\-generate\-include [\-hv] [\-f format] [\-o options] [\-a] [\-d [varname]] [\-u [varname]] [\-p [varname]] [\-s [varname]] [\-P [varname]] [\-t [varname]] [\-O owner[:group]] [\-m mode] [\-U] infile [outfile]
 .br
 .Xc
 
@@ -22,6 +22,10 @@ use the given file as input (default: stdout)
 .TP
 \fB\-f\fR|\-\-format
 use the given output format (default: sh)
+.TP
+\fB\-o\fR|\-\-options
+pass options specific to an output format in a semicolon seperated list. see
+OUTPUT FORMATS/OPTIONS for more information.
 .TP
 \fB\-a\fR|\-\-all
 include all information in output (default)
@@ -59,19 +63,25 @@ display this helpful message
 \fB\-v\fR|\-\-version
 output the version and exit
 
-.PP
+.SH OUTPUT FORMATS/OPTIONS
 format is one of a list of include\-file style formats for various
 programming languages.  the current list includes:
 .TP
 sh 
-/bin/sh style include file
+/bin/sh style include file.
 .TP
 perl
-perl parseable include file
+perl parseable include file.
 .TP
 php
-php parseable include file
+php parseable include file.
+.TP
+template
+a file which contains a series of fields to be replaced with actual
+values.  all substitutable fields consist of the underlying dbc_ variable
+name capitalized and surrounded with underscores.  for example: _DBC_DBUSER_.
+\fB options: \fR template_infile (path to input file containing template)
 .TP
 cpp
-c\-style header file, using #define'd constants
+c\-style header file, using #define'd constants.
 

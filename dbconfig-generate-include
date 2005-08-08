@@ -30,6 +30,7 @@ usage: $prog [-hv] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]]
 	infile            use the given dbconfig-common config file as input
 	outfile           use the given file as input (default: stdout)
 	-f|--format       use the given output format (default: sh)
+	-o|--options		provide output-format-specific options
 	-a|--all          include all information in output (default)
 	-d|--dbname       include the dbname in the output
 	-p|--dbpass       include the dbpass in the output
@@ -48,12 +49,13 @@ usage: $prog [-hv] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]]
 		sh - /bin/sh style include file
 		perl - perl parseable include file
 		php - php parseable include file
+		template - perform pattern substitution on a pre-existing template
 		cpp - c-style header file, using #define'd constants
 
 EOF
 }
 
-TEMP=`getopt -o af:hd::m:p::u::s::t::O:P::Uv --long help,dbuser::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,owner:,mode:,ucf,version -n $0 -- "$@"`
+TEMP=`getopt -o af:hd::m:o:p::u::s::t::O:P::Uv --long help,dbuser::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,options:,owner:,mode:,ucf,version -n $0 -- "$@"`
 
 if [ $? != 0 ] ; then usage >&2 ; exit 1 ; fi
 
@@ -130,6 +132,13 @@ while true; do
 	-U|--ucf)
 		do_ucf=1
 		exit
+	;;
+	-o|--options)
+	set -x
+		eval $2
+		echo template_infile is $template_infile
+	set +x
+		shift 2
 	;;
 	--)
 		shift
@@ -281,6 +290,30 @@ EOF
 	cat << EOF 
 #endif /* _DBCONFIG_COMMON_CONFIG_ */
 EOF
+;;
+template)
+	if [ ! "$template_infile" ]; then
+		cat << EOF >&2
+error: you must specify a template file. for example: '-o template_infile=foo'
+EOF
+		exit 1
+	elif [ ! -f "$template_infile" ]; then
+		echo "error: template infile $template_infile does not exist" >&2
+		exit 1
+	fi
+	sedtmp=`mktemp -t dbconfig-generate-include.sed.XXXXXX`
+	if [ ! -f "$sedtmp" ]; then
+		echo "unable to create temporary file $sedtmp" >&2
+		exit 1
+	fi
+	cat << EOF > "$sedtmp"
+s/_DBC_DBUSER_/$dbc_dbuser/g
+s/_DBC_DBPASS_/$dbc_dbpass/g
+s/_DBC_DBNAME_/$dbc_dbname/g
+s/_DBC_DBNAME_/$dbc_dbname/g
+s/_DBC_DBTYPE_/$dbc_dbtype/g
+EOF
+	sed -f "$sedtmp" < "$template_infile" 
 ;;
 esac
 
