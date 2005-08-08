@@ -310,7 +310,8 @@ EOF
 s/_DBC_DBUSER_/$dbc_dbuser/g
 s/_DBC_DBPASS_/$dbc_dbpass/g
 s/_DBC_DBNAME_/$dbc_dbname/g
-s/_DBC_DBNAME_/$dbc_dbname/g
+s/_DBC_DBSERVER_/$dbc_dbserver/g
+s/_DBC_DBPORT_/$dbc_dbport/g
 s/_DBC_DBTYPE_/$dbc_dbtype/g
 EOF
 	sed -f "$sedtmp" < "$template_infile" 
