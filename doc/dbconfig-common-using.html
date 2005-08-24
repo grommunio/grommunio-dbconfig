@@ -93,6 +93,12 @@ arguments. <code>foo-mysql</code>, the name of the package (there's
 sadly no clean way to figure this out automatically), and <code>$@</code>
 (the arguments which were passed to the maintainer script).
 
+<p> 
+note that if your package does not use debconf, you will need to
+explicitly install the <code>config</code> script in your package.
+the easiest way to do so is to call dh_installdebconf from
+<code>debian/rules</code>.
+
 <a name="bootstrap">
 <h4> supplying the data/code for your databases </h4>
 
