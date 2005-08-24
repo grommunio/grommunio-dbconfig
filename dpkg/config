@@ -19,7 +19,11 @@ dbc_go(){
 	## register all the dbconfig-common questions
 	##
 	dbc_register_debconf
+	
+	# make sure debconf is up to date with on-disk configuration
+	dbc_preseed_package_debconf
 
+	# and start our beautiful state-machine
 	STATE=1
 	while true; do
 	case "$STATE" in

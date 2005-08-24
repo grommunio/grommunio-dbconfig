@@ -50,10 +50,6 @@ dbc_config(){
 	# and the package config
 	dbc_read_package_config
 
-	###
-	### dbtype-specific variable section
-	###
-
 	# if dbtype isn't set, but dbc_hardcoded_dbtype is set, set dbtype to that
 	if [ "$dbc_hardcoded_dbtype" ]; then
 		dbc_dbtype="$dbc_hardcoded_dbtype"
@@ -61,6 +57,10 @@ dbc_config(){
 	elif [ "$dbc_prompted_dbtype" ]; then
 		dbc_dbtype="$dbc_prompted_dbtype"
 	fi
+
+	###
+	### dbtype-specific variable section
+	###
 
 	# now set some variables based on the dbtype
 	case $dbc_dbtype in
@@ -128,6 +128,70 @@ dbc_read_package_config(){
 		. $dbc_packageconfig
 	fi
 }
+
+###
+### this function is responsible for setting all debconf values based
+### on the contents of on-system config files, so that we can avoid
+### the "Debconf is Not a Registry" dilemma.
+###
+dbc_preseed_package_debconf(){
+	_dbc_sanity_check package packageconfig || dbc_install_error
+
+	# if the package configuration does not exist then there is
+	# nothing to preseed.
+	if [ ! -f "$dbc_packageconfig" ]; then
+		return 0
+	fi
+
+	# set whether they want our help
+	db_set $dbc_package/dbconfig-install "$dbc_install"
+	db_set $dbc_package/dbconfig-upgrade "$dbc_upgrade"
+	db_set $dbc_package/dbconfig-remove "$dbc_remove"
+
+	# set the dbtype
+	db_set $dbc_package/database-type "$dbc_dbtype"
+
+	# set app user
+	db_set $dbc_package/db/app-user "$dbc_dbuser"
+
+	# set the app user password
+	db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
+
+	# set the remote server/port
+	db_set $dbc_package/remote/host "$dbc_dbserver"
+	db_set $dbc_package/remote/port "$dbc_dbport"
+
+	# set the name of the database to be created
+	db_set $dbc_package/db/dbname "$dbc_dbname"
+
+	# set the database administrator name
+	db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
+
+	# a few db-specific things
+	case $dbc_dbtype in
+	"pgsql")
+		# get the psql authentication method
+		db_set $dbc_package/pgsql/authmethod-admin "$dbc_authmethod_admin"
+		db_set $dbc_package/pgsql/authmethod-user "$dbc_authmethod_user"
+
+		# ident based auth doesn't need a password
+		if [ "$dbc_authmethod_admin" != "ident" ]; then
+			# set the database administrator pass
+			db_set $dbc_package/pgsql/admin-pass "$dbc_dbadmpass"
+		fi
+		if [ "$dbc_authmethod_user" != "ident" ]; then
+			# set the database user pass
+			db_set $dbc_package/pgsql/app-pass "$dbc_dbpass"
+		fi
+
+		# set whether or not they want to force SSL
+		if [ "$dbc_ssl" = "true" ]; then
+			db_set $dbc_package/pgsql/method "tcp/ip + ssl"
+		fi
+	;;
+	esac
+}
+
 
 ###
 ### this function is responsible for reading in everything 

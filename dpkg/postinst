@@ -2,10 +2,12 @@
 ### load up common variables and functions
 ###
 dbc_go(){
+	local prev_dbc_upgrade
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_config $@
 	# read in debconf responses (which are seeded from the config)
 	dbc_read_package_debconf $@
+	# and write them to file.
 	dbc_write_package_config
 
 	###
@@ -14,16 +16,9 @@ dbc_go(){
 	if [ "$dbc_command" = "configure" -o "$dbc_command" = "reconfigure" ]; 
 	then
 		###
-		### get all the debconf settings we need
+		### if they don't want our help, quit
 		###
-
-		# do they want our help at all?  if so we'll quit after writing the cfg
-		db_get $dbc_package/dbconfig-install && dbc_install="$RET"
-		# we need to remember this, so synchronize this to disk before anything
-		dbc_write_package_config
-
-		# read in admin input from debconf
-		dbc_read_package_debconf $@
+		if [ "$dbc_install" != "true" ]; then return 0; fi
 
 		###
 		### perform a few sanity checks on the data
@@ -37,15 +32,6 @@ dbc_go(){
 			# otherwise, only tell the remote database to allow from us
 			dbc_dballow=`hostname`
 		fi
-
-		# synchronize info to disk
-		dbc_write_package_config
-		
-
-		###
-		### if they don't want our help, quit
-		###
-		if [ "$dbc_install" != "true" ]; then return 0; fi
 
 		# export the config file if it exists, for the scripts
 		if [ "$dbc_generate_include" ]; then
@@ -145,15 +131,16 @@ dbc_go(){
 			if [ "$_dbc_upgrades_pending" -o "$_dbc_scriptupgrades_pending" -o "$_dbc_upgrades_pending_adm" ]; then
 
 				# ask if they want our help in the process at all
-				db_set $dbc_package/dbconfig-upgrade "$dbc_upgrade"
+				prev_dbc_upgrade="$dbc_upgrade"
 				db_fset $dbc_package/dbconfig-upgrade seen false
 				db_input high $dbc_package/dbconfig-upgrade || true
 				db_go || true
-				db_get $dbc_package/dbconfig-upgrade
-				dbc_upgrade="$RET"
+				db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
 
-				# synchronize config to disk, so we can remember this
-				dbc_write_package_config
+				# if their answer has changed, synchronize config to disk
+				if [ "$prev_dbc_upgrade" != "$dbc_upgrade" ]; then
+					dbc_write_package_config
+				fi
 
 				# and if they don't want our help, we'll go away
 				if [ "$dbc_upgrade" != "true" ]; then return 0; fi
