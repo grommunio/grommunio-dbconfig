@@ -208,11 +208,20 @@ dbc_read_package_debconf(){
 	# just to make sure...
 	_dbc_sanity_check dbtype || dbc_install_error
 
+	# get whether they want our help with various stuff
+	db_get $dbc_package/dbconfig-install && dbc_install="$RET"
+	db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
+	db_get $dbc_package/dbconfig-remove && dbc_remove="$RET"
+
 	# get app user
 	db_get $dbc_package/db/app-user && dbc_dbuser="$RET"
 
-	# get the db server
+	# get the app user password
+	db_get $dbc_package/$dbc_dbtype/app-pass && dbc_dbpass="$RET"
+
+	# get the db server/port
 	db_get $dbc_package/remote/host && dbc_dbserver="$RET"
+	db_get $dbc_package/remote/port && dbc_dbport="$RET"
 
 	# get the name of the database to be created
 	db_get $dbc_package/db/dbname && dbc_dbname="$RET"
@@ -220,28 +229,15 @@ dbc_read_package_debconf(){
 	# get the database administrator name
 	db_get $dbc_package/$dbc_dbtype/admin-user && dbc_dbadmin="$RET"
 
+	# get the database administrator pass
+	db_get $dbc_package/$dbc_dbtype/admin-pass && dbc_dbadmpass="$RET"
+
 	# a few db-specific things
 	case $dbc_dbtype in
-	"mysql")
-		# get the database administrator pass
-		db_get $dbc_package/$dbc_dbtype/admin-pass && dbc_dbadmpass="$RET"
-		# get the app user password
-		db_get $dbc_package/$dbc_dbtype/app-pass && dbc_dbpass="$RET"
-	;;
 	"pgsql")
 		# get the psql authentication method
 		db_get $dbc_package/pgsql/authmethod-admin && dbc_authmethod_admin="$RET"
 		db_get $dbc_package/pgsql/authmethod-user && dbc_authmethod_user="$RET"
-
-		# ident based auth doesn't need a password
-		if [ "$dbc_authmethod_admin" != "ident" ]; then
-			# get the database administrator pass
-			db_get $dbc_package/pgsql/admin-pass && dbc_dbadmpass="$RET"
-		fi
-		if [ "$dbc_authmethod_user" != "ident" ]; then
-			# get the database user pass
-			db_get $dbc_package/pgsql/app-pass && dbc_dbpass="$RET"
-		fi
 
 		# get whether or not they want to force SSL
 		db_get $dbc_package/pgsql/method && dbc_method="$RET"

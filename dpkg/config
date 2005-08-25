@@ -29,9 +29,6 @@ dbc_go(){
 	case "$STATE" in
 	# state 1 - ask if they want our help at all
 	1)
-		if [ "$dbc_install" ]; then 
-			db_set $dbc_package/dbconfig-install "$dbc_install" 
-		fi
 		db_input medium $dbc_package/dbconfig-install || true
 	;;
 	# state 2 - check to see if they do. 

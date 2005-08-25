@@ -1,4 +1,4 @@
-dbconfig-common (1.8.4) UNRELEASED; urgency=low
+dbconfig-common (1.8.4) unstable; urgency=low
 
   * Sean Finney:
     - add support for 'template' output format in dbc_generate_include.
@@ -8,8 +8,9 @@ dbconfig-common (1.8.4) UNRELEASED; urgency=low
       in there anyway.  also updated example packages accordingly.
       thanks to Miguel (as well as Marc 'HE' Brockschmidt)
       for finding this (closes: #323620).
+    - updated vi.po fro clytie siddall (closes: #322281).
 
- -- sean finney <seanius@debian.org>  Thu, 25 Aug 2005 01:35:22 +0200
+ -- sean finney <seanius@debian.org>  Thu, 25 Aug 2005 15:41:02 +0200
 
 dbconfig-common (1.8.3) unstable; urgency=low
 
