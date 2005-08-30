@@ -1,3 +1,15 @@
+dbconfig-common (1.8.5) UNRELEASED; urgency=low
+
+  * Sean Finney:
+    - make sure *all* cvs directories are removed from the final
+      package.  thanks to Tim Olsen for pointing a few had slipped
+      through (closes: #325745).
+  * Bart Cornelis:
+    - Spelling fixes and some translations for new strings sent in by
+      Thijs Kinkhorst.
+
+ -- sean finney <seanius@debian.org>  Tue, 30 Aug 2005 19:14:30 +0200
+
 dbconfig-common (1.8.4) unstable; urgency=low
 
   * Sean Finney:

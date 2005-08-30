@@ -747,9 +747,7 @@ msgid ""
 "problem with loading or using them you will be given the option to enter "
 "them again later."
 msgstr ""
-"dbconfig-common zal nu proberen om de bestaande instellingen voor "
-"${pkg} te laden. Later zullen deze instellingen worden geverifieerd. "
-"en als er een probleem is met het laden of gebruiken hiervan, zult u "
-"de mogelijkheid krijgen ze later opnieuw in te voeren."
-
-
+"dbconfig-common zal nu proberen om de bestaande instellingen voor ${pkg} te "
+"laden. Later zullen deze instellingen worden geverifieerd. en als er een "
+"probleem is met het laden of gebruiken hiervan, zult u de mogelijkheid "
+"krijgen ze later opnieuw in te voeren."
