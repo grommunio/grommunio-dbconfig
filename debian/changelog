@@ -4,6 +4,9 @@ dbconfig-common (1.8.5) UNRELEASED; urgency=low
     - make sure *all* cvs directories are removed from the final
       package.  thanks to Tim Olsen for pointing a few had slipped
       through (closes: #325745).
+    - the postgres user now defaults to /bin/false as a shell, so
+      we explicitly add '-s /bin/sh' when su'ing to postgres.  thanks
+      to Craig Small for finding this.
   * Bart Cornelis:
     - Spelling fixes and some translations for new strings sent in by
       Thijs Kinkhorst.
