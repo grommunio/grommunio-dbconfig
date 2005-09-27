@@ -672,7 +672,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:324
 msgid "Choose a different PostgreSQL connection method?"
-msgstr ""
+msgstr "Vil du vælge en anden PostgreSQL-forbindelsesmetode?"
 
 #. Type: note
 #. Description
@@ -682,20 +682,22 @@ msgid ""
 "selected for ${pkg} will not work, because it requires the existence of a "
 "local user that does not exist."
 msgstr ""
+"Det ser desværre ud til at den database-forbindelsesmetode, du har "
+"valgt til ${pkg} ikke vil fungere, da den er afhængig af eksistensen af en "
+"lokal bruger, der ikke eksisterer."
 
 #. Type: note
 #. Description
 #: ../dbconfig-common.templates:324
-#, fuzzy
 msgid ""
 "If you would like to reconfigure your application to use a different method, "
 "you should choose this option.  If you know for certain that this method "
 "will work and you want to continue without changing your choice, you should "
 "refuse this option."
 msgstr ""
-"Hvis du ikke længere har brug for de data, der opbevares af ${pkg}, bør du "
-"vælge denne valgmulighed. Hvis du vil beholde disse data til en anden gang, "
-"eller hvis du hellere vil håndtere denne proces selv, skal du afvise denne "
+"Hvis du ønsker at sætte dit program op til at benytte en anden metode, "
+"bør du vælge denne valgmulighed. Hvis du er sikker på at denne metode vil "
+"fungere, og vil fortsætte uden at ændre dit valg, skal du afvise denne "
 "valgmulighed."
 
 #. Type: boolean
@@ -715,13 +717,17 @@ msgid ""
 "done manually (or not at all), please add the following line to your pg_hba."
 "conf:"
 msgstr ""
+"Det viser sig at databaseinstallationen for ${pkg} ikke kan foregå "
+"automatisk uden at foretage ændringer i din PostgreSQL-servers "
+"adgangsstyring. Det foreslås at dette gøres af dbconfig-common, når din "
+"pakke er installeret. Hvis du foretrækker at gøre det selv (eller slet "
+"ikke), så filføj følgende linje til din pg_hba.conf:"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:350
-#, fuzzy
 msgid "Revert PostgreSQL configuration automatically?"
-msgstr "Ret PostgreSQL-opsætningen automatisk?"
+msgstr "Genskab den gamle PostgreSQL-opsætning automatisk?"
 
 #. Type: boolean
 #. Description
@@ -735,12 +741,18 @@ msgid ""
 "be done manually (or not at all), please remove the following line from your "
 "pg_hba.conf:"
 msgstr ""
+"Da ${pkg} nu bliver fjernet, er det ikke længere nødvendigt at have en "
+"adgangsstyrings-nøgle i din PostgreSQL-servers opsætning. Selvom det ikke "
+"vil forstyrre dit systems programmer at beholde sådan en nøgle, kan den "
+"opfattes som en potentiel sikkerhedsrisiko. Det foreslås at det gøres af "
+"dbconfig-common, når din pakke er fjernet. Hvis du foretrækker at gøre "
+"dette selv (eller slet ikke), så fjern følgende linje fra din pg_hba.conf:"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:350
 msgid "${pghbaline}"
-msgstr ""
+msgstr "${pghbaline}"
 
 #. Type: note
 #. Description
