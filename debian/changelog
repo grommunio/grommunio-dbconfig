@@ -9,6 +9,10 @@ dbconfig-common (1.8.5) UNRELEASED; urgency=low
       to Craig Small for finding this.
     - added "-c" option to credit-xlators for my own convenience.
     - debconf template updates.
+    - there was some leakage/spillage of the dbc_dbname environment
+      variable that messed things up for postgres users.  this should
+      fix that issue.  thanks to Craig Small for all the help 
+      (closes: #329730).
   * Bart Cornelis:
     - Spelling fixes and some translations for new strings sent in by
       Thijs Kinkhorst.
