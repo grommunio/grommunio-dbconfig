@@ -696,7 +696,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:324
 msgid "Choose a different PostgreSQL connection method?"
-msgstr ""
+msgstr "Eine andere Verbindungsmethode für PostgreSQL wählen?"
 
 #. Type: note
 #. Description
@@ -706,21 +706,23 @@ msgid ""
 "selected for ${pkg} will not work, because it requires the existence of a "
 "local user that does not exist."
 msgstr ""
+"Es scheint leider so, als würde die für ${pkg} ausgewählte "
+"Datenbankverbindung nicht funktionieren, da sie die Existenz eines "
+"lokalen Benutzers voraussetzt, der aber nicht existiert."
 
 #. Type: note
 #. Description
 #: ../dbconfig-common.templates:324
-#, fuzzy
 msgid ""
 "If you would like to reconfigure your application to use a different method, "
 "you should choose this option.  If you know for certain that this method "
 "will work and you want to continue without changing your choice, you should "
 "refuse this option."
 msgstr ""
-"Falls es keine Verwendung mehr für die durch ${pkg} gespeicherten Daten "
-"geben sollte, wählen Sie diese Option.  Wenn die Daten für spätere "
-"Verwendung aufgehoben werden sollen oder dieser Prozess manuell durchgeführt "
-"werden soll, lehnen Sie diese Option ab."
+"Wenn Sie die Anwendung derart umkonfigurieren würden, daß eine andere "
+"Methode benutzt wird, dann wählen Sie diese Option.  Falls Sie sicher sind, "
+"daß diese Methode funktioniert und Sie ihre Auswahl nicht ändern möchten, "
+"dann lehnen Sie diese Option ab."
 
 #. Type: boolean
 #. Description
@@ -739,11 +741,16 @@ msgid ""
 "done manually (or not at all), please add the following line to your pg_hba."
 "conf:"
 msgstr ""
+"Es hat sich herausgestellt, daß die Installation der Datenbank für ${pkg} "
+"nicht automatisch durchgeführt werden kann, ohne die Zugriffskontrolle "
+"des PostgreSQL Servers zu ändern.  Es wird empfohlen, daß dies durch "
+"dbconfig-common durchgeführt wird, sobald das Paket installiert ist. Falls "
+"Sie es vorziehen dieses manuell (oder überhaupt nicht) durchzuführen, dann "
+"fügen Sie bitte folgende Zeile zu der Datei ph_hba.conf hinzu:"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:350
-#, fuzzy
 msgid "Revert PostgreSQL configuration automatically?"
 msgstr "Soll die PostgreSQL Konfiguration automatisch geändert werden?"
 
@@ -759,12 +766,21 @@ msgid ""
 "be done manually (or not at all), please remove the following line from your "
 "pg_hba.conf:"
 msgstr ""
+"Da ${pkg} nun gelöscht wird ist es möglich, daß der Eintrag für die "
+"Zugriffskontrolle in der PostgreSQL Serverkonfiguration nicht länger "
+"benötigt wird.  Zwar wird es der Software auf Ihrem System nicht "
+"unmittelbar Schaden, wenn Sie den Eintrag beibehalten, doch könnte sich "
+"dieser nicht mehr benötigte Zugang zu Ihrem System als Sicherheitsproblem "
+"erweisen.  Daher wird empfohlen, den Eintrag mittels dbconfig-common "
+"zu entfernen, sobald das Paket gelöscht ist.  Falls Sie es vorziehen "
+"dieses manuell (oder überhaupt nicht) durchzuführen, dann entfernen Sie "
+"bitte folgende Zeile aus der Datei ph_hba.conf:"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:350
 msgid "${pghbaline}"
-msgstr ""
+msgstr "${pghbaline}"
 
 #. Type: note
 #. Description
@@ -809,13 +825,3 @@ msgstr ""
 "voen ${pkg} zu laden.  Diese Einstellungen werden später validiert.  Falls "
 "ein Problem beim Laden auftritt, so wird die Möglichkeit sie dann zu "
 "korrigieren."
-
-#~ msgid ""
-#~ "To enable bootstrapping the PostgreSQL database for ${pkg}, the "
-#~ "configuration of PostgreSQL has to be changed.  It is suggested that this "
-#~ "is done by dbconfig-common when your package is installed."
-#~ msgstr ""
-#~ "Um die PostgreSQL Datenbank für ${pkg} zu initialisieren, muss die "
-#~ "Konfiguration von PostgreSQL geändert werden. Es wird empfohlen, diesen "
-#~ "Schritt während der Installation des Paketes durch dbconfig-common "
-#~ "durchführen zu lassen."

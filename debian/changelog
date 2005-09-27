@@ -14,8 +14,9 @@ dbconfig-common (1.8.5) UNRELEASED; urgency=low
       Thijs Kinkhorst.
   * Translations:
     - updated Danish translation by Claus Hindsgaul.
+    - updated German translation by Andreas Tille.
 
- -- sean finney <seanius@debian.org>  Tue, 30 Aug 2005 19:14:30 +0200
+ -- sean finney <seanius@debian.org>  Tue, 27 Sep 2005 15:18:55 +0200
 
 dbconfig-common (1.8.4) unstable; urgency=low
 
