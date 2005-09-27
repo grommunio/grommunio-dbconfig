@@ -14,8 +14,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.5.1\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2005-07-10 16:28-0400\n"
+"Report-Msgid-Bugs-To: seanius@debian.org\n"
+"POT-Creation-Date: 2005-09-27 11:49+0200\n"
 "PO-Revision-Date: 2005-04-13 18:51-0300\n"
 "Last-Translator: Gustavo Noronha Silva <kov@debian.org>\n"
 "Language-Team: Brazilian Portuguese <debian-l10n-portuguese@lists.debian."
@@ -672,33 +672,89 @@ msgstr ""
 "Para uma instalação padrão do PostgreSQL do Debian rodando no mesmo host "
 "você provavelmente quer \"ident\"."
 
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:324
+msgid "Choose a different PostgreSQL connection method?"
+msgstr ""
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:324
+msgid ""
+"Unfortunately, it seems that the database connection method you have "
+"selected for ${pkg} will not work, because it requires the existence of a "
+"local user that does not exist."
+msgstr ""
+
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:324
+#, fuzzy
+msgid ""
+"If you would like to reconfigure your application to use a different method, "
+"you should choose this option.  If you know for certain that this method "
+"will work and you want to continue without changing your choice, you should "
+"refuse this option."
+msgstr ""
+"Se você não precisa mais dos dados sendo guardados para o pacote ${pkg}, "
+"você deve escolher essa opção. Se você quer manter esses dados para mais "
+"algum tempo ou se quiser lidar com o processo manualmente, não escolha essa "
+"opção."
+
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:325
+#: ../dbconfig-common.templates:337
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "Mudar a configuração do PostgreSQL automaticamente?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:325
+#: ../dbconfig-common.templates:337
 msgid ""
-"To enable bootstrapping the PostgreSQL database for ${pkg}, the "
-"configuration of PostgreSQL has to be changed.  It is suggested that this is "
-"done by dbconfig-common when your package is installed."
+"It has been determined that the database installation for ${pkg} can not be "
+"automatically accomplished without making changes to your PostgreSQL "
+"server's access controls.  It is suggested that this be done by dbconfig-"
+"common when your package is installed.  If you would prefer that this be "
+"done manually (or not at all), please add the following line to your pg_hba."
+"conf:"
 msgstr ""
-"Para habilitar a inicialização da base PostgreSQL para o pacote ${pkg} a "
-"configuração do PostgreSQL precisa ser modificada. É sugerido que isso seja "
-"feito pelo dbconfig-common quando seu pacote for instalado."
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:350
+#, fuzzy
+msgid "Revert PostgreSQL configuration automatically?"
+msgstr "Mudar a configuração do PostgreSQL automaticamente?"
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:350
+msgid ""
+"As ${pkg} is now being removed, it may no longer be necessary to have an "
+"access control entry in your PostgreSQL server's configuration. While "
+"keeping such an entry will not break any software on your system, it may be "
+"seen as a potential security concern.  It is suggested that this be done by "
+"dbconfig-common when your package is removed.  If you would prefer that this "
+"be done manually (or not at all), please remove the following line from your "
+"pg_hba.conf:"
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:350
+msgid "${pghbaline}"
+msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:333
+#: ../dbconfig-common.templates:363
 msgid "Please change /etc/postgresql/pg_hba.conf"
 msgstr "Por favor modifique o /etc/postgresql/pg_hba.conf"
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:333
+#: ../dbconfig-common.templates:363
 msgid ""
 "To get the database for package ${pkg} bootstrapped you have to edit the "
 "configuration of your PostgreSQL server. You may be able to find help in the "
@@ -710,25 +766,34 @@ msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:340
+#: ../dbconfig-common.templates:370
 msgid "PostgreSQL does not support empty passwords."
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:344
+#: ../dbconfig-common.templates:374
 msgid "dbconfig-common will attempt to load existing settings"
 msgstr ""
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:344
+#: ../dbconfig-common.templates:374
 msgid ""
 "dbconfig-common will now attempt to load the pre-existing settings of "
 "${pkg}.  Later, these settings will be validated, and if there is any "
 "problem with loading or using them you will be given the option to enter "
 "them again later."
 msgstr ""
+
+#~ msgid ""
+#~ "To enable bootstrapping the PostgreSQL database for ${pkg}, the "
+#~ "configuration of PostgreSQL has to be changed.  It is suggested that this "
+#~ "is done by dbconfig-common when your package is installed."
+#~ msgstr ""
+#~ "Para habilitar a inicialização da base PostgreSQL para o pacote ${pkg} a "
+#~ "configuração do PostgreSQL precisa ser modificada. É sugerido que isso "
+#~ "seja feito pelo dbconfig-common quando seu pacote for instalado."
 
 #~ msgid ""
 #~ "At this point, you will need to downgrade, reinstall, or reconfigure this "

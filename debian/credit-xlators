@@ -10,12 +10,15 @@
 #	credit-xlators [podir]
 # where [podir] defaults to debian/po
 
-TEMP=`getopt -o t -n $0 -- "$@"`
+TEMP=`getopt -o ct -n $0 -- "$@"`
 if [ $? != 0 ] ; then echo "only option i know if is -t" >&2 ; exit 1 ; fi
 eval set -- "$TEMP"
 
 while true; do
 	case "$1" in
+	-c)
+		do_commas="y"
+	;;
 	-t)
 		do_terse="y"
 	;;
@@ -57,11 +60,20 @@ EOF
 		echo $l: $xl
 	done
 else
+	(
 	for f in `ls "$podir"/*.po | sort`; do
 		xl=`grep '^"Last-Translator' $f | sed -e 's,^[^:]*: \([^\\]*\).*,\1,'`
 		if [ "$xl" ]; then
-			echo $xl
+			if [ "$do_commas" ]; then
+				xl="$xl, "
+				echo_args="-n"
+			fi
+			echo $echo_args $xl
 		fi
 	done
+	if [ "$do_commas" ]; then
+		echo
+	fi
+	) | sed -e '$s/,$//'
 fi
 

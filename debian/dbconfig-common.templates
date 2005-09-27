@@ -319,14 +319,44 @@ _Description: Method for authenticating PostgreSQL user:
  For a default Debian PostgreSQL installation running on the same host,
  you probably want "ident".
 
+Template: dbconfig-common/pgsql/no-user-choose-other-method
+Type: note
+_Description: Choose a different PostgreSQL connection method?
+ Unfortunately, it seems that the database connection method you
+ have selected for ${pkg} will not work, because it requires the existence
+ of a local user that does not exist.
+ .
+ If you would like to reconfigure your application to use a different
+ method, you should choose this option.  If you know for certain that
+ this method will work and you want to continue without changing
+ your choice, you should refuse this option.
+
 Template: dbconfig-common/pgsql/changeconf
 Type: boolean
 Default: false
 _Description: Change PostgreSQL configuration automatically?
- To enable bootstrapping the PostgreSQL database for ${pkg}, the
- configuration of PostgreSQL has to be changed.  It is suggested that
- this is done by dbconfig-common when your package is
- installed.
+ It has been determined that the database installation for ${pkg}
+ can not be automatically accomplished without making changes to
+ your PostgreSQL server's access controls.  It is suggested that this
+ be done by dbconfig-common when your package is installed.  If you
+ would prefer that this be done manually (or not at all), please add
+ the following line to your pg_hba.conf:
+ .
+ ${pghbaline}
+
+Template: dbconfig-common/pgsql/revertconf
+Type: boolean
+Default: false
+_Description: Revert PostgreSQL configuration automatically?
+ As ${pkg} is now being removed, it may no longer be necessary to
+ have an access control entry in your PostgreSQL server's configuration.
+ While keeping such an entry will not break any software on your
+ system, it may be seen as a potential security concern.  It is suggested
+ that this be done by dbconfig-common when your package is removed.  If you
+ would prefer that this be done manually (or not at all), please remove
+ the following line from your pg_hba.conf:
+ .
+ ${pghbaline}
 
 Template: dbconfig-common/pgsql/manualconf
 Type: note
