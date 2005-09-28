@@ -1,4 +1,4 @@
-dbconfig-common (1.8.5) UNRELEASED; urgency=low
+dbconfig-common (1.8.5) unstable; urgency=low
 
   * Sean Finney:
     - make sure *all* cvs directories are removed from the final
