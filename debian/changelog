@@ -1,3 +1,10 @@
+dbconfig-common (1.8.6) UNRELEASED; urgency=low
+
+  * Translations:
+    - updated Czech translations from Miroslav Kure.
+
+ -- sean finney <seanius@debian.org>  Wed, 28 Sep 2005 14:24:35 -0400
+
 dbconfig-common (1.8.5) unstable; urgency=low
 
   * Sean Finney:
