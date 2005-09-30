@@ -1,6 +1,8 @@
 # Portuguese translation for dbconfig-common
 # Miguel Figueiredo <elmig@debianpt.org>, 2005
-# 17-05-2005 - Miguel Figueiredo - <elmig@debianpt.org> - Fixed some dbvendor variable issues.
+# 2005-05-17 - Miguel Figueiredo <elmig@debianpt.org> - Fixed some dbvendor variable issues.
+# 2005-09-29 - Miguel Figueiredo <elmig@debianpt.org> - 9u10f
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.6\n"
@@ -259,18 +261,18 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:109
-#, fuzzy
 msgid "Error upgrading database for ${pkg}.  Retry?"
-msgstr "Erro ao actualizar a base de dados para ${pkg}"
+msgstr "Erro ao actualizar a base de dados para ${pkg}.  Tentar novamente?"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:109
-#, fuzzy
 msgid ""
 "An error seems to have occurred while upgrading the database. If it's of any "
 "help, this was the error encountered:"
-msgstr "Parece ter ocorrido um erro enquanto actualizava a base de dados."
+msgstr ""
+"Parece ter ocorrido um erro enquanto actualizava a base de dados. Se servir "
+"de ajuda, este foi o erro encontrado:"
 
 #. Type: select
 #. Description
@@ -285,25 +287,24 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:130
-#, fuzzy
 msgid "Error installing database for ${pkg}.  Retry?"
-msgstr "Erro ao instalar a base de dados para ${pkg}."
+msgstr "Erro ao instalar a base de dados para ${pkg}.  Tentar novamente?"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:130
-#, fuzzy
 msgid ""
 "An error seems to have occurred while installing the database. If it's of "
 "any help, this was the error encountered:"
-msgstr "Parece ter ocorrido um erro ao instalar a base de dados."
+msgstr ""
+"Parece ter ocorrido um erro ao instalar a base de dados. Se servir de ajuda, "
+"este foi o erro encontrado:"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:148
-#, fuzzy
 msgid "Error removing database for ${pkg}.  Retry?"
-msgstr "Erro ao remover a base de dados para ${pkg}."
+msgstr "Erro ao remover a base de dados para ${pkg}.  Tentar novamente?"
 
 #. Type: select
 #. Description
@@ -314,7 +315,6 @@ msgstr "Parece ter ocorrido um erro enquanto removia a base de dados."
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:148
-#, fuzzy
 msgid ""
 "For some reason it was not possible to perform some of the actions necessary "
 "to remove the database for ${pkg}.  At this point you have two options: you "
@@ -326,8 +326,9 @@ msgstr ""
 "Por alguma razão não foi possível executar algumas das acções necessárias "
 "para remover a base de dados para ${pkg}.  Neste momento você tem duas "
 "opções: você pode descobrir o que causou este erro e corrigi-lo, ou pode "
-"recusar a oferta de ajuda a remover a base de dados (a última implica que "
-"você tem de remover a base de dados manualmente)."
+"recusar a oferta de ajuda para remover a base de dados (a última implica que "
+"você tem de remover a base de dados manualmente).  Se servir de ajuda, este "
+"foi o erro encontrado:"
 
 #. Type: select
 #. Description
@@ -347,6 +348,14 @@ msgid ""
 "and you will need to downgrade, reinstall, reconfigure this package, or "
 "otherwise manually intervene to continue using it."
 msgstr ""
+"Neste ponto, você tem a opção de tentar novamente ou abortar a operação. Se "
+"você escolher \"retry\", ser-lhe-ão perguntadas todas as questões de "
+"configuração mais uma vez e será feita outra tentativa para executar esta "
+"operação. \"retry (skip questions)\" irá tentar executar a operação "
+"imediatamente, ignorando todas as questões, Se escolher \"abort\", a "
+"operação falhará e você necessitará fazer um downgrade, re-instalar, re-"
+"configurar este pacote, ou caso contrário intervir manualmente para "
+"continuar a utiliza-lo."
 
 #. Type: select
 #. Description
@@ -481,13 +490,13 @@ msgstr "Password da aplicação MySQL para ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:220
-#, fuzzy
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "If left blank, a random password will be generated for you."
 msgstr ""
 "Por favor disponibilize uma password para ${pkg} registar com o servidor de "
-"bases de dados.  Isto pode ser deixado vazio se não for necessária password."
+"bases de dados. Se for deixado vazio, será gerada uma password aleatória "
+"para si."
 
 #. Type: string
 #. Description
@@ -538,15 +547,15 @@ msgstr "Password da aplicação PostgreSQL para ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:254
-#, fuzzy
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "If left blank, a random password will be generated for you. PostgreSQL "
 "access may need to be reconfigured to allow password-authenticated access."
 msgstr ""
 "Por favor disponibilize uma password para ${pkg} se registar com o servidor "
-"de bases de dados.  O acesso ao PostgreSQL pode ter de ser reconfigurado "
-"para permitir acesso autenticado por password."
+"de bases de dados.  Se deixado vazio, será gerada uma password aleatória "
+"para si. O acesso ao PostgreSQL pode ter de ser reconfigurado para permitir "
+"acesso autenticado por password."
 
 #. Type: string
 #. Description
@@ -670,7 +679,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:324
 msgid "Choose a different PostgreSQL connection method?"
-msgstr ""
+msgstr "Escolher um método de ligação de PostgreSQL diferente?"
 
 #. Type: note
 #. Description
@@ -680,21 +689,22 @@ msgid ""
 "selected for ${pkg} will not work, because it requires the existence of a "
 "local user that does not exist."
 msgstr ""
+"Infelizmente, parece que o método de ligação, à base de dados, que você "
+"escolheu para ${pkg} não irá fucionar, porqe necessita da existência de um "
+"utilizador local que não existe."
 
 #. Type: note
 #. Description
 #: ../dbconfig-common.templates:324
-#, fuzzy
 msgid ""
 "If you would like to reconfigure your application to use a different method, "
 "you should choose this option.  If you know for certain that this method "
 "will work and you want to continue without changing your choice, you should "
 "refuse this option."
 msgstr ""
-"Se já não necessita dos dados que são guardados por ${pkg}, você deve "
-"escolher esta opção.  Se deseja manter estes dados para outra utilização, ou "
-"se você deseja lidar com este processo manualmente, você deve recusar esta "
-"opção."
+"Se deseja reconfigurar a sua aplicação para utilizar um método diferente, "
+"deve escolher esta opção.  Se tem a serteza que este método funcionará e "
+"deseja continuar sem alterar a sua escolha, deve recusar esta opção."
 
 #. Type: boolean
 #. Description
@@ -713,13 +723,18 @@ msgid ""
 "done manually (or not at all), please add the following line to your pg_hba."
 "conf:"
 msgstr ""
+"Foi determinado que a instalação da base de dados para ${pkg} não será "
+"automaticamente conseguida sem fazer alterações aos controlos de acesso do "
+"seu servidor de PostgreSQL.  É sugerido que isto seja feito pelo dbconfig-"
+"common quando o seu pacote estiver instalado.  Se você preferir que isto "
+"seja feito manualmente (ou não seja feito), por favor adicione a seguinte "
+"linha ao seu pg_hba.conf:"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:350
-#, fuzzy
 msgid "Revert PostgreSQL configuration automatically?"
-msgstr "Alterar a configuração de PostgreSQL automaticamente?"
+msgstr "Reverter automaticamente a configuração de PostgreSQL?"
 
 #. Type: boolean
 #. Description
@@ -733,12 +748,19 @@ msgid ""
 "be done manually (or not at all), please remove the following line from your "
 "pg_hba.conf:"
 msgstr ""
+"Como ${pkg} está agora a ser removido, poderá não ser necessário ter uma "
+"entrada de controlo de acesso na configuração do seu servidor de PostgreSQL. "
+"Embora manter uma dessas entradas não irá entrar em conflito com qualquer "
+"software no seu sistema, poderá ser visto como uma preocupação de segurança. "
+"É sugerido que isto seja feito pelo dbconfig-common quando o seu pacote for "
+"removido.  Se preferir que isto seja feito manualmente (ou não seja feito), "
+"por favor remova a seguinte linha do seu pg_hba.conf:"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:350
 msgid "${pghbaline}"
-msgstr ""
+msgstr "${pghbaline}"
 
 #. Type: note
 #. Description
@@ -762,13 +784,13 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:370
 msgid "PostgreSQL does not support empty passwords."
-msgstr ""
+msgstr "O PostgreSQL não suporta passwords vazias."
 
 #. Type: note
 #. Description
 #: ../dbconfig-common.templates:374
 msgid "dbconfig-common will attempt to load existing settings"
-msgstr ""
+msgstr "o dbconfig-common irá tentar carregar as definições existentes"
 
 #. Type: note
 #. Description
@@ -779,6 +801,10 @@ msgid ""
 "problem with loading or using them you will be given the option to enter "
 "them again later."
 msgstr ""
+"O dbconfig-common irá agora tentar carregar as definições pré-existentes de "
+"${pkg}.  Posteriormente, estas definições serão validadas, e se existir "
+"qualquer problema ao carrega-las ou ao utiliza-las ser-lhe-á novamente dada "
+"a opção de as intrduzir."
 
 #~ msgid ""
 #~ "To enable bootstrapping the PostgreSQL database for ${pkg}, the "

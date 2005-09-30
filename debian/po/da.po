@@ -682,9 +682,9 @@ msgid ""
 "selected for ${pkg} will not work, because it requires the existence of a "
 "local user that does not exist."
 msgstr ""
-"Det ser desværre ud til at den database-forbindelsesmetode, du har "
-"valgt til ${pkg} ikke vil fungere, da den er afhængig af eksistensen af en "
-"lokal bruger, der ikke eksisterer."
+"Det ser desværre ud til at den database-forbindelsesmetode, du har valgt til "
+"${pkg} ikke vil fungere, da den er afhængig af eksistensen af en lokal "
+"bruger, der ikke eksisterer."
 
 #. Type: note
 #. Description
@@ -695,8 +695,8 @@ msgid ""
 "will work and you want to continue without changing your choice, you should "
 "refuse this option."
 msgstr ""
-"Hvis du ønsker at sætte dit program op til at benytte en anden metode, "
-"bør du vælge denne valgmulighed. Hvis du er sikker på at denne metode vil "
+"Hvis du ønsker at sætte dit program op til at benytte en anden metode, bør "
+"du vælge denne valgmulighed. Hvis du er sikker på at denne metode vil "
 "fungere, og vil fortsætte uden at ændre dit valg, skal du afvise denne "
 "valgmulighed."
 
@@ -745,8 +745,8 @@ msgstr ""
 "adgangsstyrings-nøgle i din PostgreSQL-servers opsætning. Selvom det ikke "
 "vil forstyrre dit systems programmer at beholde sådan en nøgle, kan den "
 "opfattes som en potentiel sikkerhedsrisiko. Det foreslås at det gøres af "
-"dbconfig-common, når din pakke er fjernet. Hvis du foretrækker at gøre "
-"dette selv (eller slet ikke), så fjern følgende linje fra din pg_hba.conf:"
+"dbconfig-common, når din pakke er fjernet. Hvis du foretrækker at gøre dette "
+"selv (eller slet ikke), så fjern følgende linje fra din pg_hba.conf:"
 
 #. Type: boolean
 #. Description

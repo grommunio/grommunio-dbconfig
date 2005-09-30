@@ -706,11 +706,11 @@ msgid ""
 "done manually (or not at all), please add the following line to your pg_hba."
 "conf:"
 msgstr ""
-"Zdá se, že instalace databáze balíku ${pkg} nemůže být dokončena automaticky, "
-"protože vyžaduje změnu přístupových oprávnění k serveru PostgreSQL. "
-"Navrhujeme ponechat změnu na nástroji dbconfig-common. Pokud byste si přáli "
-"změnu provést ručně (nebo vůbec), přidejte do svého souboru pg_hba.conf "
-"následující řádek:"
+"Zdá se, že instalace databáze balíku ${pkg} nemůže být dokončena "
+"automaticky, protože vyžaduje změnu přístupových oprávnění k serveru "
+"PostgreSQL. Navrhujeme ponechat změnu na nástroji dbconfig-common. Pokud "
+"byste si přáli změnu provést ručně (nebo vůbec), přidejte do svého souboru "
+"pg_hba.conf následující řádek:"
 
 #. Type: boolean
 #. Description
@@ -732,11 +732,11 @@ msgid ""
 msgstr ""
 "Jelikož se nyní odinstalovává balík ${pkg}, zřejmě již nebudete potřebovat "
 "přístupový záznam v konfiguraci serveru PostgreSQL. Přestože ponecháním "
-"tohoto záznamu nepoškodíte žádný software nainstalovaný v systému, dá se "
-"na tento záznam pohlížet jako na potenciální bezpečnostní riziko. "
-"Navrhujeme nechat odstranění na nástroji dbconfig-common. Jestliže chcete "
-"přístupový záznam odstranit ručně, odstraňte prosím ze svého pg_hba.conf "
-"následující řádek:"
+"tohoto záznamu nepoškodíte žádný software nainstalovaný v systému, dá se na "
+"tento záznam pohlížet jako na potenciální bezpečnostní riziko. Navrhujeme "
+"nechat odstranění na nástroji dbconfig-common. Jestliže chcete přístupový "
+"záznam odstranit ručně, odstraňte prosím ze svého pg_hba.conf následující "
+"řádek:"
 
 #. Type: boolean
 #. Description

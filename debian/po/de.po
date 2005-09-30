@@ -707,8 +707,8 @@ msgid ""
 "local user that does not exist."
 msgstr ""
 "Es scheint leider so, als würde die für ${pkg} ausgewählte "
-"Datenbankverbindung nicht funktionieren, da sie die Existenz eines "
-"lokalen Benutzers voraussetzt, der aber nicht existiert."
+"Datenbankverbindung nicht funktionieren, da sie die Existenz eines lokalen "
+"Benutzers voraussetzt, der aber nicht existiert."
 
 #. Type: note
 #. Description
@@ -742,11 +742,11 @@ msgid ""
 "conf:"
 msgstr ""
 "Es hat sich herausgestellt, daß die Installation der Datenbank für ${pkg} "
-"nicht automatisch durchgeführt werden kann, ohne die Zugriffskontrolle "
-"des PostgreSQL Servers zu ändern.  Es wird empfohlen, daß dies durch "
-"dbconfig-common durchgeführt wird, sobald das Paket installiert ist. Falls "
-"Sie es vorziehen dieses manuell (oder überhaupt nicht) durchzuführen, dann "
-"fügen Sie bitte folgende Zeile zu der Datei ph_hba.conf hinzu:"
+"nicht automatisch durchgeführt werden kann, ohne die Zugriffskontrolle des "
+"PostgreSQL Servers zu ändern.  Es wird empfohlen, daß dies durch dbconfig-"
+"common durchgeführt wird, sobald das Paket installiert ist. Falls Sie es "
+"vorziehen dieses manuell (oder überhaupt nicht) durchzuführen, dann fügen "
+"Sie bitte folgende Zeile zu der Datei ph_hba.conf hinzu:"
 
 #. Type: boolean
 #. Description
@@ -768,13 +768,13 @@ msgid ""
 msgstr ""
 "Da ${pkg} nun gelöscht wird ist es möglich, daß der Eintrag für die "
 "Zugriffskontrolle in der PostgreSQL Serverkonfiguration nicht länger "
-"benötigt wird.  Zwar wird es der Software auf Ihrem System nicht "
-"unmittelbar Schaden, wenn Sie den Eintrag beibehalten, doch könnte sich "
-"dieser nicht mehr benötigte Zugang zu Ihrem System als Sicherheitsproblem "
-"erweisen.  Daher wird empfohlen, den Eintrag mittels dbconfig-common "
-"zu entfernen, sobald das Paket gelöscht ist.  Falls Sie es vorziehen "
-"dieses manuell (oder überhaupt nicht) durchzuführen, dann entfernen Sie "
-"bitte folgende Zeile aus der Datei ph_hba.conf:"
+"benötigt wird.  Zwar wird es der Software auf Ihrem System nicht unmittelbar "
+"Schaden, wenn Sie den Eintrag beibehalten, doch könnte sich dieser nicht "
+"mehr benötigte Zugang zu Ihrem System als Sicherheitsproblem erweisen.  "
+"Daher wird empfohlen, den Eintrag mittels dbconfig-common zu entfernen, "
+"sobald das Paket gelöscht ist.  Falls Sie es vorziehen dieses manuell (oder "
+"überhaupt nicht) durchzuführen, dann entfernen Sie bitte folgende Zeile aus "
+"der Datei ph_hba.conf:"
 
 #. Type: boolean
 #. Description

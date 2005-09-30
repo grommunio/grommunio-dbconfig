@@ -672,9 +672,10 @@ msgid ""
 "Unfortunately, it seems that the database connection method you have "
 "selected for ${pkg} will not work, because it requires the existence of a "
 "local user that does not exist."
-msgstr "Sembra che il metodo di connessione al database scelto per il "
-"pacchetto ${pkg} non funzionerà perché richiede l'esistenza di un utente "
-"locale che non esiste."
+msgstr ""
+"Sembra che il metodo di connessione al database scelto per il pacchetto "
+"${pkg} non funzionerà perché richiede l'esistenza di un utente locale che "
+"non esiste."
 
 #. Type: note
 #. Description
@@ -686,8 +687,9 @@ msgid ""
 "refuse this option."
 msgstr ""
 "Scegliere questa opzione se si vuole riconfigurare l'applicazione per "
-"utilizzare un diverso metodo. Se si sa per certo che questo metodo funzionerà"
-"e si vuole proseguire senza cambiare idea, si rifiuti questa opzione."
+"utilizzare un diverso metodo. Se si sa per certo che questo metodo "
+"funzioneràe si vuole proseguire senza cambiare idea, si rifiuti questa "
+"opzione."
 
 #. Type: boolean
 #. Description
