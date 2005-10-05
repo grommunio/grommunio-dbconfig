@@ -7,7 +7,11 @@ dbconfig-common (1.8.6) UNRELEASED; urgency=low
     - updated Vietnamese translations from Clytie Siddall.
     - updated Dutch translation from Bart Cornelis
 
- -- Bart Cornelis (cobaco) <cobaco@linux.be>  Sun,  2 Oct 2005 14:00:41 +0200
+  [ Christian Perrier ]
+  * Translations:
+    - updated French translations by the French team. Closes: #331616
+
+ -- Christian Perrier <bubulle@kheops.frmug.org>  Wed,  5 Oct 2005 09:13:52 +0200
 
 dbconfig-common (1.8.5) unstable; urgency=low
 
