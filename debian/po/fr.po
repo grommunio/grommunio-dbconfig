@@ -712,7 +712,7 @@ msgid ""
 "local user that does not exist."
 msgstr ""
 "Il semble que la méthode de connexion à la base de données choisie pour "
-"${pkg} ne fonctionne pas  car elle a besoin qu'un utilisateur local "
+"${pkg} ne fonctionne pas car elle a besoin qu'un utilisateur local "
 "spécifique existe, ce qui n'est pas le cas."
 
 #. Type: note
