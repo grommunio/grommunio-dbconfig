@@ -38,19 +38,21 @@ _dbc_psql_remote_username(){
 }
 
 _dbc_psql_cmd_setup(){
-	local localuser remoteuser remotepass
+	local localuser method remoteuser remotepass
 	localuser=`_dbc_psql_local_username`
 	remoteuser=`_dbc_psql_remote_username`
 	_dbc_pgsql_tmpdir=`mktemp -dt dbconfig-common.psql_home.XXXXXX`
 	if [ $? -ne 0 ]; then return 1; fi
-	if [ "$dbc_authmethod_admin" = "password" ]; then
+	if [ "$remoteuser" = "$dbc_dbadmin" ]; then
+		method="$dbc_authmethod_admin"
+		remotepass="$dbc_dbadmpass"
+	else
+		method="$dbc_authmethod_user"
+		remotepass="$dbc_dbpass"
+	fi
+	if [ "$method" = "password" ]; then
 		touch "${_dbc_pgsql_tmpdir}/.pgpass"
 		chmod 600 ${_dbc_pgsql_tmpdir}/.pgpass
-		if [ "$remoteuser" = "$dbc_dbadmin" ]; then
-			remotepass="$dbc_dbadmpass"
-		else
-			remotepass="$dbc_dbpass"
-		fi
 		cat << EOF > ${_dbc_pgsql_tmpdir}/.pgpass
 *:*:*:$remoteuser:$remotepass
 EOF
@@ -68,10 +70,9 @@ _dbc_psql_cmd_cleanup(){
 }
 
 _dbc_psql(){
-	local extra retval PGSSLMODE localuser
+	local extra retval PGSSLMODE localuser remoteuser
 	localuser=`_dbc_psql_local_username`
 	remoteuser=`_dbc_psql_remote_username`
-	_dbc_pgsql_tmpdir=`mktemp -dt dbconfig-common.psql_home.XXXXXX`
 	PGSSLMODE="prefer"
 	retval=0
 	_dbc_psql_cmd_setup
@@ -187,15 +188,12 @@ dbc_pgsql_exec_file(){
 	local l_sqlfile retval
 	l_sqlfile=$1
 
-	# do dbc_asuser check here XXX
-
 	if [ ! "$l_sqlfile" ]; then
 		dbc_error="no file supplied to execute"
 		dbc_log="no file supplied to execute"
 		return 1
 	fi
 
-	#_dbc_psql $extra $dbc_dbname < "$l_sqlfile"
 	_dbc_psql $dbc_dbname < "$l_sqlfile"
 	retval=$?
 	return $retval
