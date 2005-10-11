@@ -1,4 +1,4 @@
-dbconfig-common (1.8.6) UNRELEASED; urgency=low
+dbconfig-common (1.8.6) unstable; urgency=low
 
   [ sean finney ]
   * with multidb support, subsequent installs would override the
@@ -20,7 +20,7 @@ dbconfig-common (1.8.6) UNRELEASED; urgency=low
   * Translations:
     - updated French translations by the French team. Closes: #331616
 
- -- sean finney <seanius@debian.org>  Mon, 10 Oct 2005 19:32:10 +0200
+ -- sean finney <seanius@debian.org>  Tue, 11 Oct 2005 08:32:57 +0200
 
 dbconfig-common (1.8.5) unstable; urgency=low
 
