@@ -71,6 +71,7 @@ dbc_mysql_exec_file(){
 
 	mycnf=`_dbc_generate_mycnf`
 	if ! mysql --defaults-extra-file="$mycnf" $l_dbname 2>"$l_errfile" <$l_sqlfile; then
+		l_retval=1
 		dbc_error="mysql said: `cat $l_errfile`"
 	fi
 	rm -f "$mycnf" "$l_errfile"

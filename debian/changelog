@@ -1,3 +1,10 @@
+dbconfig-common (1.8.7) UNRELEASED; urgency=low
+
+  * Tobias Grimm noticed that internal/mysql/dbc_mysql_exec_file()
+    didn't properly catch/return error values.  fixed.
+
+ -- sean finney <seanius@debian.org>  Wed, 02 Nov 2005 10:23:12 +0100
+
 dbconfig-common (1.8.6) unstable; urgency=low
 
   [ sean finney ]
