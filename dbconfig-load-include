@@ -47,7 +47,7 @@ usage: $prog [-hv] [-a] [-d [varname]] [-u [varname]] [-p [varname]] [-s [varnam
 EOF
 }
 
-TEMP=`getopt -o af:hd::p::u::s::t::P::v --long help,dbuser::,dbpass::,dbport::,dbserver::,dbtype::,format:,version -n $0 -- "$@"`
+TEMP=`getopt -o af:hd::p::u::s::t::P::v --long help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,format:,version -n $0 -- "$@"`
 
 if [ $? != 0 ] ; then usage >&2 ; exit 1 ; fi
 

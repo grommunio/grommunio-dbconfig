@@ -30,7 +30,7 @@ dbc_config(){
 	### some internal variables
 	###
 	# templates common to all database types
-	dbc_standard_templates="database-type dbconfig-install dbconfig-upgrade dbconfig-remove password-confirm app-password-confirm purge upgrade-backup passwords-do-not-match install-error upgrade-error remove-error import-oldsettings"
+	dbc_standard_templates="database-type dbconfig-install dbconfig-upgrade dbconfig-remove password-confirm app-password-confirm purge upgrade-backup passwords-do-not-match install-error upgrade-error remove-error import-oldsettings performing_upgrade"
 
 	# templates common to mysql database types
 	dbc_mysql_templates="mysql/method remote/host remote/newhost mysql/app-pass mysql/admin-user mysql/admin-pass remote/port db/dbname db/app-user"
@@ -374,6 +374,9 @@ EOF
 dbc_install_error(){
 	echo "error encountered $1:" >&2
 	echo $dbc_error >&2
+	if [ "$_dbc_no_act" ]; then
+		return 0;
+	fi
 	db_fset $dbc_package/install-error seen false
 	db_subst $dbc_package/install-error error $dbc_error
 	db_input critical $dbc_package/install-error || true
@@ -413,6 +416,25 @@ dbc_install_error(){
 		dbc_tried_again="yes"
 	fi
 
+	if [ "$_dbc_on_error_option" = "ignore" ]; then
+		echo "dbconfig-common: $dbc_package $dbc_command: ignoring errors from here forwards" 2>&1
+		# XXX this would be better
+		_dbc_no_act="true"
+		dbc_checkuser_cmd=true
+		dbc_createdb_cmd=true
+		dbc_createuser_cmd=true
+		dbc_dbvendor=true
+		dbc_default_admin=true
+		dbc_default_dbuser=true
+		dbc_dropdb_cmd=true
+		dbc_dropuser_cmd=true
+		dbc_dump_cmd=true
+		dbc_register_templates=true
+		dbc_sqlexec_cmd=true
+		dbc_sqlfile_cmd=true
+		dbc_use_dbuser=true
+		return 0
+	fi
 }
 
 ##

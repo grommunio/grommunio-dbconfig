@@ -9,6 +9,14 @@ dbc_go(){
 
 	need_admin_pw="yup"
 
+	if [ "$dbc_command" = "upgrade" ]; then
+		###
+		### make a note that we're upgrading so that the soon-to-come
+		### postinst call won't try and recreate users, etc
+		###
+		db_set $dbc_package/performing_upgrade true
+	fi
+
 	if [ "$dbc_command" = "remove" ]; then
 		###
 		### ask the admin if we should help with removal

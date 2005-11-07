@@ -2,7 +2,7 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local prev_dbc_upgrade
+	local prev_dbc_upgrade importing_from_non_dbc
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_config $@
 	# read in debconf responses (which are seeded from the config)
@@ -41,55 +41,66 @@ dbc_go(){
 			export dbc_config_include
 		fi
 
-		###
-		### now, create the app user account
-		###
-		$dbc_createuser_cmd || dbc_install_error "creating user"
-		[ "$dbc_tried_again" ] && return 0
-
-		###
-		### create the database
-		###
-		$dbc_createdb_cmd || dbc_install_error "creating database"
-		[ "$dbc_tried_again" ] && return 0
-
-		###
-		### populate the database
-		###
-		# sqlfile is the file to use for installing the database, this is
-		dbc_sqlfile=$dbc_share/data/$dbc_package/install/$dbc_dbtype
-		dbc_sqlfile_adm=$dbc_share/data/$dbc_package/install-dbadmin/$dbc_dbtype
-		dbc_scriptfile=$dbc_share/scripts/$dbc_package/install/$dbc_dbtype
-		if [ -f "$dbc_scriptfile" ]; then
-			if ! sh -c "$dbc_scriptfile $*"; then
-				dbc_error="$dbc_scriptfile exited with non-zero status"
-				dbc_install_error "populating database"
-				[ "$dbc_tried_again" ] && return 0
+		# now, determine if we're upgrading from a non-dbc version.  if so,
+		# there's a bunch of stuff that we do NOT want to do
+		if [ "$dbc_first_version" ] && [ "$dbc_oldversion" ]; then
+			if dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
+				importing_from_non_dbc="true"
 			fi
 		fi
-		
-		if [ -f "$dbc_sqlfile_adm" ]; then
-			$dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
-			[ "$dbc_tried_again" ] && return 0
-		fi
-		
-		if [ -f "$dbc_sqlfile" ]; then
-			_dbc_asuser="yes"
-			$dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
-			_dbc_asuser=""
-			[ "$dbc_tried_again" ] && return 0
-		fi
 
+		# don't perform the following block of code during upgrades
+		if [ ! "${importing_from_non_dbc}" ]; then
+			###
+			### now, create the app user account
+			###
+			$dbc_createuser_cmd || dbc_install_error "creating user"
+			[ "$dbc_tried_again" ] && return 0
+	
+			###
+			### create the database
+			###
+			$dbc_createdb_cmd || dbc_install_error "creating database"
+			[ "$dbc_tried_again" ] && return 0
+	
+			###
+			### populate the database
+			###
+			# sqlfile is the file to use for installing the database, this is
+			dbc_sqlfile=$dbc_share/data/$dbc_package/install/$dbc_dbtype
+			dbc_sqlfile_adm=$dbc_share/data/$dbc_package/install-dbadmin/$dbc_dbtype
+			dbc_scriptfile=$dbc_share/scripts/$dbc_package/install/$dbc_dbtype
+			if [ -f "$dbc_scriptfile" ]; then
+				if ! sh -c "$dbc_scriptfile $*"; then
+					dbc_error="$dbc_scriptfile exited with non-zero status"
+					dbc_install_error "populating database"
+					[ "$dbc_tried_again" ] && return 0
+				fi
+			fi
+			
+			if [ -f "$dbc_sqlfile_adm" ]; then
+				$dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
+				[ "$dbc_tried_again" ] && return 0
+			fi
+			
+			if [ -f "$dbc_sqlfile" ]; then
+				_dbc_asuser="yes"
+				$dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
+				_dbc_asuser=""
+				[ "$dbc_tried_again" ] && return 0
+			fi
+		fi	
 
 	# end install/reconfigure section
 
-	# begin upgrade section
-		if dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
+		if [ "$importing_from_non_dbc" ]; then
 			if ! $dbc_checkuser_command; then
 				upgrade_error "importing dbconfig-settings"
 				[ "$dbc_tried_again" ] && return 0
 			fi
 		fi
+
+	# begin upgrade section
 
 		if [ "$dbc_oldversion" ]; then
 			# check for new upgrades in these two locations

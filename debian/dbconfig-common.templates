@@ -46,6 +46,10 @@ _Description: Perform upgrade on database for ${pkg} with dbconfig-common?
  /var/cache/dbconfig-common/backups, from which which the database can
  be restored in the case of problems.
 
+Template: dbconfig-common/performing_upgrade
+Type: boolean
+Default: false
+
 Template: dbconfig-common/dbconfig-remove
 Type: boolean
 Default: true
@@ -125,7 +129,7 @@ _Description: Error upgrading database for ${pkg}.  Retry?
 
 Template: dbconfig-common/install-error
 Type: select
-Choices: abort, retry, retry (skip questions)
+Choices: abort, retry, retry (skip questions), ignore
 Default: abort
 _Description: Error installing database for ${pkg}.  Retry?
  An error seems to have occurred while installing the database.
@@ -139,7 +143,9 @@ _Description: Error installing database for ${pkg}.  Retry?
  operation. "retry (skip questions)" will immediately attempt the operation
  again, skipping all questions.  If you choose "abort", the operation will
  fail and you will need to downgrade, reinstall, reconfigure this package,
- or otherwise manually intervene to continue using it.
+ or otherwise manually intervene to continue using it.  If you choose
+ "ignore", the operation will continue, ignoring further errors from
+ dbconfig-common.
 
 Template: dbconfig-common/remove-error
 Type: select

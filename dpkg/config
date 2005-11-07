@@ -51,19 +51,16 @@ dbc_go(){
 		if [ "$dbc_load_include" ]; then
 			iformat=`echo $dbc_load_include | cut -d: -f1`
 			ifile=`echo $dbc_load_include | cut -d: -f2-`
-			if [ ! -f "$ifile" ]; then
-				return 0
-			fi
 		fi
 
 		if dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
-			db_input high $dbc_package/import-oldsettings || true
 			##
 			## if they want to import settings from a previous 
 			## non-dbc version, do that and mark the questions
 			## skipped 
 			##
-			if [ "$dbc_load_include" ]; then
+			if [ "$dbc_load_include" ] && [ -f "$ifile" ]; then
+				db_input high $dbc_package/import-oldsettings || true
 				eval `dbconfig-load-include $dbc_load_include_args -f $iformat $ifile`
 				for f in database-type $dbc_dbtype/method remote/host remote/newhost remote/port pgsql/authmethod-admin pgsql/authmethod-user $dbc_dbtype/admin-user db/app-user db/dbname; do
 					db_fset $dbc_package/$f seen true || true

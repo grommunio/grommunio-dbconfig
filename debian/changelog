@@ -1,9 +1,20 @@
-dbconfig-common (1.8.7) UNRELEASED; urgency=low
+dbconfig-common (1.8.7) unstable; urgency=low
 
   * Tobias Grimm noticed that internal/mysql/dbc_mysql_exec_file()
     didn't properly catch/return error values.  fixed.
+  * dbconfig-generate-include and dbconfig-load-include didn't actually 
+    implement --dbname.  fixed.
+  * don't flash the message about importing old settings if a
+    program is being installed for the first time.
+  * initial support for an "ignore" option during installation, to
+    give the admin a way to bludgeon us into submission if we cause
+    the package to get into some kind of uninstallable/unremovable wedge
+    state, or if the admin tries to install the same version twice.  
+    thanks to craig small for the suggestion (closes: #333611).
+  * an "improvement" to the upgrade logic, so dbc won't get clever and
+    try and do stuff it shouldn't during an upgrade.
 
- -- sean finney <seanius@debian.org>  Wed, 02 Nov 2005 10:23:12 +0100
+ -- sean finney <seanius@debian.org>  Mon, 07 Nov 2005 20:17:40 +0100
 
 dbconfig-common (1.8.6) unstable; urgency=low
 
