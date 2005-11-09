@@ -1,3 +1,10 @@
+dbconfig-common (1.8.8) UNRELEASED; urgency=low
+
+  * Make Choices translatable in debconf templates
+    Closes: #338342
+
+ -- Christian Perrier <bubulle@debian.org>  Wed,  9 Nov 2005 23:17:27 +0100
+
 dbconfig-common (1.8.7) unstable; urgency=low
 
   * Tobias Grimm noticed that internal/mysql/dbc_mysql_exec_file()

@@ -108,7 +108,7 @@ _Description: Passwords do not match.
 
 Template: dbconfig-common/upgrade-error
 Type: select
-Choices: abort, retry, retry (skip questions)
+__Choices: abort, retry, retry (skip questions)
 Default: abort
 _Description: Error upgrading database for ${pkg}.  Retry?
  An error seems to have occurred while upgrading the database.
@@ -129,7 +129,7 @@ _Description: Error upgrading database for ${pkg}.  Retry?
 
 Template: dbconfig-common/install-error
 Type: select
-Choices: abort, retry, retry (skip questions), ignore
+__Choices: abort, retry, retry (skip questions), ignore
 Default: abort
 _Description: Error installing database for ${pkg}.  Retry?
  An error seems to have occurred while installing the database.
@@ -149,7 +149,7 @@ _Description: Error installing database for ${pkg}.  Retry?
 
 Template: dbconfig-common/remove-error
 Type: select
-Choices: abort, retry
+__Choices: abort, retry
 Default: abort
 _Description: Error removing database for ${pkg}.  Retry?
  An error seems to have occurred while removing the database.
@@ -213,7 +213,7 @@ _Description: ${dbvendor} username for ${pkg}:
 
 Template: dbconfig-common/mysql/method
 Type: select
-Choices: unix socket, tcp/ip
+__Choices: unix socket, tcp/ip
 Default: unix socket
 _Description: Connection method for MySQL database of ${pkg}:
  By default, ${pkg} will be configured to use a MySQL server
@@ -247,7 +247,7 @@ _Description: Password of your database's administrative user:
 
 Template: dbconfig-common/pgsql/method
 Type: select
-Choices: unix socket, tcp/ip, tcp/ip + ssl
+__Choices: unix socket, tcp/ip, tcp/ip + ssl
 Default: unix socket
 _Description: Connection method for PostgreSQL database of ${pkg}:
  By default, ${pkg} will be configured to use a PostgreSQL server
@@ -281,7 +281,7 @@ _Description: Password of your database's administrative user:
 
 Template: dbconfig-common/pgsql/authmethod-admin
 Type: select
-Choices: ident, password
+__Choices: ident, password
 Default: ident
 _Description: Method for authenticating PostgreSQL administrator:
  PostgreSQL servers provide several different mechanisms for authenticating
@@ -304,7 +304,7 @@ _Description: Method for authenticating PostgreSQL administrator:
 
 Template: dbconfig-common/pgsql/authmethod-user
 Type: select
-Choices: ident, password
+__Choices: ident, password
 Default: ident
 _Description: Method for authenticating PostgreSQL user:
  PostgreSQL servers provide several different mechanisms for authenticating
