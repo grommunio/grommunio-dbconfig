@@ -14,8 +14,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
-"Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2005-11-07 16:23+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-11-09 23:33+0100\n"
 "PO-Revision-Date: 2005-09-28 15:12+0200\n"
 "Last-Translator: Miroslav Kure <kurem@debian.cz>\n"
 "Language-Team: Czech <debian-l10n-czech@lists.debian.org>\n"
@@ -280,6 +280,18 @@ msgstr ""
 "těsně před pokusem o aktualizaci."
 
 #. Type: select
+#. Choices
+#: ../dbconfig-common.templates:132
+msgid "retry (skip questions)"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:132
+msgid "ignore"
+msgstr ""
+
+#. Type: select
 #. Description
 #: ../dbconfig-common.templates:134
 msgid "Error installing database for ${pkg}.  Retry?"
@@ -317,6 +329,18 @@ msgstr ""
 "\", operace selže a abyste mohli používat balíček i nadále, musíte se vrátit "
 "ke starší verzi balíčku, nebo jej zkusit přeinstalovat, překonfigurovat nebo "
 "zasáhnout jiným způsobem."
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:152
+msgid "abort"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:152
+msgid "retry"
+msgstr ""
 
 #. Type: select
 #. Description
@@ -530,6 +554,24 @@ msgstr ""
 "MySQL databázi a uživatele?"
 
 #. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "unix socket"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "tcp/ip"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "tcp/ip + ssl"
+msgstr ""
+
+#. Type: select
 #. Description
 #: ../dbconfig-common.templates:252
 msgid "Connection method for PostgreSQL database of ${pkg}:"
@@ -620,6 +662,18 @@ msgstr ""
 "PostgreSQL nabízí pro autentizaci příchozích spojení několik různých "
 "mechanizmů. Vyberte, který ze způsobů autentizace se má použít, když se k "
 "serveru bude připojovat administrátor."
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:307
+msgid "ident"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:307
+msgid "password"
+msgstr ""
 
 #. Type: select
 #. Description

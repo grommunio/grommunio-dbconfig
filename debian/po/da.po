@@ -13,8 +13,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
-"Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2005-11-07 16:23+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-11-09 23:33+0100\n"
 "PO-Revision-Date: 2005-07-19 12:53+0200\n"
 "Last-Translator: Claus Hindsgaul <claus_h@image.dk>\n"
 "Language-Team: Danish <dansk@klid.dk>\n"
@@ -285,6 +285,18 @@ msgstr ""
 "lavet umiddelbart før opgraderingen."
 
 #. Type: select
+#. Choices
+#: ../dbconfig-common.templates:132
+msgid "retry (skip questions)"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:132
+msgid "ignore"
+msgstr ""
+
+#. Type: select
 #. Description
 #: ../dbconfig-common.templates:134
 msgid "Error installing database for ${pkg}.  Retry?"
@@ -322,6 +334,18 @@ msgstr ""
 "spørgsmålene. Hvis du vælger \"afbryd\", vil handlingen mislykkes og du "
 "bliver nødt til at nedgradere, geninstallere eller sætte pakken op igen "
 "eller på anden måde manuelt tage hånd om den for fortsat at kunne bruge den."
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:152
+msgid "abort"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:152
+msgid "retry"
+msgstr ""
 
 #. Type: select
 #. Description
@@ -535,6 +559,24 @@ msgstr ""
 "oprette sin MySQL-database og -bruger med?"
 
 #. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "unix socket"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "tcp/ip"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "tcp/ip + ssl"
+msgstr ""
+
+#. Type: select
 #. Description
 #: ../dbconfig-common.templates:252
 msgid "Connection method for PostgreSQL database of ${pkg}:"
@@ -627,6 +669,18 @@ msgstr ""
 "PostgreSQL-servere har flere forskellige måder at autentificere forbindelser "
 "på. Vælg hvilken metode, den administrative bruger skal benytte for at "
 "forbinde sig til serveren."
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:307
+msgid "ident"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:307
+msgid "password"
+msgstr ""
 
 #. Type: select
 #. Description

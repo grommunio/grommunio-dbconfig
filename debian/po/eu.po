@@ -15,8 +15,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common-templates-eu\n"
-"Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2005-11-07 16:23+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-11-09 23:33+0100\n"
 "PO-Revision-Date: 2005-04-01 00:08+0200\n"
 "Last-Translator: \n"
 "Language-Team:  <eu@li.org>\n"
@@ -287,6 +287,18 @@ msgstr ""
 "Zorinez, databasearen babeskopia bat egin da ${dbfile} eguneratu aurretik."
 
 #. Type: select
+#. Choices
+#: ../dbconfig-common.templates:132
+msgid "retry (skip questions)"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:132
+msgid "ignore"
+msgstr ""
+
+#. Type: select
 #. Description
 #: ../dbconfig-common.templates:134
 #, fuzzy
@@ -315,6 +327,18 @@ msgid ""
 "otherwise manually intervene to continue using it.  If you choose \"ignore"
 "\", the operation will continue, ignoring further errors from dbconfig-"
 "common."
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:152
+msgid "abort"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:152
+msgid "retry"
 msgstr ""
 
 #. Type: select
@@ -525,6 +549,24 @@ msgstr ""
 "erabiliko duen kudeatzaile kontuaren pasahitza?"
 
 #. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "unix socket"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "tcp/ip"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "tcp/ip + ssl"
+msgstr ""
+
+#. Type: select
 #. Description
 #: ../dbconfig-common.templates:252
 msgid "Connection method for PostgreSQL database of ${pkg}:"
@@ -617,6 +659,18 @@ msgid ""
 msgstr ""
 "PostgreSQL-ek zenbait metodo ditu konexioak egiaztatzeko. Hautatu zein "
 "metodo erabili behar duen kudeatzaileak zerbitzarira konektatzerakoan."
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:307
+msgid "ident"
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:307
+msgid "password"
+msgstr ""
 
 #. Type: select
 #. Description

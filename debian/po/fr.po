@@ -16,9 +16,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: fr\n"
-"Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2005-11-07 16:23+0100\n"
-"PO-Revision-Date: 2005-09-30 18:27+0200\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-11-09 23:33+0100\n"
+"PO-Revision-Date: 2005-11-09 23:35+0100\n"
 "Last-Translator: Christian Perrier <bubulle@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
 "MIME-Version: 1.0\n"
@@ -31,8 +31,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:4
 msgid "Keep \"administrative\" database passwords in debconf?"
-msgstr ""
-"Faut-il garder les mots de passe des administrateurs des bases de données ?"
+msgstr "Faut-il garder les mots de passe des administrateurs des bases de données ?"
 
 #. Type: boolean
 #. Description
@@ -118,8 +117,7 @@ msgstr "Autrement, vous devriez choisir cette option."
 #. Description
 #: ../dbconfig-common.templates:37
 msgid "Perform upgrade on database for ${pkg} with dbconfig-common?"
-msgstr ""
-"Faut-il mettre à jour la base de données de ${pkg} avec dbconfig-common ?"
+msgstr "Faut-il mettre à jour la base de données de ${pkg} avec dbconfig-common ?"
 
 #. Type: boolean
 #. Description
@@ -151,8 +149,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:56
 msgid "Deconfigure database for ${pkg} with dbconfig-common?"
-msgstr ""
-"Faut-il récupérer la configuration initiale de ${pkg} avec dbconfig-common ?"
+msgstr "Faut-il récupérer la configuration initiale de ${pkg} avec dbconfig-common ?"
 
 #. Type: boolean
 #. Description
@@ -168,8 +165,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:56
 msgid "If you like, database removal can be handled with dbconfig-common."
-msgstr ""
-"Si vous le souhaitez, dbconfig-common peut supprimer la base de données."
+msgstr "Si vous le souhaitez, dbconfig-common peut supprimer la base de données."
 
 #. Type: boolean
 #. Description
@@ -236,8 +232,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:90
 msgid "Do you want to backup the database for ${pkg} before upgrading?"
-msgstr ""
-"Faut-il sauvegarder la base de données de ${pkg} avant la mise à jour ?"
+msgstr "Faut-il sauvegarder la base de données de ${pkg} avant la mise à jour ?"
 
 #. Type: boolean
 #. Description
@@ -302,6 +297,18 @@ msgstr ""
 "créée juste avant la mise à jour."
 
 #. Type: select
+#. Choices
+#: ../dbconfig-common.templates:132
+msgid "retry (skip questions)"
+msgstr "Recommencer avec les mêmes réglages"
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:132
+msgid "ignore"
+msgstr "Ignorer"
+
+#. Type: select
 #. Description
 #: ../dbconfig-common.templates:134
 msgid "Error installing database for ${pkg}.  Retry?"
@@ -322,7 +329,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:134
-#, fuzzy
 msgid ""
 "At this point, you have the option to retry or abort the operation. If you "
 "choose \"retry\", you will be prompted with all the configuration questions "
@@ -341,6 +347,18 @@ msgstr ""
 "choix « Abandonner », la mise à jour échouera et vous devrez revenir à la "
 "version précédente, désinstaller et reconfigurer ce paquet, à moins "
 "d'effectuer vous-même les opérations nécessaires pour continuer à l'utiliser."
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:152
+msgid "abort"
+msgstr "Abandonner"
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:152
+msgid "retry"
+msgstr "Recommencer"
 
 #. Type: select
 #. Description
@@ -467,8 +485,7 @@ msgstr "Nom de la base de données ${dbvendor} pour ${pkg} :"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:200
-msgid ""
-"Please provide a name for the ${dbvendor} database to be used by ${pkg}."
+msgid "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
 msgstr ""
 "Veuillez indiquer un nom pour la base de données ${dbvendor} à utiliser pour "
 "${pkg}."
@@ -561,6 +578,24 @@ msgid ""
 msgstr ""
 "Veuillez indiquer le mot de passe pour le compte propriétaire qui servira à "
 "créer la base de données MySQL ainsi que les utilisateurs."
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "unix socket"
+msgstr "Socket UNIX"
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "tcp/ip"
+msgstr "TCP/IP"
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:250
+msgid "tcp/ip + ssl"
+msgstr "TCP/IP + SSL"
 
 #. Type: select
 #. Description
@@ -658,6 +693,18 @@ msgstr ""
 "utiliser pour les connexions au serveur."
 
 #. Type: select
+#. Choices
+#: ../dbconfig-common.templates:307
+msgid "ident"
+msgstr "Ident"
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:307
+msgid "password"
+msgstr "Mot de passe"
+
+#. Type: select
 #. Description
 #: ../dbconfig-common.templates:309
 msgid "Method for authenticating PostgreSQL user:"
@@ -705,7 +752,7 @@ msgid ""
 "that the password is still passed in the clear across network-based "
 "connections if your connection is not configured to use SSL."
 msgstr ""
-"En utilisant l'authentification « password », un mot de passe sera transmis "
+"En utilisant l'authentification « mot de passe », un mot de passe sera transmis "
 "au serveur pour une authentification de type MD5 ou PAM. Veuillez noter que "
 "le mot de passe est transmis en clair si vous n'utilisez pas SSL."
 
@@ -723,8 +770,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:330
 msgid "Choose a different PostgreSQL connection method?"
-msgstr ""
-"Faut-il choisir une méthode différente pour la connexion à PostgreSQL ?"
+msgstr "Faut-il choisir une méthode différente pour la connexion à PostgreSQL ?"
 
 #. Type: note
 #. Description
@@ -850,3 +896,4 @@ msgstr ""
 "réglages actuels de ${pkg}. Ces réglages seront ensuite validés et si leur "
 "chargement ou leur utilisation posent problème, ils vous seront demandés à "
 "nouveau."
+
