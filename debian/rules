@@ -20,6 +20,7 @@ configure-stamp:
 
 
 build: build-stamp
+	make -C doc
 
 build-stamp: configure-stamp 
 	dh_testdir

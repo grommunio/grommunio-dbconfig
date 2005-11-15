@@ -3,5 +3,8 @@ THANKS
 doc/dbapp-policy.html
 doc/dbconfig-common-design.html
 doc/dbconfig-common.html
+doc/dbconfig-common.pdf
+doc/dbconfig-common.ps
+doc/dbconfig-common.txt
 doc/dbconfig-common-using.html
 examples
