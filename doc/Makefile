@@ -1,5 +1,5 @@
 # example Makefile for viewing/editing an encrypted file
-TARGETS := dbconfig-common
+TARGETS := dbconfig-common dbapp-policy
 
 #EXTENSIONS := xml dvi html info ps pdf txt tov tex
 EXTENSIONS := html ps pdf txt

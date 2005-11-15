@@ -6,5 +6,8 @@ doc/dbconfig-common.html
 doc/dbconfig-common.pdf
 doc/dbconfig-common.ps
 doc/dbconfig-common.txt
-doc/dbconfig-common-using.html
+doc/dbapp-policy.html
+doc/dbapp-policy.pdf
+doc/dbapp-policy.ps
+doc/dbapp-policy.txt
 examples
