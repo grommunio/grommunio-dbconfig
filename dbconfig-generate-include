@@ -10,13 +10,13 @@ dbport_varname="dbport"
 dbtype_varname="dbtype"
 
 # the version will always be < the package version
-VERSION="1.7"
+VERSION="$Revision$"
 
 version(){
 	prog=`basename $0`
 	cat << EOF
 
-$prog v$VERSION 
+$prog $VERSION 
 copyright (c) 2005 sean finney <seanius@debian.org>
 
 EOF
@@ -131,7 +131,7 @@ while true; do
 	;;
 	-U|--ucf)
 		do_ucf=1
-		exit
+		shift
 	;;
 	-o|--options)
 	set -x

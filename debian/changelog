@@ -3,11 +3,15 @@ dbconfig-common (1.8.8) UNRELEASED; urgency=low
   [Sean Finney]
   * import documentation into debiandoc format, and update build-depends
     accordingly.
+  * new swedish debconf translations from daniel nylander (closes: #339784).
+  * dbconfig-generate-include was accidentally bailing out when -U
+    was invoked.  fixed thanks to Matthijs Mohlmann (closes: #339881).
+
   [Christian Perrier]
   * Make Choices translatable in debconf templates
     Closes: #338342
 
- -- sean finney <seanius@debian.org>  Tue, 15 Nov 2005 16:11:57 +0100
+ -- sean finney <seanius@debian.org>  Sat, 19 Nov 2005 21:12:03 +0100
 
 dbconfig-common (1.8.7) unstable; urgency=low
 
