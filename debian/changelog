@@ -6,6 +6,11 @@ dbconfig-common (1.8.8) UNRELEASED; urgency=low
   * new swedish debconf translations from daniel nylander (closes: #339784).
   * dbconfig-generate-include was accidentally bailing out when -U
     was invoked.  fixed thanks to Matthijs Mohlmann (closes: #339881).
+  * Thijs Kinkhorst pointed out that the manpages/help output would
+    recommend calling d-g-i and d-l-i with optional arguments like
+    "-t [varname]", when in fact it will not work unless invoked
+    "-t[varname]" (closes: #341028).
+  * also from Thijs: mandate that a format is chosen with d-l-i.
 
   [Christian Perrier]
   * Make Choices translatable in debconf templates

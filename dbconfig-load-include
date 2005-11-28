@@ -9,7 +9,7 @@ dbport_varname="dbport"
 dbtype_varname="dbtype"
 
 # the version will always be < the package version
-VERSION="1.7.1"
+VERSION="$Revision$"
 
 version(){
 	prog=`basename $0`
@@ -24,10 +24,10 @@ EOF
 usage(){
 	version
 	cat << EOF
-usage: $prog [-hv] [-a] [-d [varname]] [-u [varname]] [-p [varname]] [-s [varname]] [-P [varname]] [-t [varname]] -f format infile
+usage: $prog [-hv] [-a] [-d[varname]] [-u[varname]] [-p[varname]] [-s[varname]] [-P[varname]] [-t[varname]] -f format infile
 
 	infile            use the given dbconfig-common config file as input
-	-f|--format       use the given output format (default: sh)
+	-f|--format       use the given output format (must be specified)
 	-a|--all          include all information in output (default)
 	-d|--dbname       include the dbname in the output
 	-p|--dbpass       include the dbpass in the output
@@ -47,7 +47,7 @@ usage: $prog [-hv] [-a] [-d [varname]] [-u [varname]] [-p [varname]] [-s [varnam
 EOF
 }
 
-TEMP=`getopt -o af:hd::p::u::s::t::P::v --long help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,format:,version -n $0 -- "$@"`
+TEMP=`getopt -o af:hd::p::u::s::t::P::v -l help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,format:,version -n $0 -- "$@"`
 
 if [ $? != 0 ] ; then usage >&2 ; exit 1 ; fi
 

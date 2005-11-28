@@ -16,7 +16,7 @@ version(){
 	prog=`basename $0`
 	cat << EOF
 
-$prog $VERSION 
+$prog v$VERSION 
 copyright (c) 2005 sean finney <seanius@debian.org>
 
 EOF
@@ -25,7 +25,7 @@ EOF
 usage(){
 	version
 	cat << EOF
-usage: $prog [-hv] [-f format] [-a] [-d [varname]] [-u [varname]] [-p [varname]] [-s [varname]] [-P [varname]] [-t [varname]] [-O owner[:group]] [-m mode] [-U] infile [outfile]
+usage: $prog [-hv] [-f format] [-a] [-d[varname]] [-u[varname]] [-p[varname]] [-s[varname]] [-P[varname]] [-t[varname]] [-O owner[:group]] [-m mode] [-U] infile [outfile]
 
 	infile            use the given dbconfig-common config file as input
 	outfile           use the given file as input (default: stdout)
