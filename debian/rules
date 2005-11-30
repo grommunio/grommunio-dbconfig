@@ -32,6 +32,7 @@ clean:
 	rm -f build-stamp configure-stamp
 	dh_clean 
 	debconf-updatepo
+	make -C doc clean
 
 install: build
 	dh_testdir
