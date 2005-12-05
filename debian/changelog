@@ -2,8 +2,9 @@ dbconfig-common (1.8.9) UNRELEASED; urgency=low
 
   [sean finney]
   * updated swedish translations from daniel nylander (closes: #341631).
+  * updated vietnamese translations from clytie siddall (closes: #341947).
 
- -- sean finney <seanius@debian.org>  Fri, 02 Dec 2005 15:44:20 +0100
+ -- sean finney <seanius@debian.org>  Mon, 05 Dec 2005 11:00:59 +0100
 
 dbconfig-common (1.8.8) unstable; urgency=low
 
