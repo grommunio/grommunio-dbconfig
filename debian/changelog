@@ -1,6 +1,7 @@
 dbconfig-common (1.8.9) UNRELEASED; urgency=low
 
   [sean finney]
+  * unregister questions at dpkg purge time.
   * updated swedish translations from daniel nylander (closes: #341631).
   * updated vietnamese translations from clytie siddall (closes: #341947).
 
