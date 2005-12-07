@@ -3,7 +3,7 @@
 dbconfig-generate-include \- generate custom format db include files
 
 .SH SYNOPSIS
-.B dbconfig\-generate\-include [\-hv] [\-f format] [\-o options] [\-a] [\-d[varname]] [\-u[varname]] [\-p[varname]] [\-s[varname]] [\-P[varname]] [\-t[varname]] [\-O owner[:group]] [\-m mode] [\-U] infile [outfile]
+.B dbconfig\-generate\-include [\-hv] [\-f format] [\-o options] [\-a] [\-d[varname]] [\-u[varname]] [\-p[varname]] [\-s[varname]] [\-P[varname]] [\-t[varname]] [\-C[commentstr]] [\-O owner[:group]] [\-m mode] [\-U] infile [outfile]
 .br
 .Xc
 
@@ -47,6 +47,11 @@ include the dbuser in the output
 .TP
 \fB\-t\fR|\-\-dbtype
 include the dbtype in the output
+.TP
+\fB\-C\fR|\-\-comment
+"comment out" any unset variables, using a string appropriate comment
+string for the programming language in question.  can be overridden
+with an optional parameter as an arbitrary comment.
 .TP
 \fB\-O\fR|\-\-owner
 set the owner:group of the output file

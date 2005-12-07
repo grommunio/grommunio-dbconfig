@@ -25,7 +25,7 @@ EOF
 usage(){
 	version
 	cat << EOF
-usage: $prog [-hv] [-f format] [-a] [-d[varname]] [-u[varname]] [-p[varname]] [-s[varname]] [-P[varname]] [-t[varname]] [-O owner[:group]] [-m mode] [-U] infile [outfile]
+usage: $prog [-hv] [-f format] [-a] [-d[varname]] [-u[varname]] [-p[varname]] [-s[varname]] [-P[varname]] [-t[varname]] [-C[comment]] [-O owner[:group]] [-m mode] [-U] infile [outfile]
 
 	infile            use the given dbconfig-common config file as input
 	outfile           use the given file as input (default: stdout)
@@ -38,6 +38,7 @@ usage: $prog [-hv] [-f format] [-a] [-d[varname]] [-u[varname]] [-p[varname]] [-
 	-P|--dbport       include the dbport in the output
 	-u|--dbuser       include the dbuser in the output
 	-t|--dbtype       include the dbtype in the output
+	-C|--comment      comment out unset variables
 	-O|--owner        set the owner:group of the output file
 	-m|--mode         set the permissions on the output file
 	-U|--ucf          register the outputfile with ucf
@@ -55,7 +56,7 @@ usage: $prog [-hv] [-f format] [-a] [-d[varname]] [-u[varname]] [-p[varname]] [-
 EOF
 }
 
-TEMP=`getopt -o af:hd::m:o:p::u::s::t::O:P::Uv --long help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,options:,owner:,mode:,ucf,version -n $0 -- "$@"`
+TEMP=`getopt -o af:hd::m:o:p::u::s::t::C::O:P::Uv --long help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,options:,comment::,owner:,mode:,ucf,version -n $0 -- "$@"`
 
 if [ $? != 0 ] ; then usage >&2 ; exit 1 ; fi
 
@@ -113,6 +114,13 @@ while true; do
 		format="$2"
 		shift 2
 	;;
+	-C|--comment)
+		use_comment="yes"
+		if [ ! -z "$2" ]; then
+			comment_string="$2"
+		fi
+		shift 2
+	;;		
 	-O|--owner)
 		owner="$2"
 		shift 2
@@ -134,10 +142,7 @@ while true; do
 		shift
 	;;
 	-o|--options)
-	set -x
 		eval $2
-		echo template_infile is $template_infile
-	set +x
 		shift 2
 	;;
 	--)
@@ -189,6 +194,32 @@ if ! . $inputfile ; then
 	exit 1
 fi
 
+# if commenting-out is enabled
+if [ "$use_comment" ]; then
+	# if a comment string was not explicitly specified set a default
+	if [ ! "$comment_string" ]; then
+		case $format in
+		sh|php|perl)
+			comment_string="#"
+		;;
+		cpp)
+			comment_string="//"
+		;;
+		template)
+			echo "E: must specify a comment string for 'template' format" >&2
+			exit 1
+		;;
+		esac
+	fi
+	# now determine which things should be commented out if any
+	[ ! "$dbc_dbuser" ] && comment_dbuser="${comment_string}"
+	[ ! "$dbc_dbpass" ] && comment_dbpass="${comment_string}"
+	[ ! "$dbc_dbname" ] && comment_dbname="${comment_string}"
+	[ ! "$dbc_dbserver" ] && comment_dbserver="${comment_string}"
+	[ ! "$dbc_dbport" ] && comment_dbport="${comment_string}"
+	[ ! "$dbc_dbtype" ] && comment_dbtype="${comment_string}"
+fi
+
 case $format in
 sh)
 	cat << EOF 
@@ -205,12 +236,12 @@ sh)
 ##
 
 EOF
-	[ "$use_dbuser" ] && echo "$dbuser_varname='$dbc_dbuser'"
-	[ "$use_dbpass" ] && echo "$dbpass_varname='$dbc_dbpass'"
-	[ "$use_dbname" ] && echo "$dbname_varname='$dbc_dbname'"
-	[ "$use_dbserver" ] && echo "$dbserver_varname='$dbc_dbserver'"
-	[ "$use_dbport" ] && echo "$dbport_varname='$dbc_dbport'"
-	[ "$use_dbtype" ] && echo "$dbtype_varname='$dbc_dbtype'"
+	[ "$use_dbuser" ] && echo "${comment_dbuser}$dbuser_varname='$dbc_dbuser'"
+	[ "$use_dbpass" ] && echo "${comment_dbpass}$dbpass_varname='$dbc_dbpass'"
+	[ "$use_dbname" ] && echo "${comment_dbname}$dbname_varname='$dbc_dbname'"
+	[ "$use_dbserver" ] && echo "${comment_dbserver}$dbserver_varname='$dbc_dbserver'"
+	[ "$use_dbport" ] && echo "${comment_dbport}$dbport_varname='$dbc_dbport'"
+	[ "$use_dbtype" ] && echo "${comment_dbtype}$dbtype_varname='$dbc_dbtype'"
 ;;
 
 php)
@@ -228,12 +259,12 @@ php)
 ## above too.
 ##
 EOF
-	[ "$use_dbuser" ] && echo "\$$dbuser_varname='$dbc_dbuser';"
-	[ "$use_dbpass" ] && echo "\$$dbpass_varname='$dbc_dbpass';"
-	[ "$use_dbname" ] && echo "\$$dbname_varname='$dbc_dbname';"
-	[ "$use_dbserver" ] && echo "\$$dbserver_varname='$dbc_dbserver';"
-	[ "$use_dbport" ] && echo "\$$dbport_varname='$dbc_dbport';"
-	[ "$use_dbtype" ] && echo "\$$dbtype_varname='$dbc_dbtype';"
+	[ "$use_dbuser" ] && echo "${comment_dbuser}\$$dbuser_varname='$dbc_dbuser';"
+	[ "$use_dbpass" ] && echo "${comment_dbpass}\$$dbpass_varname='$dbc_dbpass';"
+	[ "$use_dbname" ] && echo "${comment_dbname}\$$dbname_varname='$dbc_dbname';"
+	[ "$use_dbserver" ] && echo "${comment_dbserver}\$$dbserver_varname='$dbc_dbserver';"
+	[ "$use_dbport" ] && echo "${comment_dbport}\$$dbport_varname='$dbc_dbport';"
+	[ "$use_dbtype" ] && echo "${comment_dbtype}\$$dbtype_varname='$dbc_dbtype';"
 	cat << EOF 
 ?>
 EOF
@@ -253,12 +284,12 @@ perl)
 ## above too.
 ##
 EOF
-	[ "$use_dbuser" ] && echo "our \$$dbuser_varname='$dbc_dbuser';"
-	[ "$use_dbpass" ] && echo "our \$$dbpass_varname='$dbc_dbpass';"
-	[ "$use_dbname" ] && echo "our \$$dbname_varname='$dbc_dbname';"
-	[ "$use_dbserver" ] && echo "our \$$dbserver_varname='$dbc_dbserver';"
-	[ "$use_dbport" ] && echo "our \$$dbport_varname='$dbc_dbport';"
-	[ "$use_dbtype" ] && echo "our \$$dbtype_varname='$dbc_dbtype';"
+	[ "$use_dbuser" ] && echo "${comment_dbuser}our \$$dbuser_varname='$dbc_dbuser';"
+	[ "$use_dbpass" ] && echo "${comment_dbpass}our \$$dbpass_varname='$dbc_dbpass';"
+	[ "$use_dbname" ] && echo "${comment_dbname}our \$$dbname_varname='$dbc_dbname';"
+	[ "$use_dbserver" ] && echo "${comment_dbserver}our \$$dbserver_varname='$dbc_dbserver';"
+	[ "$use_dbport" ] && echo "${comment_dbport}our \$$dbport_varname='$dbc_dbport';"
+	[ "$use_dbtype" ] && echo "${comment_dbtype}our \$$dbtype_varname='$dbc_dbtype';"
 	cat << EOF 
 1;
 EOF
@@ -281,12 +312,12 @@ cpp)
 #ifndef _DBCONFIG_COMMON_CONFIG_
  #define _DBCONFIG_COMMON_CONFIG_
 EOF
-	[ "$use_dbuser" ] && echo " #define $dbuser_varname \"$dbc_dbuser\";"
-	[ "$use_dbpass" ] && echo " #define $dbpass_varname \"$dbc_dbpass\";"
-	[ "$use_dbname" ] && echo " #define $dbname_varname \"$dbc_dbname\";"
-	[ "$use_dbserver" ] && echo " #define $dbserver_varname \"$dbc_dbserver\";"
-	[ "$use_dbport" ] && echo " #define $dbport_varname \"$dbc_dbport\";"
-	[ "$use_dbtype" ] && echo " #define $dbtype_varname \"$dbc_dbtype\";"
+	[ "$use_dbuser" ] && echo " ${comment_dbuser}#define $dbuser_varname \"$dbc_dbuser\";"
+	[ "$use_dbpass" ] && echo " ${comment_dbpass}#define $dbpass_varname \"$dbc_dbpass\";"
+	[ "$use_dbname" ] && echo " ${comment_dbname}#define $dbname_varname \"$dbc_dbname\";"
+	[ "$use_dbserver" ] && echo " ${comment_dbserver}#define $dbserver_varname \"$dbc_dbserver\";"
+	[ "$use_dbport" ] && echo " ${comment_dbport}#define $dbport_varname \"$dbc_dbport\";"
+	[ "$use_dbtype" ] && echo " ${comment_dbtype}#define $dbtype_varname \"$dbc_dbtype\";"
 	cat << EOF 
 #endif /* _DBCONFIG_COMMON_CONFIG_ */
 EOF
@@ -307,12 +338,12 @@ EOF
 		exit 1
 	fi
 	cat << EOF > "$sedtmp"
-s/_DBC_DBUSER_/$dbc_dbuser/g
-s/_DBC_DBPASS_/$dbc_dbpass/g
-s/_DBC_DBNAME_/$dbc_dbname/g
-s/_DBC_DBSERVER_/$dbc_dbserver/g
-s/_DBC_DBPORT_/$dbc_dbport/g
-s/_DBC_DBTYPE_/$dbc_dbtype/g
+s/^\(.*\)_DBC_DBUSER_/${comment_dbuser}\1$dbc_dbuser/g
+s/^\(.*\)_DBC_DBPASS_/${comment_dbpass}\1$dbc_dbpass/g
+s/^\(.*\)_DBC_DBNAME_/${comment_dbname}\1$dbc_dbname/g
+s/^\(.*\)_DBC_DBSERVER_/${comment_dbserver}\1$dbc_dbserver/g
+s/^\(.*\)_DBC_DBPORT_/${comment_dbport}\1$dbc_dbport/g
+s/^\(.*\)_DBC_DBTYPE_/${comment_dbtype}\1$dbc_dbtype/g
 EOF
 	sed -f "$sedtmp" < "$template_infile" 
 ;;
