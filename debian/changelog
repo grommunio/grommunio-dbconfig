@@ -1,4 +1,4 @@
-dbconfig-common (1.8.9) UNRELEASED; urgency=low
+dbconfig-common (1.8.9) unstable; urgency=low
 
   [sean finney]
   * unregister questions at dpkg purge time.
