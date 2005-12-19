@@ -1,3 +1,9 @@
+dbconfig-common (1.8.10) UNRELEASED; urgency=low
+
+  * corrected typo in French translation
+
+ -- Christian Perrier <bubulle@debian.org>  Mon, 19 Dec 2005 20:13:41 +0100
+
 dbconfig-common (1.8.9) unstable; urgency=low
 
   [sean finney]

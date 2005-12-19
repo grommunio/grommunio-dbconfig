@@ -566,7 +566,7 @@ msgid ""
 "For MySQL, this is almost always \"root\".  Note that this is NOT the same "
 "as the UNIX login 'root'."
 msgstr ""
-"Pour MySQL, ce identifiant est presque toujours « root ». Veuillez noter que "
+"Pour MySQL, cet identifiant est presque toujours « root ». Veuillez noter que "
 "cet identifiant est différent du « root » Unix."
 
 #. Type: password
