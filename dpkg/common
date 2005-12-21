@@ -360,7 +360,7 @@ EOF
 		if echo $dbc_generate_include | grep -q -E "^[^:]*:"; then
 			iformat=`echo $dbc_generate_include | cut -d: -f1`
 			ofile=`echo $dbc_generate_include | cut -d: -f2`
-			dbconfig-generate-include -a -f "$iformat" $dbc_generate_include_args "$dbc_packageconfig" "$ofile"
+			dbconfig-generate-include -a -f "$iformat" $dbc_generate_include_args -U "$dbc_packageconfig" "$ofile"
 		else
 			dbc_error="maintainer did not properly set dbc_generate_include"
 			dbc_install_error "writing package config"

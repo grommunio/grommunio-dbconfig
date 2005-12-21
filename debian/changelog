@@ -1,8 +1,16 @@
-dbconfig-common (1.8.10) UNRELEASED; urgency=low
+dbconfig-common (1.8.10) unstable; urgency=high
 
+  [sean finney]
+  * dbc was not telling dbconfig-generate-include to register output
+    files with ucf, and thus bad things could happen for people who
+    wanted to configure their systems manually, or otherwise customize
+    such files.  this causes rc behavior in packages that use dbc, so
+    the urgency is thus set to high (closes: #343691).
+
+  [christian perrier]
   * corrected typo in French translation
 
- -- Christian Perrier <bubulle@debian.org>  Mon, 19 Dec 2005 20:13:41 +0100
+ -- sean finney <seanius@debian.org>  Tue, 20 Dec 2005 01:03:07 +0100
 
 dbconfig-common (1.8.9) unstable; urgency=low
 
