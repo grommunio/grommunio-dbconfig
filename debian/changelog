@@ -6,6 +6,8 @@ dbconfig-common (1.8.10) unstable; urgency=high
     wanted to configure their systems manually, or otherwise customize
     such files.  this causes rc behavior in packages that use dbc, so
     the urgency is thus set to high (closes: #343691).
+  * updated Danish debconf translations from 
+    Claus Hindsgaul (closes: #343609).
 
   [christian perrier]
   * corrected typo in French translation
