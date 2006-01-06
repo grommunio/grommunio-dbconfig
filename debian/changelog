@@ -1,3 +1,14 @@
+dbconfig-common (1.8.11) unstable; urgency=low
+
+  [sean finney]
+  * arrgh.  mysql 5.0 has changed the output from SHOW GRANTS, so
+    we need to have a slightly more liberal grep statement in
+    dbc_mysql_check_user().  the positive side of this is that
+    this also gives the local admin to restrict the privileges
+    of the db user, i guess....
+
+ -- sean finney <seanius@debian.org>  Fri, 06 Jan 2006 09:46:06 +0100
+
 dbconfig-common (1.8.10) unstable; urgency=high
 
   [sean finney]
