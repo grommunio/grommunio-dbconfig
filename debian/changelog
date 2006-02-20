@@ -7,7 +7,10 @@ dbconfig-common (1.8.11) unstable; urgency=low
     this also gives the local admin to restrict the privileges
     of the db user, i guess....
 
- -- sean finney <seanius@debian.org>  Fri, 06 Jan 2006 09:46:06 +0100
+  [ Bart Cornelis (cobaco) ]
+  * Updated Dutch translation
+
+ -- Bart Cornelis (cobaco) <cobaco@linux.be>  Sun, 19 Feb 2006 19:12:42 +0100
 
 dbconfig-common (1.8.10) unstable; urgency=high
 
