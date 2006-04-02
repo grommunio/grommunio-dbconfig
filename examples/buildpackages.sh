@@ -1,12 +1,13 @@
 #!/bin/sh
 
-packages="db-test-mysql db-test-mysql-perl db-test-pgsql db-test-multidbtype"
+packages="db-test-mysql-2.0 db-test-mysql-2.1 db-test-mysql-perl-2.0 \
+          db-test-pgsql-2.0 db-test-multidbtype-2.0"
 
 echo -n "building packages:"
 for f in $packages; do
 	echo -n " ($f)"	
 	( 
-		cd $f-2.0; 
+		cd $f; 
 		fakeroot debian/rules binary >/dev/null;
 		fakeroot debian/rules clean >/dev/null;
 	) 

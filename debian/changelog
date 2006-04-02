@@ -1,3 +1,18 @@
+dbconfig-common (1.8.12) UNRELEASED; urgency=low
+
+  [sean finney]
+  * dbconfig-common is now migrated to svn.debian.org.
+  * the source package in ./examples is now split into several
+    smaller source packages, one per binary.  this should hopefully
+    make things much easier to understand for developers interested
+    in using dbconfig-common.  thanks to Jelle Boomstra for the
+    suggestion (closes: #350588).
+  * fix a documentation bug on where installation files should
+    be placed.  thanks to Uwe Steinmann for pointing this out
+    (closes: #348720).
+
+ -- sean finney <seanius@debian.org>  Sun, 02 Apr 2006 17:52:23 +0200
+
 dbconfig-common (1.8.11) unstable; urgency=low
 
   [sean finney]

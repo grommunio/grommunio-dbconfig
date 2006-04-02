@@ -60,12 +60,8 @@
 	<file>/usr/share/doc/dbconfig-common/examples</file>.  in this
 	directory you'll find debian source directories to build the
 	binary packages, so you can see not only how the packages work
-	when they are installed, but also how they are built.
-	<p>
-	furthermore, there are two versions of the db-test series
-	of packages available in the above location;  the second set
-	of packages (version 2.1) should illustrate the support for
-	upgrading provided by <package>dbconfig-common</package>.
+	when they are installed, but also how they are built.  take
+	a look at the README file in this directory for more information.
 
 <chapt id="develguide">Using <package>dbconfig-common</package> in your packages
 	<sect id="quickndirty">Quick and dirty: what to do
@@ -129,7 +125,7 @@ dbc_go foo-mysql $@
 			missing templates files.
 		<sect1 id="bootstrap">Supplying the data/code for your database
 			<p>
-			There are three directories in which you can
+			There are three locations in which you can
 			place code for installing the databases of
 			your package:  
 
@@ -142,19 +138,20 @@ dbc_go foo-mysql $@
 			<p>
 			where <var>PACKAGE</var> is the name of the package, 
 			<var>DBTYPE</var> is the type of data (mysql,
-			postgresql, et c).
+			pgsql, et c).  The full location should be a file
+			containing the proper data.
 
 			<p>
-			The first directory is for the majority
+			The first location is for the majority
 			of situations, in which the database can be
 			constructed from it's native language (SQL for
 			mysql/postgresql, for example).  The data will
 			be fed to the underlying database using the
 			credentials of the database user.  The second
-			directory is like the first directory, but will
+			location is like the first location, but will
 			be run using the credentials of the database
 			administrator. <em>Warning</em>: use of this
-			second directory should only be done when there
+			second location should only be done when there
 			are excerpts of database code that <em>must</em>
 			be run as the database administrator (such as
 			some language constructs in postgresql) and should
