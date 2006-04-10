@@ -2,7 +2,7 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local prev_dbc_upgrade importing_from_non_dbc
+	local prev_dbc_upgrade importing_from_non_dbc f
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_config $@
 	# read in debconf responses (which are seeded from the config)
@@ -103,43 +103,11 @@ dbc_go(){
 	# begin upgrade section
 
 		if [ "$dbc_oldversion" ]; then
-			# check for new upgrades in these two locations
-			_dbc_upgradedir=$dbc_share/data/$dbc_package/upgrade/$dbc_dbtype
-			_dbc_upgradedir_adm=$dbc_share/data/$dbc_package/upgrade-dbadmin/$dbc_dbtype
-			_dbc_scriptupgradedir=$dbc_share/scripts/$dbc_package/upgrade/$dbc_dbtype
 
-			if [ -d $_dbc_scriptupgradedir ]; then
-				for _dbc_f in `find $_dbc_scriptupgradedir -type f`; do
-					_dbc_newvers=`basename $_dbc_f`
-					if dpkg --compare-versions $dbc_oldversion lt $_dbc_newvers; then
-						_dbc_scriptupgrades_pending="$_dbc_scriptupgrades_pending $_dbc_f"
-					fi
-				done
-			fi
-			
-			if [ -d $_dbc_upgradedir_adm ]; then
-				_dbc_asuser=""
-				for _dbc_f in `find $_dbc_upgradedir -type f`; do
-					_dbc_newvers=`basename $_dbc_f`
-					if dpkg --compare-versions $dbc_oldversion lt $_dbc_newvers; then
-						_dbc_upgrades_pending_adm="$_upgrades_pending_adm $_dbc_f"
-					fi
-				done
-			fi
-			
-			if [ -d $_dbc_upgradedir ]; then
-				_dbc_asuser="yes"
-				for _dbc_f in `find $_dbc_upgradedir -type f`; do
-					_dbc_newvers=`basename $_dbc_f`
-					if dpkg --compare-versions $dbc_oldversion lt $_dbc_newvers; then
-						_dbc_upgrades_pending="$_upgrades_pending $_dbc_f"
-					fi
-				done
-				_dbc_asuser=""
-			fi
+			_dbc_upgrades_pending=`_dbc_find_upgrades`
 
 			# if there are any upgrades to be applied
-			if [ "$_dbc_upgrades_pending" -o "$_dbc_scriptupgrades_pending" -o "$_dbc_upgrades_pending_adm" ]; then
+			if [ "$_dbc_upgrades_pending" ]; then
 
 				# ask if they want our help in the process at all
 				prev_dbc_upgrade="$dbc_upgrade"
@@ -168,35 +136,9 @@ dbc_go(){
 				$dbc_dump_cmd > $_dbc_dbfile
 			fi
 
-			# now go through script updates
-			for _dbc_f in $_dbc_scriptupgrades_pending; do
-				_dbc_newvers=`basename $_dbc_f`
-				# execute the script
-				echo dbconfig-common: upgrading with $_dbc_f >&2
-				if !  sh -c "$_dbc_f $*"; then
-					dbc_error="$_dbc_f exited with non-zero status"
-					dbc_upgrade_error "processing $_dbc_f"
-					[ "$dbc_tried_again" ] && return 0
-				fi
-			done
-			
-			# now go through the pending admin sql upgrades, one by one
-			for _dbc_f in $_dbc_upgrades_pending_adm; do
-				_dbc_asuser=""
-				# execute the script
-				echo dbconfig-common: upgrading with $_dbc_f >&2
-				$dbc_sqlfile_cmd $_dbc_f || dbc_upgrade_error "processing $_dbc_f"
-				[ "$dbc_tried_again" ] && return 0
-			done
-			
-			# now go through the pending sql upgrades, one by one
-			for _dbc_f in $_dbc_upgrades_pending; do
-				# execute the script
-				_dbc_asuser="yes"
-				echo dbconfig-common: upgrading with $_dbc_f >&2
-				$dbc_sqlfile_cmd $_dbc_f || dbc_upgrade_error "processing $_dbc_f"
-				[ "$dbc_tried_again" ] && return 0
-				_dbc_asuser=""
+			# now perform the updates
+			for f in $_dbc_upgrades_pending; do
+				_dbc_apply_upgrades $f
 			done
 
 		fi
@@ -205,4 +147,79 @@ dbc_go(){
 
 	# don't forget to clean up after ourselves
 	dbc_postinst_cleanup
+}
+
+
+##
+## search through the predefined upgrade directories, and return
+## the versions for which *some* upgrade is available.  later for each
+## upgrade version with a script we again search through the predefined
+## directories to find which upgrade provides it.  it's definitely
+## less efficient this way, but it's much cleaner and ensures that
+## upgrades are provided in-order regardless of which methods are used.
+##
+_dbc_find_upgrades(){
+	local f sqldir admsqldir scriptdir upgradedirs upgrades_pending
+	# check for new upgrades in these three locations
+	sqldir=$dbc_share/data/$dbc_package/upgrade/$dbc_dbtype
+	admsqldir=$dbc_share/data/$dbc_package/upgrade-dbadmin/$dbc_dbtype
+	scriptdir=$dbc_share/scripts/$dbc_package/upgrade/$dbc_dbtype
+
+	for f in $sqldir $admsqldir $scriptdir; do
+		if [ -d "$f" ]; then
+			upgradedirs="$upgradedirs $f"
+		fi
+	done
+
+	if [ ! "$upgradedirs" ]; then return 0; fi
+
+	for f in `find $upgradedirs -type f -print0 | \
+              xargs -0 -n1 basename | sort -n | uniq`; do
+		if dpkg --compare-versions $dbc_oldversion lt $f; then
+			upgrades_pending="$upgrades_pending $f"
+		fi
+	done
+
+	echo $upgrades_pending
+}
+
+##
+## this function applies all available upgrade scripts/sql for a specific
+## version ($1).  no checking is done to make sure that the upgrade *should*
+## be applied, that is assumed to have been done by _dbc_find_upgrades().
+##
+_dbc_apply_upgrades(){
+	local f vers sqlfile admsqlfile scriptfile
+	# check for new upgrades in these three locations
+	vers="$1"
+	sqlfile="$dbc_share/data/$dbc_package/upgrade/$dbc_dbtype/$vers"
+	admsqlfile="$dbc_share/data/$dbc_package/upgrade-dbadmin/$dbc_dbtype/$vers"
+	scriptfile="$dbc_share/scripts/$dbc_package/upgrade/$dbc_dbtype/$vers"
+
+
+	# now go through script updates
+	if [ -f "$scriptfile" ]; then
+		echo "dbconfig-common: applying upgrade script for $dbc_oldvers -> $vers" >&2
+		# XXX $*
+		if !  sh -c "$scriptfile $*"; then
+			dbc_error="$scriptfile exited with non-zero status"
+			dbc_upgrade_error "processing $scriptfile"
+			[ "$dbc_tried_again" ] && return 0
+		fi
+	fi
+			
+	_dbc_asuser=""
+	if [ -f "$admsqlfile" ]; then
+		echo "dbconfig-common: applying upgrade admin sql for $dbc_oldvers -> $vers" >&2
+		$dbc_sqlfile_cmd $admsqlfile || dbc_upgrade_error "processing $admsqlfile"
+		[ "$dbc_tried_again" ] && return 0
+	fi
+			
+	if [ -f "$sqlfile" ]; then
+		_dbc_asuser="yes"
+		echo "dbconfig-common: applying upgrade sql for $dbc_oldvers -> $vers" >&2
+		$dbc_sqlfile_cmd $sqlfile || dbc_upgrade_error "processing $sqlfile"
+		[ "$dbc_tried_again" ] && return 0
+		_dbc_asuser=""
+	fi
 }

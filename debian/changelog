@@ -10,8 +10,11 @@ dbconfig-common (1.8.12) UNRELEASED; urgency=low
   * fix a documentation bug on where installation files should
     be placed.  thanks to Uwe Steinmann for pointing this out
     (closes: #348720).
+  * Cameron Dale noticed that a mix of script/sql/admin sql upgrades
+    would not necessarily be applied in sorted order with respect
+    to each other.  fixed.
 
- -- sean finney <seanius@debian.org>  Sun, 02 Apr 2006 17:52:23 +0200
+ -- sean finney <seanius@debian.org>  Mon, 10 Apr 2006 09:01:02 +0200
 
 dbconfig-common (1.8.11) unstable; urgency=low
 
