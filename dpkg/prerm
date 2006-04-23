@@ -5,6 +5,8 @@ dbc_go(){
 	local need_admin_pw
 
 	. /usr/share/dbconfig-common/dpkg/common
+	dbc_debug "(prerm) dbc_go() $@"
+
 	dbc_config $@
 
 	need_admin_pw="yup"

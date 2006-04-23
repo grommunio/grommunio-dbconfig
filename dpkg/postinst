@@ -2,8 +2,11 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local prev_dbc_upgrade importing_from_non_dbc f
+	local prev_dbc_upgrade importing_from_non_dbc upgrading f
+
 	. /usr/share/dbconfig-common/dpkg/common
+	dbc_debug "(postinst) dbc_go() $@"
+
 	dbc_config $@
 	# read in debconf responses (which are seeded from the config)
 	dbc_read_package_debconf $@
@@ -41,16 +44,29 @@ dbc_go(){
 			export dbc_config_include
 		fi
 
+		# find out if we're upgrading/reinstalling
+		if [ "$dbc_oldversion" ]; then
+			# read that little crumb left in config if we're reconfiguring
+			db_get $dbc_package/internal/reconfiguring
+			# if not, we're definitely upgrading
+			if [ "$RET" = "false" ]; then
+				upgrading="yes"
+			fi
+			# and set it back to false
+			db_reset $dbc_package/internal/reconfiguring
+		fi
+
 		# now, determine if we're upgrading from a non-dbc version.  if so,
 		# there's a bunch of stuff that we do NOT want to do
-		if [ "$dbc_first_version" ] && [ "$dbc_oldversion" ]; then
+		if [ "$upgrading" ] && [ "$dbc_first_version" ]; then
 			if dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
+				dbc_logline "detected upgrade from previous non-dbconfig version"
 				importing_from_non_dbc="true"
 			fi
 		fi
 
 		# don't perform the following block of code during upgrades
-		if [ ! "${importing_from_non_dbc}" ]; then
+		if [ ! "$upgrading" ]; then
 			###
 			### now, create the app user account
 			###
@@ -66,28 +82,34 @@ dbc_go(){
 			###
 			### populate the database
 			###
-			# sqlfile is the file to use for installing the database, this is
+			# sqlfile is the file to use for installing the database
 			dbc_sqlfile=$dbc_share/data/$dbc_package/install/$dbc_dbtype
 			dbc_sqlfile_adm=$dbc_share/data/$dbc_package/install-dbadmin/$dbc_dbtype
 			dbc_scriptfile=$dbc_share/scripts/$dbc_package/install/$dbc_dbtype
 			if [ -f "$dbc_scriptfile" ]; then
+				dbc_logpart "populating database via scriptfile... "
 				if ! sh -c "$dbc_scriptfile $*"; then
 					dbc_error="$dbc_scriptfile exited with non-zero status"
 					dbc_install_error "populating database"
 					[ "$dbc_tried_again" ] && return 0
 				fi
+				dbc_logline "done"
 			fi
 			
 			if [ -f "$dbc_sqlfile_adm" ]; then
+				dbc_logpart "populating database via administrative sql... "
 				$dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
 				[ "$dbc_tried_again" ] && return 0
+				dbc_logline "done"
 			fi
 			
 			if [ -f "$dbc_sqlfile" ]; then
+				dbc_logpart "populating database via administrative sql... "
 				_dbc_asuser="yes"
 				$dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
 				_dbc_asuser=""
 				[ "$dbc_tried_again" ] && return 0
+				dbc_logline "done"
 			fi
 		fi	
 
@@ -102,7 +124,7 @@ dbc_go(){
 
 	# begin upgrade section
 
-		if [ "$dbc_oldversion" ]; then
+		if [ "$upgrading" ]; then
 
 			_dbc_upgrades_pending=`_dbc_find_upgrades`
 
@@ -130,7 +152,7 @@ dbc_go(){
 
 				# this is the file into which upgrade backups go
 				_dbc_dbfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype	
-				echo dbconfig-common: creating database backup in $_dbc_dbfile >&2
+				dbc_logline "creating database backup in $_dbc_dbfile"
 				# backup before we upgrade
 				_dbc_asuser=""
 				$dbc_dump_cmd > $_dbc_dbfile
@@ -190,6 +212,7 @@ _dbc_find_upgrades(){
 ##
 _dbc_apply_upgrades(){
 	local f vers sqlfile admsqlfile scriptfile
+	dbc_debug "_dbc_apply_upgrades() $@"
 	# check for new upgrades in these three locations
 	vers="$1"
 	sqlfile="$dbc_share/data/$dbc_package/upgrade/$dbc_dbtype/$vers"
@@ -199,9 +222,9 @@ _dbc_apply_upgrades(){
 
 	# now go through script updates
 	if [ -f "$scriptfile" ]; then
-		echo "dbconfig-common: applying upgrade script for $dbc_oldvers -> $vers" >&2
+		dbc_logline "applying upgrade script for $dbc_oldversion -> $vers"
 		# XXX $*
-		if !  sh -c "$scriptfile $*"; then
+		if ! sh -c "$scriptfile $*"; then
 			dbc_error="$scriptfile exited with non-zero status"
 			dbc_upgrade_error "processing $scriptfile"
 			[ "$dbc_tried_again" ] && return 0
@@ -210,14 +233,14 @@ _dbc_apply_upgrades(){
 			
 	_dbc_asuser=""
 	if [ -f "$admsqlfile" ]; then
-		echo "dbconfig-common: applying upgrade admin sql for $dbc_oldvers -> $vers" >&2
+		dbc_logline "applying upgrade admin sql for $dbc_oldversion -> $vers"
 		$dbc_sqlfile_cmd $admsqlfile || dbc_upgrade_error "processing $admsqlfile"
 		[ "$dbc_tried_again" ] && return 0
 	fi
 			
 	if [ -f "$sqlfile" ]; then
 		_dbc_asuser="yes"
-		echo "dbconfig-common: applying upgrade sql for $dbc_oldvers -> $vers" >&2
+		dbc_logline "applying upgrade sql for $dbc_oldversion -> $vers"
 		$dbc_sqlfile_cmd $sqlfile || dbc_upgrade_error "processing $sqlfile"
 		[ "$dbc_tried_again" ] && return 0
 		_dbc_asuser=""

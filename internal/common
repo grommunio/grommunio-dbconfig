@@ -35,6 +35,15 @@ dbc_logline(){
 	fi
 }
 
+###
+### simple debugging function
+###
+dbc_debug(){
+	if [ "$dbc_debug" ]; then
+		dbc_logline $@
+	fi
+}
+
 ##
 ## internal sanity check for certain important variables
 ##

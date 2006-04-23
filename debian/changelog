@@ -1,4 +1,4 @@
-dbconfig-common (1.8.12) UNRELEASED; urgency=low
+dbconfig-common (1.8.12) unstable; urgency=low
 
   [sean finney]
   * dbconfig-common is now migrated to svn.debian.org.
@@ -22,8 +22,16 @@ dbconfig-common (1.8.12) UNRELEASED; urgency=low
     to each other.  this *should* be fixed now, but i'm sure i'll
     hear if it isn't.
   * added missing build-depend on gs.
+  * added a debugging and logging function, and started using it
+    in various places as i add more code.  to get a little more
+    info on what goes on, export dbc_debug=1 before installing
+    a dbc-using package.
+  * logic fix for install/upgrades in postinst that would otherwise
+    result in installation code being run when it shouldn't, which
+    can be really annoying.  now everything *should* work the way
+    it ought to...
 
- -- sean finney <seanius@debian.org>  Mon, 10 Apr 2006 09:01:02 +0200
+ -- sean finney <seanius@debian.org>  Mon, 24 Apr 2006 01:26:02 +0200
 
 dbconfig-common (1.8.11) unstable; urgency=low
 

@@ -382,3 +382,7 @@ _Description: dbconfig-common will attempt to load existing settings
  ${pkg}.  Later, these settings will be validated, and if there is
  any problem with loading or using them you will be given the option to
  enter them again later.
+
+Template: dbconfig-common/internal/reconfiguring
+Type: boolean
+Default: false

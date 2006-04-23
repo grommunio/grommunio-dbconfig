@@ -5,6 +5,8 @@
 dbc_go(){
 	local db happy default_dbtype host newhost port oldhosts authmethod_user authmethod_admin do_config need_adminpw need_userpw f _preconf_list _s _t STATEiformat ifile
 	. /usr/share/dbconfig-common/dpkg/common
+	dbc_debug "(config) dbc_go() $@"
+
 	dbc_config $@
 
 	db_capb backup
@@ -323,4 +325,11 @@ dbc_go(){
 			exit 10
 		fi
 	done
+
+	# finally, if we are reconfiguring (via dpkg-reconfigure), leave a hint
+	# for our future postinst selves so we know we *should* run the code
+	# that would otherwise think we were upgrading
+	if [ "$dbc_command" = "reconfigure" ]; then
+		db_set $dbc_package/internal/reconfiguring true
+	fi
 }
