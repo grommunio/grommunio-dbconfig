@@ -2,6 +2,13 @@ dbconfig-common (1.8.12) UNRELEASED; urgency=low
 
   [sean finney]
   * dbconfig-common is now migrated to svn.debian.org.
+  * two fixes for GRANT command construction from Radu Spineanu:
+    - if dbc_dbserver is localhost, then dbc_dballow should
+      also be set to localhost (currently it's set to the output of
+      `hostname`, just like with remote connections)
+    - if connecting to a remote host, use the fqdn (`hostname -f`)
+      instead of the node name.
+    (closes: #362571).
   * the source package in ./examples is now split into several
     smaller source packages, one per binary.  this should hopefully
     make things much easier to understand for developers interested
@@ -12,7 +19,8 @@ dbconfig-common (1.8.12) UNRELEASED; urgency=low
     (closes: #348720).
   * Cameron Dale noticed that a mix of script/sql/admin sql upgrades
     would not necessarily be applied in sorted order with respect
-    to each other.  fixed.
+    to each other.  this *should* be fixed now, but i'm sure i'll
+    hear if it isn't.
 
  -- sean finney <seanius@debian.org>  Mon, 10 Apr 2006 09:01:02 +0200
 
