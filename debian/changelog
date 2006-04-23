@@ -21,6 +21,7 @@ dbconfig-common (1.8.12) UNRELEASED; urgency=low
     would not necessarily be applied in sorted order with respect
     to each other.  this *should* be fixed now, but i'm sure i'll
     hear if it isn't.
+  * added missing build-depend on gs.
 
  -- sean finney <seanius@debian.org>  Mon, 10 Apr 2006 09:01:02 +0200
 
