@@ -1,3 +1,9 @@
+db-common-example (2.1) unstable; urgency=low
+
+  * upgrade of db-test-mysql to show upgrade capabilities
+
+ -- sean finney <seanius@debian.org>  Wed, 16 Mar 2005 19:13:06 -0500
+
 db-common-example (2.0) unstable; urgency=low
 
   * okay, this should be the final version common across all db-test* 
