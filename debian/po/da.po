@@ -327,13 +327,13 @@ msgid ""
 "common."
 msgstr ""
 "Du har nu mulighed for at gentage eller afbryde handlingen. Hvis du vælger "
-"\"prøv igen\", vil du blive stillet alle opsætningsspørgsmålene en gang til, og "
-"det vil blive gjort et nyt forsøg på at gennemføre handlingen. \"prøv igen "
-"(spring over spørgsmål\") vil gøre et nyt forsøg med det samme uden at gentage "
-"spørgsmålene. Hvis du vælger \"afbryd\", vil handlingen mislykkes og du "
-"bliver nødt til at nedgradere, geninstallere, sætte pakken op igen "
-"eller på anden måde manuelt tage hånd om den for fortsat at kunne bruge den. "
-"Hvis du vælger \"ignorér\", vil handlingen fortsætte, og yderligere fejl fra "
+"\"prøv igen\", vil du blive stillet alle opsætningsspørgsmålene en gang til, "
+"og det vil blive gjort et nyt forsøg på at gennemføre handlingen. \"prøv "
+"igen (spring over spørgsmål\") vil gøre et nyt forsøg med det samme uden at "
+"gentage spørgsmålene. Hvis du vælger \"afbryd\", vil handlingen mislykkes og "
+"du bliver nødt til at nedgradere, geninstallere, sætte pakken op igen eller "
+"på anden måde manuelt tage hånd om den for fortsat at kunne bruge den. Hvis "
+"du vælger \"ignorér\", vil handlingen fortsætte, og yderligere fejl fra "
 "dbconfig-common vil blive ignoreret."
 
 #. Type: select
@@ -468,7 +468,8 @@ msgstr "${dbvendor}-databasenavn for ${pkg}:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:200
-msgid "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
+msgid ""
+"Please provide a name for the ${dbvendor} database to be used by ${pkg}."
 msgstr "Angiv navnet på den ${dbvendor}-database, der skal bruges af ${pkg}."
 
 #. Type: string
@@ -925,4 +926,3 @@ msgstr ""
 #~ msgstr ""
 #~ "Hvis du ikke vil besværes med at huske programadgangskoder, kan du vælge "
 #~ "denne indstilling. Ellers bør du afvise den."
-
