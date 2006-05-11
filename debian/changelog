@@ -4,6 +4,8 @@ dbconfig-common (1.8.12.1) unreleased; urgency=low
   * now support a dbc_pgsql_createdb_encoding hint option in the postinst
     for supporting specific encodings (closes: #366758).
   * updated czech translation from Miroslav Kure (closes: #366261).
+  * a third fix for GRANT command construction hiding in the prerm
+    support script.  thanks again to Radu (closes: #362571).
 
  -- sean finney <seanius@debian.org>  Thu, 11 May 2006 08:53:37 +0200
 
