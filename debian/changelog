@@ -1,3 +1,12 @@
+dbconfig-common (1.8.12.1) unreleased; urgency=low
+
+  [sean finney]
+  * now support a dbc_pgsql_createdb_encoding hint option in the postinst
+    for supporting specific encodings (closes: #366758).
+  * updated czech translation from Miroslav Kure (closes: #366261).
+
+ -- sean finney <seanius@debian.org>  Thu, 11 May 2006 08:53:37 +0200
+
 dbconfig-common (1.8.12) unstable; urgency=low
 
   [sean finney]

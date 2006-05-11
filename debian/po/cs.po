@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2005-11-09 23:33+0100\n"
-"PO-Revision-Date: 2005-09-28 15:12+0200\n"
+"PO-Revision-Date: 2006-05-06 18:25+0200\n"
 "Last-Translator: Miroslav Kure <kurem@debian.cz>\n"
 "Language-Team: Czech <debian-l10n-czech@lists.debian.org>\n"
 "MIME-Version: 1.0\n"
@@ -283,13 +283,13 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:132
 msgid "retry (skip questions)"
-msgstr ""
+msgstr "opakovat (přeskočit otázky)"
 
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:132
 msgid "ignore"
-msgstr ""
+msgstr "ignorovat"
 
 #. Type: select
 #. Description
@@ -310,7 +310,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:134
-#, fuzzy
 msgid ""
 "At this point, you have the option to retry or abort the operation. If you "
 "choose \"retry\", you will be prompted with all the configuration questions "
@@ -323,24 +322,26 @@ msgid ""
 "common."
 msgstr ""
 "V tomto okamžiku můžete operaci zkusit zopakovat nebo přerušit. Zvolíte-li "
-"\"retry\", budete znovu dotázáni na všechny konfigurační otázky a poté se "
-"pokusí znovu provést daná operace. Možnost \"retry (skip questions)\" se "
-"pokusí operaci provést okamžitě bez nového kolečka otázek. Zvolíte-li \"abort"
-"\", operace selže a abyste mohli používat balíček i nadále, musíte se vrátit "
-"ke starší verzi balíčku, nebo jej zkusit přeinstalovat, překonfigurovat nebo "
-"zasáhnout jiným způsobem."
+"\"opakovat\", budete znovu dotázáni na všechny konfigurační otázky a poté se "
+"daná operace zkusí provést znovu. Možnost \"opakovat (přeskočit otázky)\" se "
+"pokusí operaci provést okamžitě bez nového kolečka otázek. Zvolíte-li "
+"\"přerušit\", operace selže a abyste mohli používat balíček i nadále, musíte "
+"se vrátit ke starší verzi balíčku, nebo jej zkusit přeinstalovat, "
+"překonfigurovat nebo zasáhnout jiným způsobem. Zvolíte-li \"ignorovat\", "
+"bude operace pokračovat dále a bude ignorovat všechny chyby pocházející z "
+"dbconfig-common."
 
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:152
 msgid "abort"
-msgstr ""
+msgstr "přerušit"
 
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:152
 msgid "retry"
-msgstr ""
+msgstr "opakovat"
 
 #. Type: select
 #. Description
@@ -390,12 +391,12 @@ msgid ""
 "otherwise manually intervene to continue using it."
 msgstr ""
 "V tomto okamžiku můžete operaci zkusit zopakovat nebo přerušit. Zvolíte-li "
-"\"retry\", budete znovu dotázáni na všechny konfigurační otázky a poté se "
-"pokusí znovu provést daná operace. Možnost \"retry (skip questions)\" se "
-"pokusí operaci provést okamžitě bez nového kolečka otázek. Zvolíte-li \"abort"
-"\", operace selže a abyste mohli používat balíček i nadále, musíte se vrátit "
-"ke starší verzi balíčku, nebo jej zkusit přeinstalovat, překonfigurovat nebo "
-"zasáhnout jiným způsobem."
+"\"opakovat\", budete znovu dotázáni na všechny konfigurační otázky a poté se "
+"pokusí znovu provést daná operace. Možnost \"opakovat (přeskočit otázky)\" "
+"se pokusí operaci provést okamžitě bez nového kolečka otázek. Zvolíte-li "
+"\"přerušit\", operace selže a abyste mohli používat balíček i nadále, musíte "
+"se vrátit ke starší verzi balíčku, nebo jej zkusit přeinstalovat, "
+"překonfigurovat nebo zasáhnout jiným způsobem."
 
 #. Type: select
 #. Description
@@ -557,19 +558,19 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:250
 msgid "unix socket"
-msgstr ""
+msgstr "unixový socket"
 
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:250
 msgid "tcp/ip"
-msgstr ""
+msgstr "tcp/ip"
 
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:250
 msgid "tcp/ip + ssl"
-msgstr ""
+msgstr "tcp/ip + ssl"
 
 #. Type: select
 #. Description
@@ -667,13 +668,13 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:307
 msgid "ident"
-msgstr ""
+msgstr "ident"
 
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:307
 msgid "password"
-msgstr ""
+msgstr "password"
 
 #. Type: select
 #. Description
@@ -891,6 +892,3 @@ msgstr ""
 #~ "V tomto okamžiku musíte {pkg} přeinstalovat, překonfigurovat nebo "
 #~ "zasáhnout jiným způsobem. Pokud to něčemu pomůže, tady je zaznamenaná "
 #~ "chyba:"
-
-#~ msgid "If it's of any help, this was the error encountered:"
-#~ msgstr "Pokud to něčemu pomůže, tady je zaznamenaná chyba:"
