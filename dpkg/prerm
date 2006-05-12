@@ -91,7 +91,7 @@ dbc_go(){
 			_dbc_dbfile=`mktemp /var/tmp/$dbc_package.$dbc_dbname.$_dbc_now.$dbc_dbtype.XXXXXX`
 			# XXX error checking here
 			echo dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $_dbc_dbfile >&2
-			$dbc_dump_cmd > $_dbc_dbfile
+			$dbc_dump_cmd > $_dbc_dbfile || dbc_remove_error "dumping database"
 			echo dbconfig-common: dropping $dbc_dbtype database $dbc_dbname >&2
 			$dbc_dropdb_cmd || dbc_remove_error "dropping database"
 			[ "$dbc_tried_again" ] && return 0

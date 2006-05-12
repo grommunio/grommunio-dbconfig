@@ -80,13 +80,13 @@ _dbc_psql(){
 	if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
-	dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' psql --set "ON_ERROR_STOP=1" -q $extra $*" 2>&1` || retval=$?
+	dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set "ON_ERROR_STOP=1" -q $extra $*" 2>&1` || retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
 }
 
 _dbc_createdb(){
-	local extra retval PGSSLMODE localuser _dbc_asuser
+	local extra extrasql retval PGSSLMODE localuser _dbc_asuser
 	localuser=`_dbc_psql_local_username`
 	PGSSLMODE="prefer"
 	retval=0
@@ -95,8 +95,12 @@ _dbc_createdb(){
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
 	if [ "$dbc_dbadmin" ]; then extra="$extra -U '$dbc_dbadmin'"; fi
-	if [ "$dbc_pgsql_createdb_encoding" ]; then extra="$extra -E '$dbc_pgsql_createdb_encoding'"; fi
-	dbc_error=`su -s /bin/sh  $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' createdb -q -O $dbc_dbuser $extra $*" 2>&1` || retval=$?
+	if [ "$dbc_pgsql_createdb_encoding" ]; then 
+		extrasql=" WITH ENCODING = '$dbc_pgsql_createdb_encoding'"; 
+	fi
+	extra="$extra template1"
+	_dbc_pgsql_exec_command "CREATE DATABASE \"$dbc_dbname\"$extrasql"
+	retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
 }
@@ -111,9 +115,13 @@ _dbc_dropdb(){
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
 	if [ "$dbc_dbadmin" ]; then extra="$extra -U '$dbc_dbadmin'"; fi
-	dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' dropdb -q $extra $*" 2>&1` || retval=$?
+	dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropdb -q $extra $*" 2>&1` || retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
+}
+
+_dbc_createuser_majorversion(){
+	createuser --version | sed -e 's,.* ,,g' | sed -e 's,\..*,,g'
 }
 
 _dbc_createuser(){
@@ -128,10 +136,13 @@ _dbc_createuser(){
 	if [ "$dbc_dbadmin" ]; then extra="$extra -U '$dbc_dbadmin'"; fi
 	if [ "$dbc_authmethod_user" != "ident" ]; then 
 		dbc_dbname="template1"
-		extra="$extra" _dbc_pgsql_exec_command "CREATE USER \"$dbc_dbuser\" WITH PASSWORD '$dbc_dbpass'"
+		_dbc_pgsql_exec_command "CREATE USER \"$dbc_dbuser\" WITH PASSWORD '$dbc_dbpass'"
 		retval=$?
 	else
-		dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' createuser -A -D -q $extra $dbc_dbuser" 2>&1` || retval=$?
+		# postgres 8 and later also defines roles, which we disable in
+		# the users that we create.
+		if [ `_dbc_createuser_majorversion` -ge 8 ]; then extra="$extra -R"; fi
+		dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' createuser -A -D -q $extra $dbc_dbuser" 2>&1` || retval=$?
 	fi
 	_dbc_psql_cmd_cleanup
 	return $retval
@@ -147,7 +158,7 @@ _dbc_dropuser(){
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
 	if [ "$dbc_dbadmin" ]; then extra="$extra -U '$dbc_dbadmin'"; fi
-	dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' dropuser -q $extra $*" 2>&1` || retval=$?
+	dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropuser -q $extra $*" 2>&1` || retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
 }
@@ -162,7 +173,7 @@ _dbc_pg_dump(){
 	if [ "$dbc_dbserver" ]; then extra="$extra -h '$dbc_dbserver'"; fi
 	if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
 	if [ "$dbc_dbadmin" ]; then extra="$extra -U '$dbc_dbadmin'"; fi
-	dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGSSLMODE='$PGSSLMODE' pg_dump $extra $*" 2>&1` || retval=$?
+	dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' pg_dump $extra $*" 2>&1` || retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
 }
@@ -172,7 +183,7 @@ _dbc_pg_dump(){
 ##
 _dbc_pgsql_check_connect(){
 	local constat extra _dbc_asuser
-	if [ "$dbc_dbadmin" ]; then extra="$extra -U '$dbc_dbadmin'"; fi
+	if [ "$dbc_dbadmin" ]; then extra="-U '$dbc_dbadmin'"; fi
 	constat="bad"
 	if ! _dbc_psql $extra template1 < /dev/null; then
 		dbc_logline "unable to connect to postgresql server"
@@ -222,9 +233,9 @@ EOF
 ## check for the existance of a specified database
 ##
 _dbc_pgsql_check_database(){
-	local dbc_dbname _dbc_asuser
+	local dbc_dbname _dbc_asuser extra
 	dbc_dbname=$1
-	if [ "$dbc_dbadmin" ]; then extra="$extra -U '$dbc_dbadmin'"; fi
+	if [ "$dbc_dbadmin" ]; then extra="-U '$dbc_dbadmin'"; fi
 	_dbc_psql $extra $dbc_dbname </dev/null 2>/dev/null
 	return $?
 }
@@ -236,10 +247,10 @@ _dbc_pgsql_check_database(){
 ##	not only does the user exist, but that it should be able to connect
 ##
 dbc_pgsql_check_user(){
-	local dbc_dbname l_retval _dbc_asuser
+	local dbc_dbname l_retval _dbc_asuser extra
 	dbc_dbname="template1"
-	if [ "$dbc_dbadmin" ]; then extra="$extra -U '$dbc_dbadmin'"; fi
-	extra="$extra" _dbc_pgsql_exec_command "ALTER USER \"$dbc_dbuser\""
+	if [ "$dbc_dbadmin" ]; then extra="-U '$dbc_dbadmin'"; fi
+	_dbc_pgsql_exec_command "ALTER USER \"$dbc_dbuser\""
 	l_retval=$?
 	return $l_retval
 }
@@ -284,6 +295,7 @@ dbc_pgsql_createdb(){
 			fi
 		else
 			dbc_logline "failed"
+			return 1
 		fi
 	fi
 
@@ -350,7 +362,7 @@ dbc_pgsql_createuser(){
 		if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ]; then
 			l_dballow=localhost
 		else
-			l_dballow=`hostname`
+			l_dballow=`hostname -f`
 		fi
 	else
 		l_dballow="$dbc_dballow" 
@@ -409,7 +421,7 @@ dbc_pgsql_dropuser(){
 		if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ]; then
 			l_dballow=localhost
 		else
-			l_dballow=`hostname`
+			l_dballow=`hostname -f`
 		fi
 	else
 		l_dballow="$dbc_dballow"

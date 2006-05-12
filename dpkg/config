@@ -274,7 +274,7 @@ dbc_go(){
 			if [ ! "$dbc_authmethod_user" ]; then
 				db_set $dbc_package/pgsql/authmethod-user "$authmethod_admin"
 			fi
-			db_input low $dbc_package/pgsql/authmethod-user || true
+			db_input medium $dbc_package/pgsql/authmethod-user || true
 		fi
 	;;
 	# state 9 - pgsql auth part 3, admin/app user, dbname

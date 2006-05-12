@@ -1,0 +1,31 @@
+- in the long run, hardcoding the question priorities isn't ideal.  for
+  example, if a something goes wrong and the user selects "retry", they
+  should get all questions in case they needed to change something that
+  they missed.
+- provide a way for pgsql dbapp maintainers to specify whether their
+  package should default to using a specific (and pre-created) unix
+  id, or whether it should use a "password" database account
+- related to the above, a way to automatically detect which will work
+  would be nice.
+- the code could use a major cleanup.  much of it was written before
+  i new of the wonder of "local" in shell functions, and there are a
+  lot of global variables that could/should be removed in favor of 
+  something else.
+
+further ahead:
+
+- test suite for testing new versions of dbconfig-common.  ideally it
+  could just be a shell script that:
+	- builds the dbc package
+	- creates a chroot, chroots into it and:
+		- installs the dbc package + deps + db servers, 
+		- creates the examples out of /usr/share/doc/dbconfig-common/examples
+		- installs the examples in various ways to test functionality.
+
+- multiple instance support for many databases from one package.  the
+  idea is to create seperate "package configurations" that are derived
+  from the main configuration, using something to keep them in a namespace
+  that won't conflict with the standard package configurations.  something
+  like /etc/dbconfig-common/package_instance.conf etc.  most of dbconfig's
+  code could escape needing a rewrite then, as we could internally "trick"
+  the code into thinking that was the actual package name.

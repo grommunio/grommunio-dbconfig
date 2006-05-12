@@ -1,4 +1,4 @@
-dbconfig-common (1.8.12.1) unreleased; urgency=low
+dbconfig-common (1.8.13) unstable; urgency=low
 
   [sean finney]
   * now support a dbc_pgsql_createdb_encoding hint option in the postinst
@@ -6,8 +6,23 @@ dbconfig-common (1.8.12.1) unreleased; urgency=low
   * updated czech translation from Miroslav Kure (closes: #366261).
   * a third fix for GRANT command construction hiding in the prerm
     support script.  thanks again to Radu (closes: #362571).
+  * added a check for the version of createuser to prevent the
+    createuser cmd from stopping the install question with a
+    prompt about roles (defaulting to not giving users the
+    role granting privs).
+  * change the authmethod-user question to medium priority, but
+    we really need a way to let the maintainers specify the default
+    authentication method.
+  * fix typo in postinst support code that always logs "administrative
+    sql" even when it's doing normal sql.
+  * error checking when dumping the database in prerm.  needs a bit
+    more work still as we end up going back through the postinst/configure
+    code again which isn't smart enough to realize what's going on sometimes.
+  * fix some internal pgsql code where $extra was tossed around too much
+    in the wrong scope.
+  * support for postgresql-8.1.
 
- -- sean finney <seanius@debian.org>  Thu, 11 May 2006 08:53:37 +0200
+ -- sean finney <seanius@debian.org>  Fri, 12 May 2006 19:21:48 +0200
 
 dbconfig-common (1.8.12) unstable; urgency=low
 
