@@ -30,6 +30,13 @@ host		= '$dbc_dbserver'
 port		= '$dbc_dbport'
 socket	  = '/var/run/mysqld/mysqld.sock'
 
+[mysqldump]
+user		= '$dbc_dbadmin'
+password	= '$dbc_dbadmpass'
+host		= '$dbc_dbserver'
+port		= '$dbc_dbport'
+socket	  = '/var/run/mysqld/mysqld.sock'
+
 EOF
 	echo $mycnf
 }
@@ -338,10 +345,13 @@ EOF
 ## perform mysqldump
 ##
 dbc_mysql_dump(){
-	local mycnf	
-	local db
+	local mycnf	dumperr db
 	_dbc_sanity_check dbname dbadmin mysql || return 1
 	_dbc_mysql_check_connect || return 1
+	dumperr=0
 	mycnf=`_dbc_generate_mycnf`
-	mysqldump --defaults-extra-file="$mycnf" $dbc_dbname
+	_dbc_log "XXX dumping temporarily disabled, due to problems with mysqldump"
+	#dbc_error=`mysqldump --defaults-file="$mycnf" $dbc_dbname` || dumperr=1
+	rm -f $mycnf
+	return $dumperr
 }

@@ -1,8 +1,9 @@
-dbconfig-common (1.8.14) UNRELEASED; urgency=low
+dbconfig-common (1.8.14) unstable; urgency=low
 
-  * NOT RELEASED YET
+  * temporarily disabling the "dump database before purge" feature,
+    as mysqldump has stopped playing nicely with us.
 
- -- sean finney <sean@localhost.localdomain>  Fri, 12 May 2006 19:24:04 +0200
+ -- sean finney <seanius@debian.org>  Mon, 15 May 2006 20:01:49 -0500
 
 dbconfig-common (1.8.13) unstable; urgency=low
 
