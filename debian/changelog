@@ -1,3 +1,10 @@
+dbconfig-common (1.8.15) UNRELEASED; urgency=low
+
+  * andrew mcmillan found a spelling error, so i ran aspell over all
+    the documentation :)
+
+ -- seanius <seanius@debian.org>  Mon, 15 May 2006 20:08:27 -0500
+
 dbconfig-common (1.8.14) unstable; urgency=low
 
   * temporarily disabling the "dump database before purge" feature,

@@ -212,7 +212,7 @@ attempt to bootstrap itself with the values.
 <a name="updates">
 <h4> database changes in new versions of your package </h4>
 <p>
-occassionaly, the upstream authors will modify the underlying databases
+occasionally, the upstream authors will modify the underlying databases
 between versions of their software.  for example, in mysql applications
 column names may change, move to new tables, or the data itself may need
 to be modified in newer upstream versions of a package.
@@ -233,7 +233,7 @@ providing packagers ways to modify the databases during package upgrades:
 where VERSION is the version at which the upgrade should be applied.
 when a package upgrade occurs, all instances of VERSION which are newer
 than the previously installed version will be applied, in order.  there
-is also an automatically included set of safeguards and behaviour provided
+is also an automatically included set of safeguards and behavior provided
 by dbconfig-common, so as the packager you shouldn't need to worry about
 most of the error-handling.
 
@@ -281,7 +281,7 @@ dbc_go foo-mysql $@
 </pre>
 
 and the config script would contain an additional variable called
-"dbc_dbtypes", which is a comma-seperated list of supported database
+"dbc_dbtypes", which is a comma-separated list of supported database
 types:
 
 <pre>

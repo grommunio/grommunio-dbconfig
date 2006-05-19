@@ -38,7 +38,7 @@
 	databases: <em>persistent</em> and <em>cached</em>.
 
 	<p>
-	<em>Persistant</em> databases contain data that can not be
+	<em>Persistent</em> databases contain data that can not be
 	entirely reconstituted in the case that the database is removed.
 	Also included are databases that if removed would cause serious
 	denial of service (making a system unstable/unusable) or security
@@ -66,7 +66,7 @@
 	<sect id="placement">Placement of databases
 	<p>
 	Both persistent and cached databases fall under already
-	defined guidelines in the FHS; persistant data must be placed
+	defined guidelines in the FHS; persistent data must be placed
 	under <file>/var/lib/packagename</file>, and cached data under
 	<file>/var/cache/packagename</file>, respectively <footnote>or
 	an equivalently compliant location</footnote>.	The remainder
@@ -156,7 +156,7 @@
 	<p>
 	while not essential, a set of common tools for packaging and
 	configuring these applications can make the life of the maintainer
-	as well as the adminsitrator much easier.
+	as well as the administrator much easier.
 
 		<sect1 id="dbc"><package>dbconfig-common</package>
 		<p>

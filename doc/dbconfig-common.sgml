@@ -9,7 +9,7 @@
 <abstract>
 	<package>dbconfig-common</package> is an implementation of the "best practices for
 	database applications" draft, which provides debian packagers
-	with an easy, reliable, and consistant method for managing
+	with an easy, reliable, and consistent method for managing
 	databases used by debian packages.
 <copyright>
     Copyright © 2005 sean finney <email>seanius@debian.org</email>.
@@ -41,7 +41,7 @@
 		<item>work for local admins with little effort on
 		their part
 		<item>comply with an agreed upon set of standards for
-		behaviour
+		behavior
 		<item>do absolutely nothing if it is the whim of the
 		local admin
 		<item>perform all operations from within the standard
@@ -257,7 +257,7 @@ dbc_go foo-mysql $@
 
 		<sect1 id="updates">Database changes in new versions of your package
 			<p>
-			occassionaly, the upstream authors will modify the
+			occasionally, the upstream authors will modify the
 			underlying databases between versions of their
 			software.  for example, in mysql applications
 			column names may change, move to new tables,
@@ -282,7 +282,7 @@ dbc_go foo-mysql $@
 			<var>VERSION</var> which are newer than the
 			previously installed version will be applied,
 			in order.  there is also an automatically included
-			set of safeguards and behaviour provided by
+			set of safeguards and behavior provided by
 			<package>dbconfig-common</package>, so as the packager you shouldn't
 			need to worry about most of the error-handling.
 
@@ -328,7 +328,7 @@ dbc_go foo-mysql $@
 
 			<p>
 			The <var>config</var> script would contain an additional variable called
-			"dbc_dbtypes", which is a comma-seperated list of supported database
+			"dbc_dbtypes", which is a comma-separated list of supported database
 			types:
 
 			<p>
