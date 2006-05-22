@@ -350,8 +350,7 @@ dbc_mysql_dump(){
 	_dbc_mysql_check_connect || return 1
 	dumperr=0
 	mycnf=`_dbc_generate_mycnf`
-	_dbc_log "XXX dumping temporarily disabled, due to problems with mysqldump"
-	#dbc_error=`mysqldump --defaults-file="$mycnf" $dbc_dbname` || dumperr=1
+	dbc_error=`mysqldump --defaults-file="$mycnf" $dbc_dbname` || dumperr=1
 	rm -f $mycnf
 	return $dumperr
 }
