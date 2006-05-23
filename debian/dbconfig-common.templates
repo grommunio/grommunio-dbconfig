@@ -305,7 +305,7 @@ _Description: Method for authenticating PostgreSQL administrator:
 Template: dbconfig-common/pgsql/authmethod-user
 Type: select
 __Choices: ident, password
-Default: ident
+Default: ${default_authmethod_user}
 _Description: Method for authenticating PostgreSQL user:
  PostgreSQL servers provide several different mechanisms for authenticating
  connections.  Please select what method the database user should use

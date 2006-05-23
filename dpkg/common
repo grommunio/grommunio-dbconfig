@@ -692,8 +692,15 @@ dbc_detect_dbtype(){
 ### register all the necessary debconf templates
 ###
 dbc_register_debconf(){
-	local f
+	local f local authmethod_user
 	dbc_debug "dbc_register_debconf() $@"
+
+	if [ "$dbc_default_authmethod_user" = "password" ]; then
+		authmethod_user="password"
+	else
+		authmethod_user="ident"
+	fi
+
 	for f in $dbc_register_templates; do
 		# perform some basic customizing substitutions
 		db_register dbconfig-common/$f $dbc_package/$f
@@ -701,5 +708,6 @@ dbc_register_debconf(){
 		if [ "$dbc_dbvendor" ]; then
 			db_subst $dbc_package/$f dbvendor $dbc_dbvendor
 		fi
+		db_subst $dbc_package/$f default_authmethod_user $authmethod_user
 	done
 }

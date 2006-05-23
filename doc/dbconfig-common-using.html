@@ -385,6 +385,14 @@ of control over dbconfig-common.  <b>you must use these variables exactly
 <td>postinst
 <td>if nonempty, specifies that sql files should be piped through a template substitution filter (dbconfig-generate-include -f template) before being executed.
 <td>empty
+<tr>
+<td>dbc_default_authmethod_user
+<td>config
+<td>if set to "password", dbconfig-common will set the default postgres
+authentication method to "password" (not using a local unix id).
+unless your postgres application uses a local unix account, you probably
+want to set this.
+<td>ident
 </table>
 
 <a name="debugging">
