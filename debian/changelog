@@ -1,9 +1,13 @@
-dbconfig-common (1.8.14) unstable; urgency=low
+dbconfig-common (1.8.14) UNRELEASED; urgency=low
 
+  * provide a new hint option dbc_sql_substitutions, which will pipe
+    all provided sql files through the template-based substitution
+    filter of dbconfig-generate-include before being processed 
+    (closes: #366761).
   * andrew mcmillan found a spelling error, so i ran aspell over all
     the documentation :)
 
- -- sean finney <seanius@debian.org>  Fri, 19 May 2006 01:19:24 -0500
+ -- sean finney <seanius@debian.org>  Tue, 23 May 2006 09:06:54 +0200
 
 dbconfig-common (1.8.13) unstable; urgency=low
 

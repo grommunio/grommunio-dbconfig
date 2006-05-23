@@ -380,6 +380,11 @@ of control over dbconfig-common.  <b>you must use these variables exactly
 <td>postinst
 <td>specifies encoding for created postgres databases (same as createdb -E)
 <td>empty
+<tr>
+<td>dbc_sql_substitutions
+<td>postinst
+<td>if nonempty, specifies that sql files should be piped through a template substitution filter (dbconfig-generate-include -f template) before being executed.
+<td>empty
 </table>
 
 <a name="debugging">

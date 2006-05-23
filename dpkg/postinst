@@ -2,7 +2,7 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local prev_dbc_upgrade importing_from_non_dbc upgrading f
+	local prev_dbc_upgrade importing_from_non_dbc upgrading f tsubstfile
 
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_debug "(postinst) dbc_go() $@"
@@ -98,7 +98,14 @@ dbc_go(){
 			
 			if [ -f "$dbc_sqlfile_adm" ]; then
 				dbc_logpart "populating database via administrative sql... "
-				$dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
+				if [ ! "$dbc_sql_substitutions" ]; then
+					$dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
+				else
+					tsubstfile=`dbc_mktemp`
+					/usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile_adm $dbc_packageconfig > $tsubstfile
+					$dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database with administrative sql"
+					rm -f $tsubstfile
+				fi
 				[ "$dbc_tried_again" ] && return 0
 				dbc_logline "done"
 			fi
@@ -106,7 +113,14 @@ dbc_go(){
 			if [ -f "$dbc_sqlfile" ]; then
 				dbc_logpart "populating database via sql... "
 				_dbc_asuser="yes"
-				$dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
+				if [ ! "$dbc_sql_substitutions" ]; then
+					$dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
+				else
+					tsubstfile=`dbc_mktemp`
+					/usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile $dbc_packageconfig > $tsubstfile
+					$dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database"
+					rm -f $tsubstfile
+				fi
 				_dbc_asuser=""
 				[ "$dbc_tried_again" ] && return 0
 				dbc_logline "done"
