@@ -46,10 +46,6 @@ _Description: Perform upgrade on database for ${pkg} with dbconfig-common?
  /var/cache/dbconfig-common/backups, from which which the database can
  be restored in the case of problems.
 
-Template: dbconfig-common/performing_upgrade
-Type: boolean
-Default: false
-
 Template: dbconfig-common/dbconfig-remove
 Type: boolean
 Default: true
