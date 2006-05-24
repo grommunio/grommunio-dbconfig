@@ -197,6 +197,7 @@ dbc_go(){
 			# package, and create a list of hosts.
 			_preconf_list=` (
 			for f in /etc/dbconfig-common/*.conf; do
+				test -f $f || continue
 				eval \`dbconfig-generate-include --dbserver=_s $f | grep -v '^#'\`
 				[ "$_s" ] && echo $_s
 			done

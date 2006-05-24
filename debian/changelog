@@ -1,5 +1,6 @@
 dbconfig-common (1.8.14) UNRELEASED; urgency=low
 
+  [sean finney]
   * provide a new hint option dbc_sql_substitutions, which will pipe
     all provided sql files through the template-based substitution
     filter of dbconfig-generate-include before being processed 
@@ -9,8 +10,10 @@ dbconfig-common (1.8.14) UNRELEASED; urgency=low
   * provide a new hint option dbc_default_authmethod_user for the packager
     to provide the "sane default" for how the application's database
     user should authenticate for pgsql applications (closes: #368219).
+  * extra sanity check for a glob that might not expand in some circumstances,
+    from matt brown (closes: #368714).
 
- -- sean finney <seanius@debian.org>  Tue, 23 May 2006 09:06:54 +0200
+ -- sean finney <seanius@debian.org>  Wed, 24 May 2006 18:21:06 +0200
 
 dbconfig-common (1.8.13) unstable; urgency=low
 
