@@ -2,9 +2,9 @@
 ### what happens in this script:
 ###
 ### nothing.  unfortunately we can't reliably be run out of a package's
-### postinst script without pre-dependencies, and we don't really need
+### preinst script without pre-dependencies, and we don't really need
 ### to anyway.
 ###	
 dbc_go(){
-	echo "W: use of dbc preinst hooks is now unnecesary and deprecated" >&2
+	dbc_logline "W: use of dbc preinst hooks is now unnecesary and deprecated"
 }
