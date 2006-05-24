@@ -2,7 +2,7 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local prev_dbc_upgrade importing_from_non_dbc upgrading f tsubstfile
+	local prev_dbc_upgrade importing_from_non_dbc upgrading f tsubstfile upgrades_pending dumpfile
 
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_debug "(postinst) dbc_go() $@"
@@ -12,6 +12,8 @@ dbc_go(){
 	dbc_read_package_debconf $@
 	# and write them to file.
 	dbc_write_package_config
+	# finally, read in the configuration from this file
+	dbc_read_package_config
 
 	###
 	### begin main code execution
@@ -127,10 +129,10 @@ dbc_go(){
 
 		if [ "$upgrading" ]; then
 
-			_dbc_upgrades_pending=`_dbc_find_upgrades`
+			upgrades_pending=`_dbc_find_upgrades`
 
 			# if there are any upgrades to be applied
-			if [ "$_dbc_upgrades_pending" ]; then
+			if [ "$upgrades_pending" ]; then
 
 				# ask if they want our help in the process at all
 				prev_dbc_upgrade="$dbc_upgrade"
@@ -152,15 +154,15 @@ dbc_go(){
 				###
 
 				# this is the file into which upgrade backups go
-				_dbc_dbfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype	
-				dbc_logline "creating database backup in $_dbc_dbfile"
+				dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype	
+				dbc_logline "creating database backup in $dumpfile"
 				# backup before we upgrade
 				_dbc_asuser=""
-				$dbc_dump_cmd > $_dbc_dbfile
+				$dbc_dump_cmd > $dumpfile
 			fi
 
 			# now perform the updates
-			for f in $_dbc_upgrades_pending; do
+			for f in $upgrades_pending; do
 				_dbc_apply_upgrades $f
 			done
 

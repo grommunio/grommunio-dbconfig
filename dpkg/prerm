@@ -9,6 +9,11 @@ dbc_go(){
 
 	dbc_config $@
 
+	###
+	### get all the settings we need
+	###
+	dbc_read_package_config
+
 	need_admin_pw="yup"
 
 	if [ "$dbc_command" = "remove" ]; then
@@ -27,11 +32,6 @@ dbc_go(){
 		if [ "$dbc_remove" != "true" ]; then
 			return 0;
 		fi
-
-		###
-		### get all the settings we need
-		###
-		dbc_read_package_config
 
 		###
 		### ask the admin if the database should be purged
