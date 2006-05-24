@@ -271,9 +271,9 @@ dbc_go(){
 			db_get $dbc_package/pgsql/authmethod-admin
 			authmethod_admin="$RET"
 			# default the user auth method to the admin method
-			# ...but only if they haven't set one already
-			if [ ! "$dbc_authmethod_user" ]; then
-				db_set $dbc_package/pgsql/authmethod-user "$authmethod_admin"
+			# ...but only if the default isn't already specified.
+			if [ ! "$dbc_default_authmethod_user" ]; then
+				db_subst $dbc_package/pgsql/authmethod-user default_authmethod_user "$authmethod_admin"
 			fi
 			db_input medium $dbc_package/pgsql/authmethod-user || true
 		fi
