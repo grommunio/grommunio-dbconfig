@@ -708,6 +708,5 @@ dbc_register_debconf(){
 		if [ "$dbc_dbvendor" ]; then
 			db_subst $dbc_package/$f dbvendor $dbc_dbvendor
 		fi
-		db_subst $dbc_package/$f default_authmethod_user $authmethod_user
 	done
 }

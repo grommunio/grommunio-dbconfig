@@ -196,7 +196,6 @@ _Description: Host running the ${dbvendor} server for ${pkg}:
 
 Template: dbconfig-common/db/dbname
 Type: string
-Default: ${pkg}
 _Description: ${dbvendor} database name for ${pkg}:
  Please provide a name for the ${dbvendor} database to be used by ${pkg}.
 
@@ -305,7 +304,6 @@ _Description: Method for authenticating PostgreSQL administrator:
 Template: dbconfig-common/pgsql/authmethod-user
 Type: select
 __Choices: ident, password
-Default: ${default_authmethod_user}
 _Description: Method for authenticating PostgreSQL user:
  PostgreSQL servers provide several different mechanisms for authenticating
  connections.  Please select what method the database user should use

@@ -6,5 +6,5 @@ set -e
 . /usr/share/debconf/confmodule
 . /usr/share/dbconfig-common/dpkg/config.pgsql 
 
-dbc_default_authmethod_user="password"
+dbc_authmethod_user="password"
 dbc_go db-test-pgsql $@
