@@ -12,6 +12,8 @@ dbconfig-common (1.8.14) UNRELEASED; urgency=low
     user should authenticate for pgsql applications (closes: #368219).
   * extra sanity check for a glob that might not expand in some circumstances,
     from matt brown (closes: #368714).
+  * more code consolidation, configfile-vs-debconf fixes, removal of some
+    obsolete code/templates.
 
  -- sean finney <seanius@debian.org>  Wed, 24 May 2006 18:21:06 +0200
 
