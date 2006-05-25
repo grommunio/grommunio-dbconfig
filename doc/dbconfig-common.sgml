@@ -404,6 +404,23 @@ dbc_go foo-mysql $@
 			<tag>dbc_load_include_args (used in: <var>config</var>)
 				<item>arguments passed directly to
 				<var>dbconfig-load-include</var> (defaults to: empty)
+			<tag>dbc_pgsql_createdb_encoding (used in: <var>postinst</var>)
+				<item>specifies encoding for created
+				postgres databases (defaults to:
+				empty/system default)
+			<tag>dbc_sql_substitutions (used in: <var>postinst</var>)
+				<item>if nonempty, specifies that
+				sql files should be piped through
+				a template substitution filter
+				(<var>dbconfig-generate-include -f
+				template</var>) before being executed.
+				(defaults to: empty)
+			<tag>dbc_authmethod_user (used in <var>config</var>)
+				<item>if set to "password", dbconfig-common
+				will set the default postgres
+				authentication method for the package's
+				database user to "password" (defaults
+				to: empty)
 			</taglist>
 
 		<sect1 id="debugging"> Debugging problems with <package>dbconfig-common</package>
