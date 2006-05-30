@@ -1,4 +1,4 @@
-dbconfig-common (1.8.14) UNRELEASED; urgency=low
+dbconfig-common (1.8.14) unstable; urgency=low
 
   [sean finney]
   * provide a new hint option dbc_sql_substitutions, which will pipe
