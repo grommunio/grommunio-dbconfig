@@ -2,39 +2,28 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local prev_dbc_upgrade importing_from_non_dbc upgrading f
+	local prev_dbc_upgrade importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dumpfile _dbc_asuser
 
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_debug "(postinst) dbc_go() $@"
-
 	dbc_config $@
-	# read in debconf responses (which are seeded from the config)
-	dbc_read_package_debconf $@
-	# and write them to file.
-	dbc_write_package_config
 
 	###
 	### begin main code execution
 	###
-	if [ "$dbc_command" = "configure" -o "$dbc_command" = "reconfigure" ]; 
+	if [ "$dbc_command" = "configure" ] || [ "$dbc_command" = "reconfigure" ]; 
 	then
+		# read in debconf responses (which are seeded from the config)
+		dbc_read_package_debconf
+		# and write them to file.
+		dbc_write_package_config
+		# finally, re-read in the configuration from this file
+		dbc_read_package_config
+
 		###
 		### if they don't want our help, quit
 		###
 		if [ "$dbc_install" != "true" ]; then return 0; fi
-
-		###
-		### perform a few sanity checks on the data
-		###
-
-		# if dbserver is unset, that means localhost.  
-		if [ -z "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then 
-			# if the server is local, only allow connections from localhost
-			dbc_dballow="localhost"
-		else
-			# otherwise, only tell the remote database to allow from us
-			dbc_dballow=`hostname -f`
-		fi
 
 		# export the config file if it exists, for the scripts
 		if [ "$dbc_generate_include" ]; then
@@ -47,9 +36,9 @@ dbc_go(){
 		# find out if we're upgrading/reinstalling
 		if [ "$dbc_oldversion" ]; then
 			# read that little crumb left in config if we're reconfiguring
-			db_get $dbc_package/internal/reconfiguring
+			db_get $dbc_package/internal/reconfiguring && reconfiguring="$RET"
 			# if not, we're definitely upgrading
-			if [ "$RET" = "false" ]; then
+			if [ "$reconfiguring" = "false" ]; then
 				upgrading="yes"
 			fi
 			# and set it back to false
@@ -98,7 +87,14 @@ dbc_go(){
 			
 			if [ -f "$dbc_sqlfile_adm" ]; then
 				dbc_logpart "populating database via administrative sql... "
-				$dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
+				if [ ! "$dbc_sql_substitutions" ]; then
+					$dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
+				else
+					tsubstfile=`dbc_mktemp`
+					/usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile_adm $dbc_packageconfig > $tsubstfile
+					$dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database with administrative sql"
+					rm -f $tsubstfile
+				fi
 				[ "$dbc_tried_again" ] && return 0
 				dbc_logline "done"
 			fi
@@ -106,14 +102,21 @@ dbc_go(){
 			if [ -f "$dbc_sqlfile" ]; then
 				dbc_logpart "populating database via sql... "
 				_dbc_asuser="yes"
-				$dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
+				if [ ! "$dbc_sql_substitutions" ]; then
+					$dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
+				else
+					tsubstfile=`dbc_mktemp`
+					/usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile $dbc_packageconfig > $tsubstfile
+					$dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database"
+					rm -f $tsubstfile
+				fi
 				_dbc_asuser=""
 				[ "$dbc_tried_again" ] && return 0
 				dbc_logline "done"
 			fi
 		fi	
 
-	# end install/reconfigure section
+		# end install/reconfigure section
 
 		if [ "$importing_from_non_dbc" ]; then
 			if ! $dbc_checkuser_command; then
@@ -122,26 +125,21 @@ dbc_go(){
 			fi
 		fi
 
-	# begin upgrade section
+		# begin upgrade section
 
 		if [ "$upgrading" ]; then
 
-			_dbc_upgrades_pending=`_dbc_find_upgrades`
+			upgrades_pending=`_dbc_find_upgrades`
 
 			# if there are any upgrades to be applied
-			if [ "$_dbc_upgrades_pending" ]; then
-
+			if [ "$upgrades_pending" ]; then
 				# ask if they want our help in the process at all
 				prev_dbc_upgrade="$dbc_upgrade"
+				db_set $dbc_package/dbconfig-upgrade $dbc_upgrade
 				db_fset $dbc_package/dbconfig-upgrade seen false
 				db_input high $dbc_package/dbconfig-upgrade || true
 				db_go || true
 				db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
-
-				# if their answer has changed, synchronize config to disk
-				if [ "$prev_dbc_upgrade" != "$dbc_upgrade" ]; then
-					dbc_write_package_config
-				fi
 
 				# and if they don't want our help, we'll go away
 				if [ "$dbc_upgrade" != "true" ]; then return 0; fi
@@ -151,15 +149,15 @@ dbc_go(){
 				###
 
 				# this is the file into which upgrade backups go
-				_dbc_dbfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype	
-				dbc_logline "creating database backup in $_dbc_dbfile"
+				dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype	
+				dbc_logline "creating database backup in $dumpfile"
 				# backup before we upgrade
 				_dbc_asuser=""
-				$dbc_dump_cmd > $_dbc_dbfile
+				$dbc_dump_cmd > $dumpfile
 			fi
 
 			# now perform the updates
-			for f in $_dbc_upgrades_pending; do
+			for f in $upgrades_pending; do
 				_dbc_apply_upgrades $f
 			done
 

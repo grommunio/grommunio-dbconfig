@@ -1,9 +1,23 @@
 dbconfig-common (1.8.14) unstable; urgency=low
 
-  * temporarily disabling the "dump database before purge" feature,
-    as mysqldump has stopped playing nicely with us.
+  [sean finney]
+  * provide a new hint option dbc_sql_substitutions, which will pipe
+    all provided sql files through the template-based substitution
+    filter of dbconfig-generate-include before being processed 
+    (closes: #366761).
+  * andrew mcmillan found a spelling error, so i ran aspell over all
+    the documentation :)
+  * provide a new hint option dbc_authmethod_user for the packager
+    to provide the "sane default" for how the application's database
+    user should authenticate for pgsql applications (closes: #368219).
+    we'll soon provide a better (automagic) detection, but it shouldn't
+    break things if you start using this feature before then.
+  * extra sanity check for a glob that might not expand in some circumstances,
+    from matt brown (closes: #368714).
+  * more code consolidation, configfile-vs-debconf fixes, removal of some
+    obsolete code/templates.
 
- -- sean finney <seanius@debian.org>  Mon, 15 May 2006 20:01:49 -0500
+ -- sean finney <seanius@debian.org>  Tue, 30 May 2006 23:15:35 +0200
 
 dbconfig-common (1.8.13) unstable; urgency=low
 

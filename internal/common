@@ -184,3 +184,21 @@ _dbc_sanity_check(){
 		shift
 	done
 }
+
+dbc_mktemp(){
+	local tfile ttemplate
+	if [ "$1" ]; then 
+		ttemplate="$1"; 
+	else
+		ttemplate="dbconfig-common.XXXXXX"; 
+	fi
+
+	tfile=`mktemp -t $ttemplate`
+	if [ ! -f $tfile ]; then
+		dbc_error="error creating temporary file"
+		dbc_logline "error creating temporary file"
+		return 1
+	else
+		echo $tfile
+	fi
+}

@@ -19,7 +19,6 @@ dbc_config(){
 	dbc_command="$2"
 	dbc_oldversion="$3"
 
-
 	if ! _dbc_sanity_check package command; then
 		dbc_install_error "determining package or command";
 	fi
@@ -32,7 +31,7 @@ dbc_config(){
 	### some internal variables
 	###
 	# templates common to all database types
-	dbc_standard_templates="database-type dbconfig-install dbconfig-upgrade dbconfig-remove password-confirm app-password-confirm purge upgrade-backup passwords-do-not-match install-error upgrade-error remove-error import-oldsettings performing_upgrade internal/reconfiguring"
+	dbc_standard_templates="database-type dbconfig-install dbconfig-upgrade dbconfig-remove password-confirm app-password-confirm purge upgrade-backup passwords-do-not-match install-error upgrade-error remove-error import-oldsettings internal/reconfiguring"
 
 	# templates common to mysql database types
 	dbc_mysql_templates="mysql/method remote/host remote/newhost mysql/app-pass mysql/admin-user mysql/admin-pass remote/port db/dbname db/app-user"
@@ -49,15 +48,16 @@ dbc_config(){
 	if [ -f $dbc_globalconfig ]; then
 		. $dbc_globalconfig
 	fi
-	# and the package config
-	dbc_read_package_config
+
+	dbc_set_dbtype_defaults $dbc_dbtype
+}
+
+dbc_set_dbtype_defaults(){
+	dbc_debug "dbc_set_dbtype_defaults() $@"
 
 	# if dbtype isn't set, but dbc_hardcoded_dbtype is set, set dbtype to that
 	if [ "$dbc_hardcoded_dbtype" ]; then
 		dbc_dbtype="$dbc_hardcoded_dbtype"
-	# likewise for dbc_prompted_dbtype (result from debconf not yet written to disk)
-	elif [ "$dbc_prompted_dbtype" ]; then
-		dbc_dbtype="$dbc_prompted_dbtype"
 	fi
 
 	###
@@ -101,6 +101,7 @@ dbc_config(){
 		dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates $dbc_pgsql_templates"
 	;;
 	esac
+
 }
 
 
@@ -128,8 +129,22 @@ EOF
 dbc_read_package_config(){
 	dbc_debug "dbc_read_package_config() $@"
 	_dbc_sanity_check package packageconfig || dbc_install_error
+	
+	# first we set some defaults, which will be overridden by the config
+	dbc_install=true
+	dbc_upgrade=true
+
 	if [ -f $dbc_packageconfig ]; then
 		. $dbc_packageconfig
+	fi
+
+	# if dbserver is unset, that means localhost.
+	if [ -z "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
+		# if the server is local, only allow connections from localhost
+		dbc_dballow="localhost"
+	else
+		# otherwise, only tell the remote database to allow from us
+		dbc_dballow=`hostname -f`
 	fi
 }
 
@@ -139,14 +154,8 @@ dbc_read_package_config(){
 ### the "Debconf is Not a Registry" dilemma.
 ###
 dbc_preseed_package_debconf(){
-	dbc_debug "dbc_preseed_package_config() $@"
-	_dbc_sanity_check package packageconfig || dbc_install_error
-
-	# if the package configuration does not exist then there is
-	# nothing to preseed.
-	if [ ! -f "$dbc_packageconfig" ]; then
-		return 0
-	fi
+	dbc_debug "dbc_preseed_package_debconf() $@"
+	_dbc_sanity_check package || dbc_install_error
 
 	# set whether they want our help
 	db_set $dbc_package/dbconfig-install "$dbc_install"
@@ -159,9 +168,6 @@ dbc_preseed_package_debconf(){
 	# set app user
 	db_set $dbc_package/db/app-user "$dbc_dbuser"
 
-	# set the app user password
-	db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
-
 	# set the remote server/port
 	db_set $dbc_package/remote/host "$dbc_dbserver"
 	db_set $dbc_package/remote/port "$dbc_dbport"
@@ -169,10 +175,15 @@ dbc_preseed_package_debconf(){
 	# set the name of the database to be created
 	db_set $dbc_package/db/dbname "$dbc_dbname"
 
+	# a few db-specific things, don't preseed them if we don't know the dbtype yet
+	if [ ! "$dbc_dbtype" ]; then return 0 ; fi
+
+	# set the app user password
+	db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
+
 	# set the database administrator name
 	db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
 
-	# a few db-specific things
 	case $dbc_dbtype in
 	"pgsql")
 		# get the psql authentication method
@@ -207,9 +218,11 @@ dbc_read_package_debconf(){
 	_dbc_sanity_check package || dbc_install_error
 
 	# gracefully fetch this to support multi-dbtype packages
-	db_get $dbc_package/database-type && dbc_prompted_dbtype="$RET"
+	if [ "$dbc_dbtypes" ]; then
+		db_get $dbc_package/database-type && dbc_dbtype="$RET"
+	fi
 	# dbconfig needs to be reloaded at this point for multi-dbtype apps
-	dbc_config $@
+	dbc_set_dbtype_defaults $dbc_dbtype
 
 	# just to make sure...
 	_dbc_sanity_check dbtype || dbc_install_error
@@ -258,7 +271,7 @@ dbc_read_package_debconf(){
 ### dump package configuration to a config file
 ###
 dbc_write_package_config(){
-	local iformat ofile warn tfile
+	local iformat ofile tfile
 	dbc_debug "dbc_write_package_config() $@"
 	_dbc_sanity_check packageconfig || dbc_install_error
 	echo "dbconfig-common: writing config to $dbc_packageconfig" >&2
@@ -266,15 +279,8 @@ dbc_write_package_config(){
 	tfile=`mktemp -t dbconfig-package-config.XXXXXX`
 
 	# a quick check if this is a multi-dbtype app
-	if [ "$dbc_prompted_dbtype" ]; then
-		dbc_chosen_dbtype=$dbc_prompted_dbtype; 
-	elif [ "$dbc_hardcoded_dbtype" ]; then
-		dbc_chosen_dbtype="$dbc_hardcoded_dbtype"
-		warn="yes"
-	fi
-	# yes, the single quotes here are intentional
-	if [ "$dbc_chosen_dbtype" = '${database_type}' ]; then
-		dbc_chosen_dbtype=""
+	if [ "$dbc_hardcoded_dbtype" ]; then
+		dbc_dbtype="$dbc_hardcoded_dbtype"
 	fi
 	# and a check for ssl
 	if [ "$dbc_method" = "tcp/ip + ssl" ]; then
@@ -304,7 +310,7 @@ dbc_remove="$dbc_remove"
 #	type to use when a package supports multiple database types.  
 #	don't change this value unless you know for certain that this
 #	package supports multiple database types
-dbc_dbtype="$dbc_chosen_dbtype"
+dbc_dbtype="$dbc_dbtype"
 
 # dbc_dbuser: database user
 #	the name of the user who we will use to connect to the database.
@@ -656,44 +662,48 @@ dbc_postinst_cleanup(){
 }
 
 ##
-## determine whether a db is supported by a package and installed on the system
+## determine whether a db is supported by a package
 ##
-dbc_detect_dbtype(){
+dbc_detect_supported_dbtype(){
 	local query_dbtype
-	dbc_debug "dbc_detect_dbtype() $@"
+	dbc_debug "dbc_detect_supported_dbtype() $@"
 	query_dbtype=$1
-	dbc_dbtype_supported="no"
-	dbc_dbtype_installed="no"
 	# see if the package says it's supported
-	if echo $dbc_dbconfig_dbtypes | grep -qE "(^|,[[:space:]]*)$query_dbtype(\$|,)"; then
-		dbc_dbtype_supported="yes"
+	if echo $dbc_dbtypes | grep -qE "(^|,[[:space:]]*)$query_dbtype(\$|,)"; then
+		return 0
 	fi
+	return 1
+}
+
+##
+## determine whether a db is installed on the system
+##
+dbc_detect_installed_dbtype(){
+	local query_dbtype testfile
+	dbc_debug "dbc_detect_installed_dbtype() $@"
+	query_dbtype=$1
 
 	# see if the dbtype is already installed.  this is not 100% accurate
-	if [ "$dbc_dbtype_supported" = "yes" ]; then
-		 case $query_dbtype in 
-		 "mysql")
-		 	if [ -f /usr/bin/mysql ]; then
-				dbc_dbtype_installed="yes"
-			fi
-		 ;;
-		 "pgsql")
-		 	if [ -f /usr/bin/psql ]; then
-				dbc_dbtype_installed="yes"
-			fi
-		 ;;
-		 "")
-		 ;;
-		 esac
-	fi
+	case $query_dbtype in 
+	"mysql") testfile='/usr/bin/mysql'
+	;;
+	"pgsql") testfile='/usr/bin/psql'
+	;;
+	"")
+	;;
+	esac
+
+	[ "$testfile" ] && test -f $testfile && return 0
+	return 1
 }
 
 ###
 ### register all the necessary debconf templates
 ###
 dbc_register_debconf(){
-	local f
+	local f local
 	dbc_debug "dbc_register_debconf() $@"
+
 	for f in $dbc_register_templates; do
 		# perform some basic customizing substitutions
 		db_register dbconfig-common/$f $dbc_package/$f
@@ -702,4 +712,7 @@ dbc_register_debconf(){
 			db_subst $dbc_package/$f dbvendor $dbc_dbvendor
 		fi
 	done
+	if [ "$dbc_dbtypes" ]; then
+		db_subst $dbc_package/database-type database_types $dbc_dbtypes
+	fi
 }
