@@ -13,6 +13,8 @@ dbc_go(){
 	### get all the settings we need
 	###
 	dbc_read_package_config
+	# and re-run config for db-specific settings
+	dbc_set_dbtype_defaults $dbc_dbtype
 
 	need_admin_pw="yup"
 
@@ -59,7 +61,7 @@ dbc_go(){
 			if [ ! -f $dumpfile ]; then
 				dbc_remove_error "creating temporary file for database dump"
 			fi
-			dbc_logline "dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $_dbc_dbfile"
+			dbc_logline "dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $dumpfile"
 			$dbc_dump_cmd > $dumpfile || dbc_remove_error "dumping database"
 			dbc_logline "dbconfig-common: dropping $dbc_dbtype database $dbc_dbname"
 			$dbc_dropdb_cmd || dbc_remove_error "dropping database"

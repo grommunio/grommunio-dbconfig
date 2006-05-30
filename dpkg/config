@@ -12,7 +12,7 @@ dbc_go(){
 	db_capb backup
 
 	# only do this on install/reconfigure
-	if [ "$dbc_command" != "configure" -a "$dbc_command" != "reconfigure" ];
+	if [ "$dbc_command" != "configure" ] && [ "$dbc_command" != "reconfigure" ];
 	then
 		return 0
 	fi
@@ -23,6 +23,7 @@ dbc_go(){
 	dbc_register_debconf
 	
 	# make sure debconf is up to date with on-disk configuration
+	dbc_read_package_config
 	dbc_preseed_package_debconf
 
 	# and start our beautiful state-machine
@@ -31,7 +32,7 @@ dbc_go(){
 	case "$STATE" in
 	# state 1 - ask if they want our help at all
 	1)
-		db_input medium $dbc_package/dbconfig-install || true
+		db_input high $dbc_package/dbconfig-install || true
 	;;
 	# state 2 - check to see if they do. 
 	#         - see if this is an upgrade newly supporting dbc
@@ -81,61 +82,43 @@ dbc_go(){
 		##
 		## start multidb section
 		## 
-	
-		# check to see if there's a dbtype answer already in debconf
-		db_get $dbc_package/database-type && dbc_prompted_dbtype="$RET"
-	
 		# if the dbtype is hardcoded (using config.mysql, etc), use that
 		if [ "$dbc_hardcoded_dbtype" ]; then
 			dbc_dbtype=$dbc_hardcoded_dbtype
-		# if dbc_dbtype is set (from above or in conf), don't bother
-		elif [ "$dbc_dbtype" ]; then
-			true
-		# else see if they've already told us what to use, use that
-		elif [ "$dbc_prompted_dbtype" ]; then
-			dbc_dbtype=$dbc_prompted_dbtype
-		fi
-
-		# if the package supports multiple dbtypes, help them pick one
-		if [ "$dbc_dbtypes" ]; then
+		# else if the package supports multiple dbtypes, help them pick one
+		elif [ "$dbc_dbtypes" ]; then
 		# loop through all available dbtypes
 			for db in $dbc_all_supported_dbtypes; do
-				# check to see $db is supported
-				dbc_detect_dbtype $db
 				# if we're already happy, we're already done
 				if [ "$happy" ]; then
 					true
-				# else, if it's installed and unpacked, we're happy
-				elif [ "$dbc_dbtype_installed" = "yes" ]; then
-					default_dbtype=$db	
-					happy="yes"
-				# else if it's supported and there's nothing better...
-				elif [ "$dbc_dbtype_supported" = "yes" ]; then
-					if [ ! "$default_dbtype" ]; then
-						default_dbtype=$db	
+				# else, if it's supported, installed and unpacked, we're happy
+				elif dbc_detect_supported_dbtype $db; then
+					# if it's installed, we're happy
+					if dbc_detect_installed_dbtype $db; then
+						happy="yes"
 					fi
+					# but in any case it's be the default even if not happy
+					default_dbtype=$db	
 				fi
 				# otherwise, there's no default yet, which is okay
 			done
 
 			# now that we're done with that, actually do the debconf stuff
 
-			db_subst $dbc_package/database-type database_types "$dbc_dbtypes"
-			# if dbc_dbtype is already set (from conf file) then
-			# use that as a default, otherwise use our best guess
-			if [ "$dbc_dbtype" ]; then
-				default_dbtype="$dbc_dbtype"
+			# if dbc_dbtype isn't already set (from conf file) then
+			# use the default as our best guess
+			if [ ! "$dbc_dbtype" ]; then
+				dbc_dbtype="$default_dbtype"
 			fi
-			db_set  $dbc_package/database-type "$default_dbtype"
+			db_set $dbc_package/database-type "$dbc_dbtype"
 			db_input high $dbc_package/database-type || true
 		fi
 	;;
 	# state 3 - multidb support part 2, pre-seeding, get conn. method
 	3)
 		if [ "$dbc_dbtypes" ]; then
-			db_get  $dbc_package/database-type
-			dbc_prompted_dbtype="$RET"
-
+			db_get $dbc_package/database-type && dbc_dbtype="$RET"
 			# now that we have a dbtype, reload common to set other defaults
 			dbc_config $@
 		fi

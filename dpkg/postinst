@@ -2,24 +2,24 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local prev_dbc_upgrade importing_from_non_dbc upgrading f tsubstfile upgrades_pending dumpfile _dbc_asuser
+	local prev_dbc_upgrade importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dumpfile _dbc_asuser
 
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_debug "(postinst) dbc_go() $@"
-
 	dbc_config $@
-	# read in debconf responses (which are seeded from the config)
-	dbc_read_package_debconf $@
-	# and write them to file.
-	dbc_write_package_config
-	# finally, read in the configuration from this file
-	dbc_read_package_config
 
 	###
 	### begin main code execution
 	###
-	if [ "$dbc_command" = "configure" -o "$dbc_command" = "reconfigure" ]; 
+	if [ "$dbc_command" = "configure" ] || [ "$dbc_command" = "reconfigure" ]; 
 	then
+		# read in debconf responses (which are seeded from the config)
+		dbc_read_package_debconf
+		# and write them to file.
+		dbc_write_package_config
+		# finally, re-read in the configuration from this file
+		dbc_read_package_config
+
 		###
 		### if they don't want our help, quit
 		###
@@ -36,9 +36,9 @@ dbc_go(){
 		# find out if we're upgrading/reinstalling
 		if [ "$dbc_oldversion" ]; then
 			# read that little crumb left in config if we're reconfiguring
-			db_get $dbc_package/internal/reconfiguring
+			db_get $dbc_package/internal/reconfiguring && reconfiguring="$RET"
 			# if not, we're definitely upgrading
-			if [ "$RET" = "false" ]; then
+			if [ "$reconfiguring" = "false" ]; then
 				upgrading="yes"
 			fi
 			# and set it back to false
@@ -116,7 +116,7 @@ dbc_go(){
 			fi
 		fi	
 
-	# end install/reconfigure section
+		# end install/reconfigure section
 
 		if [ "$importing_from_non_dbc" ]; then
 			if ! $dbc_checkuser_command; then
@@ -125,7 +125,7 @@ dbc_go(){
 			fi
 		fi
 
-	# begin upgrade section
+		# begin upgrade section
 
 		if [ "$upgrading" ]; then
 
@@ -133,18 +133,13 @@ dbc_go(){
 
 			# if there are any upgrades to be applied
 			if [ "$upgrades_pending" ]; then
-
 				# ask if they want our help in the process at all
 				prev_dbc_upgrade="$dbc_upgrade"
+				db_set $dbc_package/dbconfig-upgrade $dbc_upgrade
 				db_fset $dbc_package/dbconfig-upgrade seen false
 				db_input high $dbc_package/dbconfig-upgrade || true
 				db_go || true
 				db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
-
-				# if their answer has changed, synchronize config to disk
-				if [ "$prev_dbc_upgrade" != "$dbc_upgrade" ]; then
-					dbc_write_package_config
-				fi
 
 				# and if they don't want our help, we'll go away
 				if [ "$dbc_upgrade" != "true" ]; then return 0; fi

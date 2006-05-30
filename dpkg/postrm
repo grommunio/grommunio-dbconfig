@@ -6,7 +6,10 @@ dbc_go(){
 	dbc_debug "(postrm) dbc_go() $@"
 	dbc_config $@
 
-	if [ "$dbc_command" = "purge" ]; then
+	if [ "$dbc_command" = "upgrade" ]; then
+		dbc_read_package_config
+		dbc_preseed_package_debconf
+	elif [ "$dbc_command" = "purge" ]; then
 		# remove the dbc configuration file
 		rm -f /etc/dbconfig-common/$dbc_package.conf || true
 		ucf -p "/etc/dbconfig-common/$dbc_package.conf" || true

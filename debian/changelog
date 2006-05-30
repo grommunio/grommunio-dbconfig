@@ -7,15 +7,17 @@ dbconfig-common (1.8.14) UNRELEASED; urgency=low
     (closes: #366761).
   * andrew mcmillan found a spelling error, so i ran aspell over all
     the documentation :)
-  * provide a new hint option dbc_default_authmethod_user for the packager
+  * provide a new hint option dbc_authmethod_user for the packager
     to provide the "sane default" for how the application's database
     user should authenticate for pgsql applications (closes: #368219).
+    we'll soon provide a better (automagic) detection, but it shouldn't
+    break things if you start using this feature before then.
   * extra sanity check for a glob that might not expand in some circumstances,
     from matt brown (closes: #368714).
   * more code consolidation, configfile-vs-debconf fixes, removal of some
     obsolete code/templates.
 
- -- sean finney <seanius@debian.org>  Wed, 24 May 2006 18:21:06 +0200
+ -- sean finney <seanius@debian.org>  Tue, 30 May 2006 23:15:35 +0200
 
 dbconfig-common (1.8.13) unstable; urgency=low
 
