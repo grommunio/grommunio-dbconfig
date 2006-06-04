@@ -179,7 +179,7 @@ dbc_go(){
 ## upgrades are provided in-order regardless of which methods are used.
 ##
 _dbc_find_upgrades(){
-	local f sqldir admsqldir scriptdir upgradedirs upgrades_pending
+	local f s sqldir admsqldir scriptdir upgradedirs pending sorted placed tlist
 	# check for new upgrades in these three locations
 	sqldir=$dbc_share/data/$dbc_package/upgrade/$dbc_dbtype
 	admsqldir=$dbc_share/data/$dbc_package/upgrade-dbadmin/$dbc_dbtype
@@ -196,11 +196,44 @@ _dbc_find_upgrades(){
 	for f in `find $upgradedirs -type f -print0 | \
               xargs --no-run-if-empty -0 -n1 basename | sort -n | uniq`; do
 		if dpkg --compare-versions $dbc_oldversion lt $f; then
-			upgrades_pending="$upgrades_pending $f"
+			pending="$pending $f"
 		fi
 	done
 
-	echo $upgrades_pending
+	# for each pending update
+	for f in $pending; do
+		# if the sorted list is empty
+		if [ ! "$sorted" ]; then
+			sorted="$f"
+		else
+			# a scratch list for a sorted insert of the next version
+			tlist=""
+			# for each already sorted version
+			for s in $sorted; do
+				# if we haven't already placed it
+				if [ ! "$placed" ]; then
+					# if the this version is less than the next sorted one
+					if dpkg --compare-versions $f lt $s; then
+						# insert it here
+						tlist="$tlist $f $s"
+						placed="yes"
+					else
+						# it's not less, so append the sorted one and continue
+						tlist="$tlist $s"
+					fi
+				fi
+			done
+			# if we still haven't placed it, tack it on to the end of the list
+			if [ ! "$placed" ]; then
+				tlist="$tlist $f"
+			fi
+			# and now reset the placed variable, and update the sorted list
+			placed=""
+			sorted="$tlist"
+		fi
+	done
+
+	echo $sorted
 }
 
 ##

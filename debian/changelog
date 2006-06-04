@@ -1,8 +1,13 @@
-dbconfig-common (1.8.15) UNRELEASED; urgency=low
+dbconfig-common (1.8.15) unstable; urgency=low
 
-  * NOT RELEASED YET
+  [sean finney]
+  * Michael Ablassmeier noticed the the various upgrade files were
+    not being applied in "version" sorted order (and were instead in
+    "sort -n" sorted order).  fixed with an O(n^2) chunk of code that
+    would make any computer scientist cry, if only it were used for
+    sorting more than a small number of files :) closes: #370252.
 
- -- sean finney <sean@localhost.localdomain>  Tue, 30 May 2006 23:22:09 +0200
+ -- sean finney <seanius@debian.org>  Sun, 04 Jun 2006 19:03:00 +0200
 
 dbconfig-common (1.8.14) unstable; urgency=low
 
