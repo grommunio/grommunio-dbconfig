@@ -1,8 +1,19 @@
-dbconfig-common (1.8.16) UNRELEASED; urgency=low
+dbconfig-common (1.8.16) unstable; urgency=low
 
-  * NOT RELEASED YET
+  * when determining the local user as which to interact with postgres,
+    additionally check that the account exists before attempting to
+    su/chown stuff to it.  this should make postgres work "out of the box"
+    for both applications that use a system account and those that don't.
+    thanks to stephen gran for the suggestion.  closes: #368854
+  * updated the pgsql password prommpt question to mention this.
+  * when reconfiguring a package, change the "install with dbconfig-common?"
+    question to "reinstall with dbconfig-common?", and default to false.
+    this should make dbconfig-common packages' maintainer scripts idempotent,
+    which could otherwise be considered a policy bug.
+  * bugfix in sql dumping logic (upgrades and purges) for both mysql
+    and pgsql.
 
- -- sean finney <sean@localhost.localdomain>  Sun,  4 Jun 2006 19:16:05 +0200
+ -- sean finney <seanius@debian.org>  Fri, 09 Jun 2006 02:31:09 +0200
 
 dbconfig-common (1.8.15) unstable; urgency=low
 

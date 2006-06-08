@@ -3,7 +3,7 @@
 ###
 
 dbc_go(){
-	local db happy default_dbtype host newhost port oldhosts authmethod_user authmethod_admin do_config need_adminpw need_userpw f _preconf_list _s _t STATEiformat ifile
+	local f db happy default_dbtype host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATEiformat ifile install_question
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_debug "(config) dbc_go() $@"
 
@@ -26,19 +26,30 @@ dbc_go(){
 	dbc_read_package_config
 	dbc_preseed_package_debconf
 
+	# the first question we ask will differ depending on how we're invoked
+	if [ "$dbc_command" = "configure" ]; then
+		install_question="$dbc_package/dbconfig-install"
+	else
+		install_question="$dbc_package/dbconfig-reinstall"
+		# if we are reconfiguring (via dpkg-reconfigure), also leave a hint
+		# for our future postinst selves so we know we *should* run the code
+		# that would otherwise think we were upgrading
+		db_set $dbc_package/internal/reconfiguring true
+	fi
+
 	# and start our beautiful state-machine
 	STATE=1
 	while true; do
 	case "$STATE" in
 	# state 1 - ask if they want our help at all
 	1)
-		db_input high $dbc_package/dbconfig-install || true
+		db_input high $install_question || true
 	;;
 	# state 2 - check to see if they do. 
 	#         - see if this is an upgrade newly supporting dbc
 	#         - multidb support step 1
 	2)
-		db_get $dbc_package/dbconfig-install
+		db_get $install_question
 		if [ "$RET" != "true" ]; then
 			return 0;
 		fi
@@ -251,8 +262,11 @@ dbc_go(){
 	# state 8 - pgsql auth stuff, part 2
 	8)
 		if [ "$dbc_dbtype" = "pgsql" ]; then
-			db_get $dbc_package/pgsql/authmethod-admin
-			authmethod_admin="$RET"
+			db_get $dbc_package/pgsql/authmethod-admin && authmethod_admin="$RET"
+			# if we are using ident, we don't need passwords
+			if [ "$authmethod_admin" = "ident" ]; then
+				need_adminpw="false"
+			fi
 			# default the user auth method to the admin method
 			# ...but only if the answer hasn't already been specified.
 			if [ ! "${dbc_authmethod_user}" ]; then
@@ -261,22 +275,8 @@ dbc_go(){
 			db_input medium $dbc_package/pgsql/authmethod-user || true
 		fi
 	;;
-	# state 9 - pgsql auth part 3, admin/app user, dbname
+	# state 9 - admin/app user/pass, dbname
 	9)
-		if [ "$dbc_dbtype" = "pgsql" ]; then
-			db_get $dbc_package/pgsql/authmethod-user
-			authmethod_user="$RET"
-
-			# if we are using ident, we don't need passwords
-			if [ "$authmethod_admin" = "ident" ]; then
-				need_adminpw="false"
-			fi
-
-			if [ "$authmethod_user" = "ident" ]; then
-				need_userpw="false"
-			fi
-		fi
-
 		# who's the admin user (is there any reason to even ask this?)
 		# TODO: should there be a difference between the local and remote admin?
 		db_input low $dbc_package/$dbc_dbtype/admin-user || true
@@ -284,12 +284,8 @@ dbc_go(){
 		if [ "$need_adminpw" != "false" ]; then
 			dbc_get_admin_pass
 		fi
-
 		db_input low $dbc_package/db/app-user || true
-
-		if [ "$need_userpw" != "false" ]; then
-			dbc_get_app_pass
-		fi
+		dbc_get_app_pass
 
 		# get the name of the database to use
 		db_input low $dbc_package/db/dbname || true
@@ -309,11 +305,4 @@ dbc_go(){
 			exit 10
 		fi
 	done
-
-	# finally, if we are reconfiguring (via dpkg-reconfigure), leave a hint
-	# for our future postinst selves so we know we *should* run the code
-	# that would otherwise think we were upgrading
-	if [ "$dbc_command" = "reconfigure" ]; then
-		db_set $dbc_package/internal/reconfiguring true
-	fi
 }

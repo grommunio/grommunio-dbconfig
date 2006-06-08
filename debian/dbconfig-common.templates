@@ -31,6 +31,17 @@ _Description: Configure database for ${pkg} with dbconfig-common?
  .
  Otherwise, you should probably choose this option.
 
+Template: dbconfig-common/dbconfig-reinstall
+Type: boolean
+Default: false
+_Description: Re-install database for ${pkg}?
+ Since you are reconfiguring ${pkg}, you may also want to reinstall the
+ database which it uses.
+ .
+ If you wish to re-install the database for ${pkg}, you should select
+ this option.  If you do not wish to do so (if you are reconfiguring
+ the package for unrelated reasons), you should not select this option.
+
 Template: dbconfig-common/dbconfig-upgrade
 Type: boolean
 Default: true
@@ -255,8 +266,10 @@ Type: password
 _Description: PostgreSQL application password for ${pkg}:
  Please provide a password for ${pkg} to register with the database
  server.  If left blank, a random password will be generated for you.
- PostgreSQL access may need to be reconfigured to allow
- password-authenticated access.
+ . 
+ If you are using "ident" based authentication, the supplied password will
+ not be used and can be left blank.  Otherwise, PostgreSQL access may
+ need to be reconfigured to allow password-authenticated access.
 
 Template: dbconfig-common/pgsql/admin-user
 Type: string

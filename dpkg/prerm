@@ -62,7 +62,7 @@ dbc_go(){
 				dbc_remove_error "creating temporary file for database dump"
 			fi
 			dbc_logline "dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $dumpfile"
-			$dbc_dump_cmd > $dumpfile || dbc_remove_error "dumping database"
+			$dbc_dump_cmd $dumpfile || dbc_remove_error "dumping database"
 			dbc_logline "dbconfig-common: dropping $dbc_dbtype database $dbc_dbname"
 			$dbc_dropdb_cmd || dbc_remove_error "dropping database"
 			[ "$dbc_tried_again" ] && return 0

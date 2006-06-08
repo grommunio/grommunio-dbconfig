@@ -2,15 +2,12 @@
   example, if a something goes wrong and the user selects "retry", they
   should get all questions in case they needed to change something that
   they missed.
-- provide a way for pgsql dbapp maintainers to specify whether their
-  package should default to using a specific (and pre-created) unix
-  id, or whether it should use a "password" database account
-- related to the above, a way to automatically detect which will work
-  would be nice.
-- the code could use a major cleanup.  much of it was written before
-  i new of the wonder of "local" in shell functions, and there are a
-  lot of global variables that could/should be removed in favor of 
-  something else.
+- the code is "in the process of" getting a cleanup.  there are still a
+  few globally scoped variables that ought to be removed and/or replaced
+  by local scoped variables.
+- testing various corner cases:
+  - errors dumping during upgrade
+  - errors dumping during purge
 
 further ahead:
 

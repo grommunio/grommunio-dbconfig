@@ -345,12 +345,13 @@ EOF
 ## perform mysqldump
 ##
 dbc_mysql_dump(){
-	local mycnf	dumperr db
+	local mycnf	dumperr db dumpfile
 	_dbc_sanity_check dbname dbadmin mysql || return 1
 	_dbc_mysql_check_connect || return 1
+	dumpfile=$1
 	dumperr=0
 	mycnf=`_dbc_generate_mycnf`
-	dbc_error=`mysqldump --defaults-file="$mycnf" $dbc_dbname` || dumperr=1
+	dbc_error=`mysqldump --defaults-file="$mycnf" $dbc_dbname 2>&1 >$dumpfile` || dumperr=1
 	rm -f $mycnf
 	return $dumperr
 }

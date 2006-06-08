@@ -2,7 +2,7 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local prev_dbc_upgrade importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dumpfile _dbc_asuser
+	local prev_dbc_upgrade importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dumpfile _dbc_asuser reinstall
 
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_debug "(postinst) dbc_go() $@"
@@ -37,12 +37,17 @@ dbc_go(){
 		if [ "$dbc_oldversion" ]; then
 			# read that little crumb left in config if we're reconfiguring
 			db_get $dbc_package/internal/reconfiguring && reconfiguring="$RET"
+			# and set it back to false
+			db_reset $dbc_package/internal/reconfiguring
 			# if not, we're definitely upgrading
 			if [ "$reconfiguring" = "false" ]; then
 				upgrading="yes"
+			else
+				db_get $dbc_package/dbconfig-reinstall && reinstall=$RET
+				db_reset $dbc_package/dbconfig-reinstall
+				# if they've said they don't want to reinstall stuff...
+				if [ "$reinstall" = "false" ]; then return 0; fi
 			fi
-			# and set it back to false
-			db_reset $dbc_package/internal/reconfiguring
 		fi
 
 		# now, determine if we're upgrading from a non-dbc version.  if so,
@@ -153,7 +158,7 @@ dbc_go(){
 				dbc_logline "creating database backup in $dumpfile"
 				# backup before we upgrade
 				_dbc_asuser=""
-				$dbc_dump_cmd > $dumpfile
+				$dbc_dump_cmd $dumpfile
 			fi
 
 			# now perform the updates
