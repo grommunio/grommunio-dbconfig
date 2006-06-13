@@ -3,8 +3,15 @@ dbconfig-common (1.8.16.1) UNRELEASED; urgency=low
   * NOT RELEASED YET
 
   [ sean finney ]
-  * updated spanish debconf translations, thanks to Javier Fernández-Sanguino Peña.
-    Closes: #372650.
+  * now provide a global configuration option which affects the priority of
+    questions related to remote database configuration.
+  * updated spanish debconf translations, thanks to 
+    Javier Fernández-Sanguino Peña (closes: #372650).
+  * provide a fix for over-zealous sanity-checking breakage with packages that
+    support multiple database types.  this should remove the need for any
+    ugly workarounds.  thanks to David Gil (closes: #372948).
+  * dbconfig-common was not respecting manual changes to its global config
+    file.  whoops, fixed.
 
   [ Bart Cornelis (cobaco) ]
   * Updated Dutch translation

@@ -1,3 +1,19 @@
+Template: dbconfig-common/remote-questions-default
+Type: boolean
+Default: false
+_Description: Will this server be used to access remote databases?
+ For the database types that support it, dbconfig-common includes support
+ for configuring databases on remote systems.  When installing a package's
+ database via dbconfig-common, the questions related to remote
+ configuration are asked with a priority such that they are
+ skipped for most systems.
+ .
+ If you select this option, the default behaviour will be to prompt you
+ with questions related to remote database configuration when you install
+ new packages.
+ .
+ If you are unsure, you should not select this option.
+
 Template: dbconfig-common/remember-admin-pass
 Type: boolean
 Default: false

@@ -179,7 +179,7 @@ dbc_go(){
 		if [ "$dbc_ssl" = "true" -a "$dbc_dbtype" = "pgsql" ]; then
 			db_set $dbc_package/pgsql/method "tcp/ip + ssl"
 		fi
-		db_input low $dbc_package/$dbc_dbtype/method || true
+		db_input $dbc_remote_questions_priority $dbc_package/$dbc_dbtype/method || true
 	;;
 	# state 4 - do stuff based on the connection method
 	4)
@@ -248,7 +248,7 @@ dbc_go(){
 			fi
 
 			# on what port?
-			db_input low $dbc_package/remote/port || true
+			db_input $dbc_remote_questions_priority $dbc_package/remote/port || true
 		fi
 	;;
 	# state 7 - pgsql specific auth stuff, part 1
