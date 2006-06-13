@@ -1,6 +1,4 @@
-dbconfig-common (1.8.16.1) UNRELEASED; urgency=low
-
-  * NOT RELEASED YET
+dbconfig-common (1.8.17) unstable; urgency=low
 
   [ sean finney ]
   * now provide a global configuration option which affects the priority of
@@ -16,7 +14,7 @@ dbconfig-common (1.8.16.1) UNRELEASED; urgency=low
   [ Bart Cornelis (cobaco) ]
   * Updated Dutch translation
 
- -- Bart Cornelis (cobaco) <cobaco@skolelinux.no>  Mon, 12 Jun 2006 13:36:07 +0200
+ -- sean finney <seanius@debian.org>  Tue, 13 Jun 2006 19:34:53 +0200
 
 dbconfig-common (1.8.16) unstable; urgency=low
 
