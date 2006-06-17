@@ -16,7 +16,11 @@ dbc_go(){
 	# and re-run config for db-specific settings
 	dbc_set_dbtype_defaults $dbc_dbtype
 
-	need_admin_pw="yup"
+	if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
+		need_admin_pw="yup"
+	else
+		need_admin_pw=""
+	fi 
 
 	if [ "$dbc_command" = "remove" ]; then
 		###

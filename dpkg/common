@@ -42,6 +42,12 @@ dbc_config(){
 	# all dbtypes supported by dbconfig-common
 	dbc_all_supported_dbtypes="mysql pgsql"
 
+	# database types supporting authenticated access
+	dbc_authenticated_dbtypes="mysql pgsql"
+
+	# database types supporting remote access
+	dbc_remote_dbtypes="mysql pgsql"
+
 	###
 	### source the pre-existing config, if it exists
 	###
@@ -178,24 +184,28 @@ dbc_preseed_package_debconf(){
 	# set the dbtype
 	db_set $dbc_package/database-type "$dbc_dbtype"
 
-	# set app user
-	db_set $dbc_package/db/app-user "$dbc_dbuser"
-
-	# set the remote server/port
-	db_set $dbc_package/remote/host "$dbc_dbserver"
-	db_set $dbc_package/remote/port "$dbc_dbport"
-
-	# set the name of the database to be created
-	db_set $dbc_package/db/dbname "$dbc_dbname"
-
 	# a few db-specific things, don't preseed them if we don't know the dbtype yet
 	if [ ! "$dbc_dbtype" ]; then return 0 ; fi
 
-	# set the app user password
-	db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
+	if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
+		# set app user
+		db_set $dbc_package/db/app-user "$dbc_dbuser"
 
-	# set the database administrator name
-	db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
+		# set the app user password
+		db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
+
+		# set the database administrator name
+		db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
+	fi
+
+	if echo "$dbc_remote_dbtypes" | grep -q "$dbc_dbtype"; then
+		# set the remote server/port
+		db_set $dbc_package/remote/host "$dbc_dbserver"
+		db_set $dbc_package/remote/port "$dbc_dbport"
+	fi
+
+	# set the name of the database to be created
+	db_set $dbc_package/db/dbname "$dbc_dbname"
 
 	case $dbc_dbtype in
 	"pgsql")
@@ -245,24 +255,29 @@ dbc_read_package_debconf(){
 	db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
 	db_get $dbc_package/dbconfig-remove && dbc_remove="$RET"
 
-	# get app user
-	db_get $dbc_package/db/app-user && dbc_dbuser="$RET"
+	if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
+		# get app user
+		db_get $dbc_package/db/app-user && dbc_dbuser="$RET"
 
-	# get the app user password
-	db_get $dbc_package/$dbc_dbtype/app-pass && dbc_dbpass="$RET"
+		# get the app user password
+		db_get $dbc_package/$dbc_dbtype/app-pass && dbc_dbpass="$RET"
 
-	# get the db server/port
-	db_get $dbc_package/remote/host && dbc_dbserver="$RET"
-	db_get $dbc_package/remote/port && dbc_dbport="$RET"
+		# get the database administrator name
+		db_get $dbc_package/$dbc_dbtype/admin-user && dbc_dbadmin="$RET"
+
+		# get the database administrator pass
+		db_get $dbc_package/$dbc_dbtype/admin-pass && dbc_dbadmpass="$RET"
+	fi
+
+	if echo "$dbc_remote_dbtypes" | grep -q "$dbc_dbtype"; then
+
+		# get the db server/port
+		db_get $dbc_package/remote/host && dbc_dbserver="$RET"
+		db_get $dbc_package/remote/port && dbc_dbport="$RET"
+	fi
 
 	# get the name of the database to be created
 	db_get $dbc_package/db/dbname && dbc_dbname="$RET"
-
-	# get the database administrator name
-	db_get $dbc_package/$dbc_dbtype/admin-user && dbc_dbadmin="$RET"
-
-	# get the database administrator pass
-	db_get $dbc_package/$dbc_dbtype/admin-pass && dbc_dbadmpass="$RET"
 
 	# a few db-specific things
 	case $dbc_dbtype in
@@ -666,11 +681,13 @@ dbc_get_app_pass(){
 ##
 dbc_postinst_cleanup(){
 	dbc_debug "dbc_postinst_cleanup() $@"
-	if [ "$dbc_remember_admin_pass" != "true" ]; then
-		dbc_forget_dbadmin_password
-	fi
-	if [ "$dbc_remember_app_pass" != "true" ]; then
-		dbc_forget_app_password
+	if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
+		if [ "$dbc_remember_admin_pass" != "true" ]; then
+			dbc_forget_dbadmin_password
+		fi
+		if [ "$dbc_remember_app_pass" != "true" ]; then
+			dbc_forget_app_password
+		fi
 	fi
 }
 
