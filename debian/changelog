@@ -1,7 +1,11 @@
 dbconfig-common (1.8.18) UNRELEASED; urgency=low
 
-  [ sean finney ]
   * NOT RELEASED YET
+
+  [ sean finney ]
+  * no longer end php-style generated files with a ?>, as it's 
+    superfluous and can reportedly cause problems (closes: #379979).
+    thanks to Thijs Kinkhorst for pointing this out.
 
   [ Bart Cornelis (cobaco) ]
   * Updated Dutch translation

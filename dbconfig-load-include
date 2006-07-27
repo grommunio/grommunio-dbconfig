@@ -196,7 +196,6 @@ php)
 		echo "dbc_dbport='\$$dbport_varname';\n";
 	if(!empty(\$use_dbtype) && isset(\$$dbtype_varname)) 
 		echo "dbc_dbtype='\$$dbtype_varname';\n";
-?>
 EOF
 ;;
 

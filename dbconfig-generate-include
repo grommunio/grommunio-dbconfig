@@ -266,7 +266,6 @@ EOF
 	[ "$use_dbport" ] && echo "${comment_dbport}\$$dbport_varname='$dbc_dbport';"
 	[ "$use_dbtype" ] && echo "${comment_dbtype}\$$dbtype_varname='$dbc_dbtype';"
 	cat << EOF 
-?>
 EOF
 ;;
 
