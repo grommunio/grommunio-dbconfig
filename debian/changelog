@@ -6,6 +6,11 @@ dbconfig-common (1.8.18) UNRELEASED; urgency=low
   * no longer end php-style generated files with a ?>, as it's 
     superfluous and can reportedly cause problems (closes: #379979).
     thanks to Thijs Kinkhorst for pointing this out.
+  * other changes/fixes from Thijs Kinkhorst:
+    - utf8 fix in changelog
+    - update standards version to 3.7.2
+    - lintian overrides for false-positives due to the example packages
+    closes: #380353
   * updated danish debconf translations from Claus Hindsgaul, thanks.
     closes: #378769
 
@@ -20,7 +25,7 @@ dbconfig-common (1.8.17) unstable; urgency=low
   * now provide a global configuration option which affects the priority of
     questions related to remote database configuration.
   * updated spanish debconf translations, thanks to 
-    Javier Fern·ndez-Sanguino PeÒa (closes: #372650).
+    Javier Fern√°ndez-Sanguino Pe√±a (closes: #372650).
   * provide a fix for over-zealous sanity-checking breakage with packages that
     support multiple database types.  this should remove the need for any
     ugly workarounds.  thanks to David Gil (closes: #372948).

@@ -3,7 +3,7 @@ Section: admin
 Priority: optional
 Maintainer: sean finney <seanius@debian.org>
 Build-Depends: debhelper (>= 4.0.0), debiandoc-sgml, tetex-extra, gs
-Standards-Version: 3.6.2
+Standards-Version: 3.7.2
 
 Package: dbconfig-common
 Architecture: all
