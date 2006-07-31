@@ -13,6 +13,7 @@ dbconfig-common (1.8.18) UNRELEASED; urgency=low
     closes: #380353
   * updated danish debconf translations from Claus Hindsgaul, thanks.
     closes: #378769
+  * fixed/improved pgsql authentication method autodetection.
 
   [ Bart Cornelis (cobaco) ]
   * Updated Dutch translation
