@@ -409,3 +409,4 @@ _Description: dbconfig-common will attempt to load existing settings
 Template: dbconfig-common/internal/reconfiguring
 Type: boolean
 Default: false
+Description: for internal use.
