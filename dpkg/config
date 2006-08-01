@@ -3,7 +3,7 @@
 ###
 
 dbc_go(){
-	local f db happy default_dbtype host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATEiformat ifile install_question
+	local f db happy default_dbtype host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATE iformat ifile install_question
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_debug "(config) dbc_go() $@"
 
@@ -57,25 +57,40 @@ dbc_go(){
 		##
 		## start new dbc upgrade section
 		##
+		# if there is a previously existing version already installed
+		# *and* the maintainer has provided the first version that used
+		# dbconfig-common *and*  this version is newer than the
+		# previously installed version... do the dbc import stuff.
+		if [ "$dbc_oldversion" ] && [ "$dbc_first_version" ] && \
+           dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; 
+           then
 
-		# if dbc_load_include is set but the file doesn't exist
-		# then let's silently exit because that would imply
-		# we're running before the file is from the latest
-		# version of the package which has not yet been unpacked
-		if [ "$dbc_load_include" ]; then
-			iformat=`echo $dbc_load_include | cut -d: -f1`
-			ifile=`echo $dbc_load_include | cut -d: -f2-`
-		fi
+			# if dbc_load_include is set, determine the format
+			# and location of the old config file
+			if [ "$dbc_load_include" ]; then
+				iformat=`echo $dbc_load_include | cut -d: -f1`
+				ifile=`echo $dbc_load_include | cut -d: -f2-`
+			fi
 
-		if dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
 			##
 			## if they want to import settings from a previous 
 			## non-dbc version, do that and mark the questions
 			## skipped 
 			##
-			if [ "$dbc_load_include" ] && [ -f "$ifile" ]; then
+			if [ "$ifile" ] && [ -f "$ifile" ]; then
 				db_input high $dbc_package/import-oldsettings || true
+				dbc_logpart "migrating old settings into dbconfig-common: "
+				if [ "$dbc_debug" ]; then
+					dbc_debug "dbconfig-load-include $dbc_load_include_args -f $iformat $ifile"
+					dbconfig-load-include $dbc_load_include_args -f $iformat $ifile
+				fi
 				eval `dbconfig-load-include $dbc_load_include_args -f $iformat $ifile`
+				# if the dbtype is hardcoded, reset it no matter what
+				# dbconfig-load-include tells us
+				if [ "$dbc_hardcoded_dbtype" ]; then 
+					dbc_dbtype="$dbc_hardcoded_dbtype"
+				fi
+				
 				for f in database-type $dbc_dbtype/method db/dbname; do
 					db_fset $dbc_package/$f seen true || true
 				done
@@ -97,6 +112,8 @@ dbc_go(){
 
 				db_set $dbc_package/database-type $dbc_dbtype
 				db_set $dbc_package/db/dbname "$dbc_dbname"
+
+				dbc_logline "done"
 			fi
 		fi
 

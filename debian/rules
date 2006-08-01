@@ -20,7 +20,7 @@ configure-stamp:
 
 
 build: build-stamp
-	make -C doc
+	if test -z "$$dbc_debug"; then make -C doc; fi
 
 build-stamp: configure-stamp 
 	dh_testdir
@@ -39,7 +39,7 @@ install: build
 	dh_testroot
 	dh_clean -k 
 	dh_installdirs
-	dh_installdocs
+	if test -z "$$dbc_debug"; then dh_installdocs; fi
 	debian/credit-xlators > ${DOC}/TRANSLATORS
 	install -m 644 AFL debian/dbconfig-common/usr/share/doc/dbconfig-common/
 	mkdir -p debian/dbconfig-common/etc/dbconfig-common

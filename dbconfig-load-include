@@ -155,17 +155,26 @@ fi
 
 case $format in
 sh)
-	. $inputfile
-	[ "$use_dbuser" ] && cat << EOF
-$dbuser_varname='$dbc_dbuser'
+	cat << EOF | sh
+. $inputfile
+use_dbuser="$use_dbuser";
+use_dbpass="$use_dbpass";
+use_dbname="$use_dbname";
+use_dbserver="$use_dbserver";
+use_dbport="$use_dbport";
+use_dbtype="$use_dbtype";
+
+[ "$use_dbuser" ] && cat << FOO
+dbc_dbuser='\$$dbuser_varname'
+FOO
+[ "$use_dbpass" ] && cat << FOO
+dbc_dbpass='\$$dbpass_varname'
+FOO
+	[ "$use_dbname" ] && echo "dbc_dbname='\$$dbname_varname'"
+	[ "$use_dbserver" ] && echo "dbc_dbserver='\$$dbserver_varname'"
+	[ "$use_dbport" ] && echo "dbc_dbport='\$$dbport_varname'"
+	[ "$use_dbtype" ] && echo "dbc_dbtype='\$$dbtype_varname'"
 EOF
-	[ "$use_dbpass" ] && cat << EOF
-$dbpass_varname='$dbc_dbpass'
-EOF
-	[ "$use_dbname" ] && echo "$dbname_varname='$dbc_dbname'"
-	[ "$use_dbserver" ] && echo "$dbserver_varname='$dbc_dbserver'"
-	[ "$use_dbport" ] && echo "$dbport_varname='$dbc_dbport'"
-	[ "$use_dbtype" ] && echo "$dbtype_varname='$dbc_dbtype'"
 ;;
 
 php)

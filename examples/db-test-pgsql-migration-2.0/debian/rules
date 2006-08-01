@@ -41,7 +41,7 @@ install: build
 	#
 	# db-test-pgsql-migration needs the sql skeleton here:
 	#
-	cp pgsql.sql debian/db-test-pgsql-migration/usr/share/dbconfig-common/data/db-test-pgsql/install/pgsql
+	cp pgsql.sql debian/db-test-pgsql-migration/usr/share/dbconfig-common/data/db-test-pgsql-migration/install/pgsql
 
 # Build architecture-independent files here.
 binary-indep: build install

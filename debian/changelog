@@ -14,6 +14,9 @@ dbconfig-common (1.8.18) UNRELEASED; urgency=low
   * updated danish debconf translations from Claus Hindsgaul, thanks.
     closes: #378769
   * fixed/improved pgsql authentication method autodetection.
+  * new db-test-pgsql-migration-{1.9,2.0} packages to both show and
+    test how to migrate from previous non-dbc packaging.
+  * fix for sh-format include files from dbconfig-load-include.
 
   [ Bart Cornelis (cobaco) ]
   * Updated Dutch translation

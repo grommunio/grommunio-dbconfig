@@ -39,7 +39,7 @@ install: build
 	dh_clean -k
 	dh_installdirs
 	# this is our "previous" config file: 
-	cp oldconf.conf /etc/db-test-pgsql-migration/db.conf
+	cp oldconf.conf debian/db-test-pgsql-migration/etc/db-test-pgsql-migration/db.conf
 
 # Build architecture-independent files here.
 binary-indep: build install
