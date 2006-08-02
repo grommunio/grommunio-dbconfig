@@ -14,8 +14,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 0.9\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-06-13 18:43+0200\n"
+"Report-Msgid-Bugs-To: seanius@debian.org\n"
+"POT-Creation-Date: 2006-08-01 22:33-0700\n"
 "PO-Revision-Date: 2005-04-10 20:30+0100\n"
 "Last-Translator: Andreas Tille <tille@debian.org>\n"
 "Language-Team: German <debian-l10n-german@lists.debian.org>\n"
@@ -949,22 +949,17 @@ msgstr ""
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL unterstützt keine leeren Passwörter."
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid "dbconfig-common will attempt to load existing settings"
-msgstr "dbconfig-common wird versuchen, existierende Einstellungen zu setzen."
+#~ msgid "dbconfig-common will attempt to load existing settings"
+#~ msgstr ""
+#~ "dbconfig-common wird versuchen, existierende Einstellungen zu setzen."
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid ""
-"dbconfig-common will now attempt to load the pre-existing settings of "
-"${pkg}.  Later, these settings will be validated, and if there is any "
-"problem with loading or using them you will be given the option to enter "
-"them again later."
-msgstr ""
-"dbconfig-common wird nun versuchen, die bereits existierenden Einstellungen "
-"voen ${pkg} zu laden.  Diese Einstellungen werden später validiert.  Falls "
-"ein Problem beim Laden auftritt, so wird die Möglichkeit sie dann zu "
-"korrigieren."
+#~ msgid ""
+#~ "dbconfig-common will now attempt to load the pre-existing settings of "
+#~ "${pkg}.  Later, these settings will be validated, and if there is any "
+#~ "problem with loading or using them you will be given the option to enter "
+#~ "them again later."
+#~ msgstr ""
+#~ "dbconfig-common wird nun versuchen, die bereits existierenden "
+#~ "Einstellungen voen ${pkg} zu laden.  Diese Einstellungen werden später "
+#~ "validiert.  Falls ein Problem beim Laden auftritt, so wird die "
+#~ "Möglichkeit sie dann zu korrigieren."

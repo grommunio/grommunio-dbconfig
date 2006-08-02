@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.8.5\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-06-13 18:43+0200\n"
+"Report-Msgid-Bugs-To: seanius@debian.org\n"
+"POT-Creation-Date: 2006-08-01 22:33-0700\n"
 "PO-Revision-Date: 2005-12-05 15:20+1030\n"
 "Last-Translator: Clytie Siddall <clytie@riverland.net.au>\n"
 "Language-Team: Vietnamese <gnomevi-list@lists.sourceforge.net>\n"
@@ -910,21 +910,15 @@ msgstr ""
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL không hỗ trợ mật khẩu rỗng."
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid "dbconfig-common will attempt to load existing settings"
-msgstr "Trình dbconfig-common sẽ cố tải thiết lập đã có."
+#~ msgid "dbconfig-common will attempt to load existing settings"
+#~ msgstr "Trình dbconfig-common sẽ cố tải thiết lập đã có."
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid ""
-"dbconfig-common will now attempt to load the pre-existing settings of "
-"${pkg}.  Later, these settings will be validated, and if there is any "
-"problem with loading or using them you will be given the option to enter "
-"them again later."
-msgstr ""
-"Trình dbconfig-common sẽ ngay bây giờ cố tải các thiết lập « ${pkg} » đã có. "
-"Sau này, các thiết lập này sẽ được hợp lệ hóa, và nếu gặp lỗi nào khi tải "
-"hoặc sử dụng chúng, bạn sẽ có dịp nhập lại chúng lần sau."
+#~ msgid ""
+#~ "dbconfig-common will now attempt to load the pre-existing settings of "
+#~ "${pkg}.  Later, these settings will be validated, and if there is any "
+#~ "problem with loading or using them you will be given the option to enter "
+#~ "them again later."
+#~ msgstr ""
+#~ "Trình dbconfig-common sẽ ngay bây giờ cố tải các thiết lập « ${pkg} » đã "
+#~ "có. Sau này, các thiết lập này sẽ được hợp lệ hóa, và nếu gặp lỗi nào khi "
+#~ "tải hoặc sử dụng chúng, bạn sẽ có dịp nhập lại chúng lần sau."

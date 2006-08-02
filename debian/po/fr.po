@@ -16,8 +16,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: fr\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-06-13 18:43+0200\n"
+"Report-Msgid-Bugs-To: seanius@debian.org\n"
+"POT-Creation-Date: 2006-08-01 22:33-0700\n"
 "PO-Revision-Date: 2006-06-18 10:58+0200\n"
 "Last-Translator: Christian Perrier <bubulle@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -31,7 +31,8 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:4
 msgid "Will this server be used to access remote databases?"
-msgstr "Ce serveur sera-t-il utilisé pour accéder à des bases de données distantes ?"
+msgstr ""
+"Ce serveur sera-t-il utilisé pour accéder à des bases de données distantes ?"
 
 #. Type: boolean
 #. Description
@@ -71,7 +72,8 @@ msgstr "Dans le doute, vous ne devriez pas choisir cette option."
 #. Description
 #: ../dbconfig-common.templates:20
 msgid "Keep \"administrative\" database passwords in debconf?"
-msgstr "Faut-il garder les mots de passe des administrateurs des bases de données ?"
+msgstr ""
+"Faut-il garder les mots de passe des administrateurs des bases de données ?"
 
 #. Type: boolean
 #. Description
@@ -185,7 +187,8 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:64
 msgid "Perform upgrade on database for ${pkg} with dbconfig-common?"
-msgstr "Faut-il mettre à jour la base de données de ${pkg} avec dbconfig-common ?"
+msgstr ""
+"Faut-il mettre à jour la base de données de ${pkg} avec dbconfig-common ?"
 
 #. Type: boolean
 #. Description
@@ -217,7 +220,8 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:79
 msgid "Deconfigure database for ${pkg} with dbconfig-common?"
-msgstr "Faut-il récupérer la configuration initiale de ${pkg} avec dbconfig-common ?"
+msgstr ""
+"Faut-il récupérer la configuration initiale de ${pkg} avec dbconfig-common ?"
 
 #. Type: boolean
 #. Description
@@ -233,7 +237,8 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:79
 msgid "If you like, database removal can be handled with dbconfig-common."
-msgstr "Si vous le souhaitez, dbconfig-common peut supprimer la base de données."
+msgstr ""
+"Si vous le souhaitez, dbconfig-common peut supprimer la base de données."
 
 #. Type: boolean
 #. Description
@@ -300,7 +305,8 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:113
 msgid "Do you want to backup the database for ${pkg} before upgrading?"
-msgstr "Faut-il sauvegarder la base de données de ${pkg} avant la mise à jour ?"
+msgstr ""
+"Faut-il sauvegarder la base de données de ${pkg} avant la mise à jour ?"
 
 #. Type: boolean
 #. Description
@@ -553,7 +559,8 @@ msgstr "Nom de la base de données ${dbvendor} pour ${pkg} :"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:222
-msgid "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
+msgid ""
+"Please provide a name for the ${dbvendor} database to be used by ${pkg}."
 msgstr ""
 "Veuillez indiquer un nom pour la base de données ${dbvendor} à utiliser pour "
 "${pkg}."
@@ -839,7 +846,8 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:353
 msgid "Choose a different PostgreSQL connection method?"
-msgstr "Faut-il choisir une méthode différente pour la connexion à PostgreSQL ?"
+msgstr ""
+"Faut-il choisir une méthode différente pour la connexion à PostgreSQL ?"
 
 #. Type: note
 #. Description
@@ -946,23 +954,16 @@ msgstr ""
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL n'accepte pas les mots de passe vides."
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid "dbconfig-common will attempt to load existing settings"
-msgstr "Tentative de récupération des réglages actuels"
+#~ msgid "dbconfig-common will attempt to load existing settings"
+#~ msgstr "Tentative de récupération des réglages actuels"
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid ""
-"dbconfig-common will now attempt to load the pre-existing settings of "
-"${pkg}.  Later, these settings will be validated, and if there is any "
-"problem with loading or using them you will be given the option to enter "
-"them again later."
-msgstr ""
-"Le programme de configuration dbconfig-common va tenter de charger les "
-"réglages actuels de ${pkg}. Ces réglages seront ensuite validés et si leur "
-"chargement ou leur utilisation posent problème, ils vous seront demandés à "
-"nouveau."
-
+#~ msgid ""
+#~ "dbconfig-common will now attempt to load the pre-existing settings of "
+#~ "${pkg}.  Later, these settings will be validated, and if there is any "
+#~ "problem with loading or using them you will be given the option to enter "
+#~ "them again later."
+#~ msgstr ""
+#~ "Le programme de configuration dbconfig-common va tenter de charger les "
+#~ "réglages actuels de ${pkg}. Ces réglages seront ensuite validés et si "
+#~ "leur chargement ou leur utilisation posent problème, ils vous seront "
+#~ "demandés à nouveau."

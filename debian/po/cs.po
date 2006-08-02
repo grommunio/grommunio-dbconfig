@@ -14,8 +14,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-06-13 18:43+0200\n"
+"Report-Msgid-Bugs-To: seanius@debian.org\n"
+"POT-Creation-Date: 2006-08-01 22:33-0700\n"
 "PO-Revision-Date: 2006-05-06 18:25+0200\n"
 "Last-Translator: Miroslav Kure <kurem@debian.cz>\n"
 "Language-Team: Czech <debian-l10n-czech@lists.debian.org>\n"
@@ -910,24 +910,18 @@ msgstr ""
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL nepodporuje prázdná hesla."
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid "dbconfig-common will attempt to load existing settings"
-msgstr "dbconfig-common se pokusí nahrát stávající nastavení"
+#~ msgid "dbconfig-common will attempt to load existing settings"
+#~ msgstr "dbconfig-common se pokusí nahrát stávající nastavení"
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid ""
-"dbconfig-common will now attempt to load the pre-existing settings of "
-"${pkg}.  Later, these settings will be validated, and if there is any "
-"problem with loading or using them you will be given the option to enter "
-"them again later."
-msgstr ""
-"dbconfig-common se nyní pokusí nahrát existující nastavení ${pkg}. Později "
-"budou tato nastavení ověřena a pokud se v nich vyskytne nějaký problém, "
-"dostanete možnost je zadat znovu."
+#~ msgid ""
+#~ "dbconfig-common will now attempt to load the pre-existing settings of "
+#~ "${pkg}.  Later, these settings will be validated, and if there is any "
+#~ "problem with loading or using them you will be given the option to enter "
+#~ "them again later."
+#~ msgstr ""
+#~ "dbconfig-common se nyní pokusí nahrát existující nastavení ${pkg}. "
+#~ "Později budou tato nastavení ověřena a pokud se v nich vyskytne nějaký "
+#~ "problém, dostanete možnost je zadat znovu."
 
 #~ msgid ""
 #~ "To enable bootstrapping the PostgreSQL database for ${pkg}, the "

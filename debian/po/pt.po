@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.6\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-06-13 18:43+0200\n"
+"Report-Msgid-Bugs-To: seanius@debian.org\n"
+"POT-Creation-Date: 2006-08-01 22:33-0700\n"
 "PO-Revision-Date: 2006-02-21 23:13+0000\n"
 "Last-Translator: Miguel Figueiredo <elmig@debianpt.org>\n"
 "Language-Team: Portuguese <traduz@debianpt.org>\n"
@@ -927,25 +927,19 @@ msgstr ""
 msgid "PostgreSQL does not support empty passwords."
 msgstr "O PostgreSQL não suporta passwords vazias."
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid "dbconfig-common will attempt to load existing settings"
-msgstr "o dbconfig-common irá tentar carregar as definições existentes"
+#~ msgid "dbconfig-common will attempt to load existing settings"
+#~ msgstr "o dbconfig-common irá tentar carregar as definições existentes"
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid ""
-"dbconfig-common will now attempt to load the pre-existing settings of "
-"${pkg}.  Later, these settings will be validated, and if there is any "
-"problem with loading or using them you will be given the option to enter "
-"them again later."
-msgstr ""
-"O dbconfig-common irá agora tentar carregar as definições pré-existentes de "
-"${pkg}.  Posteriormente, estas definições serão validadas, e se existir "
-"qualquer problema ao carrega-las ou ao utiliza-las ser-lhe-á novamente dada "
-"a opção de as intrduzir."
+#~ msgid ""
+#~ "dbconfig-common will now attempt to load the pre-existing settings of "
+#~ "${pkg}.  Later, these settings will be validated, and if there is any "
+#~ "problem with loading or using them you will be given the option to enter "
+#~ "them again later."
+#~ msgstr ""
+#~ "O dbconfig-common irá agora tentar carregar as definições pré-existentes "
+#~ "de ${pkg}.  Posteriormente, estas definições serão validadas, e se "
+#~ "existir qualquer problema ao carrega-las ou ao utiliza-las ser-lhe-á "
+#~ "novamente dada a opção de as intrduzir."
 
 #~ msgid ""
 #~ "To enable bootstrapping the PostgreSQL database for ${pkg}, the "

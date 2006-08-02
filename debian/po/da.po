@@ -14,8 +14,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-06-13 18:43+0200\n"
+"Report-Msgid-Bugs-To: seanius@debian.org\n"
+"POT-Creation-Date: 2006-08-01 22:33-0700\n"
 "PO-Revision-Date: 2006-07-18 21:44+0200\n"
 "Last-Translator: Claus Hindsgaul <claus.hindsgaul@gmail.com>\n"
 "Language-Team: Danish\n"
@@ -167,9 +167,9 @@ msgid ""
 "option.  If you do not wish to do so (if you are reconfiguring the package "
 "for unrelated reasons), you should not select this option."
 msgstr ""
-"Hvis du ønsker at geninstallere databasen til ${pkg}, bør du vælge denne valgmulighed. "
-"Hvis du ikke ønsker at gøre dette (hvis du sætter pakken op igen af andre grunde), bør "
-"du ikke vælge denne indstilling."
+"Hvis du ønsker at geninstallere databasen til ${pkg}, bør du vælge denne "
+"valgmulighed. Hvis du ikke ønsker at gøre dette (hvis du sætter pakken op "
+"igen af andre grunde), bør du ikke vælge denne indstilling."
 
 #. Type: boolean
 #. Description
@@ -534,7 +534,8 @@ msgstr "${dbvendor}-databasenavn for ${pkg}:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:222
-msgid "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
+msgid ""
+"Please provide a name for the ${dbvendor} database to be used by ${pkg}."
 msgstr "Angiv navnet på den ${dbvendor}-database, der skal bruges af ${pkg}."
 
 #. Type: string
@@ -676,9 +677,10 @@ msgid ""
 "not be used and can be left blank.  Otherwise, PostgreSQL access may need to "
 "be reconfigured to allow password-authenticated access."
 msgstr ""
-"Hvis du benytter \"ident\"-baseret autentificering, vil den angivne adgangskode "
-"ikke blive benyttet, og du kan lade den stå tom. Ellers kan det være nødvendigt "
-"at sætte PostgreSQL-adgangen op igen, for at tillade adgang med adgangskode."
+"Hvis du benytter \"ident\"-baseret autentificering, vil den angivne "
+"adgangskode ikke blive benyttet, og du kan lade den stå tom. Ellers kan det "
+"være nødvendigt at sætte PostgreSQL-adgangen op igen, for at tillade adgang "
+"med adgangskode."
 
 #. Type: string
 #. Description
@@ -920,25 +922,20 @@ msgstr ""
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL understøtter ikke tomme adgangskoder."
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid "dbconfig-common will attempt to load existing settings"
-msgstr "dbconfig-common vil forsøge at indlæse de eksisterende indstillinger"
+#~ msgid "dbconfig-common will attempt to load existing settings"
+#~ msgstr ""
+#~ "dbconfig-common vil forsøge at indlæse de eksisterende indstillinger"
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid ""
-"dbconfig-common will now attempt to load the pre-existing settings of "
-"${pkg}.  Later, these settings will be validated, and if there is any "
-"problem with loading or using them you will be given the option to enter "
-"them again later."
-msgstr ""
-"Nu vil dbconfig-common prøve at indlæse ${pkg}s eksisterende indstillinger. "
-"Disse indstillinger vil senere blive valideret, og hvis er er nogen "
-"problemer med at indlæse eller benytte dem, vil du senere få mulighed for at "
-"angive dem igen."
+#~ msgid ""
+#~ "dbconfig-common will now attempt to load the pre-existing settings of "
+#~ "${pkg}.  Later, these settings will be validated, and if there is any "
+#~ "problem with loading or using them you will be given the option to enter "
+#~ "them again later."
+#~ msgstr ""
+#~ "Nu vil dbconfig-common prøve at indlæse ${pkg}s eksisterende "
+#~ "indstillinger. Disse indstillinger vil senere blive valideret, og hvis er "
+#~ "er nogen problemer med at indlæse eller benytte dem, vil du senere få "
+#~ "mulighed for at angive dem igen."
 
 #~ msgid ""
 #~ "To enable bootstrapping the PostgreSQL database for ${pkg}, the "
@@ -990,4 +987,3 @@ msgstr ""
 #~ msgstr ""
 #~ "Hvis du ikke vil besværes med at huske programadgangskoder, kan du vælge "
 #~ "denne indstilling. Ellers bør du afvise den."
-

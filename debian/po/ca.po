@@ -16,8 +16,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfigcommon1.8.6\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2006-06-13 18:43+0200\n"
+"Report-Msgid-Bugs-To: seanius@debian.org\n"
+"POT-Creation-Date: 2006-08-01 22:33-0700\n"
 "PO-Revision-Date: 2005-10-19 22:16+0200\n"
 "Last-Translator: Miguel Gea Milvaques\n"
 "Language-Team:  <ca@li.org>\n"
@@ -943,22 +943,16 @@ msgstr ""
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL no suporta contrassenyes buides."
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid "dbconfig-common will attempt to load existing settings"
-msgstr "dbconfig-common intentarà carregar els paràmetres existents"
+#~ msgid "dbconfig-common will attempt to load existing settings"
+#~ msgstr "dbconfig-common intentarà carregar els paràmetres existents"
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:403
-msgid ""
-"dbconfig-common will now attempt to load the pre-existing settings of "
-"${pkg}.  Later, these settings will be validated, and if there is any "
-"problem with loading or using them you will be given the option to enter "
-"them again later."
-msgstr ""
-"El dbconfig-common intentarà ara carregar els paràmetres preexistents de "
-"${pkg}. Després, aquests paràmetres seran validats, i si hi ha cap problema "
-"amb la carrega o utilitzant-los, tindreu l'opció de introduir-los altra "
-"vegada."
+#~ msgid ""
+#~ "dbconfig-common will now attempt to load the pre-existing settings of "
+#~ "${pkg}.  Later, these settings will be validated, and if there is any "
+#~ "problem with loading or using them you will be given the option to enter "
+#~ "them again later."
+#~ msgstr ""
+#~ "El dbconfig-common intentarà ara carregar els paràmetres preexistents de "
+#~ "${pkg}. Després, aquests paràmetres seran validats, i si hi ha cap "
+#~ "problema amb la carrega o utilitzant-los, tindreu l'opció de introduir-"
+#~ "los altra vegada."
