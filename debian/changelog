@@ -27,7 +27,7 @@ dbconfig-common (1.8.18) UNRELEASED; urgency=low
   [ Bart Cornelis (cobaco) ]
   * Updated Dutch translation
 
- -- Bart Cornelis (cobaco) <cobaco@skolelinux.no>  Mon,  3 Jul 2006 15:01:24 +0200
+ -- sean finney <seanius@debian.org>  Wed, 02 Aug 2006 00:24:57 -0700
 
 dbconfig-common (1.8.17) unstable; urgency=low
 
