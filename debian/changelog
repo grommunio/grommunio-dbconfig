@@ -17,6 +17,12 @@ dbconfig-common (1.8.18) UNRELEASED; urgency=low
   * new db-test-pgsql-migration-{1.9,2.0} packages to both show and
     test how to migrate from previous non-dbc packaging.
   * fix for sh-format include files from dbconfig-load-include.
+  * remove import-oldsettings template, i don't think the need
+    merits having it.
+  * packages that migrate to dbconfig-common no longer get the confusing
+    installation question.
+  * remove date from the d-g-i generated config files, to reduce
+    any ucf noise.
 
   [ Bart Cornelis (cobaco) ]
   * Updated Dutch translation

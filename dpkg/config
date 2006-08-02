@@ -3,7 +3,7 @@
 ###
 
 dbc_go(){
-	local f db happy default_dbtype host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATE iformat ifile install_question
+	local f db happy default_dbtype host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATE iformat ifile install_question migrating
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_debug "(config) dbc_go() $@"
 
@@ -26,6 +26,13 @@ dbc_go(){
 	dbc_read_package_config
 	dbc_preseed_package_debconf
 
+    # check out if they're migrating from a non-dbc version
+    if [ "$dbc_oldversion" ] && [ "$dbc_first_version" ] && \
+        dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
+		migrating="yes"
+	fi
+
+
 	# the first question we ask will differ depending on how we're invoked
 	if [ "$dbc_command" = "configure" ]; then
 		install_question="$dbc_package/dbconfig-install"
@@ -38,7 +45,12 @@ dbc_go(){
 	fi
 
 	# and start our beautiful state-machine
-	STATE=1
+	# if we're migrating from a non-dbc version, skip the first question
+	if [ ! "$migrating" ]; then
+		STATE=1
+	else
+		STATE=2
+	fi
 	while true; do
 	case "$STATE" in
 	# state 1 - ask if they want our help at all
@@ -61,10 +73,7 @@ dbc_go(){
 		# *and* the maintainer has provided the first version that used
 		# dbconfig-common *and*  this version is newer than the
 		# previously installed version... do the dbc import stuff.
-		if [ "$dbc_oldversion" ] && [ "$dbc_first_version" ] && \
-           dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; 
-           then
-
+		if [ "$migrating" ]; then
 			# if dbc_load_include is set, determine the format
 			# and location of the old config file
 			if [ "$dbc_load_include" ]; then
@@ -78,7 +87,6 @@ dbc_go(){
 			## skipped 
 			##
 			if [ "$ifile" ] && [ -f "$ifile" ]; then
-				db_input high $dbc_package/import-oldsettings || true
 				dbc_logpart "migrating old settings into dbconfig-common: "
 				if [ "$dbc_debug" ]; then
 					dbc_debug "dbconfig-load-include $dbc_load_include_args -f $iformat $ifile"

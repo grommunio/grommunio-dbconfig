@@ -227,7 +227,6 @@ sh)
 ## database access settings in /bin/sh format
 ## automatically generated from $inputfile
 ## by $0
-## `date -R`
 ##
 ## by default this file is managed via ucf, so you shouldn't have to
 ## worry about manual changes being silently discarded.  *however*,
