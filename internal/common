@@ -11,7 +11,7 @@
 dbc_logpart(){
 	# for the time being, at least, let's default to verbose
 	#if [ "$dbc_debug" ]; then
-		echo -n "$@ " > /dev/stderr
+		echo -ne "$@ " > /dev/stderr
 	#fi
 	if [ "$dbc_log" ]; then
 		dbc_log="$dbc_log $@"
@@ -26,7 +26,7 @@ dbc_logpart(){
 dbc_logline(){
 	# for the time being, at least, let's default to verbose
 	#if [ "$dbc_debug" ]; then
-		echo "$@." > /dev/stderr
+		echo -e "$@." > /dev/stderr
 	#fi
 	if [ "$dbc_log" ]; then
 		dbc_log="$dbc_log $@."

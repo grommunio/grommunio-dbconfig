@@ -293,6 +293,24 @@ dbc_read_package_debconf(){
 		fi
 	;;
 	esac
+
+	if [ "$dbc_debug" ]; then
+		dbc_debug "settings determined from dbc_read_package_debconf:"
+		dbc_debug "\tdbc_install=$dbc_install"
+		dbc_debug "\tdbc_upgrade=$dbc_upgrade"
+		dbc_debug "\tdbc_remove=$dbc_remove"
+		dbc_debug "\tdbc_dbtype=$dbc_dbtype"
+		dbc_debug "\tdbc_dbuser=$dbc_dbuser"
+		dbc_debug "\tdbc_dbpass=$dbc_dbpass"
+		dbc_debug "\tdbc_dbadmin=$dbc_dbadmin"
+		dbc_debug "\tdbc_dbadmpass=$dbc_dbadmpass"
+		dbc_debug "\tdbc_dbserver=$dbc_dbserver"
+		dbc_debug "\tdbc_dbport=$dbc_dbport"
+		dbc_debug "\tdbc_dbname=$dbc_dbname"
+		dbc_debug "\tdbc_authmethod_admin=$dbc_authmethod_admin"
+		dbc_debug "\tdbc_authmethod_user=$dbc_authmethod_user"
+		dbc_debug "\tdbc_ssl=$dbc_ssl"
+	fi
 }
 
 ###

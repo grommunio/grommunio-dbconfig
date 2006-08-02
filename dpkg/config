@@ -107,7 +107,11 @@ dbc_go(){
 						db_fset $dbc_package/$f seen true || true
 					done
 					db_set $dbc_package/remote/host "$dbc_dbserver"
+					db_set $dbc_package/remote/newhost "$dbc_dbserver"
 					db_set $dbc_package/remote/port "$dbc_dbport"
+					if [ "$dbc_dbserver" ]; then
+						db_set $dbc_package/$dbc_dbtype/method "tcp/ip"
+					fi
 				fi
 
 				db_set $dbc_package/database-type $dbc_dbtype
