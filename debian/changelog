@@ -2,6 +2,10 @@ dbconfig-common (1.8.19) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
 
+  [ sean finney ]
+  * incorporate the "frontend" feature for read-only packages.
+  * merge debian/TODO and TODO into just TODO.
+
  -- sean finney <sean@localhost>  Wed,  2 Aug 2006 18:13:51 -0700
 
 dbconfig-common (1.8.18) unstable; urgency=low

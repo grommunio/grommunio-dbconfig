@@ -13,9 +13,20 @@ how dbconfig-common can be used in various situations:
 	setup code, the information is gathered and passed to a
 	maintainer-provided or upstream-provided script.
 
+- db-test-mysql-frontend
+
+    a "read-only frontend" package.  this package prompts for all the
+    pertinent information, but performs no database-modifying actions.
+
 - db-test-pgsql
 
 	like db-test-mysql, but for applications that work with postgres.
+
+- db-test-pgsql-migration
+
+    the same as above, but provided with a "1.9" version that doesn't
+    use dbconfig-common, which illustrates how in the "2.0" version
+    dbconfig-common can migrate previously existing settings.
 
 - db-test-multidbtype
 

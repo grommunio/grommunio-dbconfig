@@ -347,6 +347,32 @@ dbc_go foo-mysql $@
 # ... rest of your code ...
 			</example>
 
+		<sect1 id="frontends">Packages that connect to but should not create databases (read-only frontends)
+			<p>
+			some packages provide multiple frontend packages
+			to a single backend package.  furthermore, sometimes these
+			frontend packages are installed on a seperate system from
+			the actual database application, and should not manage the
+			databases on their own.  
+
+			<p>
+			for example, if the frontend were to be installed
+			on multiple servers (perhaps load balancing
+			or similar), it would not be wise to attempt
+			to install/upgrade the database on each client.  instead,
+            it would be wiser to simply prompt for the information and
+			leave the database management to the single central package.
+
+			<p>
+			if the above scenario matches one of
+			your packages, there are a seperate
+			set of maintainer hooks for you to use.
+			for example, <file>frontend.config</file>
+			or <file>frontend.config.mysql</file>.  using these
+			hooks, <package>dbconfig-common</package> will know enough
+			to not take any actions apart from prompting the local
+            administrator for the pertinent information.
+
 		<sect1 id="defaults">Hinting defaults and advanced control of configuration/installation
 			<p>
 			<package>dbconfig-common</package> has a set of pre-defined default

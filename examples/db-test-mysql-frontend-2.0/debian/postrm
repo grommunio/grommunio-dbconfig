@@ -1,0 +1,15 @@
+#!/bin/sh
+
+set -e
+#set -x
+
+. /usr/share/debconf/confmodule
+. /usr/share/dbconfig-common/dpkg/frontend.postrm.mysql 
+dbc_go db-test-mysql-frontend $@
+
+if [ "$1" = "purge" ]; then
+	rm -f /etc/db-test-mysql-frontend/debian-db.php
+	ucf --purge /etc/db-test-mysql-frontend/debian-db.php
+fi
+
+#DEBHELPER#

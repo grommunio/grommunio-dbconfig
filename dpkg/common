@@ -115,6 +115,17 @@ dbc_set_dbtype_defaults(){
 	;;
 	esac
 
+	# but if this is a frontend-only app, reset some of the above to noops
+	if [ "$dbc_frontend" ]; then
+		dbc_createuser_cmd=true
+		dbc_checkuser_cmd=true
+		dbc_createdb_cmd=true
+		dbc_dropdb_cmd=true
+		dbc_dropuser_cmd=true
+		dbc_sqlexec_cmd=true
+		dbc_sqlfile_cmd=true
+		dbc_dump_cmd=true
+	fi
 }
 
 
