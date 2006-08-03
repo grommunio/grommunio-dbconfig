@@ -1,6 +1,4 @@
-dbconfig-common (1.8.18) UNRELEASED; urgency=low
-
-  * NOT RELEASED YET
+dbconfig-common (1.8.18) unstable; urgency=low
 
   [ sean finney ]
   * no longer end php-style generated files with a ?>, as it's 
@@ -16,7 +14,8 @@ dbconfig-common (1.8.18) UNRELEASED; urgency=low
   * fixed/improved pgsql authentication method autodetection.
   * new db-test-pgsql-migration-{1.9,2.0} packages to both show and
     test how to migrate from previous non-dbc packaging.
-  * fix for sh-format include files from dbconfig-load-include.
+  * fix for sh-format include files from dbconfig-load-include.  thanks
+    to Torsten Werner for finding this problem.
   * remove import-oldsettings template, i don't think the need
     merits having it.
   * packages that migrate to dbconfig-common no longer get the confusing
@@ -27,7 +26,7 @@ dbconfig-common (1.8.18) UNRELEASED; urgency=low
   [ Bart Cornelis (cobaco) ]
   * Updated Dutch translation
 
- -- sean finney <seanius@debian.org>  Wed, 02 Aug 2006 00:24:57 -0700
+ -- sean finney <seanius@debian.org>  Wed, 02 Aug 2006 17:08:29 -0700
 
 dbconfig-common (1.8.17) unstable; urgency=low
 

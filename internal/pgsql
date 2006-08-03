@@ -42,16 +42,14 @@ _dbc_psql_remote_username(){
 }
 
 _dbc_psql_cmd_setup(){
-	local localuser method remoteuser remotepass
+	local localuser remoteuser remotepass
 	localuser=`_dbc_psql_local_username`
 	remoteuser=`_dbc_psql_remote_username`
 	_dbc_pgsql_tmpdir=`mktemp -dt dbconfig-common.psql_home.XXXXXX`
 	if [ $? -ne 0 ]; then return 1; fi
 	if [ "$remoteuser" = "$dbc_dbadmin" ]; then
-		method="$dbc_authmethod_admin"
 		remotepass="$dbc_dbadmpass"
 	else
-		method="$dbc_authmethod_user"
 		remotepass="$dbc_dbpass"
 	fi
 	touch "${_dbc_pgsql_tmpdir}/.pgpass"
