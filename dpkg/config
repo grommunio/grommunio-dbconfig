@@ -37,6 +37,7 @@ dbc_go(){
 	userdb_prio="low"
 	if [ "$dbc_frontend" ]; then
 		userdb_prio="medium"
+		need_adminpw="false"
 	else
 		userdb_prio="low"
 	fi
@@ -312,7 +313,7 @@ dbc_go(){
 	;;
 	# state 7 - pgsql specific auth stuff, part 1
 	7)
-		if [ "$dbc_dbtype" = "pgsql" ]; then
+		if [ "$dbc_dbtype" = "pgsql" ] && [ ! "$dbc_frontend" ]; then
 			# postgresql provides multiple auth types, and ssl
 			# get the admin auth method
 			db_input low $dbc_package/pgsql/authmethod-admin || true
@@ -320,7 +321,7 @@ dbc_go(){
 	;;
 	# state 8 - pgsql auth stuff, part 2
 	8)
-		if [ "$dbc_dbtype" = "pgsql" ]; then
+		if [ "$dbc_dbtype" = "pgsql" ] && [ ! "$dbc_frontend" ]; then
 			db_get $dbc_package/pgsql/authmethod-admin && authmethod_admin="$RET"
 			# if we are using ident, we don't need passwords
 			if [ "$authmethod_admin" = "ident" ]; then
@@ -339,9 +340,11 @@ dbc_go(){
 		if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
 
 			# who's the admin user
-			db_input $userdb_prio $dbc_package/$dbc_dbtype/admin-user || true
-			if [ "$need_adminpw" != "false" ]; then
-				dbc_get_admin_pass
+			if [ ! "$dbc_frontend" ]; then
+				db_input $userdb_prio $dbc_package/$dbc_dbtype/admin-user || true
+				if [ "$need_adminpw" != "false" ]; then
+					dbc_get_admin_pass
+				fi
 			fi
 			db_input $userdb_prio $dbc_package/db/app-user || true
 			dbc_get_app_pass
