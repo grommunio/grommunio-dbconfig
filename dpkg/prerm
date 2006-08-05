@@ -22,7 +22,7 @@ dbc_go(){
 		need_admin_pw=""
 	fi 
 
-	if [ "$dbc_command" = "remove" ]; then
+	if [ "$dbc_command" = "remove" ] && [ ! "$dbc_frontend" ]; then
 		###
 		### ask the admin if we should help with removal
 		###

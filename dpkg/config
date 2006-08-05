@@ -3,7 +3,7 @@
 ###
 
 dbc_go(){
-	local f db happy default_dbtype host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATE iformat ifile install_question migrating
+	local f db happy default_dbtype host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATE iformat ifile install_question migrating userdb_prio
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_debug "(config) dbc_go() $@"
 
@@ -32,6 +32,15 @@ dbc_go(){
 		migrating="yes"
 	fi
 
+	# if this is a frontend app, then the user/db type questions get
+	# a raised priority
+	userdb_prio="low"
+	if [ "$dbc_frontend" ]; then
+		userdb_prio="medium"
+	else
+		userdb_prio="low"
+	fi
+
 
 	# the first question we ask will differ depending on how we're invoked
 	if [ "$dbc_command" = "configure" ]; then
@@ -45,8 +54,10 @@ dbc_go(){
 	fi
 
 	# and start our beautiful state-machine
-	# if we're migrating from a non-dbc version, skip the first question
-	if [ ! "$migrating" ]; then
+	# we start in STATE=1 (install_question) in all but two situations:
+	#	- we're migrating from a previous non-dbc version
+	#   - we're installing a frontend/readonly app
+	if [ ! "$migrating" ] && [ ! "$dbc_frontend" ]; then
 		STATE=1
 	else
 		STATE=2
@@ -327,20 +338,18 @@ dbc_go(){
 	9)
 		if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
 
-			# who's the admin user (is there any reason to even ask this?)
-			# TODO: should there be a difference between the local and 
-			# remote admin?
-			db_input low $dbc_package/$dbc_dbtype/admin-user || true
+			# who's the admin user
+			db_input $userdb_prio $dbc_package/$dbc_dbtype/admin-user || true
 			if [ "$need_adminpw" != "false" ]; then
 				dbc_get_admin_pass
 			fi
-			db_input low $dbc_package/db/app-user || true
+			db_input $userdb_prio $dbc_package/db/app-user || true
 			dbc_get_app_pass
 
 		fi
 
 		# get the name of the database to use
-		db_input low $dbc_package/db/dbname || true
+		db_input $userdb_prio $dbc_package/db/dbname || true
 	;;
 	# * - end state
 	*)
