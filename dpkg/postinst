@@ -2,7 +2,7 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local prev_dbc_upgrade importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dumpfile _dbc_asuser reinstall
+	local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dumpfile _dbc_asuser reinstall
 
 	. /usr/share/dbconfig-common/dpkg/common
 	dbc_debug "(postinst) dbc_go() $@"
@@ -139,7 +139,6 @@ dbc_go(){
 			# if there are any upgrades to be applied
 			if [ "$upgrades_pending" ]; then
 				# ask if they want our help in the process at all
-				prev_dbc_upgrade="$dbc_upgrade"
 				db_set $dbc_package/dbconfig-upgrade $dbc_upgrade
 				db_fset $dbc_package/dbconfig-upgrade seen false
 				db_input high $dbc_package/dbconfig-upgrade || true
@@ -149,9 +148,12 @@ dbc_go(){
 				# and if they don't want our help, we'll go away
 				if [ "$dbc_upgrade" != "true" ]; then return 0; fi
 
-				###
-				### perform a few sanity checks on the data
-				###
+				# get the admin password if it's needed
+				if [ ! "$dbc_frontend" ]; then
+					if [ ! "$dbc_dbtype" = "pgsql" ] || [ ! "$dbc_authmethod_admin" = "ident" ]; then
+						dbc_get_admin_pass
+					fi
+				fi
 
 				# this is the file into which upgrade backups go
 				dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype	

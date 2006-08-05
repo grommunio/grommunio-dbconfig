@@ -7,6 +7,9 @@ dbconfig-common (1.8.19) UNRELEASED; urgency=low
     someone may want to ask the questions but not take the actions.
     see docs for details.  thanks to Thomas Huriaux and Michael
     Ablassmeier for the prompting on this one.  closes: #373188.
+  * when doing upgrades, only ask for the administrative password
+    if there are upgrades to be applied.  thanks to Michael Ablassmeier
+    for pointing this out.  closes: #379730.
   * merge debian/TODO and TODO into just TODO.
 
  -- sean finney <seanius@debian.org>  Fri, 04 Aug 2006 23:01:01 -0700

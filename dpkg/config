@@ -42,6 +42,13 @@ dbc_go(){
 		userdb_prio="low"
 	fi
 
+	# and if they're upgrading from any previous version, we *may*
+	# not need to ask for an admin password.  we can't tell at this
+	# point because the upgrade files are likely not unpacked at
+	# this point, so we will instead ask later in the postinst.
+	if [ "$dbc_oldversion" ]; then
+		need_adminpw="false"
+	fi
 
 	# the first question we ask will differ depending on how we're invoked
 	if [ "$dbc_command" = "configure" ]; then
