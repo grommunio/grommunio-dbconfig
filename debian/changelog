@@ -1,6 +1,4 @@
-dbconfig-common (1.8.19) UNRELEASED; urgency=high
-
-  * NOT RELEASED YET
+dbconfig-common (1.8.19) unstable; urgency=high
 
   [ sean finney ]
   * dbconfig-common and the documentation/examples were not policy complaint
