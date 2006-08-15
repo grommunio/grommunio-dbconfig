@@ -3,12 +3,19 @@
 set -e
 #set -x
 
-. /usr/share/debconf/confmodule
-. /usr/share/dbconfig-common/dpkg/postrm.mysql 
-dbc_go db-test-mysql-perl $@
+if [ -f /usr/share/debconf/confmodule ]; then
+	. /usr/share/debconf/confmodule
+fi
+if [ -f /usr/share/dbconfig-common/dpkg/postrm.mysql ]; then
+	. /usr/share/dbconfig-common/dpkg/postrm.mysql 
+	dbc_go db-test-mysql-perl $@
+fi
 
 if [ "$1" = "purge" ]; then
 	rm -f /etc/db-test-mysql-perl/debian-db.pm
+	if which ucf >/dev/null 2>&1; then
+		ucf -p /etc/db-test-mysql-perl/debian-db.pm
+	fi
 fi
 
 #DEBHELPER#

@@ -104,6 +104,26 @@ dbc_go foo-mysql $@
 
 # ... rest of your code ...
 			</example>
+			<p>
+			<em>NOTE</em>: to stay compliant with Policy 7.2, you need
+			to do something slightly different in your <var>postrm</var>
+			script:
+			<example>
+#!/bin/sh
+# postrm maintainer script for foo-mysql
+
+# source debconf stuff
+if [ -f /usr/share/debconf/confmodule ]; then
+	. /usr/share/debconf/confmodule
+fi
+# source dbconfig-common stuff
+if [ -f /usr/share/dbconfig-common/dpkg/postrm.mysql ]; then
+	. /usr/share/dbconfig-common/dpkg/postrm.mysql 
+	dbc_go foo-mysql $@
+fi
+
+# ... rest of your code ...
+			</example>
 			<p> 
 			<var>dbc_go</var> is a function defined in
 			every maintainer script hook to execute the

@@ -699,7 +699,7 @@ dbc_get_app_pass(){
 	done
 
 	if [ ! "$dbc_dbpass" ]; then
-		dbc_dbpass=`pwgen -cn -N1 -s 12`
+		dbc_dbpass=`env LANG=C sed -n -e 's/[^[:alnum:]]//g;p;q' < /dev/urandom | cut -b1-12`
 		db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
 		db_set $dbc_package/app-password-confirm "$dbc_dbpass"
 	fi

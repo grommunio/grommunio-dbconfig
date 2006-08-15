@@ -12,7 +12,9 @@ dbc_go(){
 	elif [ "$dbc_command" = "purge" ]; then
 		# remove the dbc configuration file
 		rm -f /etc/dbconfig-common/$dbc_package.conf || true
-		ucf -p "/etc/dbconfig-common/$dbc_package.conf" || true
+		if which ucf >/dev/null 2>&1; then
+			ucf -p "/etc/dbconfig-common/$dbc_package.conf" || true
+		fi
 		# forget everything we ever new related to debconf+dbc
 		for t in $dbc_register_templates; do
 			db_unregister $dbc_package/$t || true

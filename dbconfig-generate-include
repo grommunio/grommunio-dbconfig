@@ -56,6 +56,15 @@ usage: $prog [-hv] [-f format] [-a] [-d[varname]] [-u[varname]] [-p[varname]] [-
 EOF
 }
 
+check_permissions(){
+	local line
+	if dpkg-statoverride --list "$outputfile" >/dev/null; then
+		line=`dpkg-statoverride --list "$outputfile"`
+		owner=`echo $line | cut -d' ' -f1,2 | tr ' ' ':'`
+		perms=`echo $line | cut -d' ' -f3`
+	fi
+}
+
 TEMP=`getopt -o af:hd::m:o:p::u::s::t::C::O:P::Uv --long help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,options:,comment::,owner:,mode:,ucf,version -n $0 -- "$@"`
 
 if [ $? != 0 ] ; then usage >&2 ; exit 1 ; fi
@@ -350,9 +359,11 @@ esac
 if [ "$outputfile" ]; then
 	if [ "$do_ucf" ]; then
 		ucf "$tmpout" "$outputfile"
+		rm -f "$tmpout"
 	else
 		mv "$tmpout" "$outputfile"
 	fi
+	check_permissions
 	[ "$owner" ] && chown $owner $outputfile
 	[ "$perms" ] && chmod $perms $outputfile
 fi
