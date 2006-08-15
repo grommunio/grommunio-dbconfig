@@ -1,0 +1,19 @@
+#!/bin/sh
+
+set -e
+#set -x
+
+if [ -f /usr/share/debconf/confmodule ]; then
+    . /usr/share/debconf/confmodule
+fi
+if [ -f /usr/share/dbconfig-common/dpkg/postrm.mysql ]; then
+    . /usr/share/dbconfig-common/dpkg/postrm.mysql
+    dbc_go db-test-mysql $@
+fi
+
+if [ "$1" = "purge" ]; then
+	rm -f /etc/db-test-sqlite/debian-db.php
+	ucf --purge /etc/db-test-sqlite/debian-db.php
+fi
+
+#DEBHELPER#

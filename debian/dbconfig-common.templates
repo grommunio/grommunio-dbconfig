@@ -233,6 +233,12 @@ _Description: ${dbvendor} username for ${pkg}:
  objects to be created by this installation.  This user will have
  complete freedom to insert, change or delete data in the database.
 
+Template: dbconfig-common/db/basepath
+Type: string
+_Description: ${dbvendor} storage directory for ${pkg}:
+ Please provide a path where the ${dbvendor} database file for ${pkg} 
+ should be installed into. 
+
 Template: dbconfig-common/mysql/method
 Type: select
 __Choices: unix socket, tcp/ip

@@ -1,6 +1,10 @@
 dbconfig-common (1.8.20) UNRELEASED; urgency=low
 
+  [ sean finney ]
   * NOT RELEASED YET
+
+  [ Matt Brown ]
+  * Added support for SQLite databases. closes: #379796.
 
  -- sean finney <sean@localhost>  Tue, 15 Aug 2006 08:57:34 +0200
 

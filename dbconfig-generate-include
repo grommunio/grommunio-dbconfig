@@ -8,6 +8,7 @@ dbname_varname="dbname"
 dbserver_varname="dbserver"
 dbport_varname="dbport"
 dbtype_varname="dbtype"
+basepath_varname="basepath"
 
 # the version will always be < the package version
 VERSION="$Revision$"
@@ -32,6 +33,7 @@ usage: $prog [-hv] [-f format] [-a] [-d[varname]] [-u[varname]] [-p[varname]] [-
 	-f|--format       use the given output format (default: sh)
 	-o|--options		provide output-format-specific options
 	-a|--all          include all information in output (default)
+	-b|--basepath     include the basepath in the output
 	-d|--dbname       include the dbname in the output
 	-p|--dbpass       include the dbpass in the output
 	-s|--dbserver     include the dbserver in the output
@@ -65,7 +67,7 @@ check_permissions(){
 	fi
 }
 
-TEMP=`getopt -o af:hd::m:o:p::u::s::t::C::O:P::Uv --long help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,output:,format:,options:,comment::,owner:,mode:,ucf,version -n $0 -- "$@"`
+TEMP=`getopt -o af:hb::d::m:o:p::u::s::t::C::O:P::Uv --long help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,basepath::,output:,format:,options:,comment::,owner:,mode:,ucf,version -n $0 -- "$@"`
 
 if [ $? != 0 ] ; then usage >&2 ; exit 1 ; fi
 
@@ -76,6 +78,13 @@ while true; do
 	-a|--all)
 		use_all="yes"
 		shift
+	;;
+	-b|--basepath)
+		use_basepath="yes"
+		if [ ! -z "$2" ]; then
+			basepath_varname="$2"
+		fi
+		shift 2
 	;;
 	-d|--dbname)
 		use_dbname="yes"
@@ -166,9 +175,10 @@ while true; do
 done
 
 # if they asked for all vars, or didn't ask for anything (which defaults to all)
-if [ "$use_all" ] || [ ! "${use_dbuser}${use_dbpass}${use_dbname}${use_dbserver}${use_dbtype}${use_dbport}" ]; then
+if [ "$use_all" ] || [ ! "${use_dbuser}${use_dbpass}${use_basepath}${use_dbname}${use_dbserver}${use_dbtype}${use_dbport}" ]; then
 		use_dbuser="yes"
 		use_dbpass="yes"
+		use_basepath="yes"
 		use_dbname="yes"
 		use_dbserver="yes"
 		use_dbport="yes"
@@ -223,6 +233,7 @@ if [ "$use_comment" ]; then
 	# now determine which things should be commented out if any
 	[ ! "$dbc_dbuser" ] && comment_dbuser="${comment_string}"
 	[ ! "$dbc_dbpass" ] && comment_dbpass="${comment_string}"
+	[ ! "$dbc_basepath" ] && comment_basepath="${comment_string}"
 	[ ! "$dbc_dbname" ] && comment_dbname="${comment_string}"
 	[ ! "$dbc_dbserver" ] && comment_dbserver="${comment_string}"
 	[ ! "$dbc_dbport" ] && comment_dbport="${comment_string}"
@@ -246,6 +257,7 @@ sh)
 EOF
 	[ "$use_dbuser" ] && echo "${comment_dbuser}$dbuser_varname='$dbc_dbuser'"
 	[ "$use_dbpass" ] && echo "${comment_dbpass}$dbpass_varname='$dbc_dbpass'"
+	[ "$use_basepath" ] && echo "${comment_basepath}$basepath_varname='$dbc_basepath'"
 	[ "$use_dbname" ] && echo "${comment_dbname}$dbname_varname='$dbc_dbname'"
 	[ "$use_dbserver" ] && echo "${comment_dbserver}$dbserver_varname='$dbc_dbserver'"
 	[ "$use_dbport" ] && echo "${comment_dbport}$dbport_varname='$dbc_dbport'"
@@ -269,6 +281,7 @@ php)
 EOF
 	[ "$use_dbuser" ] && echo "${comment_dbuser}\$$dbuser_varname='$dbc_dbuser';"
 	[ "$use_dbpass" ] && echo "${comment_dbpass}\$$dbpass_varname='$dbc_dbpass';"
+	[ "$use_basepath" ] && echo "${comment_basepath}\$$basepath_varname='$dbc_basepath';"
 	[ "$use_dbname" ] && echo "${comment_dbname}\$$dbname_varname='$dbc_dbname';"
 	[ "$use_dbserver" ] && echo "${comment_dbserver}\$$dbserver_varname='$dbc_dbserver';"
 	[ "$use_dbport" ] && echo "${comment_dbport}\$$dbport_varname='$dbc_dbport';"
@@ -293,6 +306,7 @@ perl)
 EOF
 	[ "$use_dbuser" ] && echo "${comment_dbuser}our \$$dbuser_varname='$dbc_dbuser';"
 	[ "$use_dbpass" ] && echo "${comment_dbpass}our \$$dbpass_varname='$dbc_dbpass';"
+	[ "$use_basepath" ] && echo "${comment_basepath}our \$$basepath_varname='$dbc_basepath';"
 	[ "$use_dbname" ] && echo "${comment_dbname}our \$$dbname_varname='$dbc_dbname';"
 	[ "$use_dbserver" ] && echo "${comment_dbserver}our \$$dbserver_varname='$dbc_dbserver';"
 	[ "$use_dbport" ] && echo "${comment_dbport}our \$$dbport_varname='$dbc_dbport';"
@@ -321,6 +335,7 @@ cpp)
 EOF
 	[ "$use_dbuser" ] && echo " ${comment_dbuser}#define $dbuser_varname \"$dbc_dbuser\";"
 	[ "$use_dbpass" ] && echo " ${comment_dbpass}#define $dbpass_varname \"$dbc_dbpass\";"
+	[ "$use_basepath" ] && echo "${comment_basepath}#define $basepath_varname \"$dbc_basepath\";"
 	[ "$use_dbname" ] && echo " ${comment_dbname}#define $dbname_varname \"$dbc_dbname\";"
 	[ "$use_dbserver" ] && echo " ${comment_dbserver}#define $dbserver_varname \"$dbc_dbserver\";"
 	[ "$use_dbport" ] && echo " ${comment_dbport}#define $dbport_varname \"$dbc_dbport\";"
@@ -347,6 +362,7 @@ EOF
 	cat << EOF > "$sedtmp"
 s/^\(.*\)_DBC_DBUSER_/${comment_dbuser}\1$dbc_dbuser/g
 s/^\(.*\)_DBC_DBPASS_/${comment_dbpass}\1$dbc_dbpass/g
+s/^\(.*\)_DBC_BASEPATH_/${comment_basepath}\1$dbc_basepath/g
 s/^\(.*\)_DBC_DBNAME_/${comment_dbname}\1$dbc_dbname/g
 s/^\(.*\)_DBC_DBSERVER_/${comment_dbserver}\1$dbc_dbserver/g
 s/^\(.*\)_DBC_DBPORT_/${comment_dbport}\1$dbc_dbport/g

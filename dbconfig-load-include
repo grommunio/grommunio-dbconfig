@@ -7,6 +7,7 @@ dbname_varname="dbname"
 dbserver_varname="dbserver"
 dbport_varname="dbport"
 dbtype_varname="dbtype"
+basepath_varname="basepath"
 
 # the version will always be < the package version
 VERSION="$Revision$"
@@ -29,6 +30,7 @@ usage: $prog [-hv] [-a] [-d[varname]] [-u[varname]] [-p[varname]] [-s[varname]] 
 	infile            use the given dbconfig-common config file as input
 	-f|--format       use the given output format (must be specified)
 	-a|--all          include all information in output (default)
+	-b|--basepath     include the basepath in the output
 	-d|--dbname       include the dbname in the output
 	-p|--dbpass       include the dbpass in the output
 	-s|--dbserver     include the dbserver in the output
@@ -47,7 +49,7 @@ usage: $prog [-hv] [-a] [-d[varname]] [-u[varname]] [-p[varname]] [-s[varname]] 
 EOF
 }
 
-TEMP=`getopt -o af:hd::p::u::s::t::P::v -l help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,format:,version -n $0 -- "$@"`
+TEMP=`getopt -o af:hb::d::p::u::s::t::P::v -l help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,basepath::,format:,version -n $0 -- "$@"`
 
 if [ $? != 0 ] ; then usage >&2 ; exit 1 ; fi
 
@@ -58,6 +60,13 @@ while true; do
 	-a|--all)
 		use_all="yes"
 		shift
+	;;
+	-b|--basepath)
+		use_basepath="yes"
+		if [ ! -z "$2" ]; then
+			basepath_varname="$2"
+		fi
+		shift 2
 	;;
 	-d|--dbname)
 		use_dbname="yes"
@@ -125,9 +134,10 @@ while true; do
 done
 
 # if they asked for all vars, or didn't ask for anything (which defaults to all)
-if [ "$use_all" ] || [ ! "${use_dbuser}${use_dbpass}${use_dbname}${use_dbserver}${use_dbtype}${use_dbport}" ]; then
+if [ "$use_all" ] || [ ! "${use_dbuser}${use_dbpass}${use_basepath}${use_dbname}${use_dbserver}${use_dbtype}${use_dbport}" ]; then
 		use_dbuser="yes"
 		use_dbpass="yes"
+		use_basepath="yes"
 		use_dbname="yes"
 		use_dbserver="yes"
 		use_dbport="yes"
@@ -159,6 +169,7 @@ sh)
 . $inputfile
 use_dbuser="$use_dbuser";
 use_dbpass="$use_dbpass";
+use_basepath="$use_basepath";
 use_dbname="$use_dbname";
 use_dbserver="$use_dbserver";
 use_dbport="$use_dbport";
@@ -170,6 +181,7 @@ FOO
 [ "$use_dbpass" ] && cat << FOO
 dbc_dbpass='\$$dbpass_varname'
 FOO
+	[ "$use_basepath" ] && echo "dbc_basepath='\$$basepath_varname'"
 	[ "$use_dbname" ] && echo "dbc_dbname='\$$dbname_varname'"
 	[ "$use_dbserver" ] && echo "dbc_dbserver='\$$dbserver_varname'"
 	[ "$use_dbport" ] && echo "dbc_dbport='\$$dbport_varname'"
@@ -188,6 +200,7 @@ php)
 
 	\$use_dbuser="$use_dbuser";
 	\$use_dbpass="$use_dbpass";
+	\$use_basepath="$use_basepath";
 	\$use_dbname="$use_dbname";
 	\$use_dbserver="$use_dbserver";
 	\$use_dbport="$use_dbport";
@@ -197,6 +210,8 @@ php)
 		echo "dbc_dbuser='\$$dbuser_varname';\n";
 	if(!empty(\$use_dbpass) && isset(\$$dbpass_varname)) 
 		echo "dbc_dbpass='\$$dbpass_varname';\n";
+	if(!empty(\$use_basepath) && isset(\$$basepath_varname)) 
+		echo "dbc_basepath='\$$basepath_varname';\n";
 	if(!empty(\$use_dbname) && isset(\$$dbname_varname)) 
 		echo "dbc_dbname='\$$dbname_varname';\n";
 	if(!empty(\$use_dbserver) && isset(\$$dbserver_varname)) 
@@ -212,6 +227,7 @@ perl)
 ( cat $inputfile; cat << EOF ) | perl
 print "dbc_dbuser='\$$dbuser_varname'\n" if("$use_dbuser");
 print "dbc_dbpass='\$$dbpass_varname'\n" if("$use_dbpass");
+print "dbc_basepath='\$$basepath_varname'\n" if("$use_basepath");
 print "dbc_dbname='\$$dbname_varname'\n" if("$use_dbname");
 print "dbc_dbserver='\$$dbserver_varname'\n" if("$use_dbserver");
 print "dbc_dbport='\$$dbport_varname'\n" if("$use_dbport");

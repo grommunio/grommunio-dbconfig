@@ -127,6 +127,14 @@ _dbc_sanity_check(){
 				return 1
 			fi
 		;;
+		"sqlite")
+			if ! which sqlite >/dev/null; then
+				dbc_error="No sqlite client to execute.  (have
+				       you installed the sqlite package?"
+				dbc_logline "sanity check failed for sqlite"
+				return 1
+			fi
+		;;
 		"createdb")
 			if ! which createdb >/dev/null; then
 				dbc_error="No pgsql createdb to execute.  (have

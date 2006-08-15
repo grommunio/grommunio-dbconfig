@@ -203,6 +203,13 @@ dbc_go(){
 			fi
 		fi
 
+		if echo "$dbc_fs_dbtypes" | grep -q "$dbc_dbtype"; then
+			# if these haven't been specified, use defaults
+			if [ ! "$dbc_basepath" ]; then 
+				dbc_basepath="$dbc_default_basepath"; 
+			fi
+		fi
+
 		if [ ! "$dbc_dbname" ]; then 
 			dbc_dbname=`echo $dbc_package | tr -d +-.`; 
 		fi
@@ -241,6 +248,13 @@ dbc_go(){
 			fi
 			db_input $dbc_remote_questions_priority $dbc_package/$dbc_dbtype/method || true
 		fi
+		if echo "$dbc_fs_dbtypes" | grep -q "$dbc_dbtype"; then
+			# if these haven't been specified, use defaults
+			if [ "$dbc_basepath" ]; then 
+				db_set $dbc_package/db/basepath "$dbc_basepath"
+			fi
+		fi
+
 	;;
 	# state 4 - do stuff based on the connection method
 	4)
@@ -356,6 +370,11 @@ dbc_go(){
 			db_input $userdb_prio $dbc_package/db/app-user || true
 			dbc_get_app_pass
 
+		fi
+
+		if echo "$dbc_fs_dbtypes" | grep -q "$dbc_dbtype"; then
+			# check the path / permissions to install to
+			db_input low $dbc_package/db/basepath || true
 		fi
 
 		# get the name of the database to use

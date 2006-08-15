@@ -39,14 +39,20 @@ dbc_config(){
 	# templates common to postgresql database types
 	dbc_pgsql_templates="pgsql/method remote/host remote/newhost pgsql/app-pass pgsql/admin-user pgsql/admin-pass remote/port pgsql/authmethod-admin pgsql/authmethod-user pgsql/changeconf pgsql/manualconf db/dbname db/app-user pgsql/no-empty-passwords"
 
+	# templates common to sqlite database types
+	dbc_sqlite_templates="db/dbname db/basepath"
+
 	# all dbtypes supported by dbconfig-common
-	dbc_all_supported_dbtypes="mysql pgsql"
+	dbc_all_supported_dbtypes="mysql pgsql sqlite"
 
 	# database types supporting authenticated access
 	dbc_authenticated_dbtypes="mysql pgsql"
 
 	# database types supporting remote access
 	dbc_remote_dbtypes="mysql pgsql"
+
+	# database types storing files on the filesystem
+	dbc_fs_dbtypes="sqlite"
 
 	###
 	### source the pre-existing config, if it exists
@@ -76,6 +82,7 @@ dbc_set_dbtype_defaults(){
 	###
 	### dbtype-specific variable section
 	###
+	dbc_default_basepath=""
 
 	# now set some variables based on the dbtype
 	case $dbc_dbtype in
@@ -110,8 +117,25 @@ dbc_set_dbtype_defaults(){
 		dbc_use_dbuser="false"
 		dbc_dbvendor="PostgreSQL"
 	;;
+	sqlite)
+		. /usr/share/dbconfig-common/internal/sqlite
+		dbc_createuser_cmd=true
+		dbc_checkuser_cmd=true
+		dbc_createdb_cmd='dbc_sqlite_createdb'
+		dbc_dropdb_cmd='dbc_sqlite_dropdb'
+		dbc_dropuser_cmd=true
+		dbc_sqlexec_cmd='dbc_sqlite_exec_command'
+		dbc_sqlfile_cmd='dbc_sqlite_exec_file'
+		dbc_dump_cmd='dbc_sqlite_dump'
+		dbc_register_templates="$dbc_standard_templates $dbc_sqlite_templates"
+		dbc_default_admin=""
+		dbc_default_dbuser="";
+		dbc_default_basepath="/var/lib/dbconfig-common"
+		dbc_use_dbuser="false"
+		dbc_dbvendor="SQLite"
+	;;
 	*)
-		dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates $dbc_pgsql_templates"
+		dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates $dbc_pgsql_templates $dbc_sqlite_templates"
 	;;
 	esac
 
@@ -215,6 +239,11 @@ dbc_preseed_package_debconf(){
 		db_set $dbc_package/remote/port "$dbc_dbport"
 	fi
 
+	if echo "$dbc_fs_dbtypes" | grep -qa "$dbc_dbtype"; then
+		# set the directory that the database file is found in
+		db_set $dbc_package/db/basepath "$dbc_basepath"
+	fi
+
 	# set the name of the database to be created
 	db_set $dbc_package/db/dbname "$dbc_dbname"
 
@@ -285,6 +314,11 @@ dbc_read_package_debconf(){
 		# get the db server/port
 		db_get $dbc_package/remote/host && dbc_dbserver="$RET"
 		db_get $dbc_package/remote/port && dbc_dbport="$RET"
+	fi
+
+	if echo "$dbc_fs_dbtypes" | grep -qa "$dbc_dbtype"; then
+		# get the directory that the database file is found in
+		db_get $dbc_package/db/basepath && dbc_basepath="$RET"
 	fi
 
 	# get the name of the database to be created
@@ -395,6 +429,11 @@ dbc_dbname="$dbc_dbname"
 # dbc_dbadmin: name of the administrative user
 #	this is the administrative user that is used to create all of the above
 dbc_dbadmin="$dbc_dbadmin"
+
+# dbc_basepath: base directory to hold database files
+#	leave unset to use the default.  only applicable if you are
+#	using a local (filesystem based) database.    
+dbc_basepath="$dbc_basepath"
 
 ##
 ## postgresql specific settings.  if you don't use postgresql,
@@ -747,6 +786,8 @@ dbc_detect_installed_dbtype(){
 	"mysql") testfile='/usr/bin/mysql'
 	;;
 	"pgsql") testfile='/usr/bin/psql'
+	;;
+	"sqlite") testfile='/usr/bin/sqlite'
 	;;
 	"")
 	;;
