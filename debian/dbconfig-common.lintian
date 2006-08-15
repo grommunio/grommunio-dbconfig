@@ -30,4 +30,8 @@ debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-mysql
 debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-mysql-2.1/debian/postrm
 debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-mysql-2.1/debian/config
 debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-mysql-2.1/debian/prerm
+debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-sqlite-2.0/debian/postinst
+debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-sqlite-2.0/debian/postrm
+debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-sqlite-2.0/debian/config
+debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-sqlite-2.0/debian/prerm
 
