@@ -1,3 +1,9 @@
+dbconfig-common (1.8.21) UNRELEASED; urgency=low
+
+  * NOT RELEASED YET
+
+ -- sean finney <seanius@debian.org>  Sat, 19 Aug 2006 01:13:29 +0200
+
 dbconfig-common (1.8.20) unstable; urgency=low
 
   [ sean finney ]
