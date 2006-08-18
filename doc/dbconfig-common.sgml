@@ -246,6 +246,22 @@ fi
 			value, but with the leading <var>format:</var>
 			stripped away for convenience.
 
+			<em>NOTE</em> if you use this feature, you should
+			also ensure that the generated file is properly removed
+			in the <var>postrm</var> script.  dbconfig-common can not
+			handle this itself, unfortunately, because it may be
+			possible that it is purged before your package is purged.
+			therefore, you should do the following in your <var>postrm</var>
+			script:
+			<example>
+if [ "$1" = "purge" ]; then
+	rm -f yourconfigfile
+	if which ucf >/dev/null 2>&1; then
+		ucf --purge yourconfigfile
+	fi
+fi
+			</example>
+
 		<sect1 id="import"> Importing <package>dbconfig-common</package> into an existing package
 			<p>
 			If your package is already part of debian,

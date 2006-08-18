@@ -1,7 +1,8 @@
-dbconfig-common (1.8.20) UNRELEASED; urgency=low
+dbconfig-common (1.8.20) unstable; urgency=low
 
   [ sean finney ]
-  * NOT RELEASED YET
+  * added more information about what needs to be done by packagers
+    wrt the postrm script hooks.
 
   [ Matt Brown ]
   * Added support for SQLite databases. closes: #379796.
@@ -9,7 +10,7 @@ dbconfig-common (1.8.20) UNRELEASED; urgency=low
   translations
   * Updated Dutch translation by Bart Cornelis.
 
- -- Bart Cornelis (cobaco) <cobaco@skolelinux.no>  Tue, 15 Aug 2006 11:31:08 +0200
+ -- sean finney <seanius@debian.org>  Sat, 19 Aug 2006 00:37:25 +0200
 
 dbconfig-common (1.8.19) unstable; urgency=high
 
