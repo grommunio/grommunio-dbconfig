@@ -1,8 +1,11 @@
 dbconfig-common (1.8.21) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
+  [sean finney]
+  * fix sourcing incorrect shell library in sqlite example, and make
+    check for ucf in purge section.
 
- -- sean finney <seanius@debian.org>  Sat, 19 Aug 2006 01:13:29 +0200
+ -- sean finney <seanius@debian.org>  Sat, 19 Aug 2006 16:49:39 +0200
 
 dbconfig-common (1.8.20) unstable; urgency=low
 
