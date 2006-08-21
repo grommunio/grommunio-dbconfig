@@ -27,7 +27,7 @@ while true; do
 		break
 	;;
 	*)
-		echo "eh? $1" > /dev/stderr
+		echo "eh? $1" >&2
 		exit 1
 	;;
 	esac
