@@ -130,7 +130,7 @@ dbc_set_dbtype_defaults(){
 		dbc_register_templates="$dbc_standard_templates $dbc_sqlite_templates"
 		dbc_default_admin=""
 		dbc_default_dbuser="";
-		dbc_default_basepath="/var/lib/dbconfig-common"
+		dbc_default_basepath="/var/lib/dbconfig-common/sqlite/$dbc_package"
 		dbc_use_dbuser="false"
 		dbc_dbvendor="SQLite"
 	;;

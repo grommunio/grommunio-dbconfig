@@ -10,6 +10,15 @@
 # get some common functions
 . /usr/share/dbconfig-common/internal/common
 
+check_basepath_permissions(){
+	local line
+	if dpkg-statoverride --list "$dbc_basepath" >/dev/null; then
+		line=`dpkg-statoverride --list "$dbc_basepath"`
+		c_owner=`echo $line | cut -d' ' -f1,2 | tr ' ' ':'`
+		c_perms=`echo $line | cut -d' ' -f3`
+	fi
+}
+
 ##
 ## execute a file with sqlite commands
 ##
@@ -86,7 +95,22 @@ dbc_sqlite_createdb(){
 		dbc_status=nothing
 	else
 		ret=0
-		mkdir -p "${dbc_basepath}"
+		if [ ! -d "${dbc_basepath}" ]; then
+			# Create the base directory
+			mkdir -p "${dbc_basepath}"
+		fi
+		# Setup permissions on the base directory to match dbfile
+		check_basepath_permissions
+		# Don't set permissions if admin has overriden them
+		if [ ! -n "$c_owner" ]; then
+			chown "$l_owner" "$dbc_basepath"
+		fi
+		if [ ! -n "$c_perms" ]; then 
+			chmod "$l_perms" "$dbc_basepath"
+			# Always set execute bits on directories
+			chmod u+x,g+x "$dbc_basepath"
+		fi
+		# Create the database and setup permissions
 		dbc_sqlite_exec_command ".schema" && \
 		chown "$l_owner" "$l_dbfile" && \
 		chmod "$l_perms" "$l_dbfile" || ret=$?

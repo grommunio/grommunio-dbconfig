@@ -6,6 +6,12 @@ dbconfig-common (1.8.21) unstable; urgency=low
   * make sure all sh references to /dev/stderr go to &2 instead.  thanks
     to Aidas Kasparas for finding this (closes: #383988).
 
+  [Matt Brown]
+  * Default to creating sqlite databases in
+    /var/lib/dbconfig-common/sqlite/<pkgname>
+  * Set the permissions on /var/lib/dbconfig-common/sqlite/<pkgname> to
+    match those of the database file.
+
  -- sean finney <seanius@debian.org>  Mon, 21 Aug 2006 23:30:03 +0200
 
 dbconfig-common (1.8.20) unstable; urgency=low
