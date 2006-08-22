@@ -7,10 +7,9 @@ dbconfig-common (1.8.21) unstable; urgency=low
     to Aidas Kasparas for finding this (closes: #383988).
 
   [Matt Brown]
-  * Default to creating sqlite databases in
+  * Default the basepath for creating sqlite databases to
     /var/lib/dbconfig-common/sqlite/<pkgname>
-  * Set the permissions on /var/lib/dbconfig-common/sqlite/<pkgname> to
-    match those of the database file.
+  * Set the permissions on the basepath to match those of the dbfile.
 
  -- sean finney <seanius@debian.org>  Mon, 21 Aug 2006 23:30:03 +0200
 

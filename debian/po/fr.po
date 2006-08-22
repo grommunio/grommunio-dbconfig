@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fr\n"
 "Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2006-08-15 21:00+1200\n"
+"POT-Creation-Date: 2006-08-22 23:02+1200\n"
 "PO-Revision-Date: 2006-06-18 10:58+0200\n"
 "Last-Translator: Christian Perrier <bubulle@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -635,6 +635,14 @@ msgid ""
 msgstr ""
 "Veuillez indiquer un nom pour la base de données ${dbvendor} à utiliser pour "
 "${pkg}."
+
+#. Type: string
+#. Description
+#: ../dbconfig-common.templates:21001
+msgid ""
+"The permissions for this directory will be set to match the permissions for "
+"the generated database file."
+msgstr ""
 
 #. Type: select
 #. Choices

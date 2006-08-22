@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 0.9\n"
 "Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2006-08-15 21:00+1200\n"
+"POT-Creation-Date: 2006-08-22 23:02+1200\n"
 "PO-Revision-Date: 2005-04-10 20:30+0100\n"
 "Last-Translator: Andreas Tille <tille@debian.org>\n"
 "Language-Team: German <debian-l10n-german@lists.debian.org>\n"
@@ -625,6 +625,14 @@ msgid ""
 msgstr ""
 "Bitte einen Namen für die ${dbvendor} Datenbank, die vom Paket ${pkg} "
 "verwendet werden soll, eingeben."
+
+#. Type: string
+#. Description
+#: ../dbconfig-common.templates:21001
+msgid ""
+"The permissions for this directory will be set to match the permissions for "
+"the generated database file."
+msgstr ""
 
 #. Type: select
 #. Choices

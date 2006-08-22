@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common-templates-eu\n"
 "Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2006-08-15 21:00+1200\n"
+"POT-Creation-Date: 2006-08-22 23:02+1200\n"
 "PO-Revision-Date: 2005-04-01 00:08+0200\n"
 "Last-Translator: \n"
 "Language-Team:  <eu@li.org>\n"
@@ -591,6 +591,14 @@ msgid ""
 "be installed into."
 msgstr ""
 "Mesedez ezarri ${pkg}-ek erabiliko duen ${dbvendor} databasearen izena."
+
+#. Type: string
+#. Description
+#: ../dbconfig-common.templates:21001
+msgid ""
+"The permissions for this directory will be set to match the permissions for "
+"the generated database file."
+msgstr ""
 
 #. Type: select
 #. Choices

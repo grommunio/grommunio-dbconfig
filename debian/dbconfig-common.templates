@@ -238,6 +238,9 @@ Type: string
 _Description: ${dbvendor} storage directory for ${pkg}:
  Please provide a path where the ${dbvendor} database file for ${pkg} 
  should be installed into. 
+ .
+ The permissions for this directory will be set to match the permissions
+ for the generated database file.
 
 Template: dbconfig-common/mysql/method
 Type: select
