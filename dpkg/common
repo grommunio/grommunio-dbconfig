@@ -635,10 +635,10 @@ dbc_remove_error(){
 dbc_forget_dbadmin_password(){
 	dbc_debug "dbc_forget_dbadmin_password() $@"
 	echo dbconfig-common: flushing administrative password >&2
-	db_reset $dbc_package/$dbc_dbtype/admin-pass 
-	db_fset $dbc_package/$dbc_dbtype/admin-pass seen false 
-	db_reset $dbc_package/password-confirm
-	db_fset $dbc_package/password-confirm seen false 
+	db_reset $dbc_package/$dbc_dbtype/admin-pass || true
+	db_fset $dbc_package/$dbc_dbtype/admin-pass seen false || true
+	db_reset $dbc_package/password-confirm || true
+	db_fset $dbc_package/password-confirm seen false || true
 }
 
 ##
