@@ -6,6 +6,7 @@ dbconfig-common (1.8.22) unstable; urgency=low
     apt or similar utilities preconfigure the package before dependencies
     are unpacked).
   * updated examples as well.
+  * updated build-depends to include po-debconf
   * updated danish translations by Claus Hindsgaul (closes: #385688).
   * updated czech translations by Miroslav Kure (closes: #386022).
 
