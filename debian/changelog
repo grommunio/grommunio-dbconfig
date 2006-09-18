@@ -1,4 +1,4 @@
-dbconfig-common (1.8.22) UNRELEASED; urgency=low
+dbconfig-common (1.8.22) unstable; urgency=low
 
   [ sean finney ]
   * added note about needing to check for dbconfig-common in the config
@@ -12,7 +12,7 @@ dbconfig-common (1.8.22) UNRELEASED; urgency=low
   translations 
   * Updated Dutch translations by Bart Cornelis
 
- -- Bart Cornelis (cobaco) <cobaco@skolelinux.no>  Tue, 29 Aug 2006 16:43:38 +0200
+ -- sean finney <seanius@debian.org>  Mon, 18 Sep 2006 21:12:08 +0200
 
 dbconfig-common (1.8.21) unstable; urgency=low
 
