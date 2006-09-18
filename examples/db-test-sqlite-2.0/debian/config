@@ -4,5 +4,7 @@ set -e
 #set -x
 
 . /usr/share/debconf/confmodule
-. /usr/share/dbconfig-common/dpkg/config.sqlite
-dbc_go db-test-sqlite $@
+if [ -f /usr/share/dbconfig-common/dpkg/config.sqlite ]; then
+	. /usr/share/dbconfig-common/dpkg/config.sqlite
+	dbc_go db-test-sqlite $@
+fi

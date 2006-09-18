@@ -4,5 +4,7 @@ set -e
 #set -x
 
 . /usr/share/debconf/confmodule
-. /usr/share/dbconfig-common/dpkg/frontend.config.mysql 
-dbc_go db-test-mysql-frontend $@
+if [ -f /usr/share/dbconfig-common/dpkg/frontend.config.mysql ]; then
+	. /usr/share/dbconfig-common/dpkg/frontend.config.mysql 
+	dbc_go db-test-mysql-frontend $@
+fi

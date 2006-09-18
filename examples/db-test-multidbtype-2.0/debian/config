@@ -5,6 +5,8 @@ set -e
 
 . /usr/share/debconf/confmodule
 
-dbc_dbtypes="mysql, pgsql"
-. /usr/share/dbconfig-common/dpkg/config 
-dbc_go db-test-multidbtype $@
+if [ -f /usr/share/dbconfig-common/dpkg/config ]; then
+	dbc_dbtypes="mysql, pgsql"
+	. /usr/share/dbconfig-common/dpkg/config 
+	dbc_go db-test-multidbtype $@
+fi

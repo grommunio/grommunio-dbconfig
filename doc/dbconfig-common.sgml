@@ -77,11 +77,12 @@
 		both the local admin <em>and</em> the package maintainer :)
 		<sect1 id="hooks">putting hooks into the maintainer scripts
 			<p>
-			in the <var>postinst</var>, <var>prerm</var>, and 
-			<var>postrm</var> scripts for your package, you
-			will need to source the libraries which perform
-			most of the work for you (you do not need to
-			do so in your <var>preinst</var> script).	if you are
+			in the <var>config</var>, <var>postinst</var>,
+			<var>prerm</var>, and <var>postrm</var> scripts
+			for your package, you will need to source the
+			libraries which perform most of the work for you
+			(you do not need to do so in your
+			<var>preinst</var> script).   if you are
 			not currently using debconf in your package,
 			you will be now, and the debconf libraries
 			need to be sourced first.  you will need to
@@ -89,36 +90,18 @@
 			dh_installdebconf or otherwise install your
 			<var>config</var> script into your deb file
 			if you're not already doing so.  for example,
-			here's an what it should look like in a <var>postinst</var>
+			here's an what it might look like in a <var>config</var>
 			script for an imaginary
 			<package>foo-mysql</package> package:
 			<example>
 #!/bin/sh
-# postinst maintainer script for foo-mysql
+# config maintainer script for foo-mysql
 
 # source debconf stuff
 . /usr/share/debconf/confmodule
-# source dbconfig-common stuff
-. /usr/share/dbconfig-common/dpkg/postinst.mysql 
-dbc_go foo-mysql $@
-
-# ... rest of your code ...
-			</example>
-			<p>
-			<em>NOTE</em>: to stay compliant with Policy 7.2, you need
-			to do something slightly different in your <var>postrm</var>
-			script:
-			<example>
-#!/bin/sh
-# postrm maintainer script for foo-mysql
-
-# source debconf stuff
-if [ -f /usr/share/debconf/confmodule ]; then
-	. /usr/share/debconf/confmodule
-fi
-# source dbconfig-common stuff
-if [ -f /usr/share/dbconfig-common/dpkg/postrm.mysql ]; then
-	. /usr/share/dbconfig-common/dpkg/postrm.mysql 
+# source dbconfig-common shell library, and call the hook function
+if [ -f /usr/share/dbconfig-common/dpkg/config.mysql ]; then
+	. /usr/share/dbconfig-common/dpkg/config.mysql 
 	dbc_go foo-mysql $@
 fi
 
@@ -134,7 +117,8 @@ fi
 			clean way to figure this out automatically),
 			and <var>$@</var> (the arguments which were
 			passed to the maintainer script).
-
+			<p>
+			<em>NOTE</em>: you do not need to conditionally test for the existance of the shell library in the <var>postinst</var> and <var>prerm</var> scripts, but to stay compliant with Policy section 7.2 you do need to do so at least in your <var>config</var> and <var>postrm</var> scripts.
 			<p> 
 			note that if your package does not use debconf,
 			you will need to explicitly install the

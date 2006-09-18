@@ -4,7 +4,9 @@ set -e
 #set -x
 
 . /usr/share/debconf/confmodule
-. /usr/share/dbconfig-common/dpkg/config.pgsql 
 
-#dbc_authmethod_user="password"
-dbc_go db-test-pgsql $@
+if [ -f /usr/share/dbconfig-common/dpkg/config.pgsql ]; then
+	. /usr/share/dbconfig-common/dpkg/config.pgsql 
+	#dbc_authmethod_user="password"
+	dbc_go db-test-pgsql $@
+fi
