@@ -172,6 +172,7 @@ _dbc_pg_dump(){
 	dumpfile=$1
 	extra="-f $dumpfile"
 	localuser=`_dbc_psql_local_username`
+	touch $dumpfile
 	chown $localuser $dumpfile
 	PGSSLMODE="prefer"
 	retval=0
