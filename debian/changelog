@@ -1,11 +1,12 @@
-dbconfig-common (1.8.24) UNRELEASED; urgency=low
+dbconfig-common (1.8.24) unstable; urgency=high
 
   * updated spanish debconf translations from Javier Fernández-Sanguino Peña 
     (closes: #391557)
   * don't try to chown a non-existant file in _dbc_pg_dump().  thanks to
     Torsten Werner for finding this (closes: #391379).
+  * rc bugfix <=> high priority.
 
- -- sean finney <seanius@debian.org>  Sat, 07 Oct 2006 13:47:38 +0200
+ -- sean finney <seanius@debian.org>  Sat, 07 Oct 2006 14:37:48 +0200
 
 dbconfig-common (1.8.23) unstable; urgency=low
 
