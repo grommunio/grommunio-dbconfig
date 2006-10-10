@@ -1,3 +1,12 @@
+dbconfig-common (1.8.25) UNRELEASED; urgency=high
+
+  * fixed bugs found by Finn Smith:
+    - multidbtype packages would fail to install if the user declined 
+      our help (closes: #391160).
+  * previous version hasn't made it to testing, <=> urgency stays high.
+
+ -- sean finney <seanius@debian.org>  Tue, 10 Oct 2006 10:59:08 +0200
+
 dbconfig-common (1.8.24) unstable; urgency=high
 
   * updated spanish debconf translations from Javier Fernández-Sanguino Peña 

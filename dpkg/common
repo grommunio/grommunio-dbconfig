@@ -287,13 +287,16 @@ dbc_read_package_debconf(){
 	# dbconfig needs to be reloaded at this point for multi-dbtype apps
 	dbc_set_dbtype_defaults $dbc_dbtype
 
-	# just to make sure...
-	_dbc_sanity_check dbtype || dbc_install_error
-
 	# get whether they want our help with various stuff
 	db_get $dbc_package/dbconfig-install && dbc_install="$RET"
 	db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
 	db_get $dbc_package/dbconfig-remove && dbc_remove="$RET"
+
+	# if they don't want help, then we're done and return early
+	if [ "$dbc_install" != "true" ]; then return 0; fi
+	
+	# otherwise, just to make sure dbtype is set...
+	_dbc_sanity_check dbtype || dbc_install_error
 
 	if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
 		# get app user
