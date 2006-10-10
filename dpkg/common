@@ -218,8 +218,16 @@ dbc_preseed_package_debconf(){
 
 	# set the dbtype
 	db_set $dbc_package/database-type "$dbc_dbtype"
+	
+	# the following db-specific settings always need to be preseeded, even
+	# if we don't know that we're configuring for the given database type
+	#
+	# set the psql authentication method
+	db_set $dbc_package/pgsql/authmethod-admin "$dbc_authmethod_admin"
+	db_set $dbc_package/pgsql/authmethod-user "$dbc_authmethod_user"
 
-	# a few db-specific things, don't preseed them if we don't know the dbtype yet
+
+	# a few db-specific things which shouldn't be set unless we know the dbtype
 	if [ ! "$dbc_dbtype" ]; then return 0 ; fi
 
 	if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
@@ -249,10 +257,6 @@ dbc_preseed_package_debconf(){
 
 	case $dbc_dbtype in
 	"pgsql")
-		# get the psql authentication method
-		db_set $dbc_package/pgsql/authmethod-admin "$dbc_authmethod_admin"
-		db_set $dbc_package/pgsql/authmethod-user "$dbc_authmethod_user"
-
 		# ident based auth doesn't need a password
 		if [ "$dbc_authmethod_admin" != "ident" ]; then
 			# set the database administrator pass
