@@ -24,9 +24,14 @@ dbc_go(){
 
 	if [ "$dbc_command" = "remove" ] && [ ! "$dbc_frontend" ]; then
 		###
+		### if they didn't want our help installing,  we should assume
+		### they don't want our help removing either
+		###
+		if [ "$dbc_install" != "true" ]; then return 0; fi
+
+		###
 		### ask the admin if we should help with removal
 		###
-		
 		if [ "$dbc_remove" ]; then 
 			db_set $dbc_package/dbconfig-remove "$dbc_remove"
 		fi

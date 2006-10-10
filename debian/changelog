@@ -1,10 +1,12 @@
 dbconfig-common (1.8.25) UNRELEASED; urgency=high
 
   * fixed bugs found by Finn Smith:
-    - multidbtype packages would fail to install if the user declined 
+    - multidbtype packages would fail to install if the admin declined 
       our help (closes: #391160).
     - preseed values for dbc_authmethod_foo were being ignored for
       multidbtype packages (closes: #391997).
+    - don't bother offering our assistance at purge time if the admin
+      never opted for our help in the first place.
   * previous version hasn't made it to testing, <=> urgency stays high.
 
  -- sean finney <seanius@debian.org>  Tue, 10 Oct 2006 11:30:34 +0200
