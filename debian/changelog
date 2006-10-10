@@ -1,4 +1,4 @@
-dbconfig-common (1.8.25) UNRELEASED; urgency=high
+dbconfig-common (1.8.25) unstable; urgency=high
 
   * fixed bugs found by Finn Smith:
     - multidbtype packages would fail to install if the admin declined 
