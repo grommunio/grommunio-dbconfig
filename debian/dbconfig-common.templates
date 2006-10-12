@@ -411,3 +411,8 @@ Template: dbconfig-common/internal/reconfiguring
 Type: boolean
 Default: false
 Description: for internal use.
+
+Template: dbconfig-common/internal/skip-preseed
+Type: boolean
+Default: false
+Description: for internal use.
