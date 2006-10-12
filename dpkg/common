@@ -773,6 +773,7 @@ dbc_postinst_cleanup(){
 			dbc_forget_app_password
 		fi
 	fi
+	db_reset $dbc_package/internal/skip-preseed
 }
 
 ##

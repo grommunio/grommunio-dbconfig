@@ -395,4 +395,6 @@ dbc_go(){
 			exit 10
 		fi
 	done
+	
+	db_set $dbc_package/internal/skip-preseed true
 }
