@@ -216,8 +216,8 @@ dbc_preseed_package_debconf(){
 	# for the second time via dpkg, then there is no on-disk
 	# configuration to preseed with, and we would in fact nuke
 	# the previous answers.  so we check to avoid that.
-	db_get $dbc_package/skip-preseed && skip_preseed="$RET"
-	db_reset $dbc_package/skip-preseed
+	db_get $dbc_package/internal/skip-preseed && skip_preseed="$RET"
+	db_reset $dbc_package/internal/skip-preseed
 	if [ "$skip_preseed" = "true" ]; then return 0; fi
 
 	# set whether they want our help
