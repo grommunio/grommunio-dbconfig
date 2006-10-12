@@ -218,7 +218,10 @@ dbc_preseed_package_debconf(){
 	# the previous answers.  so we check to avoid that.
 	db_get $dbc_package/internal/skip-preseed && skip_preseed="$RET"
 	db_reset $dbc_package/internal/skip-preseed
-	if [ "$skip_preseed" = "true" ]; then return 0; fi
+	if [ "$skip_preseed" = "true" ]; then 
+		dbc_read_package_debconf
+		return 0 
+	fi
 
 	# set whether they want our help
 	db_set $dbc_package/dbconfig-install "$dbc_install"
