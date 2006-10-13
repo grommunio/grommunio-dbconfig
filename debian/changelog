@@ -1,6 +1,7 @@
 dbconfig-common (1.8.26) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
+  * Updated Catalan debconf template
 
  -- sean finney <seanius@debian.org>  Tue, 10 Oct 2006 11:47:15 +0200
 
