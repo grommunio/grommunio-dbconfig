@@ -1,3 +1,9 @@
+dbconfig-common (1.8.28) UNRELEASED; urgency=low
+
+  * NOT RELEASED YET
+
+ -- sean finney <seanius@debian.org>  Sun, 15 Oct 2006 19:05:58 +0200
+
 dbconfig-common (1.8.27) unstable; urgency=high
 
   * the "patch to fix the patch to fix the patch to fix the bug" release
