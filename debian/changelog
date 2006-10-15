@@ -1,3 +1,12 @@
+dbconfig-common (1.8.27) unstable; urgency=high
+
+  * the "patch to fix the patch to fix the patch to fix the bug" release
+  * unregistered pgsql questions were being asked even in mysql packages,
+    causing confusion, breakage, chaos, riots, etc.  fixed.
+    closes: #393124.
+
+ -- sean finney <seanius@debian.org>  Sun, 15 Oct 2006 18:42:24 +0200
+
 dbconfig-common (1.8.26) unstable; urgency=high
 
   * the previous upload included a changelog entry that closed the
