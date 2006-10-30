@@ -1,8 +1,9 @@
 dbconfig-common (1.8.28) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
+  * update package decscription to include mention of sqlite support.
 
- -- sean finney <seanius@debian.org>  Sun, 15 Oct 2006 19:05:58 +0200
+ -- sean finney <seanius@debian.org>  Mon, 23 Oct 2006 14:23:52 +0200
 
 dbconfig-common (1.8.27) unstable; urgency=high
 
