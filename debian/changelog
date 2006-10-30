@@ -2,8 +2,10 @@ dbconfig-common (1.8.28) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
   * update package decscription to include mention of sqlite support.
+  * preseeding values were still being dropped if debconf priority
+    was set to >= high.  should be fixed now.
 
- -- sean finney <seanius@debian.org>  Mon, 23 Oct 2006 14:23:52 +0200
+ -- sean finney <seanius@debian.org>  Mon, 30 Oct 2006 12:30:19 +0100
 
 dbconfig-common (1.8.27) unstable; urgency=high
 

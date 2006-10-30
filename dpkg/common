@@ -230,41 +230,64 @@ dbc_preseed_package_debconf(){
 
 	# set the dbtype
 	db_set $dbc_package/database-type "$dbc_dbtype"
-	
-	# a few db-specific things which shouldn't be set unless we know the dbtype
-	if [ ! "$dbc_dbtype" ]; then return 0 ; fi
 
+	# the following db-specific settings always need to be preseeded unless
+	# we specifically know we're not configuring for the given database type
+	#
+	# set the psql authentication method
+	if [ -z "$dbc_dbtype" ] || [ "$dbc_dbtype" = "pgsql" ]; then
+		if [ "$dbc_authmethod_admin" ]; then
+			db_set $dbc_package/pgsql/authmethod-admin "$dbc_authmethod_admin"
+		fi
+		if [ "$dbc_authmethod_user" ]; then
+			db_set $dbc_package/pgsql/authmethod-user "$dbc_authmethod_user"
+		fi
+	fi
+
+	# for authenticated-only dbtypes.  also catches empty (multidb) type.
 	if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
 		# set app user
-		db_set $dbc_package/db/app-user "$dbc_dbuser"
+		if [ "$dbc_dbuser" ]; then
+			db_set $dbc_package/db/app-user "$dbc_dbuser"
+		fi
 
 		# set the app user password
-		db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
+		if [ "$dbc_dbpass" ]; then
+			db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
+		fi
 
 		# set the database administrator name
-		db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
+		if [ "$dbc_dbadmin" ]; then
+			db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
+		fi
 	fi
 
+	# for remote-capable dbtypes
 	if echo "$dbc_remote_dbtypes" | grep -q "$dbc_dbtype"; then
 		# set the remote server/port
-		db_set $dbc_package/remote/host "$dbc_dbserver"
-		db_set $dbc_package/remote/port "$dbc_dbport"
+		if [ "$dbc_dbserver" ]; then
+			db_set $dbc_package/remote/host "$dbc_dbserver"
+		fi
+		if [ "$dbc_dbport" ]; then
+			db_set $dbc_package/remote/port "$dbc_dbport"
+		fi
 	fi
 
+	# for fs-based dbtypes only (sqlite)
 	if echo "$dbc_fs_dbtypes" | grep -qa "$dbc_dbtype"; then
 		# set the directory that the database file is found in
-		db_set $dbc_package/db/basepath "$dbc_basepath"
+		if [ "$dbc_basepath" ]; then
+			db_set $dbc_package/db/basepath "$dbc_basepath"
+		fi
 	fi
 
 	# set the name of the database to be created
-	db_set $dbc_package/db/dbname "$dbc_dbname"
+	if [ "$dbc_dbname" ]; then
+		db_set $dbc_package/db/dbname "$dbc_dbname"
+	fi
 
 	case $dbc_dbtype in
 	"pgsql")
-		# set the psql authentication method
-		db_set $dbc_package/pgsql/authmethod-admin "$dbc_authmethod_admin"
-		db_set $dbc_package/pgsql/authmethod-user "$dbc_authmethod_user"
-
 		# ident based auth doesn't need a password
 		if [ "$dbc_authmethod_admin" != "ident" ]; then
 			# set the database administrator pass
