@@ -1,8 +1,11 @@
-dbconfig-common (1.8.29) UNRELEASED; urgency=low
+dbconfig-common (1.8.30) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
+  * Fabio Tranchitella discovered that in some environments passwords
+    could be generated with illegal UTF8 characters.  the fix was simple
+    enough, anyway, thanks.  Closes: #397288.
 
- -- sean finney <seanius@debian.org>  Mon, 30 Oct 2006 14:10:47 +0100
+ -- sean finney <seanius@debian.org>  Mon, 06 Nov 2006 20:58:12 +0100
 
 dbconfig-common (1.8.28) unstable; urgency=low
 
