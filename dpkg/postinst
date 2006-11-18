@@ -149,9 +149,11 @@ dbc_go(){
 				if [ "$dbc_upgrade" != "true" ]; then return 0; fi
 
 				# get the admin password if it's needed
-				if [ ! "$dbc_frontend" ]; then
-					if [ ! "$dbc_dbtype" = "pgsql" ] || [ ! "$dbc_authmethod_admin" = "ident" ]; then
-						dbc_get_admin_pass
+				if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
+					if [ ! "$dbc_frontend" ]; then
+						if [ ! "$dbc_dbtype" = "pgsql" ] || [ ! "$dbc_authmethod_admin" = "ident" ]; then
+							dbc_get_admin_pass
+						fi
 					fi
 				fi
 
