@@ -712,7 +712,7 @@ dbc_get_admin_pass(){
 		db_get $dbc_package/$dbc_dbtype/admin-pass
 		pass1="$RET"
 
-		if [ "$dbc_dbtype" = "pgsql" -a ! "$pass1" ]; then
+		if [ "$dbc_dbtype" = "pgsql" ] && [ ! "$pass1" ]; then
 			db_input high $dbc_package/pgsql/no-empty-passwords || true
 			db_reset $dbc_package/$dbc_dbtype/admin-pass
 			db_fset $dbc_package/$dbc_dbtype/admin-pass seen false

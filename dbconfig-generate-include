@@ -203,7 +203,7 @@ if [ "$outputfile" ]; then
 	exec > $tmpout
 fi
 
-if [ ! -f "$inputfile" -o ! -r "$inputfile" ]; then
+if [ ! -f "$inputfile" ] || [ ! -r "$inputfile" ]; then
 	echo "unable to read input file $inputfile" >&2
 	exit 1
 fi

@@ -1,6 +1,7 @@
 dbconfig-common (1.8.30) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
+  * remove some "-a" and "-o" bashisms while i'm thinking about it.
 
  -- sean finney <seanius@copelandia.yale-house.net>  Sat, 11 Nov 2006 18:01:08 +0100
 

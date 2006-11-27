@@ -124,7 +124,7 @@ _dbc_mysql_check_database(){
 dbc_mysql_check_user(){
 	local l_dballow l_retval _dbc_nodb
 	if [ ! "$dbc_dballow" ]; then
-		if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ]; then
+		if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
 			l_dballow=localhost
 		else
 			l_dballow=`hostname`
@@ -245,7 +245,7 @@ dbc_mysql_createuser(){
 	_dbc_mysql_check_connect || return 1
 
 	if [ ! "$dbc_dballow" ]; then 
-		if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ]; then
+		if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
 			l_dballow=localhost
 		else
 			l_dballow=`hostname`
@@ -310,7 +310,7 @@ dbc_mysql_dropuser(){
 	_dbc_mysql_check_connect || return 1
 
 	if [ ! "$dbc_dballow" ]; then
-		if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ]; then
+		if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
 			l_dballow=localhost
 		else
 			l_dballow=`hostname`

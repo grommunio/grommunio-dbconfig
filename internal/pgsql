@@ -15,7 +15,7 @@ _dbc_psql_local_username(){
 	#	- else ident/localhost: $dbc_dbadmin
 	#	- all others: no change (root)
 	if [ "$_dbc_asuser" ]; then
-		if [ "$dbc_authmethod_user" = "ident" -a ! "$dbc_dbserver" ]; then
+		if [ "$dbc_authmethod_user" = "ident" ] && [ ! "$dbc_dbserver" ]; then
 			if id $dbc_dbuser >/dev/null 2>&1; then
 				echo $dbc_dbuser
 				return 0
@@ -23,7 +23,7 @@ _dbc_psql_local_username(){
 				dbc_logline "warning: ident method specified but local account doesn't exist"
 			fi
 		fi
-	elif [ "$dbc_authmethod_admin" = "ident" -a ! "$dbc_dbserver" ]; then
+	elif [ "$dbc_authmethod_admin" = "ident" ] && [ ! "$dbc_dbserver" ]; then
 		echo $dbc_dbadmin
 		return 0
 	fi
@@ -57,7 +57,7 @@ _dbc_psql_cmd_setup(){
 	cat << EOF > ${_dbc_pgsql_tmpdir}/.pgpass
 *:*:*:$remoteuser:$remotepass
 EOF
-	if [ "$localuser" -a "$localuser" != "root" ]; then
+	if [ "$localuser" ] && [ "$localuser" != "root" ]; then
 		chown -R "$localuser" $_dbc_pgsql_tmpdir
 	fi
 }
@@ -83,7 +83,7 @@ _dbc_psql_cmd_args(){
 }
 
 _dbc_psql_cmd_cleanup(){
-	if [ "$_dbc_pgsql_tmpdir" -a -d "$_dbc_pgsql_tmpdir" ]; then
+	if [ "$_dbc_pgsql_tmpdir" ] && [ -d "$_dbc_pgsql_tmpdir" ]; then
 		rm -f ${_dbc_pgsql_tmpdir}/.pgpass
 		rmdir $_dbc_pgsql_tmpdir
 	fi
@@ -363,7 +363,7 @@ dbc_pgsql_createuser(){
 	_dbc_pgsql_check_connect || return 1
 
 	if [ ! "$dbc_dballow" ]; then 
-		if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ]; then
+		if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
 			l_dballow=localhost
 		else
 			l_dballow=`hostname -f`
@@ -422,7 +422,7 @@ dbc_pgsql_dropuser(){
 	_dbc_pgsql_check_connect || return 1
 
 	if [ ! "$dbc_dballow" ]; then
-		if [ ! "$dbc_dbserver" -o "$dbc_dbserver" = "localhost" ]; then
+		if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
 			l_dballow=localhost
 		else
 			l_dballow=`hostname -f`

@@ -243,7 +243,7 @@ dbc_go(){
 			if [ "$dbc_dbport" ]; then
 				db_set $dbc_package/remote/port "$dbc_dbport"
 			fi
-			if [ "$dbc_ssl" = "true" -a "$dbc_dbtype" = "pgsql" ]; then
+			if [ "$dbc_ssl" = "true" ] && [ "$dbc_dbtype" = "pgsql" ]; then
 				db_set $dbc_package/pgsql/method "tcp/ip + ssl"
 			fi
 			db_input $dbc_remote_questions_priority $dbc_package/$dbc_dbtype/method || true
@@ -299,7 +299,7 @@ dbc_go(){
 				fi
 
 				# if they've chosen "new host" or the host list was empty
-				if [ ! "$host" -o "$host" = "new host" ]; then
+				if [ ! "$host" ] || [ "$host" = "new host" ]; then
 					# prompt them for a new hostname
 					db_input high $dbc_package/remote/newhost || true
 				fi
@@ -310,7 +310,7 @@ dbc_go(){
 	6)
 		if echo "$dbc_remote_dbtypes" | grep -q "$dbc_dbtype"; then
 			if [ "$dbc_method" != "unix socket" ]; then
-				if [ ! "$host" -o "$host" = "new host" ]; then
+				if [ ! "$host" ] || [ "$host" = "new host" ]; then
 					db_get $dbc_package/remote/newhost 
 					newhost="$RET"
 
