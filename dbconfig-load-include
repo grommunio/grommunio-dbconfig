@@ -145,6 +145,7 @@ if [ "$use_all" ] || [ ! "${use_dbuser}${use_dbpass}${use_basepath}${use_dbname}
 fi
 
 inputfile=$1
+rv=0
 
 if [ ! "$inputfile" ]; then
 	echo "error: you must specify an inputfile" >&2
@@ -237,8 +238,9 @@ EOF
 
 exec)
 	sh -c $inputfile
+	rv="$?"
 ;;
 
 esac
 
-exit 0
+exit $rv
