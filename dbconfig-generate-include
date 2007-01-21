@@ -68,18 +68,26 @@ check_permissions(){
 }
 
 sed_rhs_escape(){
-    local str rhsfile
-    str=$@
-    rhsfile=`mktemp -t dbconfig-generate-include.sedrhs.XXXXXX`
-    if [ ! -f "$rhsfile" ]; then
-        echo "unable to create temporary file $rhsfile" >&2
-        exit 1
-    fi
-
-    sed -e 's/\\/\\&/g' -e 's/&/\\&/g' -e 's,/,\\&,g' < $rhsfile
-    rm -f $rhsfile
+    sed -e 's/\\/\\&/g' -e 's/&/\\&/g' -e 's,/,\\&,g' << EOF
+$@
+EOF
 }
 
+sh_sq_escape(){
+	sed -e "s,','\\\\'',g" << EOF
+$@
+EOF
+}
+
+php_sq_escape(){
+	sed -e 's/\\/\\&/g' -e "s,',' . \"'\" . ',g" << EOF
+$@
+EOF
+}
+
+perl_sq_escape(){
+	php_sq_escape $@
+}
 
 TEMP=`getopt -o af:hb::d::m:o:p::u::s::t::C::O:P::Uv --long help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,basepath::,output:,format:,options:,comment::,owner:,mode:,ucf,version -n $0 -- "$@"`
 
@@ -269,13 +277,13 @@ sh)
 ##
 
 EOF
-	[ "$use_dbuser" ] && echo "${comment_dbuser}$dbuser_varname='$dbc_dbuser'"
-	[ "$use_dbpass" ] && echo "${comment_dbpass}$dbpass_varname='$dbc_dbpass'"
-	[ "$use_basepath" ] && echo "${comment_basepath}$basepath_varname='$dbc_basepath'"
-	[ "$use_dbname" ] && echo "${comment_dbname}$dbname_varname='$dbc_dbname'"
-	[ "$use_dbserver" ] && echo "${comment_dbserver}$dbserver_varname='$dbc_dbserver'"
-	[ "$use_dbport" ] && echo "${comment_dbport}$dbport_varname='$dbc_dbport'"
-	[ "$use_dbtype" ] && echo "${comment_dbtype}$dbtype_varname='$dbc_dbtype'"
+	[ "$use_dbuser" ] && echo "${comment_dbuser}$dbuser_varname='`sh_sq_escape $dbc_dbuser`'"
+	[ "$use_dbpass" ] && echo "${comment_dbpass}$dbpass_varname='`sh_sq_escape $dbc_dbpass`'"
+	[ "$use_basepath" ] && echo "${comment_basepath}$basepath_varname='`sh_sq_escape $dbc_basepath`'"
+	[ "$use_dbname" ] && echo "${comment_dbname}$dbname_varname='`sh_sq_escape $dbc_dbname`'"
+	[ "$use_dbserver" ] && echo "${comment_dbserver}$dbserver_varname='`sh_sq_escape $dbc_dbserver`'"
+	[ "$use_dbport" ] && echo "${comment_dbport}$dbport_varname='`sh_sq_escape $dbc_dbport`'"
+	[ "$use_dbtype" ] && echo "${comment_dbtype}$dbtype_varname='`sh_sq_escape $dbc_dbtype`'"
 ;;
 
 php)
@@ -293,13 +301,13 @@ php)
 ## above too.
 ##
 EOF
-	[ "$use_dbuser" ] && echo "${comment_dbuser}\$$dbuser_varname='$dbc_dbuser';"
-	[ "$use_dbpass" ] && echo "${comment_dbpass}\$$dbpass_varname='$dbc_dbpass';"
-	[ "$use_basepath" ] && echo "${comment_basepath}\$$basepath_varname='$dbc_basepath';"
-	[ "$use_dbname" ] && echo "${comment_dbname}\$$dbname_varname='$dbc_dbname';"
-	[ "$use_dbserver" ] && echo "${comment_dbserver}\$$dbserver_varname='$dbc_dbserver';"
-	[ "$use_dbport" ] && echo "${comment_dbport}\$$dbport_varname='$dbc_dbport';"
-	[ "$use_dbtype" ] && echo "${comment_dbtype}\$$dbtype_varname='$dbc_dbtype';"
+	[ "$use_dbuser" ] && echo "${comment_dbuser}\$$dbuser_varname='`php_sq_escape $dbc_dbuser`';"
+	[ "$use_dbpass" ] && echo "${comment_dbpass}\$$dbpass_varname='`php_sq_escape $dbc_dbpass`';"
+	[ "$use_basepath" ] && echo "${comment_basepath}\$$basepath_varname='`php_sq_escape $dbc_basepath`';"
+	[ "$use_dbname" ] && echo "${comment_dbname}\$$dbname_varname='`php_sq_escape $dbc_dbname`';"
+	[ "$use_dbserver" ] && echo "${comment_dbserver}\$$dbserver_varname='`php_sq_escape $dbc_dbserver`';"
+	[ "$use_dbport" ] && echo "${comment_dbport}\$$dbport_varname='`php_sq_escape $dbc_dbport`';"
+	[ "$use_dbtype" ] && echo "${comment_dbtype}\$$dbtype_varname='`php_sq_escape $dbc_dbtype`';"
 	cat << EOF 
 EOF
 ;;
@@ -318,13 +326,13 @@ perl)
 ## above too.
 ##
 EOF
-	[ "$use_dbuser" ] && echo "${comment_dbuser}our \$$dbuser_varname='$dbc_dbuser';"
-	[ "$use_dbpass" ] && echo "${comment_dbpass}our \$$dbpass_varname='$dbc_dbpass';"
-	[ "$use_basepath" ] && echo "${comment_basepath}our \$$basepath_varname='$dbc_basepath';"
-	[ "$use_dbname" ] && echo "${comment_dbname}our \$$dbname_varname='$dbc_dbname';"
-	[ "$use_dbserver" ] && echo "${comment_dbserver}our \$$dbserver_varname='$dbc_dbserver';"
-	[ "$use_dbport" ] && echo "${comment_dbport}our \$$dbport_varname='$dbc_dbport';"
-	[ "$use_dbtype" ] && echo "${comment_dbtype}our \$$dbtype_varname='$dbc_dbtype';"
+	[ "$use_dbuser" ] && echo "${comment_dbuser}our \$$dbuser_varname='`perl_sq_escape $dbc_dbuser`';"
+	[ "$use_dbpass" ] && echo "${comment_dbpass}our \$$dbpass_varname='`perl_sq_escape $dbc_dbpass`';"
+	[ "$use_basepath" ] && echo "${comment_basepath}our \$$basepath_varname='`perl_sq_escape $dbc_basepath`';"
+	[ "$use_dbname" ] && echo "${comment_dbname}our \$$dbname_varname='`perl_sq_escape $dbc_dbname`';"
+	[ "$use_dbserver" ] && echo "${comment_dbserver}our \$$dbserver_varname='`perl_sq_escape $dbc_dbserver`';"
+	[ "$use_dbport" ] && echo "${comment_dbport}our \$$dbport_varname='`perl_sq_escape $dbc_dbport`';"
+	[ "$use_dbtype" ] && echo "${comment_dbtype}our \$$dbtype_varname='`perl_sq_escape $dbc_dbtype`';"
 	cat << EOF 
 1;
 EOF

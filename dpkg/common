@@ -170,12 +170,12 @@ dbc_write_global_config(){
 
 # dbc_remember_admin_pass: should we cache administrative passwords?
 #	set to "true" to keep admin passwords cached in debconf
-dbc_remember_admin_pass="$dbc_remember_admin_pass"
+dbc_remember_admin_pass='$dbc_remember_admin_pass'
 
 # dbc_remote_questions_default: will we be likely to install on remote servers?
 #	set to "true" to raise the priority of debconf questions related to
 #   database installation on remote servers (for database types that support this)
-dbc_remote_questions_default="$dbc_remote_questions_default"
+dbc_remote_questions_default='$dbc_remote_questions_default'
 
 EOF
 }
@@ -424,54 +424,54 @@ dbc_write_package_config(){
 
 # dbc_install: configure database with dbconfig-common?
 #              set to anything but "true" to opt out of assistance
-dbc_install="$dbc_install"
+dbc_install='`dbc_sq_escape $dbc_install`'
 
 # dbc_upgrade: upgrade database with dbconfig-common?
 #              set to anything but "true" to opt out of assistance
-dbc_upgrade="$dbc_upgrade"
+dbc_upgrade='`dbc_sq_escape $dbc_upgrade`'
 
 # dbc_remove: deconfigure database with dbconfig-common?
 #             set to anything but "true" to opt out of assistance
-dbc_remove="$dbc_remove"
+dbc_remove='`dbc_sq_escape $dbc_remove`'
 
 # dbc_dbtype: type of underlying database to use
 #	this exists primarily to let dbconfig-common know what database
 #	type to use when a package supports multiple database types.  
 #	don't change this value unless you know for certain that this
 #	package supports multiple database types
-dbc_dbtype="$dbc_dbtype"
+dbc_dbtype='`dbc_sq_escape $dbc_dbtype`'
 
 # dbc_dbuser: database user
 #	the name of the user who we will use to connect to the database.
-dbc_dbuser="$dbc_dbuser"
+dbc_dbuser='`dbc_sq_escape $dbc_dbuser`'
 
 # dbc_dbpass: database user password
 #	the password to use with the above username when connecting
 #	to a database, if one is required
-dbc_dbpass="$dbc_dbpass"
+dbc_dbpass='`dbc_sq_escape $dbc_dbpass`'
 
 # dbc_dbserver: database host.  
 #	leave unset to use localhost (or a more efficient local method
 #	if it exists).
-dbc_dbserver="$dbc_dbserver"
+dbc_dbserver='`dbc_sq_escape $dbc_dbserver`'
 
 # dbc_dbport: remote database port
 #	leave unset to use the default.  only applicable if you are
 #	using a remote database.
-dbc_dbport="$dbc_dbport"
+dbc_dbport='`dbc_sq_escape $dbc_dbport`'
 
 # dbc_dbname: name of database
 #	this is the name of your application's database.
-dbc_dbname="$dbc_dbname"
+dbc_dbname='`dbc_sq_escape $dbc_dbname`'
 
 # dbc_dbadmin: name of the administrative user
 #	this is the administrative user that is used to create all of the above
-dbc_dbadmin="$dbc_dbadmin"
+dbc_dbadmin='`dbc_sq_escape $dbc_dbadmin`'
 
 # dbc_basepath: base directory to hold database files
 #	leave unset to use the default.  only applicable if you are
 #	using a local (filesystem based) database.    
-dbc_basepath="$dbc_basepath"
+dbc_basepath='`dbc_sq_escape $dbc_basepath`'
 
 ##
 ## postgresql specific settings.  if you don't use postgresql,
@@ -480,14 +480,14 @@ dbc_basepath="$dbc_basepath"
 
 # dbc_ssl: should we require ssl?
 #	set to "true" to require that connections use ssl
-dbc_ssl="$dbc_ssl"
+dbc_ssl='`dbc_sq_escape $dbc_ssl`'
 
 # dbc_authmethod_admin: authentication method for admin
 # dbc_authmethod_user: authentication method for dbuser
 #	see the section titled "AUTHENTICATION METHODS" in
 #	/usr/share/doc/dbconfig-common/README.pgsql for more info
-dbc_authmethod_admin="$dbc_authmethod_admin"
-dbc_authmethod_user="$dbc_authmethod_user"
+dbc_authmethod_admin='`dbc_sq_escape $dbc_authmethod_admin`'
+dbc_authmethod_user='`dbc_sq_escape $dbc_authmethod_user`'
 
 ##
 ## end postgresql specific settings
@@ -858,4 +858,16 @@ dbc_register_debconf(){
 	if [ "$dbc_dbtypes" ]; then
 		db_subst $dbc_package/database-type database_types $dbc_dbtypes
 	fi
+}
+
+###
+### dbc_sq_escape: escape any single quotes present in a string
+###
+###	this will safely escape a string which is to be stored inside
+### single quotes.  that is  as'df -> as'\''df
+###
+dbc_sq_escape(){
+	sed -e "s,','\\\\'',g" << EOF
+$@
+EOF
 }

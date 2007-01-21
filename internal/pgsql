@@ -460,9 +460,7 @@ dbc_pgsql_dump(){
 ## dbc_pgsql_escape_str: properly escape strings passed to pgsql queries
 ##
 dbc_pgsql_escape_str(){
-	local str
-	str=$1
-	cat << EOF | sed -e 's,\\,\\&,g' -e "s,',\\\\&,g"
-$str
+	sed -e 's,\\,\\&,g' -e "s,',\\\\&,g" << EOF
+$1
 EOF
 }
