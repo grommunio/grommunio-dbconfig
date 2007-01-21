@@ -67,6 +67,20 @@ check_permissions(){
 	fi
 }
 
+sed_rhs_escape(){
+    local str rhsfile
+    str=$@
+    rhsfile=`mktemp -t dbconfig-generate-include.sedrhs.XXXXXX`
+    if [ ! -f "$rhsfile" ]; then
+        echo "unable to create temporary file $rhsfile" >&2
+        exit 1
+    fi
+
+    sed -e 's/\\/\\&/g' -e 's/&/\\&/g' -e 's,/,\\&,g' < $rhsfile
+    rm -f $rhsfile
+}
+
+
 TEMP=`getopt -o af:hb::d::m:o:p::u::s::t::C::O:P::Uv --long help,dbuser::,dbname::,dbpass::,dbport::,dbserver::,dbtype::,basepath::,output:,format:,options:,comment::,owner:,mode:,ucf,version -n $0 -- "$@"`
 
 if [ $? != 0 ] ; then usage >&2 ; exit 1 ; fi
@@ -360,13 +374,13 @@ EOF
 		exit 1
 	fi
 	cat << EOF > "$sedtmp"
-s/^\(.*\)_DBC_DBUSER_/${comment_dbuser}\1$dbc_dbuser/g
-s/^\(.*\)_DBC_DBPASS_/${comment_dbpass}\1$dbc_dbpass/g
-s/^\(.*\)_DBC_BASEPATH_/${comment_basepath}\1$dbc_basepath/g
-s/^\(.*\)_DBC_DBNAME_/${comment_dbname}\1$dbc_dbname/g
-s/^\(.*\)_DBC_DBSERVER_/${comment_dbserver}\1$dbc_dbserver/g
-s/^\(.*\)_DBC_DBPORT_/${comment_dbport}\1$dbc_dbport/g
-s/^\(.*\)_DBC_DBTYPE_/${comment_dbtype}\1$dbc_dbtype/g
+s/^\(.*\)_DBC_DBUSER_/${comment_dbuser}\1`sed_rhs_escape $dbc_dbuser`/g
+s/^\(.*\)_DBC_DBPASS_/${comment_dbpass}\1`sed_rhs_escape $dbc_dbpass`/g
+s/^\(.*\)_DBC_BASEPATH_/${comment_basepath}\1`sed_rhs_escape $dbc_basepath`/g
+s/^\(.*\)_DBC_DBNAME_/${comment_dbname}\1`sed_rhs_escape $dbc_dbname`/g
+s/^\(.*\)_DBC_DBSERVER_/${comment_dbserver}\1`sed_rhs_escape $dbc_dbserver`/g
+s/^\(.*\)_DBC_DBPORT_/${comment_dbport}\1`sed_rhs_escape $dbc_dbport`/g
+s/^\(.*\)_DBC_DBTYPE_/${comment_dbtype}\1`sed_rhs_escape $dbc_dbtype`/g
 EOF
 	sed -f "$sedtmp" < "$template_infile" 
 ;;

@@ -148,7 +148,7 @@ _dbc_createuser(){
 	if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
 	extra=`_dbc_psql_cmd_args`
 	dbc_dbname="template1"
-	_dbc_pgsql_exec_command "CREATE USER \"$dbc_dbuser\" WITH PASSWORD '$dbc_dbpass'" || retval=$?
+	_dbc_pgsql_exec_command "CREATE USER \"$dbc_dbuser\" WITH PASSWORD '`dbc_pgsql_escape_str $dbc_dbpass`'" || retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
 }
@@ -454,4 +454,15 @@ dbc_pgsql_dump(){
 	_dbc_sanity_check dbuser dbname dbadmin pg_dump || return 1
 	_dbc_pgsql_check_connect || return 1
 	_dbc_pg_dump $dumpfile
+}
+
+##
+## dbc_pgsql_escape_str: properly escape strings passed to pgsql queries
+##
+dbc_pgsql_escape_str(){
+	local str
+	str=$1
+	cat << EOF | sed -e 's,\\,\\&,g' -e "s,',\\\\&,g"
+$str
+EOF
 }

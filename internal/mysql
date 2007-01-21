@@ -260,7 +260,7 @@ dbc_mysql_createuser(){
 	[ -f "$l_sqlfile" ] || return 1
 
 	cat << EOF > $l_sqlfile
-GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTIFIED BY '$dbc_dbpass';
+GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTIFIED BY '`dbc_mysql_escape_str $dbc_dbpass`';
 FLUSH PRIVILEGES;
 EOF
 	if dbc_mysql_check_user; then
@@ -355,3 +355,15 @@ dbc_mysql_dump(){
 	rm -f $mycnf
 	return $dumperr
 }
+
+##
+## dbc_mysql_escape_str: properly escape strings passed to mysql queries
+##
+dbc_mysql_escape_str(){
+	local str
+	str=$1
+	cat << EOF | sed -e 's,\\,\\&,g' -e "s,',\\\\&,g"
+$str
+EOF
+}
+
