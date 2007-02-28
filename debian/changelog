@@ -10,8 +10,9 @@ dbconfig-common (1.8.31) UNRELEASED; urgency=low
     Bjørn Steensrud (closes: #412308).
   * updated Italian debconf translations, thanks to Giuseppe Sacco
     (closes: #412172).
+  * new Korean debconf translations, thanks to Sunjae Park (closes: #412780).
 
- -- sean finney <sean@numanuma.seanius.net>  Sun, 21 Jan 2007 23:24:34 +0100
+ -- sean finney <seanius@debian.org>  Wed, 28 Feb 2007 07:59:33 +0100
 
 dbconfig-common (1.8.30) unstable; urgency=medium
 
