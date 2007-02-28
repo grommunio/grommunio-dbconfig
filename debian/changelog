@@ -1,18 +1,15 @@
 dbconfig-common (1.8.31) UNRELEASED; urgency=low
 
-  * updated Swedish debconf translations, thanks to Andreas Henriksson
-    (closes: #407852).
-  * new Galician debconf translations, thanks to Jacobo Tarrio
-    (closes: #412025).
-  * updated Portuguese debconf translations, thanks to Miguel Figueiredo
-    (closes: #412177).
-  * new Norwegian Bokmål debconf translations, thanks to
-    Bjørn Steensrud (closes: #412308).
-  * updated Italian debconf translations, thanks to Giuseppe Sacco
-    (closes: #412172).
-  * new Korean debconf translations, thanks to Sunjae Park (closes: #412780).
+  * tons of new/updated translations:
+    * Swedish, thanks to Andreas Henriksson (closes: #407852).
+    * Galician, thanks to Jacobo Tarrio (closes: #412025).
+    * Portuguese, thanks to Miguel Figueiredo (closes: #412177).
+    * Norwegian Bokmål, thanks to Bjørn Steensrud (closes: #412308).
+    * Italian, thanks to Giuseppe Sacco (closes: #412172).
+    * Korean, thanks to Sunjae Park (closes: #412780).
+    * Russion, thanks to Yuriy Talakan' (closes: #412788).
 
- -- sean finney <seanius@debian.org>  Wed, 28 Feb 2007 07:59:33 +0100
+ -- sean finney <seanius@debian.org>  Wed, 28 Feb 2007 18:41:08 +0100
 
 dbconfig-common (1.8.30) unstable; urgency=medium
 
