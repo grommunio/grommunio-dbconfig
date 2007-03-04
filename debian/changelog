@@ -1,7 +1,8 @@
 dbconfig-common (1.8.31) UNRELEASED; urgency=low
 
   * tons of new/updated translations:
-    * Swedish, thanks to Andreas Henriksson (closes: #407852).
+    * Swedish, thanks to Andreas Henriksson and Daniel Nylander
+      (closes: #407852, #412012).
     * Galician, thanks to Jacobo Tarrio (closes: #412025).
     * Portuguese, thanks to Miguel Figueiredo (closes: #412177).
     * Norwegian Bokmål, thanks to Bjørn Steensrud (closes: #412308).
