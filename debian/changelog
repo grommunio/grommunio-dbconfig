@@ -8,9 +8,10 @@ dbconfig-common (1.8.31) UNRELEASED; urgency=low
     * Norwegian Bokmål, thanks to Bjørn Steensrud (closes: #412308).
     * Italian, thanks to Giuseppe Sacco (closes: #412172).
     * Korean, thanks to Sunjae Park (closes: #412780).
-    * Russion, thanks to Yuriy Talakan' (closes: #412788).
+    * Russian, thanks to Yuriy Talakan' (closes: #412788).
+    * German, thanks to Helge Kreutzmann (closes: #400799).
 
- -- sean finney <seanius@debian.org>  Wed, 28 Feb 2007 18:41:08 +0100
+ -- sean finney <seanius@debian.org>  Sun, 04 Mar 2007 12:59:08 +0100
 
 dbconfig-common (1.8.30) unstable; urgency=medium
 
