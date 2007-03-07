@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ca\n"
 "Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2006-09-18 21:13+0200\n"
+"POT-Creation-Date: 2007-03-04 13:01+0100\n"
 "PO-Revision-Date: 2006-10-13 02:12+0200\n"
 "Last-Translator: Miguel Gea Milvaques <xerakko@debian.org>\n"
 "Language-Team: catalan <debian-l10n-catalan@lists.debian.org>\n"
@@ -42,10 +42,11 @@ msgid ""
 "database via dbconfig-common, the questions related to remote configuration "
 "are asked with a priority such that they are skipped for most systems."
 msgstr ""
-"Pels tipus de bases de dades que suporta, el dbconfig-common inclou suport per "
-"configurar bases de dades a sistemes remots. Quan s'instal·la la base de dades "
-"d'un paquet amb dbconfig-common, les preguntes relacionades amb la configuració "
-"remota es faran amb una prioritat que farà que s'ometrà a la majoria de sistemes."
+"Pels tipus de bases de dades que suporta, el dbconfig-common inclou suport "
+"per configurar bases de dades a sistemes remots. Quan s'instal·la la base de "
+"dades d'un paquet amb dbconfig-common, les preguntes relacionades amb la "
+"configuració remota es faran amb una prioritat que farà que s'ometrà a la "
+"majoria de sistemes."
 
 #. Type: boolean
 #. Description
@@ -162,8 +163,8 @@ msgid ""
 "Since you are reconfiguring ${pkg}, you may also want to reinstall the "
 "database which it uses."
 msgstr ""
-"Com que esteu reconfigurant ${pkg}, podeu també reinstal·lar la base "
-"de dades que utilitza."
+"Com que esteu reconfigurant ${pkg}, podeu també reinstal·lar la base de "
+"dades que utilitza."
 
 #. Type: boolean
 #. Description
@@ -574,8 +575,10 @@ msgstr "Introduïu el nom de la base de dades ${dbvendor} per ${pkg}:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:19001
-msgid "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
-msgstr "Introduïu un nom per la base de dades ${dbvendor} que utilitzarà ${pkg}."
+msgid ""
+"Please provide a name for the ${dbvendor} database to be used by ${pkg}."
+msgstr ""
+"Introduïu un nom per la base de dades ${dbvendor} que utilitzarà ${pkg}."
 
 #. Type: string
 #. Description
@@ -779,8 +782,9 @@ msgid ""
 "be reconfigured to allow password-authenticated access."
 msgstr ""
 "Si utlitzeu una autenticació basada en «ident», la contrasenya suministrada "
-"no s'utilitzarà i es pot deixar en blanc. En altre cas, podria ser necessari reconfigurar "
-"l'accés al PostgreSQL per permetre l'accés autenticat amb contrasenya."
+"no s'utilitzarà i es pot deixar en blanc. En altre cas, podria ser necessari "
+"reconfigurar l'accés al PostgreSQL per permetre l'accés autenticat amb "
+"contrasenya."
 
 #. Type: password
 #. Description
@@ -1013,4 +1017,3 @@ msgstr ""
 #: ../dbconfig-common.templates:36001
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL no suporta contrassenyes buides."
-

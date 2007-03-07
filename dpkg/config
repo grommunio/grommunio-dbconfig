@@ -20,7 +20,19 @@ dbc_go(){
 	##
 	## register all the dbconfig-common questions
 	##
-	dbc_register_debconf
+	## note that this can fail in the case that dbconfig-common is being
+	## installed at the same time as the dependant package and the latter
+	## is preconfigured before we are (no way to avoid this without being
+	## in base).  in this case we gracefully exit and defer to the second
+	## time the config script is run by dpkg in the postinst.   note if that
+	## "hack" in dpkg ever goes away we can still work around the issue so
+	## i think it's fair to avoid over-complicating things in the dependency
+	## chain.
+	##
+	if ! dbc_register_debconf; then
+		dbc_debug "dbconfig-common not yet setup, deferring configuration."
+		return 0
+	fi
 	
 	# make sure debconf is up to date with on-disk configuration
 	dbc_read_package_config

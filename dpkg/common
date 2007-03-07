@@ -844,8 +844,12 @@ dbc_register_debconf(){
 	dbc_debug "dbc_register_debconf() $@"
 
 	for f in $dbc_register_templates; do
+		# register the question, but bail if it doesn't (yet) exist
+		# failure is gracefully handled elsewhere
+		if ! db_register dbconfig-common/$f $dbc_package/$f >/dev/null 2>&1; then
+			return 1
+		fi
 		# perform some basic customizing substitutions
-		db_register dbconfig-common/$f $dbc_package/$f
 		db_subst $dbc_package/$f pkg $dbc_package
 		if [ "$dbc_dbvendor" ]; then
 			db_subst $dbc_package/$f dbvendor $dbc_dbvendor

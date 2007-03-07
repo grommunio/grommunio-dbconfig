@@ -1,13 +1,13 @@
 # italian translation for dbconfig-common
 # This file is licenced under the same terms and conditions
 # of dbconfig-common sources.
-# (C) 2005, Giuseppe Sacco <eppesuig@debian.org>
+# (C) 2005-2007, Giuseppe Sacco <eppesuig@debian.org>
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common 1.6\n"
+"Project-Id-Version: dbconfig-common 1.8.31\n"
 "Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2006-09-18 21:13+0200\n"
-"PO-Revision-Date: 2005-07-22 11:23+0200\n"
+"POT-Creation-Date: 2007-03-04 13:01+0100\n"
+"PO-Revision-Date: 2007-02-24 10:34+0100\n"
 "Last-Translator: Giuseppe Sacco <eppesuig@debian.org>\n"
 "Language-Team: italian <tp@lists.linux.it>\n"
 "MIME-Version: 1.0\n"
@@ -18,7 +18,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:1001
 msgid "Will this server be used to access remote databases?"
-msgstr ""
+msgstr "Questo server dovrà accedere a database remoti?"
 
 #. Type: boolean
 #. Description
@@ -29,6 +29,11 @@ msgid ""
 "database via dbconfig-common, the questions related to remote configuration "
 "are asked with a priority such that they are skipped for most systems."
 msgstr ""
+"Per quei database che lo supportano, dbconfig-common è in grado di "
+"configurare database su server remoti. Quando si installa il database di un "
+"pacchetto tramite dbconfig-common, le domande per la configurazione di un "
+"database remoto sono poste con una priorità che in genere non ne permette la "
+"visualizzazione."
 
 #. Type: boolean
 #. Description
@@ -38,19 +43,21 @@ msgid ""
 "questions related to remote database configuration when you install new "
 "packages."
 msgstr ""
+"Se si sceglie questa opzione, il comportamento predefinitio sarà di porre le "
+"domande sulla configurazione di database remoti quando si installano nuovi "
+"pacchetti."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:1001
-#, fuzzy
 msgid "If you are unsure, you should not select this option."
-msgstr "Altrimenti la si accetti."
+msgstr "Rifiutare questa opzione in caso di incertezza."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:2001
 msgid "Keep \"administrative\" database passwords in debconf?"
-msgstr "Mantenere le password di \"amministrazione\" in debconf?"
+msgstr "Mantenere le password di «amministrazione» in debconf?"
 
 #. Type: boolean
 #. Description
@@ -63,7 +70,8 @@ msgid ""
 msgstr ""
 "Durante la configurazione, l'aggiornamento o la rimozione di applicazioni "
 "che usano dbconfig-common, si dovranno fornire le password dei vari livelli "
-"di amministrazione."
+"di amministrazione. Queste password non saranno memorizzate in debconf se "
+"non il tempo necessario."
 
 #. Type: boolean
 #. Description
@@ -130,33 +138,30 @@ msgstr "Negli altri casi è meglio scegliere questa opzione."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
 msgid "Re-install database for ${pkg}?"
-msgstr "Errore nell'installazione del database di ${pkg}. Riprovare?"
+msgstr "Installare da capo il database di ${pkg}?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
 msgid ""
 "Since you are reconfiguring ${pkg}, you may also want to reinstall the "
 "database which it uses."
 msgstr ""
-"Poiché si sta rimuovendo ${pkg}, è possibile che non si voglia neppure "
-"mantenere il database che era stato appositamente configurato."
+"Poiché si sta riconfigurando ${pkg}, è possibile che si voglia reinstallare "
+"il relativo database."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
 msgid ""
 "If you wish to re-install the database for ${pkg}, you should select this "
 "option.  If you do not wish to do so (if you are reconfiguring the package "
 "for unrelated reasons), you should not select this option."
 msgstr ""
-"Se non si ha più la necessità dei dati memorizzati da ${pkg} si dovrebbe "
-"accettare questa opzione. Se si vogliono mantenere i dati per un uso futuro "
-"o se si vuole gestire la cosa manualmente, si rifiuti questa opzione."
+"Per reinstallare il database di ${pkg} si dovrebbe accettare questa opzione. "
+"Se non lo si vuole fare (in caso di riconfigurazione per motivi diversi), si "
+"rifiuti questa opzione."
 
 #. Type: boolean
 #. Description
@@ -323,7 +328,7 @@ msgstr "Le password fornite non coincidono. Riprovare."
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
 #: ../dbconfig-common.templates:15001
 msgid "abort"
-msgstr ""
+msgstr "Annulla"
 
 #. Type: select
 #. Choices
@@ -334,7 +339,7 @@ msgstr ""
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
 #: ../dbconfig-common.templates:15001
 msgid "retry"
-msgstr ""
+msgstr "Riprova"
 
 #. Type: select
 #. Choices
@@ -342,7 +347,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
 msgid "retry (skip questions)"
-msgstr ""
+msgstr "Riprova (salta domande)"
 
 #. Type: select
 #. Description
@@ -396,10 +401,10 @@ msgid ""
 "otherwise manually intervene to continue using it."
 msgstr ""
 "A questo punto si ha la possibilità di ritentare l'operazione. Se si "
-"seleziona «retry» verranno poste nuovamente tutte le comande sulla "
+"seleziona «Riprova» verranno poste nuovamente tutte le domande sulla "
 "configurazione e poi verrà tentata l'operazione. Se invece si seleziona "
-"«retry (skip questions)» l'operazione verrà tentata senza riporre tutte le "
-"domande. Infine selezionando «abort» l'operazione fallisce e si dovrà "
+"«Riprova (salta domande)» l'operazione verrà tentata senza riporre tutte le "
+"domande. Infine selezionando «Annulla» l'operazione fallisce e si dovrà "
 "ripristinare il vecchio pacchetto, reinstallarlo e riconfigurarlo oppure "
 "intervenire manualmente per continuare ad usarlo."
 
@@ -407,7 +412,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:14001
 msgid "ignore"
-msgstr ""
+msgstr "Ignora"
 
 #. Type: select
 #. Description
@@ -427,7 +432,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:14002
-#, fuzzy
 msgid ""
 "At this point, you have the option to retry or abort the operation. If you "
 "choose \"retry\", you will be prompted with all the configuration questions "
@@ -439,13 +443,14 @@ msgid ""
 "\", the operation will continue, ignoring further errors from dbconfig-"
 "common."
 msgstr ""
-"A questo punto si ha la possibilità di ritentare l'operazione. Se si "
-"seleziona «retry» verranno poste nuovamente tutte le comande sulla "
-"configurazione e poi verrà tentata l'operazione. Se invece si seleziona "
-"«retry (skip questions)» l'operazione verrà tentata senza riporre tutte le "
-"domande. Infine selezionando «abort» l'operazione fallisce e si dovrà "
+"A questo punto si ha la possibilità di ritentare o annullare l'operazione. "
+"Se si seleziona «Riprova» verranno poste nuovamente tutte le domande sulla "
+"configurazione e poi verrà ritentata l'operazione. Se invece si seleziona "
+"«Riprova (salta domande)» l'operazione verrà tentata senza riporre tutte le "
+"domande. Infine selezionando «Annulla» l'operazione fallisce e si dovrà "
 "ripristinare il vecchio pacchetto, reinstallarlo e riconfigurarlo oppure "
-"intervenire manualmente per continuare ad usarlo."
+"intervenire manualmente per continuare ad usarlo. Se si sceglie «Ignora» "
+"l'operazione continuerà ignorando i prossimi errori di dbconfig-common."
 
 #. Type: select
 #. Description
@@ -473,9 +478,9 @@ msgstr ""
 "Per qualche motivo non è stato possibile completare alcune delle azioni "
 "necessarie per eliminare il database di ${pkg}. Ora rimangono due "
 "possibilità: è possibile trovare e risolvere il problema che ha causato "
-"l'errore; oppure si può evitare la possibilità di rimuovere automaticamente "
-"il database (questo implica che l'eliminiazione va fatta manualmente). Il "
-"dettaglio dell'errore è:"
+"l'errore; oppure si può rifiutare la possibilità di rimuovere "
+"automaticamente il database (questo implica che l'eliminazione va fatta "
+"manualmente). Il dettaglio dell'errore è:"
 
 #. Type: select
 #. Description
@@ -579,18 +584,18 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:21001
-#, fuzzy
 msgid "${dbvendor} storage directory for ${pkg}:"
-msgstr "Utente ${dbvendor} di ${pkg}:"
+msgstr "Directory per la memorizzazione di ${dbvendor} per ${pkg}:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:21001
-#, fuzzy
 msgid ""
 "Please provide a path where the ${dbvendor} database file for ${pkg}  should "
 "be installed into."
-msgstr "Inserire il nome del database ${dbvendor} da fare usare a ${pkg}."
+msgstr ""
+"Inserire il percorso per l'installazione dei file database di ${dbvendor} "
+"per ${pkg}."
 
 #. Type: string
 #. Description
@@ -599,6 +604,8 @@ msgid ""
 "The permissions for this directory will be set to match the permissions for "
 "the generated database file."
 msgstr ""
+"Le autorizzazioni per questa directory corrisponderanno a quelle dei file "
+"database generati."
 
 #. Type: select
 #. Choices
@@ -606,7 +613,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:22001 ../dbconfig-common.templates:26001
 msgid "unix socket"
-msgstr ""
+msgstr "socket unix"
 
 #. Type: select
 #. Choices
@@ -614,7 +621,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:22001 ../dbconfig-common.templates:26001
 msgid "tcp/ip"
-msgstr ""
+msgstr "TCP/IP"
 
 #. Type: select
 #. Description
@@ -660,7 +667,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
 msgid "Name of your database's administrative user:"
-msgstr "Node dell'utente amministratore del database:"
+msgstr "Nome dell'utente amministratore del database:"
 
 #. Type: string
 #. Description
@@ -708,7 +715,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:26001
 msgid "tcp/ip + ssl"
-msgstr ""
+msgstr "TCP/IP con SSL"
 
 #. Type: select
 #. Description
@@ -739,16 +746,15 @@ msgstr "Password applicativa di ${pkg} per PostgreSQL:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:27001
-#, fuzzy
 msgid ""
 "If you are using \"ident\" based authentication, the supplied password will "
 "not be used and can be left blank.  Otherwise, PostgreSQL access may need to "
 "be reconfigured to allow password-authenticated access."
 msgstr ""
-"Inserire una password che ${pkg} userà per registrarsi sul database. Se non "
-"venisse specificata allora ne verrebbe generata una casuale. Le modalità di "
-"accesso al server PostgreSQL potrebbero richiedere delle modifiche per "
-"permettere l'autenticazione tramite password."
+"Se si sta utilizzando l'autenticazione «ident» allora la password non verrà "
+"utilizzata e il campo può essere lasciato vuoto. Altrimenti la "
+"configurazione di PostgreSQL potrebbe richiedere delle modifiche per "
+"permettere l'accesso tramite password."
 
 #. Type: password
 #. Description
@@ -770,7 +776,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:30001 ../dbconfig-common.templates:31001
 msgid "ident"
-msgstr ""
+msgstr "Ident"
 
 #. Type: select
 #. Choices
@@ -778,7 +784,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:30001 ../dbconfig-common.templates:31001
 msgid "password"
-msgstr ""
+msgstr "password"
 
 #. Type: select
 #. Description
@@ -807,8 +813,8 @@ msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
 msgstr ""
-"Con l'autenticazione \"ident\" su una macchina locale, il server controlla "
-"che il proprietario del socket abbia i diritti per collegarsi."
+"Con l'autenticazione \"Ident\" su una macchina locale, il server controlla "
+"che il proprietario del socket unix abbia i diritti per collegarsi."
 
 #. Type: select
 #. Description
@@ -819,7 +825,7 @@ msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
 msgstr ""
-"L'autenticazione \"ident\" verso una macchina remota avviene come descritto "
+"L'autenticazione \"Ident\" verso una macchina remota avviene come descritto "
 "nell'RFC 1413 (notare che questo può essere considerato un rischio per la "
 "sicurezza.)"
 
@@ -849,7 +855,7 @@ msgid ""
 "probably want \"ident\"."
 msgstr ""
 "Per una installazione di PostgreSQL standard Debian, sulla stessa macchina, "
-"probabilmente la scelta migliore è \"ident\"."
+"probabilmente la scelta migliore è \"Ident\"."
 
 #. Type: select
 #. Description
@@ -898,7 +904,7 @@ msgid ""
 msgstr ""
 "Scegliere questa opzione se si vuole riconfigurare l'applicazione per "
 "utilizzare un diverso metodo. Se si sa per certo che questo metodo "
-"funzioneràe si vuole proseguire senza cambiare idea, si rifiuti questa "
+"funzionerà e si vuole proseguire senza cambiare idea, si rifiuti questa "
 "opzione."
 
 #. Type: boolean
@@ -918,6 +924,12 @@ msgid ""
 "done manually (or not at all), please add the following line to your pg_hba."
 "conf:"
 msgstr ""
+"È stato rilevato che l'installazione del database per ${pkg} non può essere "
+"completata automaticamente senza apportare modifiche a come PostgreSQL "
+"effettua l'autenticazione degli accessi. Queste modifiche possono essere "
+"fatte da dbconfig-common durante l'installazione del pacchetto, ma se si "
+"preferisce farle a mano (o non farle per nulla) è comunque necessario "
+"aggiungere la seguente riga al file «pg_hba.conf»:"
 
 #. Type: boolean
 #. Description
@@ -925,14 +937,13 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:33001 ../dbconfig-common.templates:34001
 msgid "${pghbaline}"
-msgstr ""
+msgstr "${pghbaline}"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:34001
-#, fuzzy
 msgid "Revert PostgreSQL configuration automatically?"
-msgstr "Modificare la configurazione di PostgreSQL automaticamente?"
+msgstr "Ripristinare la configurazione di PostgreSQL automaticamente?"
 
 #. Type: boolean
 #. Description
@@ -946,6 +957,13 @@ msgid ""
 "be done manually (or not at all), please remove the following line from your "
 "pg_hba.conf:"
 msgstr ""
+"Poiché ${pkg} è in fase di rimozione, potrebbe non essere più necessario "
+"avere una riga di configurazione per l'accesso a PostgreSQL. Mantenere "
+"questa linea non interromperà il funzionamento del software, ma potrebbe "
+"essere visto come un possibile problema di sicurezza. Viene quindi suggerito "
+"che dbconfig-common la rimuova alla rimozione del pacchetto. Se si "
+"preferisce farlo manualmente (o non farlo per nulla), rimuovere la seguente "
+"riga dal file «pg_hba.conf»:"
 
 #. Type: note
 #. Description
@@ -970,69 +988,3 @@ msgstr ""
 #: ../dbconfig-common.templates:36001
 msgid "PostgreSQL does not support empty passwords."
 msgstr "PostgreSQL non permette le password vuote."
-
-#~ msgid "dbconfig-common will attempt to load existing settings"
-#~ msgstr "dbconfig-common cercherà di carica le impostazioni esistenti"
-
-#~ msgid ""
-#~ "dbconfig-common will now attempt to load the pre-existing settings of "
-#~ "${pkg}.  Later, these settings will be validated, and if there is any "
-#~ "problem with loading or using them you will be given the option to enter "
-#~ "them again later."
-#~ msgstr ""
-#~ "dbconfig-common cercherà di caricare le impostazioni preesistenti per "
-#~ "${pkg}. Successivamente queste impostazioni verranno controllate e se ci "
-#~ "fossero dei problemi, anche durante il successivo utilizzo, verrà chiesto "
-#~ "di modificarle successivamente."
-
-#~ msgid ""
-#~ "To enable bootstrapping the PostgreSQL database for ${pkg}, the "
-#~ "configuration of PostgreSQL has to be changed.  It is suggested that this "
-#~ "is done by dbconfig-common when your package is installed."
-#~ msgstr ""
-#~ "Per permettere la connessione iniziale di ${pkg} al database PostgreSQL, "
-#~ "la configurazione di PostgreSQL deve essere modificata. Di norma è meglio "
-#~ "che questo sia fatto da dbconfig-common quando il pacchetto viene "
-#~ "installato."
-
-#~ msgid ""
-#~ "At this point, you will need to downgrade, reinstall, or reconfigure this "
-#~ "package, or otherwise manually intervene to continue using ${pkg} If it's "
-#~ "of any help, this was the error encountered:"
-#~ msgstr ""
-#~ "A questo punto si deve reinstallare e configurare la precedente versione "
-#~ "di questo pacchetto, o comunque intervenire manualmente usando ${pkg}. Se "
-#~ "può essere d'aiuto l'errore incontrato è:"
-
-#~ msgid ""
-#~ "At this point, you will need to reinstall or reconfigure ${pkg}, or "
-#~ "otherwise manually intervene before it will be of any use. If it's of any "
-#~ "help, this was the error encountered:"
-#~ msgstr ""
-#~ "A questo punto è necessario reinstallare o riconfigurare ${pkg} oppure "
-#~ "intervenire manualmente prima che sia possibile utilizzarlo. Se può "
-#~ "essere d'aiuto l'errore incontrato è:"
-
-#~ msgid "If it's of any help, this was the error encountered:"
-#~ msgstr "Se può essere d'aiuto l'errore incontrato è:"
-
-#~ msgid "Keep \"application\" database passwords in debconf?"
-#~ msgstr "Mantenere le password \"applicative\" in debconf?"
-
-#~ msgid ""
-#~ "By default, you will be prompted for all application-level database "
-#~ "passwords whenever they are needed (which is not very frequent outside of "
-#~ "the initial configuration) by dbconfig-common.  These passwords will not "
-#~ "be stored in debconf for any longer than they are needed."
-#~ msgstr ""
-#~ "Di norma dovranno essere inserite tutte le password a livello applicativo "
-#~ "ogni volta che siano richieste da dbconfig-common (che non è molto "
-#~ "frequente al di fuori della configurazione iniziale). Queste password non "
-#~ "sono memorizzate per più del tempo necessario."
-
-#~ msgid ""
-#~ "If you would rather not be bothered to remember application passwords, "
-#~ "you should choose this option.  Otherwise, you should refuse this option."
-#~ msgstr ""
-#~ "Se non si vuole dover inserire le password applicative, si deve scegliere "
-#~ "questa opzione. Altrimenti la si rifiuti."
