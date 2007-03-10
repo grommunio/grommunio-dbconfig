@@ -28,7 +28,7 @@ _Description: Keep "administrative" database passwords in debconf?
  database is protected by unix file permissions, though this is
  less secure and thus not the default setting.
  .
- If you would rather not be bothered by for an administrative password
+ If you would rather not be bothered for an administrative password
  every time you upgrade a database application with dbconfig-common,
  you should choose this option.  Otherwise, you should refuse this option.
 
@@ -70,7 +70,7 @@ _Description: Perform upgrade on database for ${pkg} with dbconfig-common?
  If you want to handle this process manually, you should
  refuse this option.  Otherwise, you should choose this option.
  During the upgrade a backup of your database will be made in
- /var/cache/dbconfig-common/backups, from which which the database can
+ /var/cache/dbconfig-common/backups, from which the database can
  be restored in the case of problems.
 
 Template: dbconfig-common/dbconfig-remove
@@ -78,7 +78,7 @@ Type: boolean
 Default: true
 _Description: Deconfigure database for ${pkg} with dbconfig-common?
  Since you are removing ${pkg}, it's possible that you no longer
- want the underlying database that it has been configured to use.
+ want the underlying database.
  .
  If you like, database removal can be handled with dbconfig-common.
  .
@@ -102,7 +102,7 @@ _Description: Do you want to purge the database for ${pkg}?
  If you no longer need the database for ${pkg}, this is your
  chance to remove them.
  .
- If no longer have need of the data being stored by ${pkg}, you
+ If you no longer have need of the data being stored by ${pkg}, you
  should choose this option.  If you want to hold this data for another
  time, or if you would rather handle this process manually, you should
  refuse this option.
@@ -236,7 +236,7 @@ _Description: ${dbvendor} username for ${pkg}:
 Template: dbconfig-common/db/basepath
 Type: string
 _Description: ${dbvendor} storage directory for ${pkg}:
- Please provide a path where the ${dbvendor} database file for ${pkg} 
+ Please provide a path where the ${dbvendor} database file for ${pkg}
  should be installed into. 
  .
  The permissions for this directory will be set to match the permissions

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2007-03-04 13:01+0100\n"
+"POT-Creation-Date: 2007-03-10 20:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,7 +77,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:2001
 msgid ""
-"If you would rather not be bothered by for an administrative password every "
+"If you would rather not be bothered for an administrative password every "
 "time you upgrade a database application with dbconfig-common, you should "
 "choose this option.  Otherwise, you should refuse this option."
 msgstr ""
@@ -157,7 +157,7 @@ msgid ""
 "If you want to handle this process manually, you should refuse this option.  "
 "Otherwise, you should choose this option. During the upgrade a backup of "
 "your database will be made in /var/cache/dbconfig-common/backups, from which "
-"which the database can be restored in the case of problems."
+"the database can be restored in the case of problems."
 msgstr ""
 
 #. Type: boolean
@@ -171,7 +171,7 @@ msgstr ""
 #: ../dbconfig-common.templates:6001
 msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
-"underlying database that it has been configured to use."
+"underlying database."
 msgstr ""
 
 #. Type: boolean
@@ -226,9 +226,9 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:8001
 msgid ""
-"If no longer have need of the data being stored by ${pkg}, you should choose "
-"this option.  If you want to hold this data for another time, or if you "
-"would rather handle this process manually, you should refuse this option."
+"If you no longer have need of the data being stored by ${pkg}, you should "
+"choose this option.  If you want to hold this data for another time, or if "
+"you would rather handle this process manually, you should refuse this option."
 msgstr ""
 
 #. Type: boolean
@@ -500,7 +500,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:21001
 msgid ""
-"Please provide a path where the ${dbvendor} database file for ${pkg}  should "
+"Please provide a path where the ${dbvendor} database file for ${pkg} should "
 "be installed into."
 msgstr ""
 

@@ -90,7 +90,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:2001
 msgid ""
-"If you would rather not be bothered by for an administrative password every "
+"If you would rather not be bothered for an administrative password every "
 "time you upgrade a database application with dbconfig-common, you should "
 "choose this option.  Otherwise, you should refuse this option."
 msgstr ""
@@ -185,7 +185,7 @@ msgid ""
 "If you want to handle this process manually, you should refuse this option.  "
 "Otherwise, you should choose this option. During the upgrade a backup of "
 "your database will be made in /var/cache/dbconfig-common/backups, from which "
-"which the database can be restored in the case of problems."
+"the database can be restored in the case of problems."
 msgstr ""
 "이 작업을 직접 하고자 하신다면 이 옵션을 선택하지 마십시오. 그렇지 않다면 이 "
 "옵션을 선택하십시오. 업그레이드하는 도중 데이터베이스의 백업본을 /var/cache/"
@@ -203,7 +203,7 @@ msgstr "${pkg}의 데이터베이스 설정을 dbconfig-common에서 더 이상 
 #: ../dbconfig-common.templates:6001
 msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
-"underlying database that it has been configured to use."
+"underlying database."
 msgstr ""
 "${pkg}을 제거하고 있기 때문에 그 꾸러미가 사용하던 데이터베이스를 제거하고자 "
 "할 수 있습니다."
@@ -266,7 +266,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:8001
 msgid ""
-"If no longer have need of the data being stored by ${pkg}, you should choose "
+"If you no longer have need of the data being stored by ${pkg}, you should choose "
 "this option.  If you want to hold this data for another time, or if you "
 "would rather handle this process manually, you should refuse this option."
 msgstr ""
@@ -586,7 +586,7 @@ msgstr "${pkg}에서 사용할 ${dbvendor}의 저장 디렉토리:"
 #. Description
 #: ../dbconfig-common.templates:21001
 msgid ""
-"Please provide a path where the ${dbvendor} database file for ${pkg}  should "
+"Please provide a path where the ${dbvendor} database file for ${pkg} should "
 "be installed into."
 msgstr "${pkg}의 ${dbvendor} 데이터베이스 파일을 저장할 경로를 입력해주십시오."
 
