@@ -776,7 +776,7 @@ dbc_get_app_pass(){
 	done
 
 	if [ ! "$dbc_dbpass" ]; then
-		dbc_dbpass=`env LANG=C LC_ALL=C sed -n -e 's/[^[:alnum:]]//g;p;q' < /dev/urandom | cut -b1-12`
+		dbc_dbpass=`env LANG=C LC_ALL=C tr -dc "[:alnum:]" < /dev/urandom | dd bs=1 count=12 2>/dev/null`
 		db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
 		db_set $dbc_package/app-password-confirm "$dbc_dbpass"
 	fi

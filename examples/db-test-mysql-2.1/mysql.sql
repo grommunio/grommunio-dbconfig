@@ -10,4 +10,4 @@ create table mytable (
 insert into foo values (1, 'foo');
 insert into foo values (2, 'bar');
 delete from mytable;
-insert into mytable values ('2.0');
+insert into mytable values ('2.1');

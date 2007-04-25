@@ -3,8 +3,13 @@ dbconfig-common (1.8.32) UNRELEASED; urgency=low
   * incorporated the suggested grammatical corrections to debconf templates,
     doing my best to avoid fuzzying current translations.  thanks to
     Helge Kreutzmann for finding these (closes: #400784).
+  * fixed random password generating code so that passwords are always
+    12 characters long.  previously a newline character from /dev/urandom
+    could cause it to be truncated.
+  * correction version number in sample sql script for the db-test-mysql-2.1
+    example package.  thanks to Niko Tyni (closes: #421009).
 
- -- sean finney <seanius@debian.org>  Sat, 10 Mar 2007 20:02:32 +0100
+ -- sean finney <seanius@debian.org>  Thu, 26 Apr 2007 00:35:31 +0200
 
 dbconfig-common (1.8.31) unstable; urgency=low
 
