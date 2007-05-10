@@ -8,8 +8,10 @@ dbconfig-common (1.8.32) UNRELEASED; urgency=low
     could cause it to be truncated.
   * correction version number in sample sql script for the db-test-mysql-2.1
     example package.  thanks to Niko Tyni (closes: #421009).
+  * fixed typo in french debconf translations, thanks to Frédéric Bothamy
+    for pointing this out (closes: #422196).
 
- -- sean finney <seanius@debian.org>  Thu, 26 Apr 2007 00:35:31 +0200
+ -- sean finney <seanius@debian.org>  Thu, 10 May 2007 16:43:15 +0200
 
 dbconfig-common (1.8.31) unstable; urgency=low
 

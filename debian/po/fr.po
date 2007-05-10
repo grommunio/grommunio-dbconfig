@@ -180,7 +180,7 @@ msgid ""
 "for unrelated reasons), you should not select this option."
 msgstr ""
 "Si vous souhaitez réinstaller la base de données de ${pkg}, vous "
-"devriezchoisir cette option. Dans le cas contraire, ou si vous reconfigurez "
+"devriez choisir cette option. Dans le cas contraire, ou si vous reconfigurez "
 "le paquet pour d'autres raisons, ne la choisissez pas."
 
 #. Type: boolean
