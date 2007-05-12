@@ -1,4 +1,4 @@
-dbconfig-common (1.8.32) UNRELEASED; urgency=low
+dbconfig-common (1.8.32) unstable; urgency=low
 
   * incorporated the suggested grammatical corrections to debconf templates,
     doing my best to avoid fuzzying current translations.  thanks to
@@ -10,8 +10,10 @@ dbconfig-common (1.8.32) UNRELEASED; urgency=low
     example package.  thanks to Niko Tyni (closes: #421009).
   * fixed typo in french debconf translations, thanks to Frédéric Bothamy
     for pointing this out (closes: #422196).
+  * small fix for created nested subdirectories, which will be used by
+    the soon-coming webapps-common package.
 
- -- sean finney <seanius@debian.org>  Thu, 10 May 2007 16:43:15 +0200
+ -- sean finney <seanius@debian.org>  Sat, 12 May 2007 14:41:27 +0200
 
 dbconfig-common (1.8.31) unstable; urgency=low
 

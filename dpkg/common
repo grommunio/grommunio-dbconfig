@@ -494,6 +494,9 @@ dbc_authmethod_user='`dbc_sq_escape $dbc_authmethod_user`'
 ##
 
 EOF
+	# apps registered via webapps-common might use nested directories, so
+	# we should make sure the directories exist
+	mkdir -p "`dirname \"$dbc_packageconfig\"`"
 	ucf "$tfile" "$dbc_packageconfig"
 	rm -f "$tfile"
 	if [ "$dbc_generate_include" ]; then
