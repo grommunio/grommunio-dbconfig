@@ -1,3 +1,9 @@
+dbconfig-common (1.8.33) UNRELEASED; urgency=low
+
+  * NOT RELEASED YET
+
+ -- sean finney <seanius@debian.org>  Sat, 12 May 2007 15:22:42 +0200
+
 dbconfig-common (1.8.32) unstable; urgency=low
 
   * incorporated the suggested grammatical corrections to debconf templates,
