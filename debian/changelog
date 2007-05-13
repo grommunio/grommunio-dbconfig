@@ -1,16 +1,17 @@
-dbconfig-common (1.8.33) UNRELEASED; urgency=low
+dbconfig-common (1.8.33) unstable; urgency=low
 
-  * NOT RELEASED YET
   * include a long-neglected fix from Adam Lebsack, which seems to fix the
     problems prevents dbconfig-common from working with dash (closes: #406127).
-  * remove some straggler bashisms, and use printf instead of echo
-    for the dbc_log functions
+    this was also likely the cause of dbconfig appearing to attempt creating
+    the database/user in the wrong order (closes: #418479).
+  * remove some extra straggler bashisms, and use printf instead of echo
+    for the dbc_log functions.
   * change function names for some internal debugging/logging functions.
   * now dbc defaults to logging to /var/log/dbconfig-common/dbc.log, which
     can perhaps make it a bit easier to get debugging info from folks who
     experience bugs.
 
- -- sean finney <seanius@debian.org>  Sun, 13 May 2007 14:53:31 +0200
+ -- sean finney <seanius@debian.org>  Sun, 13 May 2007 15:06:01 +0200
 
 dbconfig-common (1.8.32) unstable; urgency=low
 
