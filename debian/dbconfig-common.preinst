@@ -7,7 +7,7 @@ set -e
 if [ ! -d /var/log/dbconfig-common ]; then
 	mkdir /var/log/dbconfig-common
 	touch /var/log/dbconfig-common/dbc.log
-	chown 600 /var/log/dbconfig-common/dbc.log
+	chmod 600 /var/log/dbconfig-common/dbc.log
 fi
 
 #DEBHELPER#
