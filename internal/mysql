@@ -72,6 +72,7 @@ dbc_mysql_exec_file(){
 		return 1
 	fi
 
+	l_dbname=
 	if [ ! "$_dbc_nodb" ]; then
 		l_dbname="$dbc_dbname"
 	fi
