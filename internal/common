@@ -9,36 +9,22 @@
 ## dbc_logpart: log interal messages (without newline)
 ##
 dbc_logpart(){
-	# for the time being, at least, let's default to verbose
-	#if [ "$dbc_debug" ]; then
-		echo -ne "$@ " >&2
-	#fi
-	if [ "$dbc_log" ]; then
-		dbc_log="$dbc_log $@"
-	else
-		dbc_log="$@ "
-	fi
+	printf "$@ " >&2
+	printf "$@ " >> /var/log/dbconfig-common/dbc.log
 }
 
 ##
 ## dbc_logline: log interal messages
 ##
 dbc_logline(){
-	# for the time being, at least, let's default to verbose
-	#if [ "$dbc_debug" ]; then
-		echo -e "$@." >&2
-	#fi
-	if [ "$dbc_log" ]; then
-		dbc_log="$dbc_log $@."
-	else
-		dbc_log="$@."
-	fi
+	printf "$@.\n" >&2
+	printf "$@.\n" >> /var/log/dbconfig-common/dbc.log
 }
 
 ###
 ### simple debugging function
 ###
-dbc_debug(){
+_dbc_debug(){
 	if [ "$dbc_debug" ]; then
 		dbc_logline $@
 	fi
