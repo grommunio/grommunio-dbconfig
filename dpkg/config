@@ -5,7 +5,7 @@
 dbc_go(){
 	local f db happy default_dbtype host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATE iformat ifile install_question migrating userdb_prio
 	. /usr/share/dbconfig-common/dpkg/common
-	dbc_debug "(config) dbc_go() $@"
+	_dbc_debug "(config) dbc_go() $@"
 
 	dbc_config $@
 
@@ -30,7 +30,7 @@ dbc_go(){
 	## chain.
 	##
 	if ! dbc_register_debconf; then
-		dbc_debug "dbconfig-common not yet setup, deferring configuration."
+		_dbc_debug "dbconfig-common not yet setup, deferring configuration."
 		return 0
 	fi
 	
@@ -378,7 +378,7 @@ dbc_migrate() {
 
 	dbc_logpart "migrating old settings into dbconfig-common: "
 	if [ "$dbc_debug" ]; then
-		dbc_debug "dbconfig-load-include $dbc_load_include_args -f $iformat $ifile"
+		_dbc_debug "dbconfig-load-include $dbc_load_include_args -f $iformat $ifile"
 		dbconfig-load-include $dbc_load_include_args -f $iformat $ifile
 	fi
 	eval `dbconfig-load-include $dbc_load_include_args -f $iformat $ifile`

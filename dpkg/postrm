@@ -3,7 +3,7 @@
 ###
 dbc_go(){
 	. /usr/share/dbconfig-common/dpkg/common
-	dbc_debug "(postrm) dbc_go() $@"
+	_dbc_debug "(postrm) dbc_go() $@"
 	dbc_config $@
 
 	if [ "$dbc_command" = "upgrade" ]; then

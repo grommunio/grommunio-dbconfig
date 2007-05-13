@@ -1,2 +1,2 @@
 dbc_hardcoded_dbtype=pgsql
-. /usr/share/dbconfig-common/dpkg/prerm $@
+. /usr/share/dbconfig-common/dpkg/prerm

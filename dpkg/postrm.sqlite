@@ -1,2 +1,2 @@
 dbc_hardcoded_dbtype=sqlite
-. /usr/share/dbconfig-common/dpkg/postrm $@
+. /usr/share/dbconfig-common/dpkg/postrm

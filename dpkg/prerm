@@ -5,7 +5,7 @@ dbc_go(){
 	local need_admin_pw dumpfile nowtime
 
 	. /usr/share/dbconfig-common/dpkg/common
-	dbc_debug "(prerm) dbc_go() $@"
+	_dbc_debug "(prerm) dbc_go() $@"
 
 	dbc_config $@
 

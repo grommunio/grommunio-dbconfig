@@ -1,2 +1,2 @@
 dbc_hardcoded_dbtype=pgsql
-. /usr/share/dbconfig-common/dpkg/preinst $@
+. /usr/share/dbconfig-common/dpkg/preinst 

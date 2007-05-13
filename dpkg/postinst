@@ -5,7 +5,7 @@ dbc_go(){
 	local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dumpfile _dbc_asuser reinstall
 
 	. /usr/share/dbconfig-common/dpkg/common
-	dbc_debug "(postinst) dbc_go() $@"
+	_dbc_debug "(postinst) dbc_go() $@"
 	dbc_config $@
 
 	###
@@ -252,7 +252,7 @@ _dbc_find_upgrades(){
 ##
 _dbc_apply_upgrades(){
 	local f vers sqlfile admsqlfile scriptfile
-	dbc_debug "_dbc_apply_upgrades() $@"
+	_dbc_debug "_dbc_apply_upgrades() $@"
 	# check for new upgrades in these three locations
 	vers="$1"
 	sqlfile="$dbc_share/data/$dbc_package/upgrade/$dbc_dbtype/$vers"

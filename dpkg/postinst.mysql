@@ -1,2 +1,2 @@
 dbc_hardcoded_dbtype=mysql
-. /usr/share/dbconfig-common/dpkg/postinst $@
+. /usr/share/dbconfig-common/dpkg/postinst
