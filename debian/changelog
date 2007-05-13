@@ -1,3 +1,9 @@
+dbconfig-common (1.8.34) UNRELEASED; urgency=low
+
+  * NOT RELEASED YET
+
+ -- sean finney <seanius@debian.org>  Sun, 13 May 2007 15:48:15 +0200
+
 dbconfig-common (1.8.33) unstable; urgency=low
 
   * include a long-neglected fix from Adam Lebsack, which seems to fix the
