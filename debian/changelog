@@ -1,8 +1,9 @@
 dbconfig-common (1.8.34) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
+  * create leading elements of purge-time data dump, if necessary.
 
- -- sean finney <seanius@debian.org>  Sun, 13 May 2007 15:48:15 +0200
+ -- sean finney <seanius@debian.org>  Sun, 13 May 2007 23:57:28 +0200
 
 dbconfig-common (1.8.33) unstable; urgency=low
 
