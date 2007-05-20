@@ -1,9 +1,10 @@
-dbconfig-common (1.8.34) UNRELEASED; urgency=low
+dbconfig-common (1.8.34) unstable; urgency=low
 
-  * NOT RELEASED YET
+  * new support for sqlite3, thanks to the patch from Vincent Bernat!
+    (closes: #425262).
   * create leading elements of purge-time data dump, if necessary.
 
- -- sean finney <seanius@debian.org>  Sun, 13 May 2007 23:57:28 +0200
+ -- sean finney <seanius@debian.org>  Sun, 20 May 2007 23:13:33 +0200
 
 dbconfig-common (1.8.33) unstable; urgency=low
 

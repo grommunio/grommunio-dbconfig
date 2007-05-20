@@ -33,7 +33,7 @@ dbc_sqlite_exec_file(){
 		return 1
 	fi
 	l_retval=0
-	sqlite "$l_dbfile" < "$l_sqlfile" || l_retval=$?
+	$dbc_sqlite_cmd "$l_dbfile" < "$l_sqlfile" || l_retval=$?
 	return $l_retval
 }
 
@@ -78,7 +78,7 @@ dbc_sqlite_createdb(){
 	local ret l_dbfile l_owner l_perms
 	dbc_status=error
 
-	_dbc_sanity_check dbname sqlite || return 1
+	_dbc_sanity_check dbname $dbc_dbtype || return 1
 
 	l_dbfile="${dbc_basepath}/${dbc_dbname}"
 	
@@ -173,7 +173,7 @@ dbc_sqlite_dropdb(){
 dbc_sqlite_dump(){
 	local dumpfile
 	dumpfile=$1
-	_dbc_sanity_check dbname sqlite || return 1
+	_dbc_sanity_check dbname $dbc_dbtype || return 1
 	dbc_sqlite_exec_command ".dump" > "$dumpfile"
 	return $?
 }

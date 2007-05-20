@@ -113,11 +113,11 @@ _dbc_sanity_check(){
 				return 1
 			fi
 		;;
-		"sqlite")
-			if ! which sqlite >/dev/null; then
-				dbc_error="No sqlite client to execute.  (have
-				       you installed the sqlite package?"
-				dbc_logline "sanity check failed for sqlite"
+		"sqlite"|"sqlite3")
+			if ! which $1 >/dev/null; then
+				dbc_error="No $1 client to execute.  (have
+				       you installed the $1 package?"
+				dbc_logline "sanity check failed for $1"
 				return 1
 			fi
 		;;

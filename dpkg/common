@@ -43,7 +43,7 @@ dbc_config(){
 	dbc_sqlite_templates="db/dbname db/basepath"
 
 	# all dbtypes supported by dbconfig-common
-	dbc_all_supported_dbtypes="mysql pgsql sqlite"
+	dbc_all_supported_dbtypes="mysql pgsql sqlite sqlite3"
 
 	# database types supporting authenticated access
 	dbc_authenticated_dbtypes="mysql pgsql"
@@ -52,7 +52,7 @@ dbc_config(){
 	dbc_remote_dbtypes="mysql pgsql"
 
 	# database types storing files on the filesystem
-	dbc_fs_dbtypes="sqlite"
+	dbc_fs_dbtypes="sqlite sqlite3"
 
 	###
 	### source the pre-existing config, if it exists
@@ -117,7 +117,7 @@ dbc_set_dbtype_defaults(){
 		dbc_use_dbuser="false"
 		dbc_dbvendor="PostgreSQL"
 	;;
-	sqlite)
+	sqlite|sqlite3)
 		. /usr/share/dbconfig-common/internal/sqlite
 		dbc_createuser_cmd=true
 		dbc_checkuser_cmd=true
@@ -130,9 +130,10 @@ dbc_set_dbtype_defaults(){
 		dbc_register_templates="$dbc_standard_templates $dbc_sqlite_templates"
 		dbc_default_admin=""
 		dbc_default_dbuser="";
-		dbc_default_basepath="/var/lib/dbconfig-common/sqlite/$dbc_package"
+		dbc_default_basepath="/var/lib/dbconfig-common/$dbc_dbtype/$dbc_package"
 		dbc_use_dbuser="false"
 		dbc_dbvendor="SQLite"
+		dbc_sqlite_cmd="/usr/bin/$dbc_dbtype"
 	;;
 	*)
 		dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates $dbc_pgsql_templates $dbc_sqlite_templates"
@@ -830,6 +831,8 @@ dbc_detect_installed_dbtype(){
 	"pgsql") testfile='/usr/bin/psql'
 	;;
 	"sqlite") testfile='/usr/bin/sqlite'
+	;;
+	"sqlite3") testfile='/usr/bin/sqlite3'
 	;;
 	"")
 	;;

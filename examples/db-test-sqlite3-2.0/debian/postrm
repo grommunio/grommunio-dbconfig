@@ -1,0 +1,21 @@
+#!/bin/sh
+
+set -e
+#set -x
+
+if [ -f /usr/share/debconf/confmodule ]; then
+    . /usr/share/debconf/confmodule
+fi
+if [ -f /usr/share/dbconfig-common/dpkg/postrm.sqlite ]; then
+    . /usr/share/dbconfig-common/dpkg/postrm.sqlite3
+    dbc_go db-test-sqlite3 $@
+fi
+
+if [ "$1" = "purge" ]; then
+	rm -f /etc/db-test-sqlite3/debian-db.php
+	if which ucf >/dev/null 2>&1; then
+		ucf --purge /etc/db-test-sqlite3/debian-db.php
+	fi
+fi
+
+#DEBHELPER#
