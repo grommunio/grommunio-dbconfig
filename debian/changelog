@@ -1,3 +1,9 @@
+dbconfig-common (1.8.35) UNRELEASED; urgency=low
+
+  * NOT RELEASED YET
+
+ -- sean finney <seanius@debian.org>  Sun, 20 May 2007 23:18:53 +0200
+
 dbconfig-common (1.8.34) unstable; urgency=low
 
   * new support for sqlite3, thanks to the patch from Vincent Bernat!
