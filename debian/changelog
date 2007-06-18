@@ -1,8 +1,10 @@
 dbconfig-common (1.8.35) UNRELEASED; urgency=low
 
-  *  New Mayalalam debconf translations from Praveen A (closes: #426220).
+  * New Mayalalam debconf translations from Praveen A (closes: #426220).
+  * Updated Vietnamese debconf translations from Clytie Siddall 
+    (closes: #426841).
 
- -- sean finney <seanius@debian.org>  Sun, 27 May 2007 13:06:38 +0200
+ -- sean finney <seanius@debian.org>  Mon, 18 Jun 2007 18:15:29 +0100
 
 dbconfig-common (1.8.34) unstable; urgency=low
 
