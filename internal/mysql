@@ -51,7 +51,7 @@ _dbc_mysql_check_connect(){
 	dbc_error=`mysql --defaults-extra-file="$mycnf" </dev/null 2>&1` && constat=good
 	rm -f $mycnf
 	if [ "$constat" = "bad" ]; then
-		dbc_logline="unable to connect to mysql server"
+		dbc_logline "unable to connect to mysql server"
 		return 1
 	fi
 }
@@ -151,16 +151,8 @@ dbc_mysql_check_user(){
 ###	all functions return non-zero on error
 ###
 
-# File:         mysql-createdb.sh
-# Description:  Creates a database.
-# Needs:        $dbc_dbname
-#               $dbc_dbadmin
-# Sets:         $dbc_status = {error, nothing, create}
-#               $dbc_error = error message (if $dbc_status = error)
-
 dbc_mysql_createdb(){
 	local ret l_dbname _dbc_nodb
-	dbc_status=error
 
 	_dbc_sanity_check dbname dbadmin mysql || return 1
 	_dbc_mysql_check_connect || return 1
@@ -169,7 +161,6 @@ dbc_mysql_createdb(){
 
 	if _dbc_mysql_check_database "$dbc_dbname"; then
 		dbc_logline "already exists"
-		dbc_status=nothing
 	else
 		_dbc_nodb="yes" dbc_mysql_exec_command "CREATE DATABASE $dbc_dbname"
 		ret=$?
@@ -181,7 +172,6 @@ dbc_mysql_createdb(){
 				dbc_logline "failed"
 			else
 				dbc_logline "success"
-				dbc_status=create
 			fi
 		else
 			dbc_logline "failed"
@@ -195,12 +185,8 @@ dbc_mysql_createdb(){
 #		$dbc_dbadmin   - the administrator name.
 #		$dbc_dbadmpass - the administrator password.
 # Description:	drops a database.
-# Sets:		$dbc_status = {error, nothing, drop}
-#		$dbc_error = error message (if dbc_status = error).
 
 dbc_mysql_dropdb(){
-	dbc_status=error
-
 	_dbc_sanity_check dbname dbadmin mysql || return 1
 	_dbc_mysql_check_connect || return 1
 
@@ -214,13 +200,11 @@ dbc_mysql_dropdb(){
 				dbc_logline "failed"
 			else
 				dbc_logline "success"
-				dbc_status=drop
 			fi
 		else
 			dbc_logline "does not exist"
 		fi
 	else
-		dbc_status=nothing
 		dbc_logline "database does not exist"
 	fi
 }
@@ -234,13 +218,9 @@ dbc_mysql_dropdb(){
 #		$dbc_dbserver  - the server to connect to (defaults to localhost).
 #		$dbc_dbadmin   - the administrator name.
 #		$dbc_dbadmpass - the administrator password.
-# Sets:		$dbc_status = {error, create, nothing}
-#		$dbc_error = error message (if $dbc_status = error)
 
 dbc_mysql_createuser(){
 	local l_dballow l_sqlfile l_dbname l_ret
-
-	dbc_status=error
 
 	_dbc_sanity_check dbuser dbname dbadmin mysql || return 1
 	_dbc_mysql_check_connect || return 1
@@ -265,7 +245,6 @@ GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTI
 FLUSH PRIVILEGES;
 EOF
 	if dbc_mysql_check_user; then
-		dbc_status=nothing
 		dbc_logline "already exists"
 	else
 		l_dbname=$dbc_dbname
@@ -280,7 +259,6 @@ EOF
 				l_ret=1
 				dbc_logline "failed"
 			else
-				dbc_status=create
 				dbc_logline "success"
 			fi
 		else
@@ -299,13 +277,9 @@ EOF
 #		$dbc_dbadmin   - the administrator name.
 #		$dbc_dbadmpass - the administrator password.
 # Description:	drops a database user.
-# Sets:		$dbc_status = {error, nothing, drop }
-#		$dbc_error = error message (if dbc_status = error).
 
 dbc_mysql_dropuser(){
 	local l_sqlfile l_dballow
-
-	dbc_status=error
 
 	_dbc_sanity_check dbuser dbname dbadmin mysql || return 1
 	_dbc_mysql_check_connect || return 1
@@ -322,7 +296,6 @@ dbc_mysql_dropuser(){
 
 	dbc_logpart "revoking access to database $dbc_dbname from $dbc_dbuser@$l_dballow:"
 	if ! dbc_mysql_check_user; then
-		dbc_status="nothing"
 		dbc_logline "access does not exist"
 	else
 		l_sqlfile=`mktemp -t dbconfig-common.sql.XXXXXX`
@@ -333,7 +306,6 @@ REVOKE ALL PRIVILEGES ON \`$dbc_dbname\`.* FROM '$dbc_dbuser'@'$l_dballow';
 FLUSH PRIVILEGES;
 EOF
 		if _dbc_nodb="yes" dbc_mysql_exec_file "$l_sqlfile" 2>/dev/null; then
-			dbc_status=drop
 			dbc_logline "success"
 		else
 			dbc_logline "failed"
@@ -355,6 +327,13 @@ dbc_mysql_dump(){
 	dbc_error=`mysqldump --defaults-file="$mycnf" $dbc_dbname 2>&1 >$dumpfile` || dumperr=1
 	rm -f $mycnf
 	return $dumperr
+}
+
+##
+## basic installation check
+##
+dbc_mysql_db_installed(){
+	which mysqld >/dev/null 2>&1
 }
 
 ##

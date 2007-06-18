@@ -168,6 +168,17 @@ dbc_sqlite_dropdb(){
 }
 
 ##
+## basic installation check
+##
+dbc_sqlite_db_installed(){ 
+	which sqlite >/dev/null 2>&1 
+}
+
+dbc_sqlite3_db_installed(){ 
+	which sqlite3 >/dev/null 2>&1 
+}
+
+##
 ## dump a sqlite database 
 ##
 dbc_sqlite_dump(){

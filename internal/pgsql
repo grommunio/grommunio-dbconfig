@@ -457,6 +457,13 @@ dbc_pgsql_dump(){
 }
 
 ##
+## basic installation check
+##
+dbc_pgsql_db_installed(){
+	test -n "`find /etc/init.d -name 'postgresql*'`"
+}
+
+##
 ## dbc_pgsql_escape_str: properly escape strings passed to pgsql queries
 ##
 dbc_pgsql_escape_str(){

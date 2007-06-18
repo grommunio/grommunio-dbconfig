@@ -62,6 +62,13 @@ dbc_go(){
 		# don't perform the following block of code during upgrades
 		if [ ! "$upgrading" ]; then
 			###
+			### first things first, see if the database package is installed,
+			### and in case of failure provide a more sensible error message.
+			###
+			$dbc_db_installed_cmd || dbc_missing_db_package_error
+			[ "$dbc_tried_again" ] && return 0
+
+			###
 			### now, create the app user account
 			###
 			$dbc_createuser_cmd || dbc_install_error "creating user"

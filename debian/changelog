@@ -3,6 +3,8 @@ dbconfig-common (1.8.35) UNRELEASED; urgency=low
   * New Mayalalam debconf translations from Praveen A (closes: #426220).
   * Updated Vietnamese debconf translations from Clytie Siddall 
     (closes: #426841).
+  * initial attempt at handling more gracefully situations where a
+    database was not installed before the package was installed
 
  -- sean finney <seanius@debian.org>  Mon, 18 Jun 2007 18:15:29 +0100
 

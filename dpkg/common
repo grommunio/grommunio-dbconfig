@@ -31,7 +31,7 @@ dbc_config(){
 	### some internal variables
 	###
 	# templates common to all database types
-	dbc_standard_templates="database-type dbconfig-install dbconfig-upgrade dbconfig-remove dbconfig-reinstall password-confirm app-password-confirm purge upgrade-backup passwords-do-not-match install-error upgrade-error remove-error internal/reconfiguring internal/skip-preseed"
+	dbc_standard_templates="database-type dbconfig-install dbconfig-upgrade dbconfig-remove dbconfig-reinstall password-confirm app-password-confirm purge upgrade-backup passwords-do-not-match install-error upgrade-error remove-error internal/reconfiguring internal/skip-preseed missing-db-package-error"
 
 	# templates common to mysql database types
 	dbc_mysql_templates="mysql/method remote/host remote/newhost mysql/app-pass mysql/admin-user mysql/admin-pass remote/port db/dbname db/app-user"
@@ -85,6 +85,7 @@ dbc_set_dbtype_defaults(){
 	dbc_default_basepath=""
 
 	# now set some variables based on the dbtype
+	dbc_db_installed_cmd="dbc_${dbc_dbtype}_db_installed"
 	case $dbc_dbtype in
 	mysql)
 		. /usr/share/dbconfig-common/internal/mysql
@@ -100,6 +101,7 @@ dbc_set_dbtype_defaults(){
 		dbc_default_admin="root"
 		dbc_default_dbuser=`echo $dbc_package | tr -d +. | cut -c -16`;
 		dbc_dbvendor="MySQL"
+		dbc_dbpackage="mysql-server"
 	;;
 	pgsql)
 		. /usr/share/dbconfig-common/internal/pgsql
@@ -116,6 +118,7 @@ dbc_set_dbtype_defaults(){
 		dbc_default_dbuser=`echo $dbc_package | tr -d +-.`;
 		dbc_use_dbuser="false"
 		dbc_dbvendor="PostgreSQL"
+		dbc_dbpackage="postgresql"
 	;;
 	sqlite|sqlite3)
 		. /usr/share/dbconfig-common/internal/sqlite
@@ -134,6 +137,7 @@ dbc_set_dbtype_defaults(){
 		dbc_use_dbuser="false"
 		dbc_dbvendor="SQLite"
 		dbc_sqlite_cmd="/usr/bin/$dbc_dbtype"
+		dbc_dbpackage="$dbc_dbtype"
 	;;
 	*)
 		dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates $dbc_pgsql_templates $dbc_sqlite_templates"
@@ -519,6 +523,52 @@ EOF
 	fi
 }
 
+
+dbc_abort(){
+	# forget that we've seen all the debconf questions
+	for f in $dbc_register_templates; do
+		db_fset $dbc_package/$f seen false
+	done
+
+	echo "dbconfig-common: $dbc_package $dbc_command: aborted." >&2
+	dbc_postinst_cleanup
+	return 1
+}
+
+
+##
+## what to do if mysql-server etc are not installed
+##
+dbc_missing_db_package_error(){
+	local question
+	echo "warning: database package not installed?" >&2
+	question="$dbc_package/missing-db-package-error"
+	db_fset $question seen false
+	db_subst $question dbpackage $dbc_dbpackage
+	db_input critical $question || true
+	db_go || true
+	db_get $question
+	_dbc_on_error_option="$RET"
+	
+	if [ "$_dbc_on_error_option" = "abort" ]; then
+		dbc_abort
+	fi
+	
+	if [ "$_dbc_on_error_option" = "retry" ]; then
+		# forget that we've seen all the debconf questions
+		for f in $dbc_register_templates; do
+			db_fset $dbc_package/$f seen false
+		done
+		
+		echo "dbconfig-common: $dbc_package $dbc_command: trying again." >&2
+                . /usr/share/dbconfig-common/dpkg/config
+                dbc_go $dbc_package configure $dbc_oldversion
+                . /usr/share/dbconfig-common/dpkg/postinst
+		dbc_go $dbc_package $dbc_command $dbc_oldversion 
+		dbc_tried_again="yes"
+	fi
+}
+
 ##
 ## what to do when something goes wrong during install
 ##
@@ -536,14 +586,7 @@ dbc_install_error(){
 	_dbc_on_error_option="$RET"
 	
 	if [ "$_dbc_on_error_option" = "abort" ]; then
-		# forget that we've seen all the debconf questions
-		for f in $dbc_register_templates; do
-			db_fset $dbc_package/$f seen false
-		done
-		
-		echo "dbconfig-common: $dbc_package $dbc_command: aborted." >&2
-		dbc_postinst_cleanup
-		return 1
+		dbc_abort
 	fi
 	
 	if [ "$_dbc_on_error_option" = "retry" ]; then
@@ -603,13 +646,7 @@ dbc_upgrade_error(){
         _dbc_on_error_option="$RET"
 
         if [ "$_dbc_on_error_option" = "abort" ]; then
-        	# forget that we've seen all the debconf questions
-        	for f in $dbc_register_templates; do
-               		db_fset $dbc_package/$f seen false
-        	done
-		echo "dbconfig-common: $dbc_package $dbc_command: aborted." >&2
-		dbc_postinst_cleanup
-		return 1
+			dbc_abort
         fi
 
         if [ "$_dbc_on_error_option" = "retry" ]; then
@@ -648,27 +685,21 @@ dbc_remove_error(){
         _dbc_on_error_option="$RET"
 
 	if [ "$_dbc_on_error_option" = "abort" ]; then
-        	# forget that we've seen all the debconf questions
-        	for f in $dbc_register_templates; do
-               		db_fset $dbc_package/$f seen false
-        	done
-		echo "dbconfig-common: $dbc_package $dbc_command: aborted." >&2
-		dbc_postinst_cleanup
-		return 1
-        fi
+		dbc_abort
+	fi
 
-        if [ "$_dbc_on_error_option" = "retry" ]; then
-        	# forget that we've seen all the debconf questions
-        	for f in $dbc_register_templates; do
-               		db_fset $dbc_package/$f seen false
-        	done
+	if [ "$_dbc_on_error_option" = "retry" ]; then
+		# forget that we've seen all the debconf questions
+		for f in $dbc_register_templates; do
+			db_fset $dbc_package/$f seen false
+		done
 		echo "dbconfig-common: $dbc_package $dbc_command: retrying." >&2
 		. /usr/share/dbconfig-common/dpkg/config
 		dbc_go $dbc_package configure $dbc_oldversion
 		. /usr/share/dbconfig-common/dpkg/postinst
 		dbc_go $dbc_package $dbc_command $dbc_oldversion
 		dbc_tried_again="yes"
-        fi
+	fi
 }
 
 ##
