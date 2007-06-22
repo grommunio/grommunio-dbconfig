@@ -84,9 +84,9 @@ dbc_go(){
 			### populate the database
 			###
 			# sqlfile is the file to use for installing the database
-			dbc_sqlfile=$dbc_share/data/$dbc_package/install/$dbc_dbtype
-			dbc_sqlfile_adm=$dbc_share/data/$dbc_package/install-dbadmin/$dbc_dbtype
-			dbc_scriptfile=$dbc_share/scripts/$dbc_package/install/$dbc_dbtype
+			dbc_sqlfile=$dbc_share/data/$dbc_basepackage/install/$dbc_dbtype
+			dbc_sqlfile_adm=$dbc_share/data/$dbc_basepackage/install-dbadmin/$dbc_dbtype
+			dbc_scriptfile=$dbc_share/scripts/$dbc_basepackage/install/$dbc_dbtype
 			if [ -f "$dbc_scriptfile" ]; then
 				dbc_logpart "populating database via scriptfile... "
 				if ! sh -c "$dbc_scriptfile $*"; then
@@ -197,9 +197,9 @@ dbc_go(){
 _dbc_find_upgrades(){
 	local f s sqldir admsqldir scriptdir upgradedirs pending sorted placed tlist
 	# check for new upgrades in these three locations
-	sqldir=$dbc_share/data/$dbc_package/upgrade/$dbc_dbtype
-	admsqldir=$dbc_share/data/$dbc_package/upgrade-dbadmin/$dbc_dbtype
-	scriptdir=$dbc_share/scripts/$dbc_package/upgrade/$dbc_dbtype
+	sqldir=$dbc_share/data/$dbc_basepackage/upgrade/$dbc_dbtype
+	admsqldir=$dbc_share/data/$dbc_basepackage/upgrade-dbadmin/$dbc_dbtype
+	scriptdir=$dbc_share/scripts/$dbc_basepackage/upgrade/$dbc_dbtype
 
 	for f in $sqldir $admsqldir $scriptdir; do
 		if [ -d "$f" ]; then
@@ -262,9 +262,9 @@ _dbc_apply_upgrades(){
 	_dbc_debug "_dbc_apply_upgrades() $@"
 	# check for new upgrades in these three locations
 	vers="$1"
-	sqlfile="$dbc_share/data/$dbc_package/upgrade/$dbc_dbtype/$vers"
-	admsqlfile="$dbc_share/data/$dbc_package/upgrade-dbadmin/$dbc_dbtype/$vers"
-	scriptfile="$dbc_share/scripts/$dbc_package/upgrade/$dbc_dbtype/$vers"
+	sqlfile="$dbc_share/data/$dbc_basepackage/upgrade/$dbc_dbtype/$vers"
+	admsqlfile="$dbc_share/data/$dbc_basepackage/upgrade-dbadmin/$dbc_dbtype/$vers"
+	scriptfile="$dbc_share/scripts/$dbc_basepackage/upgrade/$dbc_dbtype/$vers"
 
 
 	# now go through script updates

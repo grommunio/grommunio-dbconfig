@@ -16,6 +16,7 @@ dbc_config(){
 	###
 	dbc_share="/usr/share/dbconfig-common"
 	dbc_package="$1"
+	dbc_basepackage=`echo $dbc_package | cut -d_ -f1`
 	dbc_command="$2"
 	dbc_oldversion="$3"
 
