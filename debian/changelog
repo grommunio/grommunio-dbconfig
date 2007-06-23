@@ -8,6 +8,11 @@ dbconfig-common (1.8.35) UNRELEASED; urgency=low
     text is not yet marked translatable since i don't think it's final yet.
   * do some more under-the-hood stuff for multi-instance support in the up
     and coming webapps-common package.
+  * make sure the _DBC_DBSERVER_ substitution in d-g-i does not result in an 
+    empty string, as is done elsewhere.  thanks to Stefano Zacchiroli for
+    the patch (closes: #429841).
+  * clean up an extra tmpfile that wasn't being deleted by d-g-i, thanks
+    again to Stefano for the patch (closes: #429854).
 
  -- sean finney <seanius@debian.org>  Mon, 18 Jun 2007 18:15:29 +0100
 
