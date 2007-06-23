@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2007-06-18 22:22+0100\n"
+"POT-Creation-Date: 2007-06-23 15:02+0100\n"
 "PO-Revision-Date: 2006-08-29 16:43+0100\n"
 "Last-Translator: Bart Cornelis <cobaco@skolelinux.no>\n"
 "Language-Team: debian-l10n-dutch <debian-l10n-dutch@lists.debian.org>\n"
@@ -342,10 +342,8 @@ msgstr ""
 #. Choices
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
-#: ../dbconfig-common.templates:15001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:15001
 msgid "abort"
 msgstr "afbreken"
 
@@ -355,10 +353,8 @@ msgstr "afbreken"
 #. Choices
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
-#: ../dbconfig-common.templates:15001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:15001
 msgid "retry"
 msgstr "opnieuw proberen"
 
@@ -435,9 +431,7 @@ msgstr ""
 
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
-#: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:14001
 msgid "ignore"
 msgstr "negeren"
 
@@ -514,32 +508,6 @@ msgstr ""
 "om de database automatisch te verwijderen weigeren (dit houdt in dat u de "
 "database later handmatig dient te verwijderen). Mocht u geïnteresseerd "
 "zijnj, dit is de tegengekomen foutmelding:"
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid "Database package required."
-msgstr ""
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid ""
-"To properly configure the database for ${pkg}, it is necessary that you also "
-"have ${dbpackage} installed.  Unfortunately, this can not be done "
-"automatically."
-msgstr ""
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid ""
-"If in doubt, you should choose \"abort\", and install ${dbpackage} before "
-"continuing with the configuration of this package.  If you choose \"retry\", "
-"you will be allowed to choose different answers (in case you chose the wrong "
-"database type by mistake).  If you choose \"ignore\", then installation will "
-"continue as normal."
-msgstr ""
 
 #. Type: select
 #. Description

@@ -196,9 +196,9 @@ _Description: Error removing database for ${pkg}.  Retry?
 
 Template: dbconfig-common/missing-db-package-error
 Type: select
-__Choices: abort, retry, ignore
+Choices: abort, retry, ignore
 Default: abort
-_Description: Database package required.
+Description: Database package required.
  To properly configure the database for ${pkg}, it is necessary
  that you also have ${dbpackage} installed.  Unfortunately, this can
  not be done automatically.
@@ -208,6 +208,9 @@ _Description: Database package required.
  you will be allowed to choose different answers (in case you chose the
  wrong database type by mistake).  If you choose "ignore", then installation
  will continue as normal.
+ .
+ (Note to translators: don't bother translating this message yet, as the
+  text/wording is not stabilized)
 
 Template: dbconfig-common/remote/host
 Type: select

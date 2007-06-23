@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2007-06-18 22:22+0100\n"
+"POT-Creation-Date: 2007-06-23 15:02+0100\n"
 "PO-Revision-Date: 2007-02-22 23:01+0100\n"
 "Last-Translator: Jacobo Tarrio <jtarrio@debian.org>\n"
 "Language-Team: Galician <proxecto@trasno.net>\n"
@@ -329,10 +329,8 @@ msgstr "Os contrasinais que introduciu non son iguais. Volva tentalo."
 #. Choices
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
-#: ../dbconfig-common.templates:15001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:15001
 msgid "abort"
 msgstr "abortar"
 
@@ -342,10 +340,8 @@ msgstr "abortar"
 #. Choices
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
-#: ../dbconfig-common.templates:15001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:15001
 msgid "retry"
 msgstr "volver tentalo"
 
@@ -418,9 +414,7 @@ msgstr ""
 
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
-#: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:14001
 msgid "ignore"
 msgstr "ignorar"
 
@@ -491,32 +485,6 @@ msgstr ""
 "averiguar que causou este erro e arranxalo, ou pode rexeitar a oferta de "
 "axuda para eliminar a base de datos (isto implica que ha ter que eliminar a "
 "base de datos manualmente). Por se axuda, esta é a mensaxe de erro que houbo:"
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid "Database package required."
-msgstr ""
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid ""
-"To properly configure the database for ${pkg}, it is necessary that you also "
-"have ${dbpackage} installed.  Unfortunately, this can not be done "
-"automatically."
-msgstr ""
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid ""
-"If in doubt, you should choose \"abort\", and install ${dbpackage} before "
-"continuing with the configuration of this package.  If you choose \"retry\", "
-"you will be allowed to choose different answers (in case you chose the wrong "
-"database type by mistake).  If you choose \"ignore\", then installation will "
-"continue as normal."
-msgstr ""
 
 #. Type: select
 #. Description

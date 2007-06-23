@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.5.1\n"
 "Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2007-06-18 22:22+0100\n"
+"POT-Creation-Date: 2007-06-23 15:02+0100\n"
 "PO-Revision-Date: 2005-04-13 18:51-0300\n"
 "Last-Translator: Gustavo Noronha Silva <kov@debian.org>\n"
 "Language-Team: Brazilian Portuguese <debian-l10n-portuguese@lists.debian."
@@ -338,10 +338,8 @@ msgstr "As senhas que você forneceu não batem. Por favor, tente de novo."
 #. Choices
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
-#: ../dbconfig-common.templates:15001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:15001
 msgid "abort"
 msgstr ""
 
@@ -351,10 +349,8 @@ msgstr ""
 #. Choices
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
-#: ../dbconfig-common.templates:15001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:15001
 msgid "retry"
 msgstr ""
 
@@ -420,9 +416,7 @@ msgstr ""
 
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
-#: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:14001
 msgid "ignore"
 msgstr ""
 
@@ -487,32 +481,6 @@ msgstr ""
 "duas opções: você pode encontrar o que causou esse erro e consertá-lo ou "
 "pode recusar a oferta de ajuda para removê-la (a última implica que você "
 "terá que remover a base manualmente)."
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid "Database package required."
-msgstr ""
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid ""
-"To properly configure the database for ${pkg}, it is necessary that you also "
-"have ${dbpackage} installed.  Unfortunately, this can not be done "
-"automatically."
-msgstr ""
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid ""
-"If in doubt, you should choose \"abort\", and install ${dbpackage} before "
-"continuing with the configuration of this package.  If you choose \"retry\", "
-"you will be allowed to choose different answers (in case you chose the wrong "
-"database type by mistake).  If you choose \"ignore\", then installation will "
-"continue as normal."
-msgstr ""
 
 #. Type: select
 #. Description

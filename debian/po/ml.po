@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig 1.0\n"
 "Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2007-06-18 22:22+0100\n"
+"POT-Creation-Date: 2007-06-23 15:02+0100\n"
 "PO-Revision-Date: 2007-05-26 15:24+0530\n"
 "Last-Translator: Swathanthra malayalam computing <smc-discuss@googlegroups."
 "com>\n"
@@ -335,10 +335,8 @@ msgstr "നിങ്ങള്‍ നല്‍കിയ അടയാളവാക�
 #. Choices
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
-#: ../dbconfig-common.templates:15001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:15001
 msgid "abort"
 msgstr "പിന്തിരിയുക"
 
@@ -348,10 +346,8 @@ msgstr "പിന്തിരിയുക"
 #. Choices
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
-#: ../dbconfig-common.templates:15001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:15001
 msgid "retry"
 msgstr "വീണ്ടും ശ്രമിയ്ക്കുക"
 
@@ -423,9 +419,7 @@ msgstr ""
 
 #. Type: select
 #. Choices
-#. Type: select
-#. Choices
-#: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:16001
+#: ../dbconfig-common.templates:14001
 msgid "ignore"
 msgstr "അവഗണിയ്ക്കുക"
 
@@ -497,32 +491,6 @@ msgstr ""
 "ഈ പിഴവ് പറ്റാന്‍ കാരണമെന്താണെന്ന് കണ്ടുപിടിച്ച് തിരുത്തുകയോ അല്ലെങ്കില്‍ ഡാറ്റാബേസ് നീക്കം ചെയ്യാന്‍ "
 "സഹായത്തിനായുള്ള ഈ വാഗ്ദാനം നിരസിയ്ക്കാം (രണ്ടാമത്തേതിനര്‍ത്ഥം നിങ്ങള്‍ തന്നത്താന്‍ ഡാറ്റാബേസ് "
 "നീക്കം ചെയ്യേണ്ടി വരുമെന്നാണ്). ഇതാണ് പറ്റിയ പിഴവ്, ഇതെന്തിനെങ്കിലും സഹായിയ്ക്കുമെങ്കില്‍:"
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid "Database package required."
-msgstr ""
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid ""
-"To properly configure the database for ${pkg}, it is necessary that you also "
-"have ${dbpackage} installed.  Unfortunately, this can not be done "
-"automatically."
-msgstr ""
-
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:16002
-msgid ""
-"If in doubt, you should choose \"abort\", and install ${dbpackage} before "
-"continuing with the configuration of this package.  If you choose \"retry\", "
-"you will be allowed to choose different answers (in case you chose the wrong "
-"database type by mistake).  If you choose \"ignore\", then installation will "
-"continue as normal."
-msgstr ""
 
 #. Type: select
 #. Description
