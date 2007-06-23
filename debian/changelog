@@ -1,4 +1,4 @@
-dbconfig-common (1.8.35) UNRELEASED; urgency=low
+dbconfig-common (1.8.35) unstable; urgency=low
 
   * New Mayalalam debconf translations from Praveen A (closes: #426220).
   * Updated Vietnamese debconf translations from Clytie Siddall 
