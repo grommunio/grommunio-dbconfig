@@ -1,8 +1,13 @@
 dbconfig-common (1.8.36) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
+  * added documentation and support for removal logic, to allow the
+    packager to have arbitrary sql/scripts run when the package is
+    being removed.  thanks to Stefano Zacchiroli for the suggestion.
+    (closes: #429722).
+  * another internal change or two needed for webapps-common.
 
- -- sean finney <sean@rangda.stickybit.se>  Sat, 23 Jun 2007 17:06:47 +0100
+ -- sean finney <seanius@debian.org>  Mon, 23 Jul 2007 11:25:56 +0200
 
 dbconfig-common (1.8.35) unstable; urgency=low
 

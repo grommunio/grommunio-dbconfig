@@ -888,7 +888,11 @@ dbc_register_debconf(){
 			return 1
 		fi
 		# perform some basic customizing substitutions
-		db_subst $dbc_package/$f pkg $dbc_package
+		if [ "$dbc_packagetitle" ]; then
+			db_subst $dbc_package/$f pkg $dbc_packagetitle
+		else
+			db_subst $dbc_package/$f pkg $dbc_package
+		fi
 		if [ "$dbc_dbvendor" ]; then
 			db_subst $dbc_package/$f dbvendor $dbc_dbvendor
 		fi

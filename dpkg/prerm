@@ -2,7 +2,7 @@
 ### some global variables etc
 ###
 dbc_go(){
-	local need_admin_pw dumpfile nowtime
+	local need_admin_pw dumpfile nowtime rmscript rmsql purgescript purgesql tsubstfile
 
 	. /usr/share/dbconfig-common/dpkg/common
 	_dbc_debug "(prerm) dbc_go() $@"
@@ -42,6 +42,34 @@ dbc_go(){
 
 		if [ "$dbc_remove" != "true" ]; then
 			return 0;
+		fi
+
+		###
+		###	package removal hooks
+		###
+		rmscript=/usr/share/dbconfig-common/scripts/$dbc_package/remove/$dbc_dbtype
+		rmsql=/usr/share/dbconfig-common/data/$dbc_package/remove/$dbc_dbtype
+		# run the script if it exists
+		if [ -f "$rmscript" ]; then
+			dbc_logpart "running maintainer removal script hook... "
+			if ! sh -c "$rmscript \"$@\""; then
+				dbc_error="$rmscript existed with non-zero status"
+				dbc_remove_error "running maintainer removal hook"
+			fi
+			dbc_logline "done"
+		fi
+		# run the sql if it exists
+		if [ -f "$rmsql" ]; then
+			dbc_logpart "running maintainer removal sql hook... "
+			if [ ! "$dbc_sql_substitutions" ]; then
+				$dbc_sqlfile_cmd $rmsql || dbc_remove_error "running maintainer removal sql hook"
+			else
+				tsubstfile=`dbc_mktemp`
+				/usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile_adm $dbc_packageconfig > $tsubstfile
+				$dbc_sqlfile_cmd $tsubstfile || dbc_remove_error "running maintainer removal sql hook"
+				rm -f $tsubstfile
+			fi
+			dbc_logline "done"
 		fi
 
 		###

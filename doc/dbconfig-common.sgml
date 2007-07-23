@@ -395,6 +395,36 @@ fi
 			to not take any actions apart from prompting the local
             administrator for the pertinent information.
 
+		<sect1 id="removal">Packages that require extra logic during removal
+			<p>
+			sometimes, it may be that your install sql/scripts
+			perform operations that aren't automatically
+			undone by package removal.  for example, if your
+			package gives extra grants to a user (such as
+			stored procedures) it's possible that grants
+			will not automatically be revoked, which could
+			cause problems for later installations as well
+			as potential security concerns.  for this and
+			any other use you may need it for, you can place
+			files in the following locations for "removal"
+			maintainer code:
+
+			<list>
+			<item><file>/usr/share/dbconfig-common/data/PACKAGE/remove/DBTYPE/VERSION</file>
+			<item><file>/usr/share/dbconfig-common/scripts/PACKAGE/remove/DBTYPE/VERSION</file>
+			</list>
+
+			<p>
+			this works just like the install/upgrade code,
+			only it always runs a¿ the dbadmin.  this code
+			is run when the local admin does not opt out of
+			deconfiguration assistance (the default is to
+			have this assistance, though database purging is
+			a seperate question with a default of false).
+			Note that if you need to perform template
+			substitution, you should set dbc_sql_substitutions
+			to "yes" in your prerm maintainer script as well.
+
 		<sect1 id="defaults">Hinting defaults and advanced control of configuration/installation
 			<p>
 			<package>dbconfig-common</package> has a set of pre-defined default
@@ -470,7 +500,8 @@ fi
 				<item>specifies encoding for created
 				postgres databases (defaults to:
 				empty/system default)
-			<tag>dbc_sql_substitutions (used in: <var>postinst</var>)
+			<tag>dbc_sql_substitutions (used in: <var>postinst</var>, 
+			                            sometimes <var>postrm</var>)
 				<item>if nonempty, specifies that
 				sql files should be piped through
 				a template substitution filter
