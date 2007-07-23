@@ -401,7 +401,7 @@ fi
 			perform operations that aren't automatically
 			undone by package removal.  for example, if your
 			package gives extra grants to a user (such as
-			stored procedures) it's possible that grants
+			triggers) it's possible that grants
 			will not automatically be revoked, which could
 			cause problems for later installations as well
 			as potential security concerns.  for this and
@@ -416,14 +416,14 @@ fi
 
 			<p>
 			this works just like the install/upgrade code,
-			only it always runs a¿ the dbadmin.  this code
-			is run when the local admin does not opt out of
-			deconfiguration assistance (the default is to
-			have this assistance, though database purging is
-			a seperate question with a default of false).
-			Note that if you need to perform template
-			substitution, you should set dbc_sql_substitutions
-			to "yes" in your prerm maintainer script as well.
+			only it always runs as the dbadmin.  this code
+			is run by default, unless the local admin
+			opts out of deconfiguration assistance (note
+			that this is seperate from database purging,
+			which does not happen by default).  note that
+			if you need to perform template substitution,
+			you should set dbc_sql_substitutions to "yes"
+			in your prerm maintainer script as well.
 
 		<sect1 id="defaults">Hinting defaults and advanced control of configuration/installation
 			<p>
