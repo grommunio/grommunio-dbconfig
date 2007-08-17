@@ -7,6 +7,7 @@ dbconfig-common (1.8.36) UNRELEASED; urgency=low
     and testing (closes: #429722).
   * another internal change or two needed for webapps-common.
   * modified build-dependencies related to tetex/texlive.
+  * new Slovak debconf translations thanks to Ivan Masár (closes: #437671).
 
  -- sean finney <seanius@debian.org>  Sat, 18 Aug 2007 00:13:25 -0700
 
