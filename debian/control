@@ -2,7 +2,7 @@ Source: dbconfig-common
 Section: admin
 Priority: optional
 Maintainer: sean finney <seanius@debian.org>
-Build-Depends: debhelper (>= 4.0.0), debiandoc-sgml, po-debconf, tetex-extra, gs
+Build-Depends: debhelper (>= 4.0.0), debiandoc-sgml, po-debconf, gs, texlive-latex-recommended | tetex-bin, texlive-latex-extra | tetex-extra, texlive-fonts-recommended | tetex-extra
 Standards-Version: 3.7.2
 
 Package: dbconfig-common
