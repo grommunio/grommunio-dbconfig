@@ -1,3 +1,9 @@
+dbconfig-common (1.8.37) UNRELEASED; urgency=low
+
+  * NOT RELEASED YET
+
+ -- sean finney <sean@rangda.stickybit.se>  Sun, 02 Sep 2007 13:50:18 +0200
+
 dbconfig-common (1.8.36) unstable; urgency=low
 
   * added documentation and support for removal logic, to allow the
