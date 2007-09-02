@@ -1,4 +1,4 @@
-dbconfig-common (1.8.36) UNRELEASED; urgency=low
+dbconfig-common (1.8.36) unstable; urgency=low
 
   * NOT RELEASED YET
   * added documentation and support for removal logic, to allow the
@@ -9,7 +9,7 @@ dbconfig-common (1.8.36) UNRELEASED; urgency=low
   * modified build-dependencies related to tetex/texlive.
   * new Slovak debconf translations thanks to Ivan Masár (closes: #437671).
 
- -- sean finney <seanius@debian.org>  Sat, 18 Aug 2007 00:13:25 -0700
+ -- sean finney <seanius@debian.org>  Sun, 02 Sep 2007 13:30:50 +0200
 
 dbconfig-common (1.8.35) unstable; urgency=low
 
