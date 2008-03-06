@@ -5,6 +5,7 @@ dbconfig-common (1.8.37) UNRELEASED; urgency=low
     admin password.  Thanks! (closes: #439081).
   * Fix from Niko Tyni for problems with opting out in preconfiguration
     scenarios (closes: #469728).
+  * Remove default logfile path/dir on purge (closes: #455018).
 
  -- Sean Finney <seanius@debian.org>  Thu, 06 Mar 2008 23:37:03 +0100
 
