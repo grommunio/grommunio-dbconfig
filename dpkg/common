@@ -65,8 +65,10 @@ dbc_config(){
 	# the database types that support it
 	if [ "$dbc_remote_questions_default" = "true" ]; then
 		dbc_remote_questions_priority="high"
+		dbc_default_pgsql_authmethod_admin="password"
 	else
 		dbc_remote_questions_priority="low"
+		dbc_default_pgsql_authmethod_admin="ident"
 	fi
 
 	dbc_set_dbtype_defaults $dbc_dbtype
@@ -244,6 +246,8 @@ dbc_preseed_package_debconf(){
 	if [ -z "$dbc_dbtype" ] || [ "$dbc_dbtype" = "pgsql" ]; then
 		if [ "$dbc_authmethod_admin" ]; then
 			db_set $dbc_package/pgsql/authmethod-admin "$dbc_authmethod_admin"
+		elif [ "$dbc_default_pgsql_authmethod_admin" ]; then
+			db_set $dbc_package/pgsql/authmethod-admin "$dbc_default_pgsql_authmethod_admin"
 		fi
 		if [ "$dbc_authmethod_user" ]; then
 			db_set $dbc_package/pgsql/authmethod-user "$dbc_authmethod_user"
