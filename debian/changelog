@@ -1,3 +1,9 @@
+dbconfig-common (1.8.38) UNRELEASED; urgency=low
+
+  * NOT RELEASED YET
+
+ -- sean finney <seanius@debian.org>  Fri, 07 Mar 2008 00:18:19 +0100
+
 dbconfig-common (1.8.37) unstable; urgency=low
 
   * Fix from Niko Tyni for dpkg-reconfigure failures due to missing database
