@@ -3,8 +3,10 @@ dbconfig-common (1.8.37) UNRELEASED; urgency=low
   * NOT RELEASED YET
   * Fix from Niko Tyni for dpkg-reconfigure failures due to missing database
     admin password.  Thanks! (closes: #439081).
+  * Fix from Niko Tyni for problems with opting out in preconfiguration
+    scenarios (closes: #469728).
 
- -- sean finney <seanius@debian.org>  Sat, 08 Sep 2007 13:27:37 +0200
+ -- Sean Finney <seanius@debian.org>  Thu, 06 Mar 2008 23:37:03 +0100
 
 dbconfig-common (1.8.36) unstable; urgency=low
 

@@ -104,6 +104,7 @@ dbc_go(){
 	2)
 		db_get $install_question
 		if [ "$RET" != "true" ]; then
+			db_set $dbc_package/internal/skip-preseed true
 			return 0;
 		fi
 
