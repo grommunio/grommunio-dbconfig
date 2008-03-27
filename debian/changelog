@@ -4,6 +4,11 @@ dbconfig-common (1.8.38) UNRELEASED; urgency=low
   * more bugs/fixes from Niko Tyni (thanks!)
     - fix for malformed log messages (closes: #472993).
   * centralize definition of dbc.log location
+  * a test suite! now using shunit2 for unit tests, implemented some
+    basic tests for logging as a proof-of-concept.
+  * first fix from unit tests, use ${param:-} for possibly unset params
+    in dbc_mktemp (others will follow as they're found).  fixes like this
+    will allow dbconfig-common to run "set -u" eventually.
 
  -- Sean Finney <seanius@debian.org>  Thu, 27 Mar 2008 22:58:26 +0100
 
