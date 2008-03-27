@@ -3,6 +3,7 @@ dbconfig-common (1.8.38) UNRELEASED; urgency=low
   * NOT RELEASED YET
   * more bugs/fixes from Niko Tyni (thanks!)
     - fix for malformed log messages (closes: #472993).
+    - fix for catching upgrade errors when calling dbc_dump (closes: #473026).
   * centralize definition of dbc.log location
   * a test suite! now using shunit2 for unit tests, implemented some
     basic tests for logging as a proof-of-concept.
