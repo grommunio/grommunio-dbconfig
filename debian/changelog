@@ -1,8 +1,11 @@
 dbconfig-common (1.8.38) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
+  * more bugs/fixes from Niko Tyni (thanks!)
+    - fix for malformed log messages (closes: #472993).
+  * centralize definition of dbc.log location
 
- -- sean finney <seanius@debian.org>  Fri, 07 Mar 2008 00:18:19 +0100
+ -- Sean Finney <seanius@debian.org>  Thu, 27 Mar 2008 22:58:26 +0100
 
 dbconfig-common (1.8.37) unstable; urgency=low
 

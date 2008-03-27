@@ -5,20 +5,22 @@
 ###	"_dbc_foo", depending on whether or not they are "external"
 ###
 
+[ "$_dbc_logfile" ] || _dbc_logfile="/var/log/dbconfig-common/dbc.log"
+
 ##
 ## dbc_logpart: log interal messages (without newline)
 ##
 dbc_logpart(){
-	printf "$@ " >&2
-	printf "$@ " >> /var/log/dbconfig-common/dbc.log
+	printf "$* " >&2
+	printf "$* " >> $_dbc_logfile
 }
 
 ##
 ## dbc_logline: log interal messages
 ##
 dbc_logline(){
-	printf "$@.\n" >&2
-	printf "$@.\n" >> /var/log/dbconfig-common/dbc.log
+	printf "$*.\n" >&2
+	printf "$*.\n" >> $_dbc_logfile
 }
 
 ###
@@ -26,7 +28,7 @@ dbc_logline(){
 ###
 _dbc_debug(){
 	if [ "$dbc_debug" ]; then
-		dbc_logline $@
+		dbc_logline "$@"
 	fi
 }
 
