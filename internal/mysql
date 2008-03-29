@@ -6,7 +6,7 @@
 ###
 
 # get some common functions
-. /usr/share/dbconfig-common/internal/common
+. ${_dbc_root:-/usr/share/dbconfig-common}/internal/common
 
 ##
 ## pass configuration options securely to the mysql client
@@ -47,10 +47,11 @@ EOF
 _dbc_mysql_check_connect(){
 	local constat mycnf
 	constat="bad"
-	mycnf=`_dbc_generate_mycnf $1`
+	mycnf=`_dbc_generate_mycnf`
 	dbc_error=`mysql --defaults-extra-file="$mycnf" </dev/null 2>&1` && constat=good
 	rm -f $mycnf
 	if [ "$constat" = "bad" ]; then
+		dbc_logline "$dbc_error"
 		dbc_logline "unable to connect to mysql server"
 		return 1
 	fi
