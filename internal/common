@@ -189,8 +189,8 @@ dbc_mktemp(){
 		ttemplate="dbconfig-common.XXXXXX"; 
 	fi
 
-	tfile=`mktemp -t $ttemplate`
-	if [ ! -f $tfile ]; then
+	tfile=`mktemp -t "$ttemplate"`
+	if [ ! -f "$tfile" ]; then
 		dbc_error="error creating temporary file"
 		dbc_logline "error creating temporary file"
 		return 1
