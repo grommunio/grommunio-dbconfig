@@ -1,0 +1,1 @@
+'mysql' '--defaults-extra-file=<TMPDIR>/dbconfig-common_my.cnf.XXXXXX'

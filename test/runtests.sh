@@ -1,7 +1,7 @@
 #! /bin/sh
 
 cd "`dirname $0`"
-for t in basic.ts; do
+for t in basic.ts mockdb.ts; do
 	printf "# # #\n# # # Test: $t\n# # #\n"
 	printf "# #\n# # Shell: bash\n# #\n"
 	bash $t

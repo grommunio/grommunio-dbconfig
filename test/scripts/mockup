@@ -1,0 +1,54 @@
+#!/bin/sh
+# database client mockup implementation
+set -eu
+
+mockup=`basename $0`
+# where mockup should print its cmdline
+cmdfile="${mockup_cmdline}"
+# where mockup should print internal errors
+errfile="${mockup_errfile}"
+
+stdout="${mockup_stdout:-/dev/null}"
+stderr="${mockup_stderr:-/dev/null}"
+stdin="${mockup_stdin:-}"
+retcode="${mockup_returncode:-0}"
+
+inputlog="$mockup_inlog"
+
+cmdline=''
+needs_input=''
+
+# replace commonly used variables in the cmdline
+replace_variables(){
+	local esc_tmpdir
+	esc_tmpdir=`echo $TMPDIR | sed -e 's,\\\\,\\\\\\\\,g'`
+	sed -e "s,$esc_tmpdir,<TMPDIR>,g" 2>"$errfile"
+}
+
+set $mockup "$@"
+while [ $# -gt 0 ]; do
+	escaped="`echo $1 | replace_variables | sed -e \"s/'/'\\\\\\''/g\"`"
+	if [ "$cmdline" ]; then
+		cmdline="$cmdline '$escaped'"
+	else
+		cmdline="'$escaped'"
+	fi
+	shift
+done 2>"$errfile"
+set "$cmdline" 2>"$errfile"
+echo "$@" > "$cmdfile"
+
+if [ "$stdin" ]; then 
+	exec 0<&"$stdin"
+fi
+cat > "$inputlog" 2>"$errfile"
+cat "$stdout" 2>"$errfile"
+cat "$stderr" >&2
+
+# if we had internal errors we print them and exit 127 (i.e. command not found)
+if [ -s "$errfile" ]; then
+	cat "$errfile" >&2
+	retcode=127
+fi
+
+exit $retcode
