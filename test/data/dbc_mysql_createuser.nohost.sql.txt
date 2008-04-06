@@ -1,0 +1,2 @@
+GRANT ALL PRIVILEGES ON `testdbname`.* TO `testdbuser`@'localhost' IDENTIFIED BY 'testdbpass';
+FLUSH PRIVILEGES;

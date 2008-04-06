@@ -1,6 +1,12 @@
 # override the installation root
 _dbc_root="`dirname \"$0\"`/.."
 
+# print out a tab-indented line informing of what's happening in a test
+log_tc(){
+	tc_case_no=`expr $tc_case_no + 1`
+	printf "\\tcase $tc_case_no: $1\\n"
+}
+
 # takes a single argument and escapes it literally in a fashion that
 # allows it to be used without further quoting
 escape(){
@@ -109,9 +115,14 @@ oneTimeSetUp(){
 
 	# specify where the mockup logs should go
 	mockup_logdir="${curdir}/tmp"
+	export mockup_lockfile="${mockup_logdir}/mockup.lock"
 	export mockup_cmdline="${mockup_logdir}/mockup.cmdline"
 	export mockup_errfile="${mockup_logdir}/mockup.errors"
 	export mockup_inlog="${mockup_logdir}/mockup.in.log"
+	export mockup_parallel=""
+	export mockup_stdin=""
+	export mockup_stdout=""
+	export mockup_stderr=""
 
 	# splice in the mockup script path
 	export ORIG_PATH=$PATH
@@ -119,12 +130,17 @@ oneTimeSetUp(){
 	export PATH=$MOCKUP_PATH
 }
 
-setUp(){
-	rm -rf ./tmp; 
+purge_tmp(){
+	rm -rf ./tmp
 	mkdir -p "$TMPDIR"
 	# for convenience, since we make a really ugly TMPDIR for tests
 	ln -s "$TMPDIR" ./tmp/tmpdir
 	touch $_dbc_logfile
+}
+
+setUp(){
+	purge_tmp
+	tc_case_no=0
 }
 
 tearDown(){ 
