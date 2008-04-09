@@ -107,6 +107,8 @@ oneTimeSetUp(){
         exec "./`basename $0`"
     fi
 
+    . ${curdir}/mockup-functions
+
 	# set a really strange TMPDIR to see if it causes problems
 	export TMPDIR="${curdir}/tmp/\`\`it's a '\$funny\\' path!\""
 
@@ -114,25 +116,12 @@ oneTimeSetUp(){
 	_dbc_logfile="${curdir}/tmp/dbc.log"
 
 	# specify where the mockup logs should go
-	mockup_logdir="${curdir}/tmp"
-	export mockup_lockfile="${mockup_logdir}/mockup.lock"
-	export mockup_cmdline="${mockup_logdir}/mockup.cmdline"
-	export mockup_errfile="${mockup_logdir}/mockup.errors"
-	export mockup_inlog="${mockup_logdir}/mockup.in.log"
-	export mockup_parallel=""
-	export mockup_stdin=""
-	export mockup_stdout=""
-	export mockup_stderr=""
-
-	# splice in the mockup script path
-	export ORIG_PATH=$PATH
-	export MOCKUP_PATH=${curdir}/scripts:$PATH
-	export PATH=$MOCKUP_PATH
+	MOCKUP_WORKDIR="${curdir}/tmp/mockup"
 }
 
 purge_tmp(){
 	rm -rf ./tmp
-	mkdir -p "$TMPDIR"
+	mkdir -p "$TMPDIR" "$MOCKUP_WORKDIR"
 	# for convenience, since we make a really ugly TMPDIR for tests
 	ln -s "$TMPDIR" ./tmp/tmpdir
 	touch $_dbc_logfile
@@ -144,5 +133,13 @@ setUp(){
 }
 
 tearDown(){ 
+	if ls "$MOCKUP_WORKDIR" | grep -qE '^(done)?[0-9]*\.errors\.'; then
+		for f in `ls $MOCKUP_WORKDIR/*.errors.*`; do
+			test -s "$f"
+			ret=$?
+			assertFalse "mockup errors found" $ret
+			[ $ret -ne 0 ] || ( echo "$f:"; cat "$f" )
+		done
+	fi
 	assertDirectoryEmpty "cruft files left behind" "$TMPDIR" 
 } 

@@ -1,7 +1,7 @@
 #! /bin/sh
 
 cd "`dirname $0`"
-for t in basic.sh mockdb.sh; do
+for t in basic.sh mockup.sh mockdb.sh; do
 	printf "# # #\n# # # Test: $t\n# # #\n"
 	printf "# #\n# # Shell: bash\n# #\n"
 	bash $t
