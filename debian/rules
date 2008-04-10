@@ -51,11 +51,11 @@ install: build
 	cp -a debian/dbconfig-common.lintian \
 	      ${TMPDIR}/usr/share/lintian/overrides/dbconfig-common
 
-# Build architecture-independent files here.
-binary-indep: build install
-
 # Build architecture-dependent files here.
 binary-arch: build install
+
+# Build architecture-independent files here.
+binary-indep: build install
 	dh_testdir
 	dh_testroot
 	dh_installdebconf

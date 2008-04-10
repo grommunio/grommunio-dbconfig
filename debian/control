@@ -1,9 +1,9 @@
 Source: dbconfig-common
 Section: admin
 Priority: optional
-Maintainer: sean finney <seanius@debian.org>
+Maintainer: Sean Finney <seanius@debian.org>
 Build-Depends: debhelper (>= 4.0.0), debiandoc-sgml, po-debconf, gs, texlive-latex-recommended | tetex-bin, texlive-latex-extra | tetex-extra, texlive-fonts-recommended | tetex-extra
-Standards-Version: 3.7.2
+Standards-Version: 3.7.3
 
 Package: dbconfig-common
 Architecture: all
@@ -12,10 +12,10 @@ Suggests: virtual-mysql-client | mysql-client | postgresql-client
 Description: common framework for packaging database applications
  dbconfig-common presents a policy and implementation for
  managing various databases used by applications included in
- debian packages.
+ Debian packages.
  .
  dbconfig-common can:
-  * support mysql, postgresql, and sqlite based applications
+  * support MySQL, PostgreSQL, and sqlite based applications
   * create databases and database users
   * access local or remote databases
   * upgrade/modify databases when upstream changes database structure
@@ -29,7 +29,7 @@ Description: common framework for packaging database applications
   * work for local admins with little effort on their part
   * comply with an agreed upon set of standards for behaviour
   * do absolutely nothing if it is the whim of the local admin
-  * perform all operations from within the standard flow of debian
+  * perform all operations from within the standard flow of Debian
     package maintenance (no additional skill is required of the local
     admin)
 

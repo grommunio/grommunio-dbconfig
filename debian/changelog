@@ -21,8 +21,12 @@ dbconfig-common (1.8.38) UNRELEASED; urgency=low
   * new/updated debconf translations:
     - Basque, from Piarres Beobide (closes: #472266).
     - Finnish, from Esko Arajärvi (closes: #472949).
+  * lintian fixes:
+    - bump standards version to 3.7.3
+    - swap binary-arch and binary-indep target build scripts
+    - spelling fixes in description
 
- -- Sean Finney <seanius@debian.org>  Thu, 27 Mar 2008 22:58:26 +0100
+ -- Sean Finney <seanius@debian.org>  Fri, 11 Apr 2008 00:34:08 +0200
 
 dbconfig-common (1.8.37-0.1) unstable; urgency=low
     
