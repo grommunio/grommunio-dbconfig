@@ -23,17 +23,17 @@ _dbc_generate_mycnf(){
 # you can safely delete this file
 
 [client]
-user		= '$dbc_dbadmin'
-password	= '$dbc_dbadmpass'
-host		= '$dbc_dbserver'
-port		= '$dbc_dbport'
+user		= '${dbc_dbadmin:-}'
+password	= '${dbc_dbadmpass:-}'
+host		= '${dbc_dbserver:-}'
+port		= '${dbc_dbport:-}'
 socket	  = '/var/run/mysqld/mysqld.sock'
 
 [mysqldump]
-user		= '$dbc_dbadmin'
-password	= '$dbc_dbadmpass'
-host		= '$dbc_dbserver'
-port		= '$dbc_dbport'
+user		= '${dbc_dbadmin:-}'
+password	= '${dbc_dbadmpass:-}'
+host		= '${dbc_dbserver:-}'
+port		= '${dbc_dbport:-}'
 socket	  = '/var/run/mysqld/mysqld.sock'
 
 EOF
@@ -71,6 +71,12 @@ dbc_mysql_exec_file(){
 	if [ ! "$l_sqlfile" ]; then
 		dbc_error="no file supplied to execute"
 		dbc_log="no file supplied to execute"
+		rm -f "$l_errfile"
+		return 1
+	elif [ ! -f "$l_sqlfile" ]; then
+		dbc_error="file $l_sqlfile missing"
+		dbc_log="file $l_sqlfile missing"
+		rm -f "$l_errfile"
 		return 1
 	fi
 
@@ -127,8 +133,8 @@ _dbc_mysql_check_database(){
 ##
 dbc_mysql_check_user(){
 	local l_dballow l_retval _dbc_nodb
-	if [ ! "$dbc_dballow" ]; then
-		if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
+	if [ ! "${dbc_dballow:-}" ]; then
+		if [ ! "${dbc_dbserver:-}" ] || [ "$dbc_dbserver" = "localhost" ]; then
 			l_dballow=localhost
 		else
 			l_dballow=`hostname`
@@ -173,11 +179,13 @@ dbc_mysql_createdb(){
 			dbc_logpart "verifying database $dbc_dbname exists:"
 			if ! _dbc_mysql_check_database "$dbc_dbname"; then
 				dbc_logline "failed"
+				return 1
 			else
 				dbc_logline "success"
 			fi
 		else
 			dbc_logline "failed"
+			return 1
 		fi
 	fi
 }
@@ -201,11 +209,13 @@ dbc_mysql_dropdb(){
 			dbc_logpart "verifying database $dbc_dbname was dropped:"
 			if _dbc_mysql_check_database "$dbc_dbname"; then
 				dbc_logline "failed"
+				return 1
 			else
 				dbc_logline "success"
 			fi
 		else
-			dbc_logline "does not exist"
+			dbc_logline "failed"
+			return 1
 		fi
 	else
 		dbc_logline "database does not exist"
@@ -228,8 +238,8 @@ dbc_mysql_createuser(){
 	_dbc_sanity_check dbuser dbname dbadmin mysql || return 1
 	_dbc_mysql_check_connect || return 1
 
-	if [ ! "$dbc_dballow" ]; then 
-		if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
+	if [ ! "${dbc_dballow:-}" ]; then 
+		if [ ! "${dbc_dbserver:-}" ] || [ "$dbc_dbserver" = "localhost" ]; then
 			l_dballow=localhost
 		else
 			l_dballow=`hostname`
@@ -243,7 +253,7 @@ dbc_mysql_createuser(){
 	l_sqlfile=`mktemp -t dbconfig-common.sql.XXXXXX`
 	[ -f "$l_sqlfile" ] || return 1
 
-	cat << EOF > $l_sqlfile
+	cat << EOF > "$l_sqlfile"
 GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTIFIED BY '`dbc_mysql_escape_str $dbc_dbpass`';
 FLUSH PRIVILEGES;
 EOF
@@ -268,7 +278,7 @@ EOF
 			dbc_logline "failed"
 		fi
 	fi
-	rm -f $l_sqlfile
+	rm -f "$l_sqlfile"
 	return $l_ret
 }
 
@@ -282,13 +292,13 @@ EOF
 # Description:	drops a database user.
 
 dbc_mysql_dropuser(){
-	local l_sqlfile l_dballow
+	local l_sqlfile l_dballow l_ret _dbc_nodb
 
 	_dbc_sanity_check dbuser dbname dbadmin mysql || return 1
 	_dbc_mysql_check_connect || return 1
 
 	if [ ! "$dbc_dballow" ]; then
-		if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
+		if [ ! "${dbc_dbserver:-}" ] || [ "$dbc_dbserver" = "localhost" ]; then
 			l_dballow=localhost
 		else
 			l_dballow=`hostname`
@@ -304,16 +314,21 @@ dbc_mysql_dropuser(){
 		l_sqlfile=`mktemp -t dbconfig-common.sql.XXXXXX`
 		[ -f "$l_sqlfile" ] || return 1
 
-		cat << EOF > $l_sqlfile
+		cat << EOF > "$l_sqlfile"
 REVOKE ALL PRIVILEGES ON \`$dbc_dbname\`.* FROM '$dbc_dbuser'@'$l_dballow';
 FLUSH PRIVILEGES;
 EOF
-		if _dbc_nodb="yes" dbc_mysql_exec_file "$l_sqlfile" 2>/dev/null; then
+		_dbc_nodb="yes"
+		if dbc_mysql_exec_file "$l_sqlfile" 2>/dev/null; then
 			dbc_logline "success"
+			l_ret=0
 		else
 			dbc_logline "failed"
+			l_ret=1
 		fi
-		rm -f $l_sqlfile
+		# XXX no verification!
+		rm -f "$l_sqlfile"
+		return $l_ret
 	fi
 }
 
@@ -327,8 +342,8 @@ dbc_mysql_dump(){
 	dumpfile=$1
 	dumperr=0
 	mycnf=`_dbc_generate_mycnf`
-	dbc_error=`mysqldump --defaults-file="$mycnf" $dbc_dbname 2>&1 >$dumpfile` || dumperr=1
-	rm -f $mycnf
+	dbc_error=`mysqldump --defaults-file="$mycnf" $dbc_dbname 2>&1 >"$dumpfile"` || dumperr=1
+	rm -f "$mycnf"
 	return $dumperr
 }
 
