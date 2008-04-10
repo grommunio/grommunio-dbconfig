@@ -36,7 +36,7 @@ _dbc_debug(){
 ## internal sanity check for certain important variables
 ##
 _dbc_sanity_check(){
-	while [ "$1" ]; do
+	while [ $# -ne 0 ]; do
 		case "$1" in
 		"package")
 			if [ -z "$dbc_package" ]; then
