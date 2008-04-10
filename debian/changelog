@@ -14,6 +14,9 @@ dbconfig-common (1.8.38) UNRELEASED; urgency=low
   * a test suite! now using shunit2 for unit tests, implemented some
     basic tests for logging as a proof-of-concept.
   * various fixes found from new unit tests
+  * new/updated debconf translations:
+    - Basque, from Piarres Beobide (closes: #472266).
+    - Finnish, from Esko Arajärvi (closes: #472949).
 
  -- Sean Finney <seanius@debian.org>  Thu, 27 Mar 2008 22:58:26 +0100
 

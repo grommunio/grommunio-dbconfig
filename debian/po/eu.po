@@ -1,4 +1,5 @@
-# translation of dbconfig-common-templates-eu.po to 
+# translation of eu.po to Euskara
+# translation of dbconfig-common-templates-eu.po to
 #
 #    Translators, if you are not familiar with the PO format, gettext
 #    documentation is worth reading, especially sections dedicated to
@@ -12,24 +13,25 @@
 #
 #    Developers do not need to manually edit POT or PO files.
 #
+# Piarres Beobide <pi@beobide.net>, 2008.
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common-templates-eu\n"
+"Project-Id-Version: eu\n"
 "Report-Msgid-Bugs-To: seanius@debian.org\n"
 "POT-Creation-Date: 2007-06-23 15:02+0100\n"
-"PO-Revision-Date: 2005-04-01 00:08+0200\n"
-"Last-Translator: \n"
-"Language-Team:  <eu@li.org>\n"
+"PO-Revision-Date: 2008-03-23 00:48+0100\n"
+"Last-Translator: Piarres Beobide <pi@beobide.net>\n"
+"Language-Team: Euskara <debian-l10n-basque@lists.debian.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: KBabel 1.9.1\n"
+"X-Generator: KBabel 1.11.4\n"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:1001
 msgid "Will this server be used to access remote databases?"
-msgstr ""
+msgstr "Zein da urruneko databaseak atzitzeko erabiliko den ostalaria?"
 
 #. Type: boolean
 #. Description
@@ -40,6 +42,10 @@ msgid ""
 "database via dbconfig-common, the questions related to remote configuration "
 "are asked with a priority such that they are skipped for most systems."
 msgstr ""
+"Onartzen duten datubase motentzat, dbconfig-common-ek urruneko sistemetako "
+"datubaseak konfiguratzeko onarpena du.  Paketearen datubasea dbconfig-common "
+"bidez instalatzean, urruneko zerbitzarietako konfigurazio galderak sistema "
+"gehienetan ezkutaturik geratuko diren lehenespen batez ezarririk daude."
 
 #. Type: boolean
 #. Description
@@ -49,13 +55,15 @@ msgid ""
 "questions related to remote database configuration when you install new "
 "packages."
 msgstr ""
+"Aukera hau hautatuaz gero, lehenetsiriko portamoldea zuri urruneko "
+"datubase konfigurazioari buruzko galderak egitea izango da pakete "
+"berriak instalatzerakoan."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:1001
-#, fuzzy
 msgid "If you are unsure, you should not select this option."
-msgstr "Bestela aukera hau erabili ezazu."
+msgstr "Ziur ez bazaude, ez zenuke aukera hau hautatu beharko."
 
 #. Type: boolean
 #. Description
@@ -88,7 +96,7 @@ msgid ""
 msgstr ""
 "Portamolde ezgaitu egin daiteke, kasu horretan pasahitzak debconf pasahitz "
 "databasean gordeko direlarik. Debconf pasahitz databasea unix fitxategi "
-"baimenek babesten dute, horregatik ez dagu guztiz babesturik eta ez dugu "
+"baimenek babesten dute, horregatik ez dago guztiz babesturik eta ez dugu "
 "lehenetsi bezala ezarri."
 
 #. Type: boolean
@@ -107,8 +115,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid "Configure database for ${pkg} with dbconfig-common?"
-msgstr ""
-"${pkg}-rentzat databasea dbconfig-common erabiliaz konfiguratu nahi al duzu?"
+msgstr "${pkg}-rentzat databasea dbconfig-common erabiliaz konfiguratu nahi al duzu?"
 
 #. Type: boolean
 #. Description
@@ -143,33 +150,30 @@ msgstr "Bestela ziurrenik aukera hau erabili beharko zenuke."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
 msgid "Re-install database for ${pkg}?"
-msgstr "Errorea ${pkg}-rentzat databasea instalatzerakoan."
+msgstr "Berrinstalatu ${pkg}-ren databasea?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
 msgid ""
 "Since you are reconfiguring ${pkg}, you may also want to reinstall the "
 "database which it uses."
 msgstr ""
-"${pkg} ezabatzen ari zarenez, posible da erabilerako konfiguratu zen "
-"databasea gehiago behar ez izatea."
+"${pkg} birkonfiguratzen ari zarenez, posible da erabilerako konfiguratu zen "
+"databasea berrinstalatu nahi izatea."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
 msgid ""
 "If you wish to re-install the database for ${pkg}, you should select this "
 "option.  If you do not wish to do so (if you are reconfiguring the package "
 "for unrelated reasons), you should not select this option."
 msgstr ""
-"${pkg}-ek gordetako datuak ez badira gehiago behar, aukera hau erabili "
-"daiteke. Datuak mantendu edo ezabaketa eskuz egin nahi izan ezkero aukera "
-"hau ezetsi ezazu."
+"${pkg}-ren datubasea berrinstalatu nahi bada, aukera hau erabili "
+"daiteke.  Ez baduzu egin nahi (paketea arrazoi ezberdin bategatik "
+"instalatzen ari bazara) ez erabili aukera hau."
 
 #. Type: boolean
 #. Description
@@ -185,9 +189,9 @@ msgid ""
 "need to be formed on ${pkg}.  Typically this is due to changes in how a new "
 "upstream version of the package needs to store its data."
 msgstr ""
-"Pakete honen arduradunak dionez, ${pkg}-ek database eguneraketa batzu behar "
+"Pakete honen arduradunak dionez, ${pkg}-ek database eguneraketa batzuk behar "
 "ditu. Normalean hau paketearen bertsio berri batek datuak gordetzeko era "
-"adatu duelako da."
+"aldatu duelako da."
 
 #. Type: boolean
 #. Description
@@ -223,8 +227,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:6001
 msgid "If you like, database removal can be handled with dbconfig-common."
-msgstr ""
-"Nahi izan ezkero database ezabatzea dbconfig-common bidez kudea daiteke."
+msgstr "Nahi izan ezkero database ezabatzea dbconfig-common bidez kudea daiteke."
 
 #. Type: boolean
 #. Description
@@ -270,8 +273,7 @@ msgstr "${pkg}-ren databasea guztiz ezabatu nahi al duzu?"
 msgid ""
 "If you no longer need the database for ${pkg}, this is your chance to remove "
 "them."
-msgstr ""
-"${pkg}-ren databasea gehiago behar ez baduzu, hau ezabatzeko aukera duzu."
+msgstr "${pkg}-ren databasea gehiago behar ez baduzu, hau ezabatzeko aukera duzu."
 
 #. Type: boolean
 #. Description
@@ -289,8 +291,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:9001
 msgid "Do you want to backup the database for ${pkg} before upgrading?"
-msgstr ""
-"Eguneratu aurretik ${pkg}-ren databasearen basbeskopia egin nahi al duzu?"
+msgstr "Eguneratu aurretik ${pkg}-ren databasearen basbeskopia egin nahi al duzu?"
 
 #. Type: boolean
 #. Description
@@ -335,7 +336,7 @@ msgstr "Emandako pasahitzak ez dira berdinak. Saiatu berriro mesedez."
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
 #: ../dbconfig-common.templates:15001
 msgid "abort"
-msgstr ""
+msgstr "utzi"
 
 #. Type: select
 #. Choices
@@ -346,7 +347,7 @@ msgstr ""
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
 #: ../dbconfig-common.templates:15001
 msgid "retry"
-msgstr ""
+msgstr "berriz saiatu"
 
 #. Type: select
 #. Choices
@@ -354,23 +355,21 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
 msgid "retry (skip questions)"
-msgstr ""
+msgstr "berriz saiatu (galderarik ez)"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:13002
-#, fuzzy
 msgid "Error upgrading database for ${pkg}.  Retry?"
-msgstr "Errorea ${pkg}-ren databasea eguneratzerakoan."
+msgstr "Errorea ${pkg}-ren databasea eguneratzerakoan.  Berriz saiatu?"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:13002
-#, fuzzy
 msgid ""
 "An error seems to have occurred while upgrading the database. If it's of any "
 "help, this was the error encountered:"
-msgstr "Databasea eguneratzerakoan errore bat gertatu dela dirudi."
+msgstr "Databasea eguneratzerakoan errore bat gertatu dela dirudi. Lagundu badezake ere hemen aurkitutako errorea:"
 
 #. Type: select
 #. Description
@@ -389,8 +388,7 @@ msgstr "${error}"
 msgid ""
 "Fortunately, there should be a backup of the database made just before the "
 "upgrade in ${dbfile}."
-msgstr ""
-"Zorinez, databasearen babeskopia bat egin da ${dbfile} eguneratu aurretik."
+msgstr "Zorionez, databasearen babeskopia bat egin da ${dbfile} eguneratu aurretik."
 
 #. Type: select
 #. Description
@@ -406,28 +404,35 @@ msgid ""
 "and you will need to downgrade, reinstall, reconfigure this package, or "
 "otherwise manually intervene to continue using it."
 msgstr ""
+"Puntu honetan ekintza berriz saiatu edo uzteko aukera duzu. \"Berriz saiatu\" "
+"hautatzen baduzu konfigurazio galdera guztiak berriz egingo zaizkizu eta "
+"ekintza aurrera eramateko beste saiakera bat egingo da. \"berriz saiatu "
+"(galderarik ez)\" erabiliaz ekintza berriz egiten saiatuko da galdera guztiak "
+"albo batetara utziaz.  \"Utzi\" hautatzen baduzu ekintzak huts egingo du eta "
+"pakete hau bertsio-zahartu, berrinstalatu, birkonfiguratu edo eskuz zerbait "
+"egin beharko duzu erabiltzen jarraitu ahal izateko."
 
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:14001
 msgid "ignore"
-msgstr ""
+msgstr "ez ikusia egin"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:14002
-#, fuzzy
 msgid "Error installing database for ${pkg}.  Retry?"
-msgstr "Errorea ${pkg}-rentzat databasea instalatzerakoan."
+msgstr "Errorea ${pkg}-rentzat databasea instalatzerakoan.  Berriz saiatu?"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:14002
-#, fuzzy
 msgid ""
 "An error seems to have occurred while installing the database. If it's of "
 "any help, this was the error encountered:"
-msgstr "Databasea instalatzerakoan errore bat gertatu dela dirudi."
+msgstr ""
+"Databasea instalatzerakoan errore bat gertatu dela dirudi. Lagundu "
+"dezakelakoan hemen topatutako errorea:"
 
 #. Type: select
 #. Description
@@ -443,13 +448,21 @@ msgid ""
 "\", the operation will continue, ignoring further errors from dbconfig-"
 "common."
 msgstr ""
+"Puntu honetan ekintza berriz saiatu edo uzteko aukera duzu. \"Berriz saiatu\" "
+"hautatzen baduzu konfigurazio galdera guztiak berriz egingo zaizkizu eta "
+"ekintza aurrera eramateko beste saiakera bat egingo da. \"berriz saiatu "
+"(galderarik ez)\" erabiliaz ekintza berriz egiten saiatuko da galdera guztiak "
+"albo batetara utziaz.  \"Utzi\" hautatzen baduzu ekintzak huts egingo du eta "
+"pakete hau bertsio-zahartu, berrinstalatu, birkonfiguratu edo eskuz zerbait "
+"egin beharko duzu erabiltzen jarraitu ahal izateko. \"ez ikusia egin\" hautatzen "
+"baduzu ekintzak aurrera jarraituko du dbconfig-common-ek izan ditzakeen "
+"erroreei ez ikusia eginez."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:15002
-#, fuzzy
 msgid "Error removing database for ${pkg}.  Retry?"
-msgstr "Errorea ${pkg}-ren databasea ezabatzerakoan."
+msgstr "Errorea ${pkg}-ren databasea ezabatzerakoan.  Berriz saiatu?"
 
 #. Type: select
 #. Description
@@ -460,7 +473,6 @@ msgstr "Databasea ezabatzerakoan errore bat gertatu dela dirudi."
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:15002
-#, fuzzy
 msgid ""
 "For some reason it was not possible to perform some of the actions necessary "
 "to remove the database for ${pkg}.  At this point you have two options: you "
@@ -469,10 +481,8 @@ msgid ""
 "remove the database manually).  If it's of any help, this was the error "
 "encountered:"
 msgstr ""
-"Arrazoi batenbategatik ez da posible ${pkg}-ren databasea ezabatzea. Bi "
-"aukera daude:Zure kasa begiratu eta konponduko duzu errore hau, edo "
-"databasea ezabatzeko laguntza ezetsi dezakezu (kontutan izan beranduago "
-"eskuz ezabatu beharko duzula)."
+"Arrazoi batenbategatik ez da posible ${pkg}-ren databasea ezabatzeko burutu "
+"beharretako ekintza betanbat burutzea. Bi aukera daude:Zure kasa begiratu eta konponduko dezakezu errore hau, edo databasea ezabatzeko laguntza ezetsi dezakezu (kontutan izan beranduago eskuz ezabatu beharko duzula). Lagundu dezakelakoan hemen topatutako errorea:"
 
 #. Type: select
 #. Description
@@ -488,7 +498,7 @@ msgid ""
 "new host."
 msgstr ""
 "Mesedez hautatu urruneko ostalari izena, edo \"ostalari berria\" aukeratu "
-"ostalati izen berri bat emateko."
+"ostalari izen berri bat emateko."
 
 #. Type: string
 #. Description
@@ -528,7 +538,7 @@ msgid ""
 "able to remotely create databases and grant privileges."
 msgstr ""
 "Oharra:dagoeneko urrunetik databaseak sortu eta baimenak ezartzeko kudeaketa "
-"kontuaz adostazuna lortu behar duzu."
+"kontuaz adostasuna lortu behar duzu."
 
 #. Type: string
 #. Description
@@ -539,10 +549,8 @@ msgstr "${pkg}-ren ${dbvendor} database izena:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:20001
-msgid ""
-"Please provide a name for the ${dbvendor} database to be used by ${pkg}."
-msgstr ""
-"Mesedez ezarri ${pkg}-ek erabiliko duen ${dbvendor} databasearen izena."
+msgid "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
+msgstr "Mesedez ezarri ${pkg}-ek erabiliko duen ${dbvendor} databasearen izena."
 
 #. Type: string
 #. Description
@@ -559,7 +567,7 @@ msgid ""
 "login, especially if the database is on a remote server."
 msgstr ""
 "Mesedez eman ${pkg} database zerbitzarian erregistratzeko MySQL erabiltzaile "
-"izena.  ${dbvendor} erabiltzailea ez da halabearrez sisteman sartzeko "
+"izena.  ${dbvendor} erabiltzailea ez da halabeharrez sisteman sartzeko "
 "erabiltzaile berdina izan behar, bereiziki databasea urruneko zerbitzari "
 "batetan badago."
 
@@ -578,19 +586,18 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:22001
-#, fuzzy
 msgid "${dbvendor} storage directory for ${pkg}:"
-msgstr "${pkg}-ren ${dbvendor} erabiltzaile izena:"
+msgstr "${pkg}-ren ${dbvendor} biltegiratze direktorioa:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:22001
-#, fuzzy
 msgid ""
 "Please provide a path where the ${dbvendor} database file for ${pkg} should "
 "be installed into."
 msgstr ""
-"Mesedez ezarri ${pkg}-ek erabiliko duen ${dbvendor} databasearen izena."
+"Mesedez ezarri ${pkg}-ren ${dbvendor} databasearen fitxategia instalatu "
+"behar den bidea."
 
 #. Type: string
 #. Description
@@ -599,6 +606,8 @@ msgid ""
 "The permissions for this directory will be set to match the permissions for "
 "the generated database file."
 msgstr ""
+"Direktorio horren baimenak sortutako datubasearen baimen berdinekin "
+"ezarriko dira."
 
 #. Type: select
 #. Choices
@@ -606,7 +615,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:23001 ../dbconfig-common.templates:27001
 msgid "unix socket"
-msgstr ""
+msgstr "unix socket-a"
 
 #. Type: select
 #. Choices
@@ -614,13 +623,13 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:23001 ../dbconfig-common.templates:27001
 msgid "tcp/ip"
-msgstr ""
+msgstr "tcp/ip"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:23002
 msgid "Connection method for MySQL database of ${pkg}:"
-msgstr "${pkg}-ren MySQL-rekiko konexio metodoa:"
+msgstr "${pkg}-ren MySQL datubasearekiko konexio metodoa:"
 
 #. Type: select
 #. Description
@@ -632,7 +641,7 @@ msgid ""
 "select an option from the choices below."
 msgstr ""
 "Lehenespen bezala, ${pkg} MySQL  zerbitzaria unix socket lokalak erabiliaz "
-"konektatuko da (hau da oberen dabilena), hala ere beste metodo bat erabiliaz "
+"konektatuko da (hau da hoberen dabilena), hala ere beste metodo bat erabiliaz "
 "edo beste zerbitzari batetara konektatu nahi izan ezkero, hautatu beheko "
 "aukeren artean."
 
@@ -647,13 +656,12 @@ msgstr "${pkg}-ren MySQL aplikazio pasahitza:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
-#, fuzzy
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "If left blank, a random password will be generated for you."
 msgstr ""
 "Ezarri ${pkg}-ek database zerbitzarian erregistratzeko erabiliko duen "
-"pasahitza."
+"pasahitza.  Zurian utziaz ausazko pasahitz bat sortuko da zuretzat."
 
 #. Type: string
 #. Description
@@ -693,7 +701,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
 msgid "Password of your database's administrative user:"
-msgstr "Databasearen kudeatzaile erabiltzaileran pasahitza:"
+msgstr "Databasearen kudeatzaile erabiltzailearen pasahitza:"
 
 #. Type: password
 #. Description
@@ -709,7 +717,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:27001
 msgid "tcp/ip + ssl"
-msgstr ""
+msgstr "tcp/ip + ssl"
 
 #. Type: select
 #. Description
@@ -727,7 +735,7 @@ msgid ""
 "entirely, select an option from the choices below."
 msgstr ""
 "Lehenespen bezala, ${pkg} PostgreSQL  zerbitzaria unix socket lokalak "
-"erabiliaz konektatuko da (hau da oberen dabilena), hala ere beste metodo bat "
+"erabiliaz konektatuko da (hau da hoberen dabilena), hala ere beste metodo bat "
 "erabiliaz edo beste zerbitzari batetara konektatu nahi izan ezkero, hautatu "
 "beheko aukeren artean."
 
@@ -740,15 +748,11 @@ msgstr "${pkg}-ren PostgreSQL aplikazio pasahitza:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:28001
-#, fuzzy
 msgid ""
 "If you are using \"ident\" based authentication, the supplied password will "
 "not be used and can be left blank.  Otherwise, PostgreSQL access may need to "
 "be reconfigured to allow password-authenticated access."
-msgstr ""
-"Mesedez eman ${pkg}-ek database zerbitzarian erregistratzerko pasahitza.  "
-"PostgreSQL sarrera berkonfiguratu egin behar da pasahitz egiaztapen sarrera "
-"baimentzeko."
+msgstr "\"ident\"-en oinarritutako autentifikazioa erabiltzen baduzu, emandako pasahitza ez da erabiliko eta zurian utz dezakezu.  Bestela PostgreSQL sarrera berkonfiguratu egin behar da pasahitz egiaztapen sarrera baimentzeko."
 
 #. Type: password
 #. Description
@@ -760,7 +764,7 @@ msgid ""
 "system level.)"
 msgstr ""
 "Zein da pakete honek kudeaketa ekintzak aurrera eramateko erabiliko duen "
-"erabiltzail kontuaren izena? (Debian PostgreSQL instalazio arrunt batetan "
+"erabiltzaile kontuaren izena? (Debian PostgreSQL instalazio arrunt batetan "
 "database pasahitza ez da beharrezkoa egiaztapena sistema mailan egiten bait "
 "da.)"
 
@@ -770,7 +774,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:31001 ../dbconfig-common.templates:32001
 msgid "ident"
-msgstr ""
+msgstr "ident"
 
 #. Type: select
 #. Choices
@@ -778,7 +782,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:31001 ../dbconfig-common.templates:32001
 msgid "password"
-msgstr ""
+msgstr "pasahitza"
 
 #. Type: select
 #. Description
@@ -806,7 +810,7 @@ msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
 msgstr ""
-"Makina lokalean \"ident\" idetifikazioaz, zerbitzariak unix socket-aren "
+"Makina lokalean \"ident\" identifikazioaz, zerbitzariak unix socket-aren "
 "jabea konektatzeko baimendurik dagoen egiaztatuko du."
 
 #. Type: select
@@ -818,7 +822,7 @@ msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
 msgstr ""
-"Urruneko makinatarako \"ident\" idetifikazioaz, RFC 1413-an oinarritutako "
+"Urruneko makinatarako \"ident\" identifikazioaz, RFC 1413-an oinarritutako "
 "egiaztapena erabiliko da (kontutan izan segurtasun arrisku bat izan "
 "daitekeela)."
 
@@ -872,7 +876,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:33001
 msgid "Choose a different PostgreSQL connection method?"
-msgstr ""
+msgstr "Hautatu a PostgreSQL konexio metodo ezberdin bat?"
 
 #. Type: note
 #. Description
@@ -882,20 +886,18 @@ msgid ""
 "selected for ${pkg} will not work, because it requires the existence of a "
 "local user that does not exist."
 msgstr ""
+"Zoritxarrez dirudienez ${pkg}-rentzako hautatutako datubase konexio metodoa "
+"ez dabil, metodo horrek existitzen ez den erabiltzaile bat egotea beharrezko du eta."
 
 #. Type: note
 #. Description
 #: ../dbconfig-common.templates:33001
-#, fuzzy
 msgid ""
 "If you would like to reconfigure your application to use a different method, "
 "you should choose this option.  If you know for certain that this method "
 "will work and you want to continue without changing your choice, you should "
 "refuse this option."
-msgstr ""
-"${pkg}-ek gordetako datuak ez badira gehiago behar, aukera hau erabili "
-"daiteke. Datuak mantendu edo ezabaketa eskuz egin nahi izan ezkero aukera "
-"hau ezetsi ezazu."
+msgstr "Zure aplikazioa beste metodo ezberdin bat erabiltzeko birkonfiguratu nahi baduzu aukera hau hautatu beharko zenuke.  Ziur bazaude metodo honek funtzionatzen duela eta zure aukera mantenduz aurrera jarraitu nahi baduzu aukera hau baztertu beharko zenuke."
 
 #. Type: boolean
 #. Description
@@ -914,6 +916,11 @@ msgid ""
 "done manually (or not at all), please add the following line to your pg_hba."
 "conf:"
 msgstr ""
+"Erabaki denez ${pkg}-ren datubase instalazioa ezin da automatikoki "
+"burutu zure PostgreSQL zerbitzari sarrera kontrolean aldaketa batzuek "
+"egin gabe.  Gomendatzen duena aldaketa horiek paketeak instalatzean "
+"debconfig-common-ek egitea da.  Hau eskuz egitea nahiago baduzu "
+"(edo ez egitea) mesedez gehitu lerro hau zure pg_hba.conf fitxategian:"
 
 #. Type: boolean
 #. Description
@@ -921,14 +928,13 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:34001 ../dbconfig-common.templates:35001
 msgid "${pghbaline}"
-msgstr ""
+msgstr "${pghbaline}"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:35001
-#, fuzzy
 msgid "Revert PostgreSQL configuration automatically?"
-msgstr "PostgreSQL konfigurazioa automatikoki aldatu?"
+msgstr "PostgreSQL konfigurazioa automatikoki leheneratu?"
 
 #. Type: boolean
 #. Description
@@ -942,6 +948,11 @@ msgid ""
 "be done manually (or not at all), please remove the following line from your "
 "pg_hba.conf:"
 msgstr ""
+"${pkg} ezabatzen ari denez, ez da aurrerantzean beharrezkoa sarrera "
+"kontrol erregistro bat izatea zure PostgreSQL zerbitzariaren konfigurazioan. "
+"Nahiz horrela mantentzeak ez dion kalterik egingo zure sistema ez softwareari segurtasun zulo potentzial bat bezala ikus daiteke. Gomendagarria da hau "
+"paketea ezabatzean automatikoki dbconfig-common-ek egitea.  Hau eskuz egitea nahiago baduzu (edo ez egitea) mesedez kendu lerro hau zure pg_hba.conf "
+"fitxategitik:"
 
 #. Type: note
 #. Description
@@ -965,106 +976,5 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:37001
 msgid "PostgreSQL does not support empty passwords."
-msgstr ""
+msgstr "PostgreSQL-ek ez ditu pasahitz zuriak onartzen."
 
-#~ msgid ""
-#~ "To enable bootstrapping the PostgreSQL database for ${pkg}, the "
-#~ "configuration of PostgreSQL has to be changed.  It is suggested that this "
-#~ "is done by dbconfig-common when your package is installed."
-#~ msgstr ""
-#~ "${pkg}-ren PostgreSQL autoabioa gaitzeko, PostgreSQL-ren konfiguraketa "
-#~ "aldatu egin behar da.  Bein paketea instalaturik duzunean dbconfig-common "
-#~ "erabiliaz egitea gomendatzen da."
-
-#~ msgid ""
-#~ "At this point, you will need to downgrade, reinstall, or reconfigure this "
-#~ "package, or otherwise manually intervene to continue using ${pkg} If it's "
-#~ "of any help, this was the error encountered:"
-#~ msgstr ""
-#~ "Orain pakete hau atzeratu, berrinstalatu edo birkonfiguratu behar da, "
-#~ "bestela eskuz egin beharko dituzu egin beharrekoak ${pkg} erabiltzen "
-#~ "jarraitzeko. Lagunduko balu ere hau da gertatutako errorea:"
-
-#~ msgid ""
-#~ "At this point, you will need to reinstall or reconfigure ${pkg}, or "
-#~ "otherwise manually intervene before it will be of any use. If it's of any "
-#~ "help, this was the error encountered:"
-#~ msgstr ""
-#~ "Orain pakete hau berrinstalatu edo birkonfiguratu behar da, bestela eskuz "
-#~ "egin beharko dituzu egin beharrekoak ${pkg} erabiltzen jarraitzeko. "
-#~ "Lagunduko balu ere hau da gertatutako errorea:"
-
-#~ msgid "If it's of any help, this was the error encountered:"
-#~ msgstr "Lagundu balezake ere, hau da aurkituriko errorea:"
-
-#~ msgid "Keep \"application\" database passwords in debconf?"
-#~ msgstr "Mantendu database \"aplikazio\" pasahitzak debconf-en?"
-
-#~ msgid ""
-#~ "By default, you will be prompted for all application-level database "
-#~ "passwords whenever they are needed (which is not very frequent outside of "
-#~ "the initial configuration) by dbconfig-common.  These passwords will not "
-#~ "be stored in debconf for any longer than they are needed."
-#~ msgstr ""
-#~ "Lehenespen bezala, dbconfig-common-ek beharrezko duenean aplikazio-"
-#~ "mailako database pasahitza galdetuko du (hau ez da lehen konfigurazioz "
-#~ "gain sarri gertatzen). Pasahitz hori ez da debconf eremuan behar baino "
-#~ "gehiago gordeko."
-
-#~ msgid ""
-#~ "If you would rather not be bothered to remember application passwords, "
-#~ "you should choose this option.  Otherwise, you should refuse this option."
-#~ msgstr ""
-#~ "Ez baduzu dbconfig-common-ek pasahitza galdetzerik nahi aukera hau onartu "
-#~ "beharko zenuke. Bestela aukera hau ezetsi ezazu."
-
-#~ msgid "Port number for the MySQL service:"
-#~ msgstr "MySQL zerbitzariaren ataka zenbakia:"
-
-#~ msgid "MySQL database name for ${pkg}:"
-#~ msgstr "${pkg}-ren MySQL databasearen izena:"
-
-#~ msgid "MySQL username for ${pkg}:"
-#~ msgstr "${pkg}-ren MySQL erabiltzaile izena:"
-
-#~ msgid ""
-#~ "Please provide a MySQL username for ${pkg} to register with the database "
-#~ "server.  A MySQL user is not necessarily the same as a system login, "
-#~ "especially if the database is on a remote server."
-#~ msgstr ""
-#~ "Mesedez eman ${pkg} database zerbitzarian erregistratzeko MySQL "
-#~ "erabiltzaile izena.  MySQL erabiltzailea ez da halabearrez sisteman "
-#~ "sartzeko erabiltzaile berdina izan behar, bereiziki databasea urruneko "
-#~ "zerbitzari batetan badago."
-
-#~ msgid "Host name of the PostgreSQL database server for ${pkg}:"
-#~ msgstr "${pkg}-ren PostgreSQL database zerbitzariaren ostalari izena:"
-
-#~ msgid ""
-#~ "If the postgresql database on the remote host is running on a non-"
-#~ "standard port, this is your oppurtunity to specify what it is. To use the "
-#~ "default port, leave this field blank."
-#~ msgstr ""
-#~ "Urruneko ostalariko postgresql zerbitzariak lehenetsia ez den beste ataka "
-#~ "bat entzuten badu hau da zein den ezartzeko aukera. Lehenetsitako ataka "
-#~ "erabiltzeko utzi ezazu zurian."
-
-#~ msgid "Host running the PostgreSQL server for ${pkg}:"
-#~ msgstr "${pkg}-ren PostgreSQL zerbitzaria duen ostalari izena:"
-
-#~ msgid "Please provide the hostname of remote PostgreSQL server."
-#~ msgstr "Ezarri urruneko PostgreSQL zerbitzariaren ostalari izena."
-
-#~ msgid ""
-#~ "Please provide a name for the PostgreSQL database to be used by ${pkg}."
-#~ msgstr "Ezarri ${pkg}-ek erabiliko duen PostgreSQL databasearen izena."
-
-#~ msgid ""
-#~ "This is the user which will own the database, schemas, tables and other "
-#~ "objects to be created by this installation.  This user will have complete "
-#~ "freedom to insert, change or delete data in the database or to grant or "
-#~ "revoke access to it."
-#~ msgstr ""
-#~ "Hau database, taula eta instalatzaileak sortutako beste gauzen jabea "
-#~ "izango da.  Erabiltzaile honek databasean datuak sartu, aldatu edo "
-#~ "ezabatzeko eta baimenak eman eta ukatzeko baimen du."
