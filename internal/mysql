@@ -336,13 +336,16 @@ EOF
 ## perform mysqldump
 ##
 dbc_mysql_dump(){
-	local mycnf	dumperr db dumpfile
+	local mycnf dumperr db dumpfile old_umask
 	_dbc_sanity_check dbname dbadmin mysql || return 1
 	_dbc_mysql_check_connect || return 1
 	dumpfile=$1
 	dumperr=0
+	old_umask=`umask`
+	umask 0066
 	mycnf=`_dbc_generate_mycnf`
 	dbc_error=`mysqldump --defaults-file="$mycnf" $dbc_dbname 2>&1 >"$dumpfile"` || dumperr=1
+	umask $old_umask
 	rm -f "$mycnf"
 	return $dumperr
 }

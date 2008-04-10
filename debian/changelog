@@ -1,6 +1,9 @@
 dbconfig-common (1.8.38) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
+  * ACK NMU from Stephen Gran, thanks!
+  * slight changes to the NMU diff, namely using local variables and a fix
+    for a corner case where the umask might not be reset.
   * more bugs/fixes from Niko Tyni (thanks!)
     - fix for malformed log messages (closes: #472993).
     - fix for catching upgrade errors when calling dbc_dump (closes: #473026).
@@ -20,6 +23,13 @@ dbconfig-common (1.8.38) UNRELEASED; urgency=low
 
  -- Sean Finney <seanius@debian.org>  Thu, 27 Mar 2008 22:58:26 +0100
 
+dbconfig-common (1.8.37-0.1) unstable; urgency=low
+    
+  * Non-maintainer upload.
+  * Set umask before dump creation (closes: #473131)
+   
+ -- Stephen Gran <sgran@debian.org>  Sat, 05 Apr 2008 00:53:49 +0100
+  
 dbconfig-common (1.8.37) unstable; urgency=low
 
   * Fix from Niko Tyni for dpkg-reconfigure failures due to missing database

@@ -182,9 +182,13 @@ dbc_sqlite3_db_installed(){
 ## dump a sqlite database 
 ##
 dbc_sqlite_dump(){
-	local dumpfile
+	local dumpfile ret old_umask
 	dumpfile=$1
+	old_umask=`umask`
 	_dbc_sanity_check dbname $dbc_dbtype || return 1
+	umask 0066
 	dbc_sqlite_exec_command ".dump" > "$dumpfile"
-	return $?
+	ret=$?
+	umask $old_umask
+	return $ret
 }
