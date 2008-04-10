@@ -62,11 +62,21 @@ dbc_go(){
 		# don't perform the following block of code during upgrades
 		if [ ! "$upgrading" ]; then
 			###
-			### first things first, see if the database package is installed,
+			### first things first, see if the database client package is installed,
 			### and in case of failure provide a more sensible error message.
 			###
-			$dbc_db_installed_cmd || dbc_missing_db_package_error
+			dbc_detect_installed_dbtype $dbc_dbtype || dbc_missing_db_package_error $dbc_dbclientpackage
 			[ "$dbc_tried_again" ] && return 0
+
+			###
+			### next, if we're connecting to a local database,
+			### see if the database server package is installed,
+			### and in case of failure provide a more sensible error message.
+			###
+			if [ "$dbc_method" = "unix socket" ]; then
+				$dbc_db_installed_cmd || dbc_missing_db_package_error $dbc_dbpackage
+				[ "$dbc_tried_again" ] && return 0
+			fi
 
 			###
 			### now, create the app user account

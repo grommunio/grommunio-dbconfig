@@ -6,6 +6,7 @@ dbconfig-common (1.8.38) UNRELEASED; urgency=low
     - fix for catching upgrade errors when calling dbc_dump (closes: #473026).
     - fix for empty dumps from postgres upgrades (closes: #473013).
     - fix for ucf/debconf/stdout redirection problems (closes: #435143).
+    - fix for db server/client installed status differences (closes: #448804).
   * centralize definition of dbc.log location
   * a test suite! now using shunit2 for unit tests, implemented some
     basic tests for logging as a proof-of-concept.

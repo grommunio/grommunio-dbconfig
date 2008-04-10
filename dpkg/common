@@ -105,6 +105,7 @@ dbc_set_dbtype_defaults(){
 		dbc_default_dbuser=`echo $dbc_package | tr -d +. | cut -c -16`;
 		dbc_dbvendor="MySQL"
 		dbc_dbpackage="mysql-server"
+		dbc_dbclientpackage="mysql-client"
 	;;
 	pgsql)
 		. /usr/share/dbconfig-common/internal/pgsql
@@ -122,6 +123,7 @@ dbc_set_dbtype_defaults(){
 		dbc_use_dbuser="false"
 		dbc_dbvendor="PostgreSQL"
 		dbc_dbpackage="postgresql"
+		dbc_dbclientpackage="postgresql-client"
 	;;
 	sqlite|sqlite3)
 		. /usr/share/dbconfig-common/internal/sqlite
@@ -141,6 +143,7 @@ dbc_set_dbtype_defaults(){
 		dbc_dbvendor="SQLite"
 		dbc_sqlite_cmd="/usr/bin/$dbc_dbtype"
 		dbc_dbpackage="$dbc_dbtype"
+		dbc_dbclientpackage="$dbc_dbtype"
 	;;
 	*)
 		dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates $dbc_pgsql_templates $dbc_sqlite_templates"
@@ -549,7 +552,7 @@ dbc_missing_db_package_error(){
 	echo "warning: database package not installed?" >&2
 	question="$dbc_package/missing-db-package-error"
 	db_fset $question seen false
-	db_subst $question dbpackage $dbc_dbpackage
+	db_subst $question dbpackage $1
 	db_input critical $question || true
 	db_go || true
 	db_get $question
@@ -856,26 +859,8 @@ dbc_detect_supported_dbtype(){
 ## determine whether a db is installed on the system
 ##
 dbc_detect_installed_dbtype(){
-	local query_dbtype testfile
 	_dbc_debug "dbc_detect_installed_dbtype() $@"
-	query_dbtype=$1
-
-	# see if the dbtype is already installed.  this is not 100% accurate
-	case $query_dbtype in 
-	"mysql") testfile='/usr/bin/mysql'
-	;;
-	"pgsql") testfile='/usr/bin/psql'
-	;;
-	"sqlite") testfile='/usr/bin/sqlite'
-	;;
-	"sqlite3") testfile='/usr/bin/sqlite3'
-	;;
-	"")
-	;;
-	esac
-
-	[ "$testfile" ] && test -f $testfile && return 0
-	return 1
+	_dbc_detect_installed_dbtype $@
 }
 
 ###

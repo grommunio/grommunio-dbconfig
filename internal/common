@@ -33,6 +33,39 @@ _dbc_debug(){
 }
 
 ##
+## internal check for an installed db client package
+##
+_dbc_detect_installed_dbtype(){
+	_dbc_debug "_dbc_detect_installed_dbtype() $@"
+	# see if the dbtype is already installed.  this is still not 100% accurate
+	case "$1" in
+	mysql)
+		if ! which mysql >/dev/null; then
+			return 1
+		fi
+	;;
+	pgsql|psql)
+		# if postgresql-client-common is installed without postgresql-client-8.x,
+		# psql --version will exit with an error
+		if ! which psql >/dev/null 2>&1 || \
+		   ! psql --version >/dev/null 2>&1; then
+			return 1
+		fi
+	;;
+	"sqlite"|"sqlite3")
+		if ! which $1 >/dev/null 2>&1; then
+			return 1
+		fi
+	;;
+	*)
+		dbc_logline "_dbc_detect_installed_dbtype() called for unknown dbtype $@"
+		return 1
+	;;
+	esac
+	return 0
+}
+
+##
 ## internal sanity check for certain important variables
 ##
 _dbc_sanity_check(){
@@ -99,26 +132,10 @@ _dbc_sanity_check(){
 				return 1
 				fi
 				;;
-		"mysql")
-			if ! which mysql >/dev/null; then
-				dbc_error="No mysql client to execute.  (have
-					you installed mysql-client?"
-				dbc_logline "sanity check failed for mysql"
-				return 1
-			fi
-		;;
-		"psql")
-			if ! which psql >/dev/null; then
-				dbc_error="No psql client to execute.  (have
-				       you installed postgresql-client?"
-				dbc_logline "sanity check failed for psql"
-				return 1
-			fi
-		;;
-		"sqlite"|"sqlite3")
-			if ! which $1 >/dev/null; then
+		"mysql"|"psql"|"sqlite"|"sqlite3")
+			if ! _dbc_detect_installed_dbtype $1; then
 				dbc_error="No $1 client to execute.  (have
-				       you installed the $1 package?"
+				       you installed the ${dbc_dbclientpackage:-$1} package?"
 				dbc_logline "sanity check failed for $1"
 				return 1
 			fi
