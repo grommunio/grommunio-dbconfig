@@ -8,6 +8,7 @@ dbconfig-common (1.8.38) UNRELEASED; urgency=low
     - fix for ucf/debconf/stdout redirection problems (closes: #435143).
     - fix for db server/client installed status differences (closes: #448804).
     - allow specifying preferred order in dbtype selection (closes: #469832).
+    - find with -xtype instead of -type to allow symlinks (closes: #472944).
   * update documentation wrt dbtype selection
   * centralize definition of dbc.log location
   * a test suite! now using shunit2 for unit tests, implemented some

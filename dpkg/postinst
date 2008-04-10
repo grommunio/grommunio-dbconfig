@@ -219,7 +219,7 @@ _dbc_find_upgrades(){
 
 	if [ ! "$upgradedirs" ]; then return 0; fi
 
-	for f in `find $upgradedirs -type f -print0 | \
+	for f in `find $upgradedirs -xtype f -print0 | \
               xargs --no-run-if-empty -0 -n1 basename | sort -n | uniq`; do
 		if dpkg --compare-versions $dbc_oldversion lt $f; then
 			pending="$pending $f"
