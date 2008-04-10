@@ -457,7 +457,8 @@ fi
 				to connect (defaults to: package name)
 			<tag>dbc_dbtypes (used in: <var>config</var>)
 				<item>database types supported by the
-				package (defaults to: empty)
+				package, in order of maintainers' preference
+				(defaults to: empty)
 			<tag>dbc_dbfile_owner (used in: <var>postinst</var>)
                 <item>set the owner:group for the generated database file. This
                 option is only valid for databases like SQLite that use a
