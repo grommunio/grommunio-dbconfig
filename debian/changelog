@@ -1,3 +1,10 @@
+dbconfig-common (1.8.38+nmu1) UNRELEASED; urgency=low
+
+  * Non-maintainer upload.
+  * NOT RELEASED YET
+
+ -- sean finney <seanius@debian.org>  Fri, 11 Apr 2008 20:17:41 +0200
+
 dbconfig-common (1.8.38) unstable; urgency=low
 
   * the "TLC" release
