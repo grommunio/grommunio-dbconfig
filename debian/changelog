@@ -27,6 +27,7 @@ dbconfig-common (1.8.38) UNRELEASED; urgency=low
     - spelling fixes in description
     - add ignore for empty directory where we instruct packages to
       place install/upgrade files and scripts
+    - remove .Xc from manpages as it seems an unsupported extension.
 
  -- Sean Finney <seanius@debian.org>  Fri, 11 Apr 2008 19:44:58 +0200
 
