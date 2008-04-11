@@ -1,6 +1,6 @@
-dbconfig-common (1.8.38) UNRELEASED; urgency=low
+dbconfig-common (1.8.38) unstable; urgency=low
 
-  * NOT RELEASED YET
+  * the "TLC" release
   * ACK NMU from Stephen Gran, thanks!
   * slight changes to the NMU diff, namely using local variables and a fix
     for a corner case where the umask might not be reset.
