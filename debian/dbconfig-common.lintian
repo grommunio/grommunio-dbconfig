@@ -56,4 +56,4 @@ debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-mysql
 debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-mysql-frontend-2.0/debian/postrm
 debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-mysql-frontend-2.0/debian/config
 debconf-is-not-a-registry ./usr/share/doc/dbconfig-common/examples/db-test-mysql-frontend-2.0/debian/prerm
-
+package-contains-empty-directory usr/share/dbconfig-common/data/
