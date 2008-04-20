@@ -4,12 +4,13 @@ set -e
 
 if [ $1 = "purge" ]; then
 	rm -f /etc/dbconfig-common/config || true
-	rmdir /etc/dbconfig-common || true
-	# purge the default logfile/logdir
+	# purge the various default logfile/logdir locations
 	rm -f /var/log/dbconfig-common/dbc.log
-	rmdir --ignore-fail-on-non-empty /var/log/dbconfig-common
-	# This might fail if a user has chosen not to purge a database
-	rmdir --ignore-fail-on-non-empty /var/lib/dbconfig-common || true
+  for d in /etc /var/log /var/lib; do
+    if [ -d "$d/dbconfig-common" ]; then
+	    rmdir --ignore-fail-on-non-empty "$d/dbconfig-common" 
+    fi
+  done
 fi
 
 #DEBHELPER#

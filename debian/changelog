@@ -1,7 +1,9 @@
-dbconfig-common (1.8.38+nmu1) UNRELEASED; urgency=low
+dbconfig-common (1.8.39) UNRELEASED; urgency=high
 
-  * Non-maintainer upload.
   * NOT RELEASED YET
+  * fix for package failing to purge, thanks to Michael Tautschnig for
+    reporting this (closes: #476949).
+  * rc bugfix, high urgency upload.
 
  -- sean finney <seanius@debian.org>  Fri, 11 Apr 2008 20:17:41 +0200
 
