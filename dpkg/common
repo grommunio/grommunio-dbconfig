@@ -647,7 +647,7 @@ dbc_upgrade_error(){
 	echo $dbc_error >&2
 	db_fset $dbc_package/upgrade-error seen false
 	db_subst $dbc_package/upgrade-error error $dbc_error
-	db_subst $dbc_package/upgrade-error dbfile $dbc_dbfile
+	db_subst $dbc_package/upgrade-error dbfile $dbc_dumpfile
 	db_input critical $dbc_package/upgrade-error || true
 	db_go || true
         db_get $dbc_package/upgrade-error

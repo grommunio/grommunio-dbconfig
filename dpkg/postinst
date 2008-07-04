@@ -2,7 +2,7 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dumpfile _dbc_asuser reinstall
+	local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dbc_dumpfile _dbc_asuser reinstall
 
 	. /usr/share/dbconfig-common/dpkg/common
 	_dbc_debug "(postinst) dbc_go() $@"
@@ -175,11 +175,11 @@ dbc_go(){
 				fi
 
 				# this is the file into which upgrade backups go
-				dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype	
-				dbc_logline "creating database backup in $dumpfile"
+				dbc_dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype	
+				dbc_logline "creating database backup in $dbc_dumpfile"
 				# backup before we upgrade
 				_dbc_asuser=""
-				$dbc_dump_cmd $dumpfile || dbc_upgrade_error "backing up the old database"
+				$dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database"
 			fi
 
 			# now perform the updates

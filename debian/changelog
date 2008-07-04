@@ -4,8 +4,10 @@ dbconfig-common (1.8.39) UNRELEASED; urgency=high
   * fix for package failing to purge, thanks to Michael Tautschnig for
     reporting this (closes: #476949).
   * rc bugfix, high urgency upload.
+  * fix for empty debconf substitution in the upgrade-error template, thanks
+    to Niko Tyni for the report (closes: #473028).
 
- -- sean finney <seanius@debian.org>  Fri, 11 Apr 2008 20:17:41 +0200
+ -- Sean Finney <seanius@debian.org>  Sat, 05 Jul 2008 01:07:31 +0200
 
 dbconfig-common (1.8.38) unstable; urgency=low
 
