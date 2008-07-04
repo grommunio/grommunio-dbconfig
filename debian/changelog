@@ -1,3 +1,9 @@
+dbconfig-common (1.8.40) UNRELEASED; urgency=low
+
+  * NOT RELEASED YET
+
+ -- Sean Finney <seanius@debian.org>  Sat, 05 Jul 2008 01:20:22 +0200
+
 dbconfig-common (1.8.39) unstable; urgency=high
 
   * fix for package failing to purge, thanks to Michael Tautschnig for
