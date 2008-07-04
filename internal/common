@@ -27,7 +27,7 @@ dbc_logline(){
 ### simple debugging function
 ###
 _dbc_debug(){
-	if [ "$dbc_debug" ]; then
+	if [ "${dbc_debug:-}" ]; then
 		dbc_logline "$@"
 	fi
 }
