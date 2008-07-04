@@ -127,7 +127,7 @@ test_dbc_mysql_createdb(){
 
   log_tc "checkconnect fails"
   mockup -r 1 _dbc_mysql_check_connect
-  dbc_mysql_createdb >/dev/null 2>&1
+  dbc_mysql_createdb >/dev/null 
   assertFalse "dbc_mysql_createdb (checkconnect) should have failed" $?
 
   log_tc "database already exists"
@@ -456,12 +456,15 @@ test_dbc_mysql_escape_str(){
 
   t=`mktemp`
   # normal string
+  log_tc "escaping normal string"
   str=`dbc_mysql_escape_str "this is a normal string"`
   assertTrue "error escaping string" "[ '$str' = 'this is a normal string' ]"
   # string with \
+  log_tc "escaping string w/backslash"
   dbc_mysql_escape_str 'should have 1 backslash (\) but escape to 2' > $t
   assertFilesEqual ./data/mysql_escape_str.backslash.txt "$t"
   # string with '
+  log_tc "escaping string w/single quote"
   dbc_mysql_escape_str "it isn't unusual to find quotes" > "$t"
   assertFilesEqual ./data/mysql_escape_str.quote.txt "$t"
 
