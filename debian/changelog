@@ -1,6 +1,5 @@
-dbconfig-common (1.8.39) UNRELEASED; urgency=high
+dbconfig-common (1.8.39) unstable; urgency=high
 
-  * NOT RELEASED YET
   * fix for package failing to purge, thanks to Michael Tautschnig for
     reporting this (closes: #476949).
   * rc bugfix, high urgency upload.
