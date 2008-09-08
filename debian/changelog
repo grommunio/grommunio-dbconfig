@@ -5,6 +5,7 @@ dbconfig-common (1.8.40) UNRELEASED; urgency=low
     - fix for typo in internal/common
     - update documentation and examples to be more explicit about dependencies,
       recommends, and suggests (closes: #498226).
+    - add Vcs-* headers to control file (closes: #498226).
 
  -- Sean Finney <seanius@debian.org>  Mon, 08 Sep 2008 18:36:54 +0200
 
