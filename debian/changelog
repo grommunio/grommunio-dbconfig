@@ -1,8 +1,12 @@
 dbconfig-common (1.8.40) UNRELEASED; urgency=low
 
-  * NOT RELEASED YET
+  * Fixes from Thijs Kinkhorst:
+    - fix for spelling error in debian/po/nl.po
+    - fix for typo in internal/common
+    - update documentation and examples to be more explicit about dependencies,
+      recommends, and suggests (closes: #498226).
 
- -- Sean Finney <seanius@debian.org>  Sat, 05 Jul 2008 01:20:22 +0200
+ -- Sean Finney <seanius@debian.org>  Mon, 08 Sep 2008 18:36:54 +0200
 
 dbconfig-common (1.8.39) unstable; urgency=high
 
