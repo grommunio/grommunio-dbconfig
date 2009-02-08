@@ -7,6 +7,9 @@ dbc_go(){
 	. /usr/share/dbconfig-common/dpkg/common
 	_dbc_debug "(postinst) dbc_go() $@"
 	dbc_config $@
+  # the maintainer has the option of telling us to not generate include files
+  # for manual installs in case it changes the apps behavior to have the file
+  dbc_dgi_on_manual=${dbc_dgi_on_manual:-true}
 
 	###
 	### begin main code execution

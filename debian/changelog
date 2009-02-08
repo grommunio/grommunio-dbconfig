@@ -3,6 +3,9 @@ dbconfig-common (1.8.41) UNRELEASED; urgency=low
   * NOT RELEASED YET
   * Fix for a location in the code where ucf was not being called with the
     now requisite --debconf-ok (closes: #513753).
+  * New postinst maintainer variable: dbc_dgi_on_manual.  Allows the
+    packager to disable creation of the d-g-i generated files when the
+    admin opts for manual installation (closes: #514347).
   * Incorporate suggested rewrite of package description and debconf templates 
     from Christian Perrier and the debian-l10n-english contributors 
     (closes: #513909).
