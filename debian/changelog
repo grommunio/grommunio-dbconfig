@@ -1,6 +1,8 @@
 dbconfig-common (1.8.41) UNRELEASED; urgency=low
 
   * NOT RELEASED YET
+  * Fix for a location in the code where ucf was not being called with the
+    now requisite --debconf-ok (closes: #513753).
   * Incorporate suggested rewrite of package description and debconf templates 
     from Christian Perrier and the debian-l10n-english contributors 
     (closes: #513909).
