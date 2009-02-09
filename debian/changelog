@@ -11,6 +11,7 @@ dbconfig-common (1.8.41) UNRELEASED; urgency=low
     (closes: #513909).
   * new/updated debconf translations:
     - Czech, thanks to Miroslav Kure (closes: #514441).
+    - Italian, thanks to Giuseppe Sacco (closes: #514574).
     - Korean, thanks to Changwoo Ryu (closes: #514354).
     - Norwegian Bokmål, thanks to Bjørn Steensrud and Christian Perrier 
       (closes: #514368).
