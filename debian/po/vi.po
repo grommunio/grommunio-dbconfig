@@ -1,31 +1,31 @@
 # Vietnamese Translation for dbconfig-common.
-# Copyright © 2007 Free Software Foundation, Inc.
-# Clytie Siddall <clytie@riverland.net.au>, 2005-2007.
-# 
+# Copyright © 2009 Free Software Foundation, Inc.
+# Clytie Siddall <clytie@riverland.net.au>, 2005-2009.
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common 1.8.31\n"
-"Report-Msgid-Bugs-To: seanius@debian.org\n"
-"POT-Creation-Date: 2007-06-23 15:02+0100\n"
-"PO-Revision-Date: 2007-05-31 17:55+0930\n"
+"Project-Id-Version: dbconfig-common 1.8.41\n"
+"Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
+"POT-Creation-Date: 2009-02-06 07:18+0100\n"
+"PO-Revision-Date: 2009-02-12 18:00+0930\n"
 "Last-Translator: Clytie Siddall <clytie@riverland.net.au>\n"
 "Language-Team: Vietnamese <vi-VN@googlegroups.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: BBEdit 8.2.3\n"
+"X-Generator: LocFactoryEditor 1.8\n"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:1001
+#: ../dbconfig-common.templates:2001
 msgid "Will this server be used to access remote databases?"
 msgstr ""
 "Máy phục vụ này sẽ được dùng để truy cập cơ sở dữ liệu từ xa phải không?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:1001
+#: ../dbconfig-common.templates:2001
 msgid ""
 "For the database types that support it, dbconfig-common includes support for "
 "configuring databases on remote systems.  When installing a package's "
@@ -40,90 +40,83 @@ msgstr ""
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:1001
+#: ../dbconfig-common.templates:2001
 msgid ""
-"If you select this option, the default behaviour will be to prompt you with "
+"If you select this option, the default behavior will be to prompt you with "
 "questions related to remote database configuration when you install new "
 "packages."
 msgstr ""
-"Bật tùy chọn này thì ứng xử mặc định là nhắc bạn trả lời câu hỏi liên quan "
-"đến việc cấu hình cơ sở dữ liệu từ xa khi bạn cài đặt gói mới."
+"Bật tùy chọn này thì ứng xử mặc định là nhắc bạn với câu hỏi liên quan đến "
+"việc cấu hình cơ sở dữ liệu từ xa khi bạn cài đặt gói mới."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:1001
+#: ../dbconfig-common.templates:2001
 msgid "If you are unsure, you should not select this option."
 msgstr "Chưa chắc thì không nên bật tùy chọn này."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:2001
-msgid "Keep \"administrative\" database passwords in debconf?"
-msgstr ""
-"Có giữ các mật khẩu cơ sở dữ liệu kiểu « quản trị » trong debconf không?"
+#: ../dbconfig-common.templates:3001
+msgid "Keep \"administrative\" database passwords?"
+msgstr "Giữ mật khẩu cơ sở dữ liệu quản trị ?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:2001
+#: ../dbconfig-common.templates:3001
 msgid ""
 "By default, you will be prompted for all administrator-level database "
 "passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common.  These passwords will not be stored in debconf for any longer than "
-"they are needed."
+"common.  These passwords will not be stored in the configuration database "
+"(debconf) for any longer than they are needed."
 msgstr ""
-"Mặc đinh là bạn sẽ được nhắc nhập các mật khẩu cấp quản trị khi bạn cấu "
+"Mặc đinh là bạn sẽ được nhắc nhập mỗi mật khẩu cấp quản trị trong khi cấu "
 "hình, nâng cấp hay gỡ bỏ ứng dụng bằng dbconfig-common. Những mật khẩu này "
-"sẽ không được cất giữ trong debconf sau khi cần thiết."
+"sẽ không được cất giữ trong cơ sở dữ liệu cấu hình (debconf) sau khi cần "
+"thiết."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:2001
+#: ../dbconfig-common.templates:3001
 msgid ""
 "This behavior can be disabled, in which case the passwords will remain in "
-"the debconf password database.  The debconf password database is protected "
-"by unix file permissions, though this is less secure and thus not the "
-"default setting."
+"the database.  That database is protected by Unix file permissions, though "
+"this is less secure and thus not the default setting."
 msgstr ""
 "Ứng xử này có thể bị tắt, trong trường hợp đó những mật khẩu sẽ còn lại "
-"trong cơ sở dữ liệu mật khẩu của debconf. Cơ sở dữ liệu mật khẩu debconf "
-"được bảo vệ bằng quyền hạn tập tin UNIX, dù trường hợp này ít bảo mật hơn "
-"thì không phải thiết lập mặc định."
+"trong cơ sở dữ liệu. Cơ sở dữ liệu đó được bảo vệ bằng quyền hạn tập tin "
+"UNIX, dù trường hợp này ít bảo mật hơn thì không phải thiết lập mặc định."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:2001
-#, fuzzy
-#| msgid ""
-#| "If you would rather not be bothered by for an administrative password "
-#| "every time you upgrade a database application with dbconfig-common, you "
-#| "should choose this option.  Otherwise, you should refuse this option."
+#: ../dbconfig-common.templates:3001
 msgid ""
 "If you would rather not be bothered for an administrative password every "
 "time you upgrade a database application with dbconfig-common, you should "
 "choose this option.  Otherwise, you should refuse this option."
 msgstr ""
-"Bạn không muốn nhập mật khẩu cấp quản trị mỗi lần nâng cấp ứng dụng cơ sở dữ "
-"liệu bằng dbconfig-common thì bật tùy chọn này. Không thì từ chối nó."
+"Bật tùy chọn này nếu bạn không muốn nhập mật khẩu cấp quản trị mỗi lần nâng "
+"cấp một ứng dụng cơ sở dữ liệu bằng dbconfig-common. Không thì từ chối nó."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:3001
+#: ../dbconfig-common.templates:4001
 msgid "Configure database for ${pkg} with dbconfig-common?"
 msgstr "Cấu hình cơ sở dữ liệu cho ${pkg} bằng dbconfig-common không?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:3001
+#: ../dbconfig-common.templates:4001
 msgid ""
-"${pkg} must have a database installed and configured before it can be used.  "
-"If you like, this can be handled with dbconfig-common."
+"The ${pkg} package must have a database installed and configured before it "
+"can be used.  This can be optionally handled with dbconfig-common."
 msgstr ""
-"Phải cài đặt và cấu hình cơ sơ dữ liệu cho ${pkg} trước khi có thể sử dụng "
-"nó. Nếu bạn muốn, những việc này có thể được xử lý bằng dbconfig-common."
+"Để sử dụng gói ${pkg} thì trước tiên cần phải cài đặt và cấu hình một cơ sở "
+"dữ liệu. Việc này cũng có thể được quản lý bằng dbconfig-common."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:3001
+#: ../dbconfig-common.templates:4001
 msgid ""
 "If you are an advanced database administrator and know that you want to "
 "perform this configuration manually, or if your database has already been "
@@ -132,24 +125,24 @@ msgid ""
 msgstr ""
 "Nếu bạn là quản trị cơ sở dữ liệu cấp cao và muốn tự chạy tiến trình cấu "
 "hinh này, hoặc nếu cơ sở dữ liệu của bạn đã được cài đặt và cấu hình, bạn "
-"nên từ chối tùy chọn này. Rất có thể là tài liệu trong </usr/share/doc/${pkg}"
-"> chứa chi tiết về phương pháp cần thiết."
+"nên từ chối tùy chọn này. Rất có thể là tài liệu trong « /usr/share/doc/"
+"${pkg} » chứa chi tiết về phương pháp cần thiết."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:3001
+#: ../dbconfig-common.templates:4001
 msgid "Otherwise, you should probably choose this option."
 msgstr "Không thì bạn rất có thể nên bật tùy chọn này."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:4001
-msgid "Re-install database for ${pkg}?"
-msgstr "Cài đặt lại cơ sở dữ liệu cho ${pkg} không?"
+#: ../dbconfig-common.templates:5001
+msgid "Reinstall database for ${pkg}?"
+msgstr "Cài đặt lại cơ sở dữ liệu cho ${pkg} ?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:4001
+#: ../dbconfig-common.templates:5001
 msgid ""
 "Since you are reconfiguring ${pkg}, you may also want to reinstall the "
 "database which it uses."
@@ -158,82 +151,72 @@ msgstr ""
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:4001
+#: ../dbconfig-common.templates:5001
 msgid ""
-"If you wish to re-install the database for ${pkg}, you should select this "
+"If you wish to reinstall the database for ${pkg}, you should select this "
 "option.  If you do not wish to do so (if you are reconfiguring the package "
 "for unrelated reasons), you should not select this option."
 msgstr ""
-"Muốn cài đặt lại cơ sở dữ liệu cho ${pkg} thì nên bật tùy chọn này. Không "
-"muốn (nếu cấu hình gói này vì lý do không liên quan) thì không nên."
+"Muốn cài đặt lại cơ sở dữ liệu cho gói ${pkg} thì nên bật tùy chọn này. "
+"Không muốn (nếu cấu hình gói này vì lý do không liên quan) thì không nên."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:5001
+#: ../dbconfig-common.templates:6001
 msgid "Perform upgrade on database for ${pkg} with dbconfig-common?"
 msgstr "Nâng cấp cơ sở dữ liệu cho ${pkg} bằng dbconfig-common không?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:5001
+#: ../dbconfig-common.templates:6001
 msgid ""
 "According to the maintainer for this package, database upgrade operations "
-"need to be formed on ${pkg}.  Typically this is due to changes in how a new "
-"upstream version of the package needs to store its data."
+"need to be performed on ${pkg}.  Typically, this is due to changes in how a "
+"new upstream version of the package needs to store its data."
 msgstr ""
-"Theo người duy trì gói này, cần phải nâng cấp cơ sở dữ liệu cho ${pkg}. "
-"Thường vì phiên bản mới của gói này đã thay đổi cách cất giữ dữ liệu."
-
-#. Type: boolean
-#. Description
-#: ../dbconfig-common.templates:5001
-#, fuzzy
-#| msgid ""
-#| "If you want to handle this process manually, you should refuse this "
-#| "option.  Otherwise, you should choose this option. During the upgrade a "
-#| "backup of your database will be made in /var/cache/dbconfig-common/"
-#| "backups, from which which the database can be restored in the case of "
-#| "problems."
-msgid ""
-"If you want to handle this process manually, you should refuse this option.  "
-"Otherwise, you should choose this option. During the upgrade a backup of "
-"your database will be made in /var/cache/dbconfig-common/backups, from which "
-"the database can be restored in the case of problems."
-msgstr ""
-"Nếu bạn muốn tự chạy tiến trình này, hãy từ chối tùy chọn này. Không thì nên "
-"bật nó. Trong khi nâng cấp, tiến trình này sẽ tạo một bản sao dự trữ của cơ "
-"sở dữ liệu trong </var/cache/dbconfig-common/backups>, từ đó có thể phục hồi "
-"cơ sở dữ liệu nếu gặp lỗi."
+"Theo nhà duy trì gói này, thao tác nâng cấp cơ sở dữ liệu cần phải được thực "
+"hiện với gói ${pkg}. Bình thường, trường hợp này do thay đổi trong phương "
+"pháp cất giữ dữ liệu của một phiên bản mới của gói này trong dự án gốc."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
+msgid ""
+"If you want to handle this process manually, you should refuse this option.  "
+"Otherwise, you should choose this option. During the upgrade, a backup of "
+"the database will be made in /var/cache/dbconfig-common/backups, from which "
+"the database can be restored in the case of problems."
+msgstr ""
+"Nếu bạn muốn tự quản lý tiến trình này, hãy từ chối tùy chọn này. Không thì "
+"nên bật nó. Trong khi nâng cấp, một bản sao lưu của cơ sở dữ liệu sẽ được "
+"tạo trong thư mục « /var/cache/dbconfig-common/backups », từ đó cũng có thể "
+"phục hồi cơ sở dữ liệu trong trường hợp có vấn đề."
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:7001
 msgid "Deconfigure database for ${pkg} with dbconfig-common?"
 msgstr "Bỏ cấu hình cơ sở dữ liệu cho ${pkg} bằng dbconfig-common không?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:6001
-#, fuzzy
-#| msgid ""
-#| "Since you are removing ${pkg}, it's possible that you no longer want the "
-#| "underlying database that it has been configured to use."
+#: ../dbconfig-common.templates:7001
 msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database."
 msgstr ""
-"Trong khi gỡ bỏ ${pkg}, cũng có thể gỡ bỏ cơ sở dữ liệu bên dưới nó được cấu "
-"hình để dùng."
+"Vì bạn đang gỡ bỏ gói ${pkg}, cũng có thể không còn muốn lại cơ sở dữ liệu "
+"cơ bản."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:6001
+#: ../dbconfig-common.templates:7001
 msgid "If you like, database removal can be handled with dbconfig-common."
 msgstr "Cũng có thể gỡ bỏ cơ sở dữ liệu bằng dbconfig-common."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:6001
+#: ../dbconfig-common.templates:7001
 msgid ""
 "If you know that you do want to keep this database, or if you want to handle "
 "the removal of this database manually, you should refuse this option."
@@ -241,99 +224,89 @@ msgstr ""
 "Còn nêu bạn muốn giữ cơ sở dữ liệu này, hoặc muốn tự gỡ bỏ nó, có nên từ "
 "chối tùy chọn này."
 
-#. Type: boolean
-#. Description
-#: ../dbconfig-common.templates:6001
-msgid "Otherwise, you should choose this option."
-msgstr "Không thì bạn nên bật nó."
-
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:7001
+#: ../dbconfig-common.templates:8001
 msgid "Database type to be used by ${pkg}:"
 msgstr "Kiểu cơ sở dữ liệu ${pkg} cần dùng:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:7001
+#: ../dbconfig-common.templates:8001
 msgid ""
-"${pkg} can be configured to use one of many database types. Below, you will "
-"be presented with the available choices."
+"The ${pkg} package can be configured to use one of several database types. "
+"Below, you will be presented with the available choices."
 msgstr ""
-"${pkg} có thể được cấu hình để sử dụng một của nhiều kiểu cơ sở dữ liệu. "
-"Những sự chọn có thể sẽ xuất hiện bên dưới."
+"Gói ${pkg} có thể được cấu hình để sử dụng một của vài kiểu cơ sở dữ liệu "
+"khác nhau. Dưới đây, bạn sẽ thấy những lựa chọn sẵn sàng."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:8001
+#: ../dbconfig-common.templates:9001
 msgid "Do you want to purge the database for ${pkg}?"
 msgstr "Muốn tẩy cơ sở dữ liệu cho ${pkg} không?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:8001
+#: ../dbconfig-common.templates:9001
 msgid ""
-"If you no longer need the database for ${pkg}, this is your chance to remove "
-"them."
-msgstr "Không còn cần lại cơ sở dữ liệu cho ${pkg} thì đây là dịp gỡ bỏ nó."
+"If you no longer need the database for ${pkg}, you can choose to remove it "
+"now."
+msgstr ""
+"Không còn cần lại cơ sở dữ liệu cho ${pkg} thì bạn có dịp gỡ bỏ nó ngay bây "
+"giờ."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:8001
-#, fuzzy
-#| msgid ""
-#| "If no longer have need of the data being stored by ${pkg}, you should "
-#| "choose this option.  If you want to hold this data for another time, or "
-#| "if you would rather handle this process manually, you should refuse this "
-#| "option."
+#: ../dbconfig-common.templates:9001
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
-"choose this option.  If you want to hold this data for another time, or if "
-"you would rather handle this process manually, you should refuse this option."
+"choose this option.  If you want to keep this data, or if you would rather "
+"handle this process manually, you should refuse this option."
 msgstr ""
-"Nếu bạn không còn cần lại dữ liệu được cất giữ bởi ${pkg}, bạn nên bật tùy "
-"chọn này. Còn nếu bạn muốn giữ lại dữ liệu này đến lúc khác, hoặc nếu bạn "
-"muốn tự chạy tiến trình này, bạn nên từ chối tùy chọn này."
+"Bật tùy chọn này nếu bạn không còn cần lại dữ liệu được ${pkg} lưu trữ. Vẫn "
+"còn muốn giữ dữ liệu này, hoặc bạn thích tự quản lý quá trình này, thì bạn "
+"nên từ chối tuỳ chọn này."
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:9001
-msgid "Do you want to backup the database for ${pkg} before upgrading?"
-msgstr "Muốn sao lưu cơ sở dữ liệu cho ${pkg} trước khi nâng cấp không?"
+#: ../dbconfig-common.templates:10001
+msgid "Do you want to back up the database for ${pkg} before upgrading?"
+msgstr "Muốn sao lưu cơ sở dữ liệu cho ${pkg} trước khi nâng cấp ?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:9001
+#: ../dbconfig-common.templates:10001
 msgid ""
 "The underlying database for ${pkg} needs to be upgraded as part of the "
-"installation progress.  Just in case, the database can be backed up before "
+"installation process.  Just in case, the database can be backed up before "
 "this is done, so that if something goes wrong, you can revert to the "
-"previous package version and repopulate your database."
+"previous package version and repopulate the database."
 msgstr ""
-"Cơ sở dữ liệu bên dưới cho ${pkg} cũng cần phải được nâng cấp trong tiến "
-"trình cài đặt. Để cẩn thận, cơ sở dữ liệu có thể được sao lưu trước khi cài "
-"đặt, trong trường hợp gặp lỗi thì bạn có khả năng phục hồi phiên bản gói "
-"trước và điền lại vào cơ sở dữ liệu."
+"Cơ sở dữ liệu bên dưới cho ${pkg} cũng cần phải được nâng cấp trong quá "
+"trình cài đặt. Để cẩn thận, cơ sở dữ liệu có thể được sao lưu về trước, do "
+"đó trong trường hợp gặp lỗi bạn có khả năng phục hồi phiên bản gói trước và "
+"điền lại vào cơ sở dữ liệu."
 
 #. Type: password
 #. Description
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:10001 ../dbconfig-common.templates:11001
+#: ../dbconfig-common.templates:11001 ../dbconfig-common.templates:12001
 msgid "Password confirmation:"
 msgstr "Xác nhận mật khẩu :"
 
-#. Type: note
+#. Type: error
 #. Description
-#: ../dbconfig-common.templates:12001
-msgid "Passwords do not match."
-msgstr "Hai mật khẩu không trùng."
+#: ../dbconfig-common.templates:13001
+msgid "Password mismatch"
+msgstr "Hai mật khẩu không trùng"
 
-#. Type: note
+#. Type: error
 #. Description
-#: ../dbconfig-common.templates:12001
-msgid "The passwords you supplied do not match.  Please try again."
-msgstr "Bạn đã gõ hai mật khẩu không trùng nhau: hãy thử lại."
+#: ../dbconfig-common.templates:13001
+msgid "The password and its confirmation do not match."
+msgstr "Mật khẩu gõ trước và mật khẩu gõ sau không trùng với nhau."
 
 #. Type: select
 #. Choices
@@ -341,8 +314,8 @@ msgstr "Bạn đã gõ hai mật khẩu không trùng nhau: hãy thử lại."
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
-#: ../dbconfig-common.templates:15001
+#: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:15001
+#: ../dbconfig-common.templates:16001
 msgid "abort"
 msgstr "hủy bỏ"
 
@@ -352,8 +325,8 @@ msgstr "hủy bỏ"
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
-#: ../dbconfig-common.templates:15001
+#: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:15001
+#: ../dbconfig-common.templates:16001
 msgid "retry"
 msgstr "thử lại"
 
@@ -361,159 +334,169 @@ msgstr "thử lại"
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:13001 ../dbconfig-common.templates:14001
+#: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:15001
 msgid "retry (skip questions)"
 msgstr "thử lại (bỏ qua các câu hỏi)"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:13002
-msgid "Error upgrading database for ${pkg}.  Retry?"
-msgstr "Gặp lỗi khi nâng cấp cơ sở dữ liệu cho ${pkg}. Thử lại không?"
+#: ../dbconfig-common.templates:14002
+msgid "Next step for database upgrade:"
+msgstr "Bước kế tiếp nâng cấp cơ sở dữ liệu :"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:13002
+#: ../dbconfig-common.templates:14002
+msgid "An error occurred while upgrading the database:"
+msgstr "Gặp lỗi trong khi nâng cấp cơ sở dữ liệu :"
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:14002
 msgid ""
-"An error seems to have occurred while upgrading the database. If it's of any "
-"help, this was the error encountered:"
+"Fortunately, ${dbfile} holds a backup of the database, made just before the "
+"upgrade."
 msgstr ""
-"Hình như lỗi đã xảy ra khi nâng cấp cơ sở dữ liệu. Nếu có ích, đây là lỗi "
-"được gặp:"
-
-# Variable: do not translate/ biến: đừng dịch
-#. Type: select
-#. Description
-#. Type: select
-#. Description
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:13002 ../dbconfig-common.templates:14002
-#: ../dbconfig-common.templates:15002
-msgid "${error}"
-msgstr "${error}"
+"May la tập tin #{dbfile} chứa một bản sao lưu của cơ sở dữ liệu, được tạo "
+"đúng trước khi nâng cấp."
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:13002
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:14002 ../dbconfig-common.templates:16002
 msgid ""
-"Fortunately, there should be a backup of the database made just before the "
-"upgrade in ${dbfile}."
+"If at this point you choose \"retry\", you will be prompted with all the "
+"configuration questions once more and another attempt will be made at "
+"performing the operation. \"retry (skip questions)\" will immediately "
+"attempt the operation again, skipping all questions.  If you choose \"abort"
+"\", the operation will fail and you will need to downgrade, reinstall, "
+"reconfigure this package, or otherwise manually intervene to continue using "
+"it."
 msgstr ""
-"May la nên có bản sao lưu của cơ sở dữ liệu này trong ${dbfile}, được tạo "
-"ngay trước khi nâng cấp."
-
-#. Type: select
-#. Description
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:13002 ../dbconfig-common.templates:15002
-msgid ""
-"At this point, you have the option to retry or abort the operation. If you "
-"choose \"retry\", you will be prompted with all the configuration questions "
-"once more and another attempt will be made at performing the operation. "
-"\"retry (skip questions)\" will immediately attempt the operation again, "
-"skipping all questions.  If you choose \"abort\", the operation will fail "
-"and you will need to downgrade, reinstall, reconfigure this package, or "
-"otherwise manually intervene to continue using it."
-msgstr ""
-"Tại điểm này trong tiến trình, bạn có tùy chọn thử lại hay hủy bỏ thao tác "
-"này.\n"
-" • Thử lại\n"
-"\tsẽ nhắc lại bạn với mọi câu hỏi cấu hình, và trình này sẽ thử lại thực "
-"hiện thao tác này.\n"
-" • Thử lại (bỏ qua các câu hỏi)\t\n"
+"Tại thời điểm này, bạn có ba tùy chọn:\n"
+" • thử lại\n"
+"\tnhắc lại bạn với mọi câu hỏi cấu hình, và trình này sẽ thử lại thực hiện "
+"thao tác này.\n"
+" • thử lại (bỏ qua các câu hỏi)\t\n"
 "\tngay thử thực hiện lại thao tác này, còn bỏ qua các hỏi câu.\n"
-" • Hủy bỏ\n"
-"\tsẽ làm cho thao tác bị lỗi, và bạn sẽ cần phải hạ cấp, cài đặt lại, cấu "
-"hình lại gói này, hoặc tự làm gì cách khác, để tiếp tục sử dụng nó."
+" • hủy bỏ\n"
+"\tlàm cho thao tác bị lỗi: bạn sẽ cần phải hạ cấp, cài đặt lại hay cấu hình "
+"lại gói này, hoặc tự làm gì cách khác, để tiếp tục sử dụng nó."
 
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:14001
+#: ../dbconfig-common.templates:15001
 msgid "ignore"
 msgstr "bỏ qua"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:14002
-msgid "Error installing database for ${pkg}.  Retry?"
-msgstr "Gặp lỗi khi cài đặt cơ sở dữ liệu cho ${pkg}. Thử lại không?"
+#: ../dbconfig-common.templates:15002
+msgid "Next step for database installation:"
+msgstr "Bước kế tiếp cài đặt cơ sở dữ liệu :"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:14002
-msgid ""
-"An error seems to have occurred while installing the database. If it's of "
-"any help, this was the error encountered:"
-msgstr ""
-"Hình như lỗi đã xảy ra khi cài đặt cơ sở dữ liệu. Nếu có ích, đây là lỗi "
-"được gặp:"
+#: ../dbconfig-common.templates:15002
+msgid "An error occurred while installing the database:"
+msgstr "Gặp lỗi trong khi cài đặt cơ sở dữ liệu :"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:14002
+#: ../dbconfig-common.templates:15002
 msgid ""
-"At this point, you have the option to retry or abort the operation. If you "
-"choose \"retry\", you will be prompted with all the configuration questions "
-"once more and another attempt will be made at performing the operation. "
-"\"retry (skip questions)\" will immediately attempt the operation again, "
-"skipping all questions.  If you choose \"abort\", the operation will fail "
-"and you will need to downgrade, reinstall, reconfigure this package, or "
-"otherwise manually intervene to continue using it.  If you choose \"ignore"
-"\", the operation will continue, ignoring further errors from dbconfig-"
-"common."
+"If at this point you choose \"retry\", you will be prompted with all the "
+"configuration questions once more and another attempt will be made at "
+"performing the operation. \"retry (skip questions)\" will immediately "
+"attempt the operation again, skipping all questions.  If you choose \"abort"
+"\", the operation will fail and you will need to downgrade, reinstall, "
+"reconfigure this package, or otherwise manually intervene to continue using "
+"it.  If you choose \"ignore\", the operation will continue, ignoring further "
+"errors from dbconfig-common."
 msgstr ""
-"Tại điểm này trong tiến trình, bạn có tùy chọn thử lại hay hủy bỏ thao tác "
-"này.\n"
-" • Thử lại\n"
-"\tsẽ nhắc lại bạn với mọi câu hỏi cấu hình, và trình này sẽ thử lại thực "
-"hiện thao tác này.\n"
-" • Thử lại (bỏ qua các câu hỏi)\t\n"
+"Tại thời điểm này, bạn có bốn tùy chọn:\n"
+" • thử lại\n"
+"\tnhắc lại bạn với mọi câu hỏi cấu hình, và trình này sẽ thử lại thực hiện "
+"thao tác này.\n"
+" • thử lại (bỏ qua các câu hỏi)\t\n"
 "\tngay thử thực hiện lại thao tác này, còn bỏ qua các hỏi câu.\n"
-" • Hủy bỏ\n"
-"\tsẽ làm cho thao tác bị lỗi, và bạn sẽ cần phải hạ cấp, cài đặt lại, cấu "
-"hình lại gói này, hoặc tự làm gì cách khác, để tiếp tục sử dụng nó. • Bỏ "
-"qua\n"
-"\tthao tác sẽ tiếp tục, bỏ qua các lỗi thêm nữa từ dbconfig-common."
+" • hủy bỏ\n"
+"\tlàm cho thao tác bị lỗi: bạn sẽ cần phải hạ cấp, cài đặt lại hay cấu hình "
+"lại gói này, hoặc tự làm gì cách khác, để tiếp tục sử dụng nó.\n"
+" • bỏ qua\n"
+"\tthao tác sẽ tiếp tục lại, cũng bỏ qua lỗi thêm nữa nào từ dbconfig-common."
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:15002
-msgid "Error removing database for ${pkg}.  Retry?"
-msgstr "Gặp lỗi khi gỡ bỏ cơ sở dữ liệu cho ${pkg}. Thử lại không?"
+#: ../dbconfig-common.templates:16002
+msgid "Next step for database removal:"
+msgstr "Bước kế tiếp gỡ bỏ cơ sở dữ liệu :"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:15002
-msgid "An error seems to have occurred while removing the database."
-msgstr "Hình như lỗi đã xảy ra trong khi gỡ bỏ cơ sở dữ liệu."
+#: ../dbconfig-common.templates:16002
+msgid "An error occurred while removing the database:"
+msgstr "Gặp lỗi trong khi gỡ bỏ cơ sở dữ liệu :"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:15002
+#: ../dbconfig-common.templates:16002
 msgid ""
 "For some reason it was not possible to perform some of the actions necessary "
 "to remove the database for ${pkg}.  At this point you have two options: you "
 "can find out what has caused this error and fix it, or you can refuse the "
 "offer for help removing the database (the latter implies you will have to "
-"remove the database manually).  If it's of any help, this was the error "
-"encountered:"
+"remove the database manually)."
 msgstr ""
-"Vì lý do nào, không thể thực hiện một số hành động cần thiết để gỡ bỏ cơ sở "
-"dữ liệu cho ${pkg}. Ở điểm thời này, bạn có hai tùy chọn: tìm lỗi và sửa "
-"chữa, hoặc từ chối chương trình giúp đỡ gỡ bỏ cơ sở dữ liệu (thì cần phải tự "
-"gỡ bỏ nó). Nếu có ích, đây là lỗi được gặp:"
+"Vì lý do nào, không thể thực hiện một số hành vi cần thiết để gỡ bỏ cơ sở dữ "
+"liệu cho ${pkg}. Ở thời điểm này, bạn có hai tùy chọn:\n"
+" • tìm lỗi và sửa chữa\n"
+" • từ chối chương trình giúp đỡ gỡ bỏ cơ sở dữ liệu (thì cần phải tự gỡ bỏ "
+"nó)."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:17001
+msgid "Next step:"
+msgstr "Bước kế tiếp:"
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:17001
+msgid ""
+"Configuring the database for ${pkg} requires the package ${dbpackage} to be "
+"installed and configured first, which is not something that can be checked "
+"for automatically."
+msgstr ""
+"Để cấu hình cơ sở dữ liệu cho ${pkg} thì trước tiên cũng cần cài đặt và cấu "
+"hình gói ${dbpackage}: không thể tự động kiểm tra nếu gói này đã được cài "
+"đặt/cấu hình chưa."
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:17001
+msgid ""
+"If in doubt, you should choose \"abort\", and install ${dbpackage} before "
+"continuing with the configuration of this package.  If you choose \"retry\", "
+"you will be allowed to choose different answers (in case you chose the wrong "
+"database type by mistake).  If you choose \"ignore\", then installation will "
+"continue as normal."
+msgstr ""
+"Chưa chắc thì bạn nên chọn mục « hủy bỏ » và cài đặt gói ${dbpackage} trước "
+"khi tiếp tục cấu hình gói này. Chọn mục « thử lại » thì có dịp chọn các đáp "
+"ứng khác (trong trường hợp bạn tình cờ chọn loại cơ sở dữ liệu không đúng); "
+"chọn mục « bỏ qua » thì tiến trình cài đặt sẽ tiếp tục như thông thường."
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:18001
 msgid "Host name of the ${dbvendor} database server for ${pkg}:"
 msgstr "Tên máy của máy phục vụ cơ sở dữ liệu ${dbvendor} cho ${pkg}:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:17001
+#: ../dbconfig-common.templates:18001
 msgid ""
 "Please select the remote hostname to use, or select \"new host\" to enter a "
 "new host."
@@ -522,66 +505,64 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:18001
+#: ../dbconfig-common.templates:19001
 msgid "Port number for the ${dbvendor} service:"
 msgstr "Số hiệu cổng cho dịch vụ ${dbvendor}:"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:18001
+#: ../dbconfig-common.templates:19001
 msgid ""
-"If the ${dbvendor} database on the remote host is running on a non-standard "
-"port, this is your opportunity to specify what it is.  To use the default "
-"port, leave this field blank."
+"Please specify the port the ${dbvendor} database on the remote host is "
+"running on.  To use the default port, leave this field blank."
 msgstr ""
-"Nếu cơ sở dữ liệu ${dbvendor} trên máy ở xa có phải chạy trên cổng "
-"khácchuẩn, đây là dịp ghi rõ cổng đó. Để sử dụng cổng mặc định, bỏ rỗng "
-"trường này."
+"Hãy chỉ định cổng trên đó chạy cơ sở dữ liệu ${dbvendor} trên máy ở xa. Để "
+"sử dụng cổng mặc định, bỏ trống trường này."
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:19001
+#: ../dbconfig-common.templates:20001
 msgid "Host running the ${dbvendor} server for ${pkg}:"
 msgstr "Máy chạy máy phục vụ ${dbvendor} cho ${pkg}:"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:19001
+#: ../dbconfig-common.templates:20001
 msgid "Please provide the hostname of a remote ${dbvendor} server."
 msgstr "Hãy nhập tên máy của máy phục vụ ${dbvendor} ở xa."
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:19001
+#: ../dbconfig-common.templates:20001
 msgid ""
-"Note: you must have already arranged for the administrative account to be "
-"able to remotely create databases and grant privileges."
+"You must have already arranged for the administrative account to be able to "
+"remotely create databases and grant privileges."
 msgstr ""
-"Ghi chú : bạn phải đã thiết lập tài khoản quản trị để có khả năng tạo cơ sở "
-"dữ liệu và cho quyền truy cập từ xa. "
+"Để có khả năng tạo cơ sở dữ liệu và cấp quyền truy cập một cách từ xa, trước "
+"tiên bạn cần phải thiết lập tài khoản quản trị."
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:20001
+#: ../dbconfig-common.templates:21001
 msgid "${dbvendor} database name for ${pkg}:"
 msgstr "Tên cơ sở dữ liệu ${dbvendor} cho ${pkg}:"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:20001
+#: ../dbconfig-common.templates:21001
 msgid ""
 "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
 msgstr "Hãy nhập tên cho cơ sở dữ liệu ${dbvendor} dùng bởi ${pkg}."
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:21001
+#: ../dbconfig-common.templates:22001
 msgid "${dbvendor} username for ${pkg}:"
 msgstr "Tên người dùng ${dbvendor} cho ${pkg}:"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:21001
+#: ../dbconfig-common.templates:22001
 msgid ""
 "Please provide a ${dbvendor} username for ${pkg} to register with the "
 "database server.  A ${dbvendor} user is not necessarily the same as a system "
@@ -593,7 +574,7 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:21001
+#: ../dbconfig-common.templates:22001
 msgid ""
 "This is the user which will own the database, tables and other objects to be "
 "created by this installation.  This user will have complete freedom to "
@@ -605,17 +586,13 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:22001
+#: ../dbconfig-common.templates:23001
 msgid "${dbvendor} storage directory for ${pkg}:"
 msgstr "Thư mục cất giữ ${dbvendor} cho ${pkg}:"
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:22001
-#, fuzzy
-#| msgid ""
-#| "Please provide a path where the ${dbvendor} database file for ${pkg}  "
-#| "should be installed into."
+#: ../dbconfig-common.templates:23001
 msgid ""
 "Please provide a path where the ${dbvendor} database file for ${pkg} should "
 "be installed into."
@@ -625,7 +602,7 @@ msgstr ""
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:22001
+#: ../dbconfig-common.templates:23001
 msgid ""
 "The permissions for this directory will be set to match the permissions for "
 "the generated database file."
@@ -637,7 +614,7 @@ msgstr ""
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:23001 ../dbconfig-common.templates:27001
+#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
 msgid "unix socket"
 msgstr "ổ cắm UNIX"
 
@@ -645,19 +622,19 @@ msgstr "ổ cắm UNIX"
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:23001 ../dbconfig-common.templates:27001
+#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
 msgid "tcp/ip"
 msgstr "TCP/IP"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:23002
+#: ../dbconfig-common.templates:24002
 msgid "Connection method for MySQL database of ${pkg}:"
 msgstr "Phương pháp kết nối cho cơ sở dữ liêu MySQL của ${pkg}:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:23002
+#: ../dbconfig-common.templates:24002
 msgid ""
 "By default, ${pkg} will be configured to use a MySQL server through a local "
 "unix socket (this provides the best performance). However, if you would like "
@@ -671,7 +648,7 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:24001
+#: ../dbconfig-common.templates:25001
 msgid "MySQL application password for ${pkg}:"
 msgstr "Mật khẩu ứng dụng MySQL cho ${pkg}:"
 
@@ -679,78 +656,77 @@ msgstr "Mật khẩu ứng dụng MySQL cho ${pkg}:"
 #. Description
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
+#: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:29001
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
-"If left blank, a random password will be generated for you."
+"If left blank, a random password will be generated."
 msgstr ""
-"Hãy nhập mật khẩu cho ${pkg} đăng ký với máy phục vụ cơ sở dữ liệu. Bỏ rỗng "
-"thì mật khẩu ngẫu nhiên sẽ được tạo ra cho bạn."
+"Hãy nhập mật khẩu cho ${pkg} đăng ký với máy phục vụ cơ sở dữ liệu. Bỏ trống "
+"thì một mật khẩu ngẫu nhiên sẽ được tạo ra."
 
 #. Type: string
 #. Description
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:29001
-msgid "Name of your database's administrative user:"
+#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
+msgid "Name of the database's administrative user:"
 msgstr "Tên người dùng quản trị cơ sở dữ liệu :"
 
 #. Type: string
 #. Description
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:29001
+#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
 msgid ""
-"What is the name of the account with which this package should perform "
-"administrative actions?  This user is the one which is able to create new "
-"database users."
+"Please provide the name of the account with which this package should "
+"perform administrative actions.  This user is the one which is able to "
+"create new database users."
 msgstr ""
-"Gói này nên thực hiện các hành động quản trị bằng tài khoản tên nào? Người "
-"dùng này là người có khả năng tạo người dùng mới cho cơ sở dữ liệu."
+"Hãy cung cấp tên của tài khoản từ đó gói này nên thực hiện các hành vi quản "
+"trị. Người dùng này là người dùng có khả năng tạo người dùng cơ sở dữ liệu "
+"mới."
 
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:25001
+#: ../dbconfig-common.templates:26001
 msgid ""
 "For MySQL, this is almost always \"root\".  Note that this is NOT the same "
-"as the UNIX login 'root'."
+"as the UNIX login \"root\"."
 msgstr ""
-"Đối với MySQL, đây gần luôn là « root » (người chủ). Ghi chú là đây KHÔNG "
-"phải trùng với sự đăng nhập UNIX 'root'."
+"Đối với MySQL, đây gần lúc nào cũng là « root » (người chủ). Ghi chú là đây "
+"KHÔNG phải trùng với sự đăng nhập UNIX 'root'."
 
 #. Type: password
 #. Description
-#. Type: password
-#. Description
-#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
-msgid "Password of your database's administrative user:"
+#: ../dbconfig-common.templates:27001
+msgid "Password of the database's administrative user:"
 msgstr "Mật khẩu của người dùng quản trị cơ sở dữ liệu :"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:26001
+#: ../dbconfig-common.templates:27001
 msgid ""
-"What is the password for the administrative account with which this package "
-"should create its MySQL database and user?"
+"Please provide the password for the administrative account with which this "
+"package should create its MySQL database and user."
 msgstr ""
-"Để tạo cơ sở dữ liệu MySQL và người dùng của nó, gói này nên dùng tài khoản "
-"quản trị có mật khẩu nào?"
+"Hãy cung cấp mật khẩu cho tài khoản quản trị từ đó gói này nên tạo cơ sở dữ "
+"liệu MySQL và người dùng riêng tương ứng."
 
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:27001
+#: ../dbconfig-common.templates:28001
 msgid "tcp/ip + ssl"
 msgstr "TCP/IP + SSL"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:27002
+#: ../dbconfig-common.templates:28002
 msgid "Connection method for PostgreSQL database of ${pkg}:"
 msgstr "Phương pháp kết nối cho cơ sở dữ liệu PostgreSQL của ${pkg}:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:27002
+#: ../dbconfig-common.templates:28002
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through a "
 "local unix socket (this provides the best performance). However, if you "
@@ -764,13 +740,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:28001
+#: ../dbconfig-common.templates:29001
 msgid "PostgreSQL application password for ${pkg}:"
 msgstr "Mật khẩu ứng dụng PostgreSQL cho ${pkg}:"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:28001
+#: ../dbconfig-common.templates:29001
 msgid ""
 "If you are using \"ident\" based authentication, the supplied password will "
 "not be used and can be left blank.  Otherwise, PostgreSQL access may need to "
@@ -782,22 +758,35 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:30001
+#: ../dbconfig-common.templates:31001
+msgid "Password of your database's administrative user:"
+msgstr "Mật khẩu của người dùng quản trị cơ sở dữ liệu :"
+
+#. Type: password
+#. Description
+#: ../dbconfig-common.templates:31001
 msgid ""
-"What is the password for the account with which this package should perform "
-"administrative actions?  (For a normal Debian PostgreSQL installation, a "
-"database password is not required, since authentication is done at the "
-"system level.)"
+"Please provide the password for the account with which this package should "
+"perform administrative actions."
 msgstr ""
-"Gói này nên thực hiện các hành động quản trị bằng tài khoản có mật khẩu nào? "
-"(Bình thường trong khi cài đặt PostgreSQL Debian, không cần thiết mật khẩu "
-"cơ sở dữ liệu vì xác thức tại cấp hệ thống.)"
+"Hãy cung cấp mật khẩu cho tài khoản từ đó gói này nên thực hiện các hành vi "
+"quản trị."
+
+#. Type: password
+#. Description
+#: ../dbconfig-common.templates:31001
+msgid ""
+"For a standard PostgreSQL package installation, a database password is not "
+"required, since authentication is done at the system level."
+msgstr ""
+"Đối với một quá trình cài đặt gói PostgreSQL tiêu chuẩn, không cần nhập mật "
+"khẩu cơ sở dữ liệu, vì việc xác thực xảy ra ở cấp hệ thống."
 
 #. Type: select
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:31001 ../dbconfig-common.templates:32001
+#: ../dbconfig-common.templates:32001 ../dbconfig-common.templates:33001
 msgid "ident"
 msgstr "ident"
 
@@ -805,25 +794,25 @@ msgstr "ident"
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:31001 ../dbconfig-common.templates:32001
+#: ../dbconfig-common.templates:32001 ../dbconfig-common.templates:33001
 msgid "password"
 msgstr "mật khẩu"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:31002
-msgid "Method for authenticating PostgreSQL administrator:"
-msgstr "Phương pháp xác thức quản trị PostgreSQL:"
+#: ../dbconfig-common.templates:32002
+msgid "Method for authenticating the PostgreSQL administrator:"
+msgstr "Phương pháp xác thực quản trị PostgreSQL:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:31002
+#: ../dbconfig-common.templates:32002
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections.  Please select what method the administrative user should use "
 "when connecting to the server."
 msgstr ""
-"Máy phục vụ PostgreSQL cung cấp vài cơ chế khác nhau để xác thức trong khi "
+"Máy phục vụ PostgreSQL cung cấp vài cơ chế khác nhau để xác thực trong khi "
 "kết nối. Hãy chọn phương pháp nào người dùng quản trị nên sử dụng khi kết "
 "nối đến máy phục vụ."
 
@@ -831,39 +820,39 @@ msgstr ""
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:31002 ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
 msgstr ""
-"Khi máy cục bộ xác thức « ident », máy phục vụ sẽ kiểm tra người sở hữu ổ "
-"cắm UNIX có quyền kết nối không."
+"Khi máy cục bộ xác thực « ident », máy phục vụ sẽ kiểm tra người sở hữu ổ cắm "
+"UNIX có quyền kết nối không."
 
 #. Type: select
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:31002 ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
 msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
 msgstr ""
-"Xác thức cách « ident » đến máy ở xa thì dùng ident dựa vào RFC 1413 (cũng "
-"có thể rủi ro bảo mật)."
+"Xác thực cách « ident » đến máy ở xa thì dùng ident dựa vào RFC 1413 (cũng có "
+"thể rủi ro bảo mật)."
 
 #. Type: select
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:31002 ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
 msgid ""
 "With \"password\" authentication, a password will be passed to the server "
 "for use with some authentication backend (such as \"md5\" or \"pam\").  Note "
-"that the password is still passed in the clear across network-based "
-"connections if your connection is not configured to use SSL."
+"that the password is still passed in the clear across network connections if "
+"your connection is not configured to use SSL."
 msgstr ""
-"Xác thức cách mật khẩu thì gửi mật khẩu cho máy phục vụ để sử dụng với hậu "
-"phương xác thức (như « md5 » hay « pam »). Ghi chú là mật khẩu này vẫn còn "
+"Xác thực cách mật khẩu thì gửi mật khẩu cho máy phục vụ để sử dụng với hậu "
+"phương xác thực (như « md5 » hay « pam »). Ghi chú là mật khẩu này vẫn còn "
 "được gửi trực tiếp, không có mật mã, qua kết nối dựa vào mạng, nếu bạn không "
 "cấu hình kết nối dùng SSL."
 
@@ -871,41 +860,41 @@ msgstr ""
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:31002 ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
 msgid ""
-"For a default Debian PostgreSQL installation running on the same host, you "
-"probably want \"ident\"."
+"For a standard PostgreSQL package installation running on the same host, "
+"\"ident\" is recommended."
 msgstr ""
-"Rất có thể cần đặt « ident » cho bản cài đặt PostgreSQL Debian mặc đinh chạy "
-"trên cùng máy."
+"Đối với một quá trình cài đặt gói PostgreSQL tiêu chuẩn chạy trên cùng máy, « "
+"ident » khuyến khích."
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:33002
 msgid "Method for authenticating PostgreSQL user:"
-msgstr "Phương pháp xác thức người dùng PostgreSQL:"
+msgstr "Phương pháp xác thực người dùng PostgreSQL:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:33002
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections.  Please select what method the database user should use when "
 "connecting to the server."
 msgstr ""
-"Máy phục vụ PostgreSQL cung cấp vài cơ chế khác nhau để xác thức trong khi "
+"Máy phục vụ PostgreSQL cung cấp vài cơ chế khác nhau để xác thực trong khi "
 "kết nối. Hãy chọn phương pháp nào người dùng cơ sở dữ liệu nên sử dụng khi "
 "kết nối đến máy phục vụ."
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:33001
-msgid "Choose a different PostgreSQL connection method?"
-msgstr "Chọn phương pháp kết nối PostgreSQL khác không?"
+#: ../dbconfig-common.templates:34001
+msgid "PostgreSQL connection method error"
+msgstr "Lỗi phương pháp kết nối PostgreSQL"
 
 #. Type: note
 #. Description
-#: ../dbconfig-common.templates:33001
+#: ../dbconfig-common.templates:34001
 msgid ""
 "Unfortunately, it seems that the database connection method you have "
 "selected for ${pkg} will not work, because it requires the existence of a "
@@ -915,108 +904,72 @@ msgstr ""
 "liệu sẽ không làm việc được, vì nó cần thiết một người dùng cục bộ không tồn "
 "tại."
 
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:33001
-msgid ""
-"If you would like to reconfigure your application to use a different method, "
-"you should choose this option.  If you know for certain that this method "
-"will work and you want to continue without changing your choice, you should "
-"refuse this option."
-msgstr ""
-"Nếu bạn muốn cấu hình lại ứng dụng để sử dụng phương pháp khác, bạn nên bật "
-"tùy chọn này. Còn nếu bạn chắc biết phương pháp này sẽ vẫn làm việc được, "
-"cũng muốn tiếp tục mà không thay đổi sự chọn, bạn nên từ chối tùy chọn này."
-
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:34001
+#: ../dbconfig-common.templates:35001
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "Tự động thay đổi cấu hình PostgreSQL không?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:34001
+#: ../dbconfig-common.templates:35001
 msgid ""
 "It has been determined that the database installation for ${pkg} can not be "
-"automatically accomplished without making changes to your PostgreSQL "
-"server's access controls.  It is suggested that this be done by dbconfig-"
-"common when your package is installed.  If you would prefer that this be "
-"done manually (or not at all), please add the following line to your pg_hba."
-"conf:"
+"automatically accomplished without making changes to the PostgreSQL server's "
+"access controls.  It is suggested that this be done by dbconfig-common when "
+"the package is installed.  If instead you would prefer it done manually, the "
+"following line needs to be added to your pg_hba.conf:"
 msgstr ""
-"Không thể cài đặt cơ sở dữ liệu cho ${pkg} nếu không thay đổi điều khiển "
-"truy cập của máy phục vụ PostgreSQL. Đề nghị bạn dùng dbconfig-common để làm "
-"như thế khi cài đặt gói. Muốn tự làm hay không làm thì hãy thêm dòng này vào "
-"tập tin cấu hình « pg_hba.conf »:"
-
-# Variable: don't translate / Biến: đừng dịch
-#. Type: boolean
-#. Description
-#. Type: boolean
-#. Description
-#: ../dbconfig-common.templates:34001 ../dbconfig-common.templates:35001
-msgid "${pghbaline}"
-msgstr "${pghbaline}"
+"Phần mềm đã phát hiện rằng quá trình cài đặt cơ sở dữ liệu cho ${pkg} không "
+"thể được tự động thực hiện mà không sửa đổi các điều khiển truy cập của "
+"trình phục vụ PostgreSQL. Khuyên quản trị cho phép dbconfig-common làm việc "
+"này trong khi cài đặt gói. Quản trị muốn tự làm việc này thì cần phải thêm "
+"vào tập tin « pg_hba.conf » dòng theo đây:"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:35001
+#: ../dbconfig-common.templates:36001
 msgid "Revert PostgreSQL configuration automatically?"
 msgstr "Tự động hoàn nguyên cấu hình PostgreSQL không?"
 
 #. Type: boolean
 #. Description
-#: ../dbconfig-common.templates:35001
+#: ../dbconfig-common.templates:36001
 msgid ""
 "As ${pkg} is now being removed, it may no longer be necessary to have an "
-"access control entry in your PostgreSQL server's configuration. While "
-"keeping such an entry will not break any software on your system, it may be "
-"seen as a potential security concern.  It is suggested that this be done by "
-"dbconfig-common when your package is removed.  If you would prefer that this "
-"be done manually (or not at all), please remove the following line from your "
-"pg_hba.conf:"
+"access control entry in the PostgreSQL server's configuration. While keeping "
+"such an entry will not break any software on the system, it may be seen as a "
+"potential security concern.  It is suggested that this be done by dbconfig-"
+"common when the package is removed. If instead you would prefer it done "
+"manually, the following line needs to be removed from your pg_hba.conf:"
 msgstr ""
-"Vì ${pkg} đang bị gỡ bỏ, có lẽ không còn cần lại mục nhập điều khiển truy "
-"cập nằm trong cấu hình của trình phục vụ PostgreSQL. Mặc dù giữ mục nhập như "
-"vậy sẽ không hỏng phần mềm nào trên hệ thống, nó có thể rủi ro bảo mật. Đề "
-"nghị bạn cho phép trình dbconfig-common gỡ bỏ nó trong khi gỡ bỏ gói. Muốn "
-"tự làm hay không làm thì hãy gỡ bỏ dòng này ra tập tin cấu hình « pg_hba."
-"conf »:"
-
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:36001
-msgid "Please change /etc/postgresql/pg_hba.conf"
-msgstr "Hãy sửa đổi </etc/postgresql/pg_hba.conf>"
-
-#. Type: note
-#. Description
-#: ../dbconfig-common.templates:36001
-msgid ""
-"To get the database for package ${pkg} bootstrapped you have to edit the "
-"configuration of your PostgreSQL server. You may be able to find help in the "
-"file /usr/share/doc/${pkg}/README.Debian."
-msgstr ""
-"Để hiệu lực việc tải và khởi động cơ sở dữ liệu cho gói ${pkg, bạn phải sửa "
-"đổi cấu hình của trình phục vụ PostgreSQL. Cũng có thể tìm trợ giúp trong "
-"tập tin Đọc Đi </usr/share/doc/${pkg}/README.Debian>."
+"Vì ${pkg} đang bị gỡ bỏ, có lẽ không còn cần lại một mục nhập điều khiển "
+"truy cập nằm trong cấu hình của trình phục vụ PostgreSQL. Dù giữ mục nhập "
+"như vậy sẽ không phá vỡ phần mềm nào trên hệ thống, nó cũng có thể rủi ro "
+"bảo mật. Khuyên quản trị cho dbconfig-common làm việc này trong khi gỡ bỏ "
+"gói. Quản trị muốn tự làm việc này thì cần phải gỡ bỏ khỏi tập tin « pg_hba."
+"conf » dòng theo đây:"
 
 #. Type: note
 #. Description
 #: ../dbconfig-common.templates:37001
-msgid "PostgreSQL does not support empty passwords."
-msgstr "PostgreSQL không hỗ trợ mật khẩu rỗng."
+msgid "Modifications needed in /etc/postgresql/pg_hba.conf"
+msgstr "Cần sửa đổi « /etc/postgresql/pg_hba.conf »"
 
-#~ msgid "dbconfig-common will attempt to load existing settings"
-#~ msgstr "Trình dbconfig-common sẽ cố tải thiết lập đã có."
+#. Type: note
+#. Description
+#: ../dbconfig-common.templates:37001
+msgid ""
+"To get the database for package ${pkg} bootstrapped you have to edit the "
+"configuration of the PostgreSQL server. You may be able to find help in the "
+"file /usr/share/doc/${pkg}/README.Debian."
+msgstr ""
+"Để hiệu lực chức năng nạp và khởi động cơ sở dữ liệu cho gói ${pkg}, bạn cần "
+"phải sửa đổi cấu hình của trình phục vụ PostgreSQL. Cũng có thể tìm trợ giúp "
+"trong tập tin Đọc Đi « /usr/share/doc/${pkg}/README.Debian »."
 
-#~ msgid ""
-#~ "dbconfig-common will now attempt to load the pre-existing settings of "
-#~ "${pkg}.  Later, these settings will be validated, and if there is any "
-#~ "problem with loading or using them you will be given the option to enter "
-#~ "them again later."
-#~ msgstr ""
-#~ "Trình dbconfig-common sẽ ngay bây giờ cố tải các thiết lập « ${pkg} » đã "
-#~ "có. Sau này, các thiết lập này sẽ được hợp lệ hóa, và nếu gặp lỗi nào khi "
-#~ "tải hoặc sử dụng chúng, bạn sẽ có dịp nhập lại chúng lần sau."
+#. Type: error
+#. Description
+#: ../dbconfig-common.templates:38001
+msgid "Empty passwords unsupported with PostgreSQL"
+msgstr "Không hỗ trợ dùng mật khẩu trống với PostgreSQL"
