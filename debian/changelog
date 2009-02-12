@@ -15,6 +15,7 @@ dbconfig-common (1.8.41) UNRELEASED; urgency=low
     - Korean, thanks to Changwoo Ryu (closes: #514354).
     - Norwegian Bokmål, thanks to Bjørn Steensrud and Christian Perrier 
       (closes: #514368).
+    - Russian, thanks to Yuri Kozlov and Christian Perrier (closes: #514896).
     - Slovak, thanks to helix84 (closes: #514357).
     - Vietnamese, thanks to Clytie Siddalland Christian Perrier 
       (closes: #514503)
