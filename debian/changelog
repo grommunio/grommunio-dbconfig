@@ -1,6 +1,5 @@
-dbconfig-common (1.8.41) UNRELEASED; urgency=low
+dbconfig-common (1.8.41) unstable; urgency=low
 
-  * NOT RELEASED YET
   * Fix for a location in the code where ucf was not being called with the
     now requisite --debconf-ok (closes: #513753).
   * New postinst maintainer variable: dbc_dgi_on_manual.  Allows the
@@ -34,7 +33,7 @@ dbconfig-common (1.8.41) UNRELEASED; urgency=low
     - remove Build-Depends alternatives on packages that were only needed
       for etch (tetex-bin, tetex-extra).
 
- -- Sean Finney <seanius@debian.org>  Sat, 07 Feb 2009 22:28:52 +0100
+ -- Sean Finney <seanius@debian.org>  Sun, 15 Mar 2009 11:08:39 +0100
 
 dbconfig-common (1.8.40) unstable; urgency=low
 
