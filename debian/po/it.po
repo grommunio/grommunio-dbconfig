@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.8.41\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2009-03-15 11:01+0100\n"
-"PO-Revision-Date: 2009-02-11 18:42+0100\n"
+"POT-Creation-Date: 2009-02-06 07:18+0100\n"
+"PO-Revision-Date: 2009-02-07 16:06+0100\n"
 "Last-Translator: Giuseppe Sacco <eppesuig@debian.org>\n"
 "Language-Team: italian <tp@lists.linux.it>\n"
 "MIME-Version: 1.0\n"
@@ -94,7 +94,7 @@ msgid ""
 "choose this option.  Otherwise, you should refuse this option."
 msgstr ""
 "Nel caso si voglia evitare di dover inserire una password ogni volta che si "
-"aggiorna un'applicazione che usa dbconfig-common, è necessario selezionare "
+"aggiorna una applicazione che usa dbconfig-common, è necessario selezionare "
 "questa opzione; altrimenti la si deve rifiutare."
 
 #. Type: boolean
@@ -123,9 +123,9 @@ msgid ""
 "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
 msgstr ""
 "Nel caso si sia amministratori esperti di database e si voglia fare questa "
-"configurazione in maniera manuale, oppure se il database è installato e "
-"configurato, rifiutare questa opzione. I dettagli sulle operazioni da "
-"svolgere sono molto probabilmente descritti in /usr/share/doc/${pkg}."
+"configurazione in maniera manuale, oppure se il database è preesistente, "
+"rifiutare questa opzione. I dettagli sulle operazioni da svolgere sono molto "
+"probabilmente descritti in /usr/share/doc/${pkg}."
 
 #. Type: boolean
 #. Description
@@ -146,8 +146,8 @@ msgid ""
 "Since you are reconfiguring ${pkg}, you may also want to reinstall the "
 "database which it uses."
 msgstr ""
-"Poiché si sta riconfigurando ${pkg}, è anche possibile che si voglia "
-"reinstallare il relativo database."
+"Poiché si sta riconfigurando ${pkg}, è possibile che si voglia reinstallare "
+"il relativo database."
 
 #. Type: boolean
 #. Description
@@ -239,8 +239,8 @@ msgid ""
 "The ${pkg} package can be configured to use one of several database types. "
 "Below, you will be presented with the available choices."
 msgstr ""
-"Il pacchetto ${pkg} può essere configurato per usare uno qualsiasi di vari "
-"tipi di database. Sotto viene mostrato l'elenco di quelli disponibili."
+"${pkg} può essere configurato per usare uno qualsiasi di vari tipi di "
+"database. Sotto viene mostrato l'elenco di quelli disponibili."
 
 #. Type: boolean
 #. Description
@@ -418,10 +418,10 @@ msgstr ""
 "Se adesso si seleziona «Riprova» verranno poste nuovamente tutte le domande "
 "sulla configurazione e poi verrà ritentata l'operazione. «Riprova (salta "
 "domande)» fa ritentare l'operazione senza riporre tutte le domande. "
-"Selezionando «Annulla» l'operazione fallisce e si dovrà ripristinare il "
+"Aelezionando «Annulla» l'operazione fallisce e si dovrà ripristinare il "
 "vecchio pacchetto, reinstallarlo e riconfigurarlo oppure intervenire "
 "manualmente per continuare ad usarlo. Se si sceglie «Ignora» l'operazione "
-"continuerà ignorando ulteriori errori di dbconfig-common."
+"continuerà ignorando i prossimi errori di dbconfig-common."
 
 #. Type: select
 #. Description
@@ -449,7 +449,7 @@ msgstr ""
 "necessarie per eliminare il database di ${pkg}. Ora rimangono due "
 "possibilità: è possibile trovare e risolvere il problema che ha causato "
 "l'errore; oppure si può rifiutare la possibilità di rimuovere "
-"automaticamente il database (questo implica che l'eliminazione vada fatta "
+"automaticamente il database (questo implica che l'eliminazione va fatta "
 "manualmente)."
 
 #. Type: select
@@ -466,7 +466,7 @@ msgid ""
 "installed and configured first, which is not something that can be checked "
 "for automatically."
 msgstr ""
-"La configurazione del database per ${pkg} richiede che in precedenza sia "
+"La configurazione del database per ${pkg} richiede che in precedenza si "
 "stato installato e configurato il pacchetto ${dbpackage}, il che non è "
 "fattibile in maniera automatica."
 
@@ -480,10 +480,10 @@ msgid ""
 "database type by mistake).  If you choose \"ignore\", then installation will "
 "continue as normal."
 msgstr ""
-"Nel dubbio si scelga «Annulla» e si installi ${dbpackage} prima di proseguire "
-"con la configurazione di questo pacchetto. Scegliendo «Riprova» sarà "
+"Nel dubbio si scelga «annulla» e si installi ${dbpackage} prima di proseguire "
+"con la configurazione di questo pacchetto. Scegliendo «riprova» sarà "
 "possibile fornire risposte diverse (nel caso si sia scelto il tipo di "
-"database sbagliato). Segliendo «Ignora» l'installazione continuerà "
+"database sbagliato). Segliendo «ignora» l'installazione continuerà "
 "normalmente."
 
 #. Type: select
@@ -607,8 +607,8 @@ msgid ""
 "The permissions for this directory will be set to match the permissions for "
 "the generated database file."
 msgstr ""
-"Le autorizzazioni per questa directory corrisponderanno a quelle del file "
-"database generato."
+"Le autorizzazioni per questa directory corrisponderanno a quelle dei file "
+"database generati."
 
 #. Type: select
 #. Choices
@@ -734,7 +734,7 @@ msgid ""
 "entirely, select an option from the choices below."
 msgstr ""
 "Normalmente ${pkg} viene configurato per accedere al server PostgreSQL "
-"tramite un socket unix locale (che permette le migliori prestazioni). Se "
+"tramite un socket unix locale (che permette le migliori prestazioni.) Se "
 "però si volesse utilizzare un diverso metodo di connessione o il server "
 "fosse un altro, selezionare la corretta opzione tra le seguenti."
 
@@ -789,7 +789,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:32001 ../dbconfig-common.templates:33001
 msgid "ident"
-msgstr "ident"
+msgstr "Ident"
 
 #. Type: select
 #. Choices
@@ -813,7 +813,7 @@ msgid ""
 "connections.  Please select what method the administrative user should use "
 "when connecting to the server."
 msgstr ""
-"I server PostgreSQL offrono diversi meccanismi per l'autenticazione delle "
+"Il server PostgreSQL offre diversi meccanismi per l'autenticazione delle "
 "connessioni. Selezionare il metodo che l'utente amministratore deve "
 "utilizzare per collegarsi al server."
 
@@ -826,8 +826,8 @@ msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
 msgstr ""
-"Con l'autenticazione «ident» su una macchina locale, il server controlla che "
-"il proprietario del socket unix abbia i diritti per collegarsi."
+"Con l'autenticazione \"Ident\" su una macchina locale, il server controlla "
+"che il proprietario del socket unix abbia i diritti per collegarsi."
 
 #. Type: select
 #. Description
@@ -838,7 +838,7 @@ msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
 msgstr ""
-"L'autenticazione «ident» verso una macchina remota avviene come descritto "
+"L'autenticazione \"Ident\" verso una macchina remota avviene come descritto "
 "nell'RFC 1413 (notare che questo può essere considerato un rischio per la "
 "sicurezza.)"
 
@@ -854,7 +854,7 @@ msgid ""
 "your connection is not configured to use SSL."
 msgstr ""
 "Con l'autenticazione «password», una password verrà comunicata al server che "
-"la verificherà tramite il relativo backend (come «md5» o «pam»). Notare che la "
+"la verificherà tramite il relativo backend (come «md5» o «pam».) Notare che la "
 "password è passata in chiaro attraverso la connessione di rete se questa non "
 "usa SSL."
 
