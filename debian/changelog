@@ -28,7 +28,7 @@ dbconfig-common (1.8.41) unstable; urgency=low
     accordingly, and introduce a gbp.conf in the debian subdir for
     git-buildpackage.
   * Misc lintian fixes:
-    - update Standards-Version to 3.8.0 (no changes needed).
+    - update Standards-Version to 3.8.1 (no changes needed).
     - fix Build-Depends for gs -> ghostscript
     - remove Build-Depends alternatives on packages that were only needed
       for etch (tetex-bin, tetex-extra).
