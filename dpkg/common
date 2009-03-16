@@ -511,6 +511,7 @@ EOF
 	# we should make sure the directories exist
 	mkdir -p "`dirname \"$dbc_packageconfig\"`"
 	ucf --debconf-ok "$tfile" "$dbc_packageconfig"
+	ucfr "$dbc_package" "$dbc_packageconfig"
 	rm -f "$tfile"
   # generate the requested d-g-i config files unless it's a manual install
   # and we've been explicitly told to avoid doing this
@@ -528,6 +529,7 @@ EOF
 			iformat=`echo $dbc_generate_include | cut -d: -f1`
 			ofile=`echo $dbc_generate_include | cut -d: -f2`
 			dbconfig-generate-include -a -f "$iformat" $dbc_generate_include_args -U "$dbc_packageconfig" "$ofile"
+			ucfr "$dbc_package" "$dbc_packageconfig"
 		else
 			dbc_error="maintainer did not properly set dbc_generate_include"
 			dbc_install_error "writing package config"

@@ -3,6 +3,7 @@
 ###
 dbc_go(){
 	. /usr/share/dbconfig-common/dpkg/common
+	local cfg
 	_dbc_debug "(postrm) dbc_go() $@"
 	dbc_config $@
 
@@ -13,7 +14,9 @@ dbc_go(){
 		# remove the dbc configuration file
 		rm -f /etc/dbconfig-common/$dbc_package.conf || true
 		if which ucf >/dev/null 2>&1; then
-			ucf -p "/etc/dbconfig-common/$dbc_package.conf" || true
+			cfg="/etc/dbconfig-common/$dbc_package.conf"
+			ucf -p "$cfg" || true
+			ucfr -p "$dbc_package" "$cfg"
 		fi
 		# forget everything we ever new related to debconf+dbc
 		for t in $dbc_register_templates; do

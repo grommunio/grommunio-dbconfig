@@ -15,6 +15,7 @@ if [ "$1" = "purge" ]; then
 	rm -f /etc/db-test-sqlite/debian-db.php
 	if which ucf >/dev/null 2>&1; then
 		ucf --purge /etc/db-test-sqlite/debian-db.php
+    ucfr --purge db-test-sqlite /etc/db-test-sqlite/debian-db.php
 	fi
 fi
 

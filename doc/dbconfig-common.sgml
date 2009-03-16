@@ -247,6 +247,7 @@ if [ "$1" = "purge" ]; then
 	rm -f yourconfigfile
 	if which ucf >/dev/null 2>&1; then
 		ucf --purge yourconfigfile
+		ucfr --purge yourpackage yourconfigfile
 	fi
 fi
 			</example>
