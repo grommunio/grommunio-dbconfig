@@ -229,7 +229,7 @@ dbc_pgsql_exec_file(){
 _dbc_pgsql_exec_command(){
 	local statement l_sqlfile retval
 	statement=$@
-	l_sqlfile=`mktemp -t dbconfig-common_sqlfile.XXXXXX`
+	l_sqlfile=`dbc_mktemp dbconfig-common_sqlfile.XXXXXX`
 	cat << EOF > $l_sqlfile
 $statement
 EOF

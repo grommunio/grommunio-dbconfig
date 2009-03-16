@@ -421,7 +421,7 @@ dbc_write_package_config(){
 	_dbc_sanity_check packageconfig || dbc_install_error
 	echo "dbconfig-common: writing config to $dbc_packageconfig" >&2
 
-	tfile=`mktemp -t dbconfig-package-config.XXXXXX`
+	tfile=`dbc_mktemp dbconfig-package-config.XXXXXX`
 
 	# a quick check if this is a multi-dbtype app
 	if [ "$dbc_hardcoded_dbtype" ]; then
