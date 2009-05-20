@@ -139,6 +139,11 @@ dbc_go(){
 				[ "$dbc_tried_again" ] && return 0
 				dbc_logline "done"
 			fi
+
+			# now that we are sure that the database has been
+			# (re-)installed, we can reset the purge flag.
+			db_set $dbc_package/purge false
+			db_fset $dbc_package/purge seen false
 		fi	
 
 		# end install/reconfigure section

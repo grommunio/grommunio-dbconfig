@@ -38,6 +38,13 @@ dbc_go(){
 	dbc_read_package_config
 	dbc_preseed_package_debconf
 
+	# Find out whether the database has been purged on a previous occasion. If
+	# so, we'll have to give the user a chance to re-install it.
+	db_get $dbc_package/purge
+	if [ "$RET" = true ]; then
+		dbc_command=reconfigure
+	fi
+
     # check out if they're migrating from a non-dbc version
     if [ "$dbc_oldversion" ] && [ "$dbc_first_version" ] && \
         dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
