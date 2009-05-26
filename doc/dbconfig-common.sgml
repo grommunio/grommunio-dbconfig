@@ -292,7 +292,7 @@ fi
 
 			<p>
 			in order to cope with this, a second set of
-			directories exists for providing packagers ways
+			file locations exists for providing packagers ways
 			to modify the databases during package upgrades:
 
 			<list>
@@ -303,7 +303,8 @@ fi
 
 			<p>
 			where <var>VERSION</var> is the version at
-			which the upgrade should be applied.  when a
+			which the upgrade should be applied, and the respective
+                        path contains the upgrade code/data.  when a
 			package upgrade occurs, all instances of
 			<var>VERSION</var> which are newer than the
 			previously installed version will be applied,
