@@ -2,13 +2,13 @@
 # as dbconfig-common Debian package's copyright holder. 
 # This file is distributed under the same license as the dbconfig-common package.
 # Hideki Yamane (Debian-JP) <henrich@debian.or.jp>, 2008-2009.
-#
+# 
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common 1.8.41\n"
+"Project-Id-Version: dbconfig-common 1.8.41+nmu1\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2009-02-06 07:18+0100\n"
-"PO-Revision-Date: 2009-03-28 22:26+0900\n"
+"PO-Revision-Date: 2009-12-21 20:26+0900\n"
 "Last-Translator: Hideki Yamane (Debian-JP) <henrich@debian.or.jp>\n"
 "Language-Team: Japanese <debian-japanese@lists.debian.org>\n"
 "MIME-Version: 1.0\n"
@@ -30,10 +30,10 @@ msgid ""
 "database via dbconfig-common, the questions related to remote configuration "
 "are asked with a priority such that they are skipped for most systems."
 msgstr ""
-"サポートしているデータベースの種類として、dbconfig-common はリモートのシ"
-"ステム上のデータベースの設定についてもサポートしています。パッケージのデータ"
-"ベースを dbconfig-common を利用してインストールした場合、リモートの設定関連の"
-"ほとんどのシステムでスキップされる優先度の質問が行われます。"
+"サポートしているデータベースの種類として、dbconfig-common はリモートのシステ"
+"ム上のデータベースの設定についてもサポートしています。パッケージのデータベー"
+"スを dbconfig-common を利用してインストールした場合、リモートの設定関連のほと"
+"んどのシステムでスキップされる優先度の質問が行われます。"
 
 #. Type: boolean
 #. Description
@@ -69,7 +69,8 @@ msgid ""
 msgstr ""
 "デフォルトでは、dbconfig-common を用いたアプリケーションの設定／アップグレー"
 "ド／削除の際に全ての管理者権限のデータベースパスワードが尋ねられます。これら"
-"のパスワードは必要が無い限り、設定データベース (debconf) 中には保存されません。"
+"のパスワードは必要が無い限り、設定データベース (debconf) 中には保存されませ"
+"ん。"
 
 #. Type: boolean
 #. Description
@@ -91,9 +92,9 @@ msgid ""
 "time you upgrade a database application with dbconfig-common, you should "
 "choose this option.  Otherwise, you should refuse this option."
 msgstr ""
-"管理者権限パスワードを毎回 dbconfig-common で管理しているデータベースアプリケー"
-"ションのアップグレードの際に入力するのが、煩わしくないのであればこの選択肢"
-"を選んでください。そうでないならば、この設定は使わないようにすべきです。"
+"管理者権限パスワードを毎回 dbconfig-common で管理しているデータベースアプリ"
+"ケーションのアップグレードの際に入力するのが、煩わしくないのであればこの選択"
+"肢を選んでください。そうでないならば、この設定は使わないようにすべきです。"
 
 #. Type: boolean
 #. Description
@@ -120,10 +121,10 @@ msgid ""
 "installed and configured, you should refuse this option.  Details on what "
 "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
 msgstr ""
-"あなたが熟練したデータベース管理者でこの設定について手動で何をするのかを"
-"知っている場合、あるいはデータベースが既にインストール及び設定されている"
-"場合は、この選択を選ばない方が良いでしょう。何をすればいいのかについての"
-"詳細については、大抵 /usr/share/doc/${pkg} に置かれています。"
+"あなたが熟練したデータベース管理者でこの設定について手動で何をするのかを知っ"
+"ている場合、あるいはデータベースが既にインストール及び設定されている場合は、"
+"この選択を選ばない方が良いでしょう。何をすればいいのかについての詳細について"
+"は、大抵 /usr/share/doc/${pkg} に置かれています。"
 
 #. Type: boolean
 #. Description
@@ -144,8 +145,8 @@ msgid ""
 "Since you are reconfiguring ${pkg}, you may also want to reinstall the "
 "database which it uses."
 msgstr ""
-"${pkg} を再設定する場合、それが利用しているデータベースも再インストール"
-"したくなるかもしれません。"
+"${pkg} を再設定する場合、それが利用しているデータベースも再インストールしたく"
+"なるかもしれません。"
 
 #. Type: boolean
 #. Description
@@ -155,9 +156,9 @@ msgid ""
 "option.  If you do not wish to do so (if you are reconfiguring the package "
 "for unrelated reasons), you should not select this option."
 msgstr ""
-"${pkg} 用のデータベースを再インストールしたい場合は、この選択肢を選ぶ必要が"
-"あります。そうしたくない場合 (関係ない理由でパッケージを再設定している場合) "
-"、この選択肢を選ぶべきではありません。"
+"${pkg} 用のデータベースを再インストールしたい場合は、この選択肢を選ぶ必要があ"
+"ります。そうしたくない場合 (関係ない理由でパッケージを再設定している場合) 、"
+"この選択肢を選ぶべきではありません。"
 
 #. Type: boolean
 #. Description
@@ -175,8 +176,8 @@ msgid ""
 "new upstream version of the package needs to store its data."
 msgstr ""
 "このパッケージのメンテナによると、${pkg} 上でデータベースのアップグレード作業"
-"の実施が必要なようです。概して、これはパッケージの開発元での新しいバージョンが"
-"データをどのように保存しているかということに依っています。"
+"の実施が必要なようです。概して、これはパッケージの開発元での新しいバージョン"
+"がデータをどのように保存しているかということに依っています。"
 
 #. Type: boolean
 #. Description
@@ -187,9 +188,10 @@ msgid ""
 "the database will be made in /var/cache/dbconfig-common/backups, from which "
 "the database can be restored in the case of problems."
 msgstr ""
-"この作業を手動で実行したい場合、この選択肢を選ばないでください。そうでなければ、"
-"これを選んでください。問題が起こった場合にデータベースをリストアできるように、"
-"アップグレードの間にバックアップが /var/cache/dbconfig-common/backups に作られます。"
+"この作業を手動で実行したい場合、この選択肢を選ばないでください。そうでなけれ"
+"ば、これを選んでください。問題が起こった場合にデータベースをリストアできるよ"
+"うに、アップグレードの間にバックアップが /var/cache/dbconfig-common/backups "
+"に作られます。"
 
 #. Type: boolean
 #. Description
@@ -204,7 +206,8 @@ msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database."
 msgstr ""
-"${pkg} を削除しているため、もはやデータベースを利用しなくても構わなくなっています。"
+"${pkg} を削除しているため、もはやデータベースを利用しなくても構わなくなってい"
+"ます。"
 
 #. Type: boolean
 #. Description
@@ -221,8 +224,9 @@ msgid ""
 "If you know that you do want to keep this database, or if you want to handle "
 "the removal of this database manually, you should refuse this option."
 msgstr ""
-"このデータベースを保持したままにしておきたいと思っている場合、あるいは"
-"データベースの削除は手動で行いたいと思っている場合はこの選択肢を選ばないでください。"
+"このデータベースを保持したままにしておきたいと思っている場合、あるいはデータ"
+"ベースの削除は手動で行いたいと思っている場合はこの選択肢を選ばないでくださ"
+"い。"
 
 #. Type: select
 #. Description
@@ -237,8 +241,8 @@ msgid ""
 "The ${pkg} package can be configured to use one of several database types. "
 "Below, you will be presented with the available choices."
 msgstr ""
-"${pkg} パッケージは複数種類のデータベースの中から一つを使うように設定できます。"
-"選択可能なものを以下に表示します。"
+"${pkg} パッケージは複数種類のデータベースの中から一つを使うように設定できま"
+"す。選択可能なものを以下に表示します。"
 
 #. Type: boolean
 #. Description
@@ -253,8 +257,8 @@ msgid ""
 "If you no longer need the database for ${pkg}, you can choose to remove it "
 "now."
 msgstr ""
-"もう ${pkg} 用のデータベースが必要なくなった場合は、今ここで削除するのを"
-"選ぶこともできます。"
+"もう ${pkg} 用のデータベースが必要なくなった場合は、今ここで削除するのを選ぶ"
+"こともできます。"
 
 #. Type: boolean
 #. Description
@@ -264,9 +268,9 @@ msgid ""
 "choose this option.  If you want to keep this data, or if you would rather "
 "handle this process manually, you should refuse this option."
 msgstr ""
-"${pkg} によって保存されていたデータの必要がもはや無くなってしまった場合、"
-"この選択肢を選ぶべきです。このデータを保存しておきたい、あるいはこの作業を"
-"手動で行いたい場合はこの選択肢を選ばないでください。"
+"${pkg} によって保存されていたデータの必要がもはや無くなってしまった場合、この"
+"選択肢を選ぶべきです。このデータを保存しておきたい、あるいはこの作業を手動で"
+"行いたい場合はこの選択肢を選ばないでください。"
 
 #. Type: boolean
 #. Description
@@ -285,8 +289,8 @@ msgid ""
 msgstr ""
 "${pkg} の構成しているデータベースはインストール作業の一環としてアップグレード"
 "が必要となっています。このような場合、データベースはアップグレードの実施前に"
-"バックアップ可能ですので、何か問題が起こった場合、前のバージョンに戻してデータ"
-"ベースを再投入できます。"
+"バックアップ可能ですので、何か問題が起こった場合、前のバージョンに戻してデー"
+"タベースを再投入できます。"
 
 #. Type: password
 #. Description
@@ -374,12 +378,12 @@ msgid ""
 "reconfigure this package, or otherwise manually intervene to continue using "
 "it."
 msgstr ""
-"この時点で「再実行する」を選んだ場合、すべての設定について操作を実行するために"
-"いくつか質問を尋ねられるようになります。再実行する (質問を無視する)はすぐに"
-"作業を再開し、すべての質問を飛ばします。「中断する」の場合は操作は失敗し、"
-"このパッケージをダウングレードして再インストールし、設定を再度行う必要が"
-"あるでしょう。それ以外の場合、利用を続けるには手動で設定を修正しなければ"
-"いけません。"
+"この時点で「再実行する」を選んだ場合、すべての設定について操作を実行するため"
+"にいくつか質問を尋ねられるようになります。再実行する (質問を無視する)はすぐに"
+"作業を再開し、すべての質問を飛ばします。「中断する」の場合は操作は失敗し、こ"
+"のパッケージをダウングレードして再インストールし、設定を再度行う必要があるで"
+"しょう。それ以外の場合、利用を続けるには手動で設定を修正しなければいけませ"
+"ん。"
 
 #. Type: select
 #. Choices
@@ -412,13 +416,13 @@ msgid ""
 "it.  If you choose \"ignore\", the operation will continue, ignoring further "
 "errors from dbconfig-common."
 msgstr ""
-"この時点で「再実行する」を選んだ場合、すべての設定について操作を実行するために"
-"いくつか質問を尋ねられるようになります。再実行する (質問を無視する)はすぐに"
-"作業を再開し、すべての質問を飛ばします。「中断する」の場合は操作は失敗し、"
-"このパッケージをダウングレードして再インストールし、設定を再度行う必要が"
-"あるでしょう。それ以外の場合、利用を続けるには手動で設定を修正しなければ"
-"いけません。「無視する」を選んだ場合は、dbconfig-common からの今後のエラーは"
-"無視されて設定作業が続行されます。"
+"この時点で「再実行する」を選んだ場合、すべての設定について操作を実行するため"
+"にいくつか質問を尋ねられるようになります。再実行する (質問を無視する)はすぐに"
+"作業を再開し、すべての質問を飛ばします。「中断する」の場合は操作は失敗し、こ"
+"のパッケージをダウングレードして再インストールし、設定を再度行う必要があるで"
+"しょう。それ以外の場合、利用を続けるには手動で設定を修正しなければいけませ"
+"ん。「無視する」を選んだ場合は、dbconfig-common からの今後のエラーは無視され"
+"て設定作業が続行されます。"
 
 #. Type: select
 #. Description
@@ -461,8 +465,8 @@ msgid ""
 "installed and configured first, which is not something that can be checked "
 "for automatically."
 msgstr ""
-"${pkg} 用のデータベースを設定するには ${dbpackage} パッケージをまずインスト"
-"ール・設定するのが最初で、自動的にチェックできるものではありません。"
+"${pkg} 用のデータベースを設定するには ${dbpackage} パッケージをまずインストー"
+"ル・設定するのが最初で、自動的にチェックできるものではありません。"
 
 #. Type: select
 #. Description
@@ -475,8 +479,8 @@ msgid ""
 "continue as normal."
 msgstr ""
 "よく分からない場合は「中断する」を選んでこのパッケージの設定を続ける前に "
-"${dbpackage} をインストールしてください。「再試行する」を選ぶと (ミスで"
-"間違ったデータベースの種類を選んでいた場合だと)、他の答えを選ぶこともできます。"
+"${dbpackage} をインストールしてください。「再試行する」を選ぶと (ミスで間違っ"
+"たデータベースの種類を選んでいた場合だと)、他の答えを選ぶこともできます。"
 
 #. Type: select
 #. Description
@@ -491,8 +495,8 @@ msgid ""
 "Please select the remote hostname to use, or select \"new host\" to enter a "
 "new host."
 msgstr ""
-"利用するリモートホスト名を選ぶか、「新しいホスト」を選んで新しいホスト名を"
-"入力してください。"
+"利用するリモートホスト名を選ぶか、「新しいホスト」を選んで新しいホスト名を入"
+"力してください。"
 
 #. Type: string
 #. Description
@@ -507,8 +511,8 @@ msgid ""
 "Please specify the port the ${dbvendor} database on the remote host is "
 "running on.  To use the default port, leave this field blank."
 msgstr ""
-"リモートホスト上で動作している ${dbvendor} データベースのポートを指定してください。"
-"デフォルトのポートを使うにはこの欄を空白のままにしておいてください。"
+"リモートホスト上で動作している ${dbvendor} データベースのポートを指定してくだ"
+"さい。デフォルトのポートを使うにはこの欄を空白のままにしておいてください。"
 
 #. Type: string
 #. Description
@@ -543,8 +547,7 @@ msgstr "${pkg} 用の ${dbvendor} データベース名:"
 #: ../dbconfig-common.templates:21001
 msgid ""
 "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
-msgstr ""
-"${pkg} が使う ${dbvendor} データベースの名前を入力してください。"
+msgstr "${pkg} が使う ${dbvendor} データベースの名前を入力してください。"
 
 #. Type: string
 #. Description
@@ -556,13 +559,13 @@ msgstr "${pkg} 用の ${dbvendor} ユーザ名:"
 #. Description
 #: ../dbconfig-common.templates:22001
 msgid ""
-"Please provide a username for ${pkg} to register with the "
+"Please provide a ${dbvendor} username for ${pkg} to register with the "
 "database server.  A ${dbvendor} user is not necessarily the same as a system "
 "login, especially if the database is on a remote server."
 msgstr ""
-"データベースサーバに登録する ${pkg} 用の ${dbvendor} ユーザ名を入力してください。"
-"${dbvendor} ユーザは、システムログインユーザと同じである必要はありません。特に"
-"データベースがリモートーサーバにある場合はそうです。"
+"データベースサーバに登録する ${pkg} 用の ${dbvendor} ユーザ名を入力してくださ"
+"い。${dbvendor} ユーザは、システムログインユーザと同じである必要はありませ"
+"ん。特にデータベースがリモートーサーバにある場合はそうです。"
 
 #. Type: string
 #. Description
@@ -589,7 +592,8 @@ msgid ""
 "Please provide a path where the ${dbvendor} database file for ${pkg} should "
 "be installed into."
 msgstr ""
-" ${pkg} 用 ${dbvendor} データベースのファイルをインストールするパスを入力してください。"
+" ${pkg} 用 ${dbvendor} データベースのファイルをインストールするパスを入力して"
+"ください。"
 
 #. Type: string
 #. Description
@@ -598,8 +602,8 @@ msgid ""
 "The permissions for this directory will be set to match the permissions for "
 "the generated database file."
 msgstr ""
-"このディレクトリの権限は、生成するデータベースファイルと権限が一致している必要"
-"があります。"
+"このディレクトリの権限は、生成するデータベースファイルと権限が一致している必"
+"要があります。"
 
 #. Type: select
 #. Choices
@@ -632,10 +636,10 @@ msgid ""
 "to connect with a different method, or to a different server entirely, "
 "select an option from the choices below."
 msgstr ""
-"通常、 ${pkg} はローカルの UNIX ソケット経由で MySQL サーバを使うように設定"
-"されています (これが最もパフォーマンスが良いやり方です)。しかし、他の方法で"
-"接続したい場合、あるいは完全に別のサーバに接続したい場合は以下の選択肢から"
-"選んでください。"
+"通常、 ${pkg} はローカルの UNIX ソケット経由で MySQL サーバを使うように設定さ"
+"れています (これが最もパフォーマンスが良いやり方です)。しかし、他の方法で接続"
+"したい場合、あるいは完全に別のサーバに接続したい場合は以下の選択肢から選んで"
+"ください。"
 
 #. Type: password
 #. Description
@@ -652,8 +656,8 @@ msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "If left blank, a random password will be generated."
 msgstr ""
-"データベースサーバに ${pkg} が登録するパスワードを入力してください。"
-"空のままにしておくと、ランダムパスワードが生成されます。"
+"データベースサーバに ${pkg} が登録するパスワードを入力してください。空のまま"
+"にしておくと、ランダムパスワードが生成されます。"
 
 #. Type: string
 #. Description
@@ -673,8 +677,8 @@ msgid ""
 "perform administrative actions.  This user is the one which is able to "
 "create new database users."
 msgstr ""
-"このパッケージが管理者権限での操作を行う際に使うアカウント名を入力して"
-"ください。このユーザは新しいデータベースユーザを作成できます。"
+"このパッケージが管理者権限での操作を行う際に使うアカウント名を入力してくださ"
+"い。このユーザは新しいデータベースユーザを作成できます。"
 
 #. Type: string
 #. Description
@@ -683,8 +687,8 @@ msgid ""
 "For MySQL, this is almost always \"root\".  Note that this is NOT the same "
 "as the UNIX login \"root\"."
 msgstr ""
-"MySQL の場合、これは常に「root」です。注意: これは UNIX ログインの「root」"
-"と同じでは「ありません」。"
+"MySQL の場合、これは常に「root」です。注意: これは UNIX ログインの「root」と"
+"同じでは「ありません」。"
 
 #. Type: password
 #. Description
@@ -723,10 +727,10 @@ msgid ""
 "would like to connect with a different method, or to a different server "
 "entirely, select an option from the choices below."
 msgstr ""
-"通常、 ${pkg} はローカルの UNIX ソケット経由で PostgreSQL を使うように設定"
-"されています (これが最もパフォーマンスが良いやり方です)。しかし、他の方法で"
-"接続したい場合、あるいは完全に別のサーバに接続したい場合は以下の選択肢から"
-"選んでください。"
+"通常、 ${pkg} はローカルの UNIX ソケット経由で PostgreSQL を使うように設定さ"
+"れています (これが最もパフォーマンスが良いやり方です)。しかし、他の方法で接続"
+"したい場合、あるいは完全に別のサーバに接続したい場合は以下の選択肢から選んで"
+"ください。"
 
 #. Type: password
 #. Description
@@ -743,8 +747,8 @@ msgid ""
 "be reconfigured to allow password-authenticated access."
 msgstr ""
 "「ident」を利用した人称を使っている場合、入力されたパスワードは使われないので"
-"空のままにしておけます。それ以外の場合、PostgreSQL へのアクセスはパスワード認証"
-"アクセスを許可するように再設定する必要があるかもしれません。"
+"空のままにしておけます。それ以外の場合、PostgreSQL へのアクセスはパスワード認"
+"証アクセスを許可するように再設定する必要があるかもしれません。"
 
 #. Type: password
 #. Description
@@ -759,7 +763,8 @@ msgid ""
 "Please provide the password for the account with which this package should "
 "perform administrative actions."
 msgstr ""
-"このパッケージが管理者権限での操作を行うアカウントのパスワードを入力してください。"
+"このパッケージが管理者権限での操作を行うアカウントのパスワードを入力してくだ"
+"さい。"
 
 #. Type: password
 #. Description
@@ -768,8 +773,8 @@ msgid ""
 "For a standard PostgreSQL package installation, a database password is not "
 "required, since authentication is done at the system level."
 msgstr ""
-"通常の PostgreSQL パッケージのインストールでは、認証はシステムレベルで行われる"
-"のでデータベースパスワードは必要ありません。"
+"通常の PostgreSQL パッケージのインストールでは、認証はシステムレベルで行われ"
+"るのでデータベースパスワードは必要ありません。"
 
 #. Type: select
 #. Choices
@@ -813,8 +818,8 @@ msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
 msgstr ""
-"ローカルマシン上で「ident」認証の場合、サーバは unix ソケットの所有者が接続"
-"を許可されているかどうかをチェックします。"
+"ローカルマシン上で「ident」認証の場合、サーバは unix ソケットの所有者が接続を"
+"許可されているかどうかをチェックします。"
 
 #. Type: select
 #. Description
@@ -825,8 +830,8 @@ msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
 msgstr ""
-"リモートマシンへの「ident」認証の場合、RFC 1413 ベースの ident が使われま"
-"す (これはセキュリティ上リスクであると考えられているのに注意ください)。"
+"リモートマシンへの「ident」認証の場合、RFC 1413 ベースの ident が使われます "
+"(これはセキュリティ上リスクであると考えられているのに注意ください)。"
 
 #. Type: select
 #. Description
@@ -839,9 +844,9 @@ msgid ""
 "that the password is still passed in the clear across network connections if "
 "your connection is not configured to use SSL."
 msgstr ""
-"「パスワード」認証の場合、パスワードは (「md5」や「pam」の様な) 複数の認"
-"証バックエンドに使われるためにサーバに渡されます。接続が SSL を使うように設定"
-"されていない場合は、パスワードは平文のままネットワーク間の接続で渡されることに"
+"「パスワード」認証の場合、パスワードは (「md5」や「pam」の様な) 複数の認証"
+"バックエンドに使われるためにサーバに渡されます。接続が SSL を使うように設定さ"
+"れていない場合は、パスワードは平文のままネットワーク間の接続で渡されることに"
 "注意ください。"
 
 #. Type: select
@@ -906,10 +911,10 @@ msgid ""
 "the package is installed.  If instead you would prefer it done manually, the "
 "following line needs to be added to your pg_hba.conf:"
 msgstr ""
-"PostgreSQL サーバのアクセス制限を変更せずに ${pkg} 用データベースのインストール"
-"は完全に自動での実行はできないことが確認されました。この作業はパッケージを"
-"インストールする際に db-configcommon で行うのをお勧めしています。手動で行いたい"
-"という場合には、以下の行を pg_hba.conf に追加する必要があります:"
+"PostgreSQL サーバのアクセス制限を変更せずに ${pkg} 用データベースのインストー"
+"ルは完全に自動での実行はできないことが確認されました。この作業はパッケージを"
+"インストールする際に db-configcommon で行うのをお勧めしています。手動で行いた"
+"いという場合には、以下の行を pg_hba.conf に追加する必要があります:"
 
 #. Type: boolean
 #. Description
@@ -929,11 +934,11 @@ msgid ""
 "manually, the following line needs to be removed from your pg_hba.conf:"
 msgstr ""
 "現在 ${pkg} を削除しているので、PostgreSQL サーバの設定中にアクセス制御設定を"
-"残しておく必要はもはや無いでしょう。そのような設定を残しておいてもシステム上の"
-"ソフトウェアの動作には影響はありませんが、潜在的なセキュリティの懸念点に見える"
-"かもしれません。パッケージが削除される際に dbconfig-common が設定の削除を行う"
-"ようにするのをお勧めします。手動で行いたいという場合には、以下の行を pg_hba.conf "
-"から削除する必要があります:"
+"残しておく必要はもはや無いでしょう。そのような設定を残しておいてもシステム上"
+"のソフトウェアの動作には影響はありませんが、潜在的なセキュリティの懸念点に見"
+"えるかもしれません。パッケージが削除される際に dbconfig-common が設定の削除を"
+"行うようにするのをお勧めします。手動で行いたいという場合には、以下の行を "
+"pg_hba.conf から削除する必要があります:"
 
 #. Type: note
 #. Description
@@ -950,12 +955,11 @@ msgid ""
 "file /usr/share/doc/${pkg}/README.Debian."
 msgstr ""
 "${pkg} パッケージ用のデータベースを起動するには PostgreSQL サーバの設定を編集"
-"する必要があります。/usr/share/doc/${pkg}/README.Debian ファイルをが参考に"
-"なるかもしれません。"
+"する必要があります。/usr/share/doc/${pkg}/README.Debian ファイルをが参考にな"
+"るかもしれません。"
 
 #. Type: error
 #. Description
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "空のパスワードは PostgreSQL ではサポートされていません"
-
