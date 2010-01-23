@@ -129,9 +129,7 @@ fi
 			you will need to explicitly install the
 			<var>config</var> script in your package.  the
 			easiest way to do so is to call dh_installdebconf
-			from <file>debian/rules</file>.  XXX: add a note
-			about how to ignore the lintian warnings about
-			missing templates files.
+			from <file>debian/rules</file>.
 		<sect1 id="bootstrap">Supplying the data/code for your database
 			<p>
 			There are three locations in which you can
@@ -418,8 +416,8 @@ fi
 			maintainer code:
 
 			<list>
-			<item><file>/usr/share/dbconfig-common/data/PACKAGE/remove/DBTYPE/VERSION</file>
-			<item><file>/usr/share/dbconfig-common/scripts/PACKAGE/remove/DBTYPE/VERSION</file>
+			<item><file>/usr/share/dbconfig-common/data/PACKAGE/remove/DBTYPE</file>
+			<item><file>/usr/share/dbconfig-common/scripts/PACKAGE/remove/DBTYPE</file>
 			</list>
 
 			<p>
