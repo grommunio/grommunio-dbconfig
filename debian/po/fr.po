@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: fr\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2009-02-06 07:18+0100\n"
-"PO-Revision-Date: 2009-02-06 07:49+0100\n"
+"PO-Revision-Date: 2009-06-27 14:19+0200\n"
 "Last-Translator: Christian Perrier <bubulle@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
 "MIME-Version: 1.0\n"
@@ -210,9 +210,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:7001
 msgid "Deconfigure database for ${pkg} with dbconfig-common?"
-msgstr ""
-"Faut-il récupérer la configuration initiale du paquet ${pkg} avec dbconfig-"
-"common ?"
+msgstr "Faut-il défaire la configuration de la base de donnée de ${pkg} avec dbconfig-common ?"
 
 #. Type: boolean
 #. Description
