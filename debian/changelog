@@ -1,3 +1,26 @@
+dbconfig-common (1.8.42) unstable; urgency=low
+
+  * Register all internal ucf-managed files with ucfr (Closes: #514346)
+  * Manage global config file /etc/dbconfig-common/config with ucf
+  * Fix an incorrect bug reference in the previous upload's changelog entry
+  * New Japanese debconf translations. (Closes: #525201, #561937)
+    - thanks to "Hideki Yamane (Debian-JP)" <henrich@debian.or.jp>
+  * Updated spanish debconf translations (Closes: #525548)
+    - thanks to Javier Fernández-Sanguino Peña
+  * Prevent remove/reinstall from seeming to be an upgrade (Closes: #529365) 
+    - thanks to Florian Grandel
+  * Clarify documentation regarding paths for update code (Closes: #529963)
+    - thanks to Kiss Gabor
+  * Fix documented path for removal SQL (Closes: #563907)
+    - thanks to Thijs Kinkhorst <thijs@debian.org>
+  * Fix for "fails to install" in noninteractive mode (Closes: #542381)
+    - thanks to Thijs Kinkhorst <thijs@uvt.nl>
+  * Fix "french translation for deconfiguration dialog really unclear"
+    (Closes: #529316)
+    - thanks to Olivier Berger <olivier.berger@it-sudparis.eu>
+
+ -- Sean Finney <seanius@debian.org>  Sat, 23 Jan 2010 20:00:11 +0100
+
 dbconfig-common (1.8.41) unstable; urgency=low
 
   * Fix for a location in the code where ucf was not being called with the
