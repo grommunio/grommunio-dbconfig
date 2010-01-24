@@ -189,7 +189,7 @@ dbc_remember_admin_pass='$dbc_remember_admin_pass'
 dbc_remote_questions_default='$dbc_remote_questions_default'
 
 EOF
-	ucf "$tfile" "$dbc_globalconfig"
+	ucf --debconf-ok "$tfile" "$dbc_globalconfig"
 	ucfr dbconfig-common "$dbc_globalconfig"
 	rm -f "$tfile"
 }
