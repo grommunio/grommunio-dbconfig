@@ -1,3 +1,10 @@
+dbconfig-common (1.8.43) unstable; urgency=low
+
+  * Pass --debconf-ok to ucf call for global config file.
+    (Closes: #513142, #566570)
+
+ -- Sean Finney <seanius@debian.org>  Sun, 24 Jan 2010 02:22:46 +0100
+
 dbconfig-common (1.8.42) unstable; urgency=low
 
   * Register all internal ucf-managed files with ucfr (Closes: #514346)
