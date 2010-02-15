@@ -1,3 +1,11 @@
+dbconfig-common (1.8.44) unstable; urgency=high
+
+  * Fix bashism in dpkg/config. (Closes: #567402)
+    - thanks to Sylvain Le Gall <gildor@debian.org>
+  * Bashism causes install failures, so urgency bumped.
+
+ -- Sean Finney <seanius@debian.org>  Mon, 15 Feb 2010 22:09:21 +0100
+
 dbconfig-common (1.8.43) unstable; urgency=low
 
   * Pass --debconf-ok to ucf call for global config file.
