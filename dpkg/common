@@ -566,6 +566,10 @@ dbc_missing_db_package_error(){
 	db_go || true
 	db_get $question
 	_dbc_on_error_option="$RET"
+
+	if [ "${DEBIAN_FRONTEND:-}" = "noninteractive" ]; then
+		_dbc_on_error_option="ignore"
+	fi
 	
 	if [ "$_dbc_on_error_option" = "abort" ]; then
 		dbc_abort
@@ -601,6 +605,11 @@ dbc_install_error(){
 	db_go || true
 	db_get $dbc_package/install-error
 	_dbc_on_error_option="$RET"
+
+	if [ "${DEBIAN_FRONTEND:-}" = "noninteractive" ]; then
+		echo "dbconfig-common: $dbc_package $dbc_command: noninteractive fail." >&2
+		_dbc_on_error_option="ignore"
+	fi
 	
 	if [ "$_dbc_on_error_option" = "abort" ]; then
 		dbc_abort
