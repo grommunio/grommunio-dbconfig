@@ -2,7 +2,7 @@ Source: dbconfig-common
 Section: admin
 Priority: optional
 Maintainer: Sean Finney <seanius@debian.org>
-Build-Depends: debhelper (>= 4.0.0), debiandoc-sgml, po-debconf, ghostscript, texlive-latex-recommended, texlive-latex-extra, texlive-fonts-recommended
+Build-Depends: debhelper (>= 5), debiandoc-sgml, po-debconf, ghostscript, texlive-latex-recommended, texlive-latex-extra, texlive-fonts-recommended
 Standards-Version: 3.8.1
 Vcs-Git: git://git.debian.org/git/dbconfig-common/dbconfig-common.git
 Vcs-Browser: http://git.debian.org/?p=dbconfig-common/dbconfig-common.git
