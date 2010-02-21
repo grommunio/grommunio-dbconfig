@@ -75,6 +75,7 @@ dbc_go(){
 		###
 		### ask the admin if the database should be purged
 		###
+		db_fset $dbc_package/purge seen false
 		db_input high $dbc_package/purge || true
 		db_go || true
 		db_get $dbc_package/purge
