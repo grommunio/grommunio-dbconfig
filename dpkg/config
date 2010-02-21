@@ -110,7 +110,7 @@ dbc_go(){
 	#         - multidb support step 1
 	2)
 		db_get $install_question
-		if [ "$DEBIAN_FRONTEND" = "noninteractive" ] || [ "$RET" != "true" ]; then
+		if [ "$RET" != "true" ]; then
 			db_set $dbc_package/internal/skip-preseed true
 			return 0;
 		fi
