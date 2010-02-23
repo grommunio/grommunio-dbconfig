@@ -399,7 +399,9 @@ dbc_migrate() {
 		return
 	fi
 
-	# the load script needs to return at least a database type
+	# the load script needs to return at least a database type, if it's
+	# not a single-dbtype package
+	dbc_dbtype=${dbc_dbtype:-${dbc_hardcoded_dbtype:-}}
 	if [ -z "$dbc_dbtype" ]; then
 		dbc_logline "failed"
 		return
