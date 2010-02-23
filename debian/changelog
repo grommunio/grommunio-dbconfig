@@ -1,3 +1,20 @@
+dbconfig-common (1.8.45) unstable; urgency=low
+
+  * Change behavior for automated installs when no local database is
+    available (Closes: #542381)
+  * Make sure the admin always sees the "purge database?" question
+    - thanks to Brett Profitt <brett.profitt@gmail.com> (Closes: #525371).
+  * Remove original fix for #542381, as the second fix is better.
+  * Bump debhelper compatibility level to 5
+  * Update lintian overrides
+  * Update Standards-Version to 3.8.4 (no changes needed)
+  * Use the upgrade prompt for migrating from non-dbc versions. 
+    (Closes: #569139)
+  * Fix overzealous error checking which causes some settings not to
+    migrate (Closes: #443279).
+
+ -- Sean Finney <seanius@debian.org>  Tue, 23 Feb 2010 21:45:36 +0100
+
 dbconfig-common (1.8.44) unstable; urgency=high
 
   * Fix bashism in dpkg/config. (Closes: #567402)
