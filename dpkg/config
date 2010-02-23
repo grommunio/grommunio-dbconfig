@@ -70,7 +70,9 @@ dbc_go(){
 	fi
 
 	# the first question we ask will differ depending on how we're invoked
-	if [ "$dbc_command" = "configure" ]; then
+	if [ "$migrating" ]; then
+		install_question="$dbc_package/dbconfig-upgrade"
+	elif [ "$dbc_command" = "configure" ]; then
 		install_question="$dbc_package/dbconfig-install"
 	else
 		install_question="$dbc_package/dbconfig-reinstall"
