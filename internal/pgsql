@@ -292,6 +292,7 @@ dbc_pgsql_createdb(){
 			dbc_logpart "verifying database $dbc_dbname exists:"
 			if ! _dbc_pgsql_check_database "$dbc_dbname"; then
 				dbc_logline "failed"
+				return 1
 			else
 				dbc_logline "success"
 			fi
