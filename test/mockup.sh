@@ -2,7 +2,6 @@
 
 # get some common functions
 . `dirname "$0"`/functions
-. ${_dbc_root}/internal/mysql
 
 test_mockup_retval(){
   local ret errone errtwo
