@@ -1,0 +1,60 @@
+#!/bin/sh
+
+dbc_dbname="testdbname"
+dbc_dbuser="testdbuser"
+dbc_dbadmin="testadmin"
+dbc_dbpass="testdbpass"
+dbc_dbadmpass="testadmpass"
+dbc_dbserver="testserver"
+dbc_dbport="testport"
+
+# get some common functions
+. `dirname "$0"`/functions
+. ${_dbc_root}/internal/pgsql
+
+test_dbc_pgsql_createdb(){
+  local output
+
+  log_tc "checkconnect fails"
+  mockup -r 1 _dbc_pgsql_check_connect
+  dbc_pgsql_createdb
+  assertFalse "dbc_pgsql_createdb (checkconnect) should have failed" $?
+
+  log_tc "database already exists"
+  mockup _dbc_pgsql_check_connect
+  mockup _dbc_pgsql_check_database
+  output=`dbc_pgsql_createdb 2>&1`
+  assertTrue "dbc_pgsql_createdb (exists) failed" $?
+  assertEquals "creating database testdbname: already exists." "$output"
+
+  log_tc "database does not exist, creation successful"
+  cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_pgsql_check_connect
+  mockup -r 1 _dbc_pgsql_check_database
+  mockup _dbc_createdb
+  mockup _dbc_pgsql_check_database
+  dbc_pgsql_createdb >/dev/null 2>&1
+  assertTrue "dbc_pgsql_createdb failed" $?
+  assertFilesEqual "./data/dbc_pgsql_createdb.verifyok.txt" "$_dbc_logfile"
+
+  log_tc "database does not exist, creation failed"
+  cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_pgsql_check_connect
+  mockup -r 1 _dbc_pgsql_check_database
+  mockup -r 1 _dbc_createdb
+  output=`dbc_pgsql_createdb 2>&1`
+  assertFalse "dbc_pgsql_createdb should have failed" $?
+  assertEquals "creating database testdbname: failed." "$output"
+
+  log_tc "database does not exist, creation ok, verify failed"
+  mockup _dbc_pgsql_check_connect
+  mockup -r 1 _dbc_pgsql_check_database
+  mockup _dbc_createdb
+  mockup -r 1 _dbc_pgsql_check_database
+  cat </dev/null > "$_dbc_logfile"
+  dbc_pgsql_createdb >/dev/null 2>&1
+  assertFalse "dbc_pgsql_createdb should have failed" $?
+  assertFilesEqual "./data/dbc_pgsql_createdb.verifyfail.txt" "$_dbc_logfile"
+}
+
+. /usr/share/shunit2/shunit2
