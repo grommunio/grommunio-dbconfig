@@ -99,7 +99,7 @@ assertFilesEqual(){
 oneTimeSetUp(){
     local curdir basedir
     curdir="`pwd`"
-    basedir="`dirname $0`"
+    basedir=$(readlink -f $(dirname "$0"))
 	
     # make sure we're called from the test dir, even if we weren't
     if [ "$curdir" != "$basedir" ]; then
