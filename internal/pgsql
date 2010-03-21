@@ -276,12 +276,9 @@ dbc_pgsql_check_user(){
 # Description:  Creates a database.
 # Needs:        $dbc_dbname
 #               $dbc_dbadmin
-# Sets:         $dbc_status = {error, nothing, create}
-#               $dbc_error = error message (if $dbc_status = error)
+# Sets:         $dbc_error = error message
 
 dbc_pgsql_createdb(){
-	dbc_status=error
-
 	_dbc_sanity_check dbname dbadmin psql dbuser createdb || return 1
 	_dbc_pgsql_check_connect || return 1
 
@@ -289,7 +286,6 @@ dbc_pgsql_createdb(){
 
 	if _dbc_pgsql_check_database "$dbc_dbname"; then
 		dbc_logline "already exists"
-		dbc_status=nothing
 	else
 		if _dbc_createdb $dbc_dbname ; then
 			dbc_logline "success"
@@ -297,7 +293,6 @@ dbc_pgsql_createdb(){
 			if ! _dbc_pgsql_check_database "$dbc_dbname"; then
 				dbc_logline "failed"
 			else
-				dbc_status=create
 				dbc_logline "success"
 			fi
 		else
@@ -314,12 +309,9 @@ dbc_pgsql_createdb(){
 #		$dbc_dbadmin   - the administrator name.
 #		$dbc_dbadmpass - the administrator password.
 # Description:	drops a database.
-# Sets:		$dbc_status = {error, nothing, drop}
-#		$dbc_error = error message (if dbc_status = error).
+# Sets:		$dbc_error = error message
 
 dbc_pgsql_dropdb(){
-	dbc_status=error
-
 	_dbc_sanity_check dbname dbadmin dropdb || return 1
 	_dbc_pgsql_check_connect || return 1
 
@@ -333,13 +325,11 @@ dbc_pgsql_dropdb(){
 				dbc_logline "failed"
 			else
 				dbc_logline "success"
-				dbc_status=drop
 			fi
 		else
 			dbc_logline "does not exist"
 		fi
 	else
-		dbc_status=nothing
 		dbc_logline "database does not exist"
 	fi
 }
@@ -353,14 +343,12 @@ dbc_pgsql_dropdb(){
 #		$dbc_dbserver  - the server to connect to (defaults to localhost).
 #		$dbc_dbadmin   - the administrator name.
 #		$dbc_dbadmpass - the administrator password.
-# Sets:		$dbc_status = {error, create, nothing}
-#		$dbc_error = error message (if $dbc_status = error)
+# Sets:		$dbc_error = error message
 
 dbc_pgsql_createuser(){
 	local l_dballow dbc_dbname
 
 	dbc_dbname=template1
-	dbc_status=error
 
 	_dbc_sanity_check dbuser dbadmin createuser || return 1
 	_dbc_pgsql_check_connect || return 1
@@ -378,7 +366,6 @@ dbc_pgsql_createuser(){
 	dbc_logpart "creating postgres user $dbc_dbuser: "
 
 	if dbc_pgsql_check_user; then
-		dbc_status=nothing
 		dbc_logline "already exists"
 		if [ "$dbc_dbpass" ]; then
 			dbc_logpart "resetting password: "
@@ -396,7 +383,6 @@ dbc_pgsql_createuser(){
 			dbc_logline "failed"
 			return 1
 		else
-			dbc_status=create
 			dbc_logline "success"
 		fi
 	else
@@ -413,13 +399,10 @@ dbc_pgsql_createuser(){
 #		$dbc_dbadmin   - the administrator name.
 #		$dbc_dbadmpass - the administrator password.
 # Description:	drops a database user.
-# Sets:		$dbc_status = {error, nothing, drop }
-#		$dbc_error = error message (if dbc_status = error).
+# Sets:		$dbc_error = error message
 
 dbc_pgsql_dropuser(){
 	local l_dballow
-
-	dbc_status=error
 
 	_dbc_sanity_check dbuser dbname dbadmin dropuser || return 1
 	_dbc_pgsql_check_connect || return 1
@@ -436,11 +419,9 @@ dbc_pgsql_dropuser(){
 
 	dbc_logpart "revoking access to database $dbc_dbname from $dbc_dbuser@$l_dballow:"
 	if ! dbc_pgsql_check_user; then
-		dbc_status="nothing"
 		dbc_logline "access does not exist"
 	else
 		if _dbc_dropuser $dbc_dbuser 2>/dev/null; then
-			dbc_status=drop
 			dbc_logline "success"
 		else
 			dbc_logline "failed"

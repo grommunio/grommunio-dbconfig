@@ -76,7 +76,6 @@ _dbc_sqlite_check_database(){
 ##
 dbc_sqlite_createdb(){
 	local ret l_dbfile l_owner l_perms
-	dbc_status=error
 
 	_dbc_sanity_check dbname $dbc_dbtype || return 1
 
@@ -92,7 +91,6 @@ dbc_sqlite_createdb(){
 
 	if _dbc_sqlite_check_database "$dbc_dbname"; then
 		dbc_logline "already exists"
-		dbc_status=nothing
 	else
 		ret=0
 		if [ ! -d "${dbc_basepath}" ]; then
@@ -123,7 +121,6 @@ dbc_sqlite_createdb(){
 				return 1
 			else
 				dbc_logline "success"
-				dbc_status=create
 			fi
 		else
 			dbc_logline "failed"
@@ -138,8 +135,6 @@ dbc_sqlite_createdb(){
 ##
 ##
 dbc_sqlite_dropdb(){
-	dbc_status=error
-
 	_dbc_sanity_check dbname || return 1
 
 	dbc_logpart "dropping database $dbc_dbname:"
@@ -154,7 +149,6 @@ dbc_sqlite_dropdb(){
 				return 1
 			else
 				dbc_logline "success"
-				dbc_status=drop
 			fi
 		else
 			dbc_logline "failed"
@@ -162,7 +156,6 @@ dbc_sqlite_dropdb(){
 			return 1
 		fi
 	else
-		dbc_status=nothing
 		dbc_logline "database does not exist"
 	fi
 }
