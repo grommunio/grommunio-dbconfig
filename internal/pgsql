@@ -104,7 +104,8 @@ _dbc_psql(){
 }
 
 _dbc_createdb(){
-	local extra extrasql retval PGSSLMODE localuser _dbc_asuser
+	local extra extrasql retval PGSSLMODE localuser _dbc_asuser template
+	local _dbc_nodb
 	localuser=`_dbc_psql_local_username`
 	PGSSLMODE="prefer"
 	retval=0
@@ -113,9 +114,12 @@ _dbc_createdb(){
 	extra=`_dbc_psql_cmd_args`
 	if [ "${dbc_pgsql_createdb_encoding:-}" ]; then 
 		extrasql=" WITH ENCODING = '$dbc_pgsql_createdb_encoding'"; 
+		template="template0" 
 	fi
-	extra="$extra template1"
+	extra="$extra ${template:-template1}"
+	_dbc_nodb="yes"
 	_dbc_pgsql_exec_command "CREATE DATABASE \"$dbc_dbname\"${extrasql:-}"
+	_dbc_nodb=""
 	retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
@@ -227,13 +231,18 @@ dbc_pgsql_exec_file(){
 ##	including the sql command itself
 ##
 _dbc_pgsql_exec_command(){
-	local statement l_sqlfile retval
+	local statement l_sqlfile l_dbname retval
+	retval=0
 	statement=$@
 	l_sqlfile=`dbc_mktemp dbconfig-common_sqlfile.XXXXXX`
+	if [ -z "${_dbc_nodb:-}" ]; then
+		l_dbname="$dbc_dbname"
+	fi
+
 	cat << EOF > "$l_sqlfile"
 $statement
 EOF
-	_dbc_psql $extra $dbc_dbname < "$l_sqlfile" || retval=$?
+	_dbc_psql $extra ${l_dbname:-} < "$l_sqlfile" || retval=$?
 	rm -f "$l_sqlfile"
 	return $retval
 }

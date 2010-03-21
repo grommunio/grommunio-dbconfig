@@ -57,4 +57,29 @@ test_dbc_pgsql_createdb(){
   assertFilesEqual "./data/dbc_pgsql_createdb.verifyfail.txt" "$_dbc_logfile"
 }
 
+test_dbc_pgsql_createdb__with_encoding(){
+  . ${_dbc_root}/internal/pgsql
+  local dbargsfile dbc_pgsql_createdb_encoding
+  log_tc "encoding not specified"
+  mockup _dbc_pgsql_check_connect
+  mockup -r 1 _dbc_pgsql_check_database
+  mockup _dbc_psql
+  dbargsfile="$mockup_cmdline"
+  mockup _dbc_pgsql_check_database
+  dbc_pgsql_createdb >/dev/null 2>&1
+  assertTrue "dbc_pgsql_createdb failed" $?
+  assertFilesEqual "_dbc_createdb without encoding" "./data/dbc_pgsql_createdb.psql.noencoding.cmdline" "$dbargsfile"
+
+  log_tc "encoding specified"
+  dbc_pgsql_createdb_encoding="UTF-8"
+  mockup _dbc_pgsql_check_connect
+  mockup -r 1 _dbc_pgsql_check_database
+  mockup _dbc_psql
+  dbargsfile="$mockup_cmdline"
+  mockup _dbc_pgsql_check_database
+  dbc_pgsql_createdb >/dev/null 2>&1
+  assertTrue "dbc_pgsql_createdb failed" $?
+  assertFilesEqual "_dbc_createdb with encoding" "./data/dbc_pgsql_createdb.psql.encoding.cmdline" "$dbargsfile"
+}
+
 . /usr/share/shunit2/shunit2
