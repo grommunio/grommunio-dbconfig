@@ -14,8 +14,8 @@ _dbc_psql_local_username(){
 	#	  - if $dbc_dbuser exists as a system account, use it
 	#	- else ident/localhost: $dbc_dbadmin
 	#	- all others: no change (root)
-	if [ "$_dbc_asuser" ]; then
-		if [ "$dbc_authmethod_user" = "ident" ] && [ ! "$dbc_dbserver" ]; then
+	if [ "${_dbc_asuser:-}" ]; then
+		if [ "${dbc_authmethod_user:-}" = "ident" ] && [ ! "$dbc_dbserver" ]; then
 			if id $dbc_dbuser >/dev/null 2>&1; then
 				echo $dbc_dbuser
 				return 0
@@ -23,7 +23,7 @@ _dbc_psql_local_username(){
 				dbc_logline "warning: ident method specified but local account doesn't exist"
 			fi
 		fi
-	elif [ "$dbc_authmethod_admin" = "ident" ] && [ ! "$dbc_dbserver" ]; then
+	elif [ "${dbc_authmethod_admin:-}" = "ident" ] && [ ! "$dbc_dbserver" ]; then
 		echo $dbc_dbadmin
 		return 0
 	fi
@@ -34,7 +34,7 @@ _dbc_psql_remote_username(){
 	# determine proper remote user for connection requests
 	#	- if _dbc_asuser set: $dbc_dbuser
 	#	- else: $dbc_dbadmin
-	if [ "$_dbc_asuser" ]; then
+	if [ "${_dbc_asuser:-}" ]; then
 		echo $dbc_dbuser
 	else
 		echo $dbc_dbadmin
@@ -53,12 +53,12 @@ _dbc_psql_cmd_setup(){
 		remotepass="$dbc_dbpass"
 	fi
 	touch "${_dbc_pgsql_tmpdir}/.pgpass"
-	chmod 600 ${_dbc_pgsql_tmpdir}/.pgpass
-	cat << EOF > ${_dbc_pgsql_tmpdir}/.pgpass
+	chmod 600 "${_dbc_pgsql_tmpdir}/.pgpass"
+	cat << EOF > "${_dbc_pgsql_tmpdir}/.pgpass"
 *:*:*:$remoteuser:$remotepass
 EOF
 	if [ "$localuser" ] && [ "$localuser" != "root" ]; then
-		chown -R "$localuser" $_dbc_pgsql_tmpdir
+		chown -R "$localuser" "$_dbc_pgsql_tmpdir"
 	fi
 }
 
@@ -69,7 +69,7 @@ _dbc_psql_cmd_args(){
 	if [ "$dbc_dbserver" ]; then
 		extra="-h '$dbc_dbserver'"; 
 	# but if they specify a password, we should add the host explictly too
- 	elif [ "$_dbc_asuser" ] && [ "$dbc_dbpass" ]; then 
+ 	elif [ "${_dbc_asuser:-}" ] && [ "$dbc_dbpass" ]; then 
 		extra="-h localhost"; 
 	elif [ "$dbc_dbadmpass" ]; then
 		extra="-h localhost"; 
@@ -84,8 +84,8 @@ _dbc_psql_cmd_args(){
 
 _dbc_psql_cmd_cleanup(){
 	if [ "$_dbc_pgsql_tmpdir" ] && [ -d "$_dbc_pgsql_tmpdir" ]; then
-		rm -f ${_dbc_pgsql_tmpdir}/.pgpass
-		rmdir $_dbc_pgsql_tmpdir
+		rm -f "${_dbc_pgsql_tmpdir}/.pgpass"
+		rmdir "$_dbc_pgsql_tmpdir"
 	fi
 }
 
@@ -95,7 +95,7 @@ _dbc_psql(){
 	PGSSLMODE="prefer"
 	retval=0
 	_dbc_psql_cmd_setup
-	if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
+	if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
 	extra=`_dbc_psql_cmd_args`
 	_dbc_debug "su -s /bin/sh $localuser -c \"env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set \"ON_ERROR_STOP=1\" -q $extra $*\" 2>&1"
 	dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set "ON_ERROR_STOP=1" -q $extra $*" 2>&1` || retval=$?
@@ -109,13 +109,13 @@ _dbc_createdb(){
 	PGSSLMODE="prefer"
 	retval=0
 	_dbc_psql_cmd_setup
-	if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
+	if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
 	extra=`_dbc_psql_cmd_args`
-	if [ "$dbc_pgsql_createdb_encoding" ]; then 
+	if [ "${dbc_pgsql_createdb_encoding:-}" ]; then 
 		extrasql=" WITH ENCODING = '$dbc_pgsql_createdb_encoding'"; 
 	fi
 	extra="$extra template1"
-	_dbc_pgsql_exec_command "CREATE DATABASE \"$dbc_dbname\"$extrasql"
+	_dbc_pgsql_exec_command "CREATE DATABASE \"$dbc_dbname\"${extrasql:-}"
 	retval=$?
 	_dbc_psql_cmd_cleanup
 	return $retval
@@ -230,11 +230,11 @@ _dbc_pgsql_exec_command(){
 	local statement l_sqlfile retval
 	statement=$@
 	l_sqlfile=`dbc_mktemp dbconfig-common_sqlfile.XXXXXX`
-	cat << EOF > $l_sqlfile
+	cat << EOF > "$l_sqlfile"
 $statement
 EOF
-	_dbc_psql $extra $dbc_dbname < $l_sqlfile || retval=$?
-	rm -f $l_sqlfile
+	_dbc_psql $extra $dbc_dbname < "$l_sqlfile" || retval=$?
+	rm -f "$l_sqlfile"
 	return $retval
 }
 
