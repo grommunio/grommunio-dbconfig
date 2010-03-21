@@ -144,7 +144,9 @@ mockup_next_evaluated(){
 mockup_escape(){
   local esc_tmpdir
   esc_tmpdir=`echo $TMPDIR | sed -e 's,\\\\,\\\\\\\\,g'`
-  sed -e "s,$esc_tmpdir,<TMPDIR>,g" 2>"$errorfile" -e "s/'/'\\\\''/g"
+  sed -e "s,$esc_tmpdir,<TMPDIR>,g" 2>"$errorfile" -e "s/'/'\\\\''/g" << EOF
+$1
+EOF
 }
 
 # create the mock wrappers etc for the selected program/function
@@ -236,7 +238,7 @@ mock_$cmd(){
   # record the cmdline
   set $cmd "\$@"
   while [ \$# -gt 0 ]; do
-    escaped="\`mockup_escape <<< \$1\`"
+    escaped="\`mockup_escape \"\$1\"\`"
     if [ -n "\${cmdline:-}" ]; then
       cmdline="\$cmdline '\$escaped'"
     else
