@@ -85,7 +85,7 @@ assertFilesEqual(){
 	fi
 	f1=$1
 	f2=$2
-	eval set ${DIFF:-diff -u}
+	eval set ${DIFF:-diff -Nu}
 	"$@" "$f1" "$f2" > $outfile 2>$errfile
 	assertTrue "$msg" "[ $? -eq 0 ]"
 	if [ -s "$errfile" ]; then
