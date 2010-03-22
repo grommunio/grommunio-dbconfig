@@ -218,6 +218,7 @@ test_dbc_mysql_dropdb(){
 test_dbc_mysql_createuser(){
   local output sqllog
   local dbc_dballow dbc_dbserver
+  dbc_dballow=localhost
 
   # what's being checked, roughly:
   # connecting with no hostname
@@ -266,7 +267,7 @@ test_dbc_mysql_createuser(){
 
   log_tc "remote host, user does not exist, creation success, verify ok"
   cat </dev/null > "$_dbc_logfile"
-  export dbc_dballow="host2"
+  dbc_dballow="host2"
   mockup _dbc_mysql_check_connect
   mockup -r 1 dbc_mysql_check_user
   mockup -i mysql
@@ -276,9 +277,9 @@ test_dbc_mysql_createuser(){
   assertTrue "dbc_mysql_createuser failed" $?
   assertFilesEqual "./data/dbc_mysql_createuser.remote.sql.txt" "${sqllog}"
   assertFilesEqual "data/dbc_mysql_createuser.remote.log.verifyok.txt" "$_dbc_logfile"
-  unset -v dbc_dballow
 
   log_tc "local host, user exists"
+  dbc_dballow="localhost"
   mockup _dbc_mysql_check_connect
   mockup dbc_mysql_check_user
   output=`dbc_mysql_createuser 2>&1`
@@ -334,6 +335,8 @@ test_dbc_mysql_createuser(){
 
 test_dbc_mysql_dropuser(){
   local output dbc_dballow dbc_dbserver
+  dbc_dballow=localhost
+
   # to check:
   # connect failure
   # connecting with no hostname
@@ -461,7 +464,7 @@ test_dbc_mysql_escape_str(){
   assertTrue "error escaping string" "[ '$str' = 'this is a normal string' ]"
   # string with \
   log_tc "escaping string w/backslash"
-  dbc_mysql_escape_str 'should have 1 backslash (\) but escape to 2' > $t
+  dbc_mysql_escape_str 'should have 1 backslash (\) but escape to 2' > "$t"
   assertFilesEqual ./data/mysql_escape_str.backslash.txt "$t"
   # string with '
   log_tc "escaping string w/single quote"
