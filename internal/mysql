@@ -105,7 +105,7 @@ dbc_mysql_exec_command(){
 	statement=$@
 	l_retval=0
 	l_sqlfile=`dbc_mktemp dbconfig-common_sqlfile.XXXXXX`
-	cat << EOF > $l_sqlfile
+	cat << EOF > "$l_sqlfile"
 $statement
 EOF
 	dbc_mysql_exec_file "$l_sqlfile"
@@ -251,6 +251,7 @@ dbc_mysql_createuser(){
 	dbc_logpart "granting access to database $dbc_dbname for $dbc_dbuser@$l_dballow:"
 
 	l_sqlfile=`dbc_mktemp dbconfig-common.sql.XXXXXX`
+	l_ret=0
 
 	cat << EOF > "$l_sqlfile"
 GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTIFIED BY '`dbc_mysql_escape_str $dbc_dbpass`';
@@ -296,7 +297,7 @@ dbc_mysql_dropuser(){
 	_dbc_sanity_check dbuser dbname dbadmin mysql || return 1
 	_dbc_mysql_check_connect || return 1
 
-	if [ ! "$dbc_dballow" ]; then
+	if [ ! "${dbc_dballow:-}" ]; then
 		if [ ! "${dbc_dbserver:-}" ] || [ "$dbc_dbserver" = "localhost" ]; then
 			l_dballow=localhost
 		else
