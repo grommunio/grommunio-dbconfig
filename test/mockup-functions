@@ -195,7 +195,7 @@ $cmd(){
   local next n oldnext ret
   local errorfile
   errorfile="$errorfile"
-  unset -f mock_$cmd
+  unset -f mock_$cmd >/dev/null 2>&1
   n="\`mockup_next_evaluated \"\$MOCKUP_WORKDIR\" \"$cmd\"\`"
   if [ \$? -ne 0 ] || [ -z "\$n" ]; then
     mockup_fail "no mockup script to execute for $cmd"
