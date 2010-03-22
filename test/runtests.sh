@@ -8,5 +8,5 @@ for t in basic.sh mockup.sh mockdb.sh mock-pgsql-tests.sh; do
 	printf "\n# #\n# # Shell: dash\n# #\n"
 	dash $t
 	printf "\n# #\n# # Shell: zsh\n# #\n"
-	zsh -y +o function_argzero $t
+	env SHUNIT_PARENT=$t zsh -y +o function_argzero $t
 done
