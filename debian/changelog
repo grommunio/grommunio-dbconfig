@@ -1,3 +1,19 @@
+dbconfig-common (1.8.46) unstable; urgency=low
+
+  * Fix error removing postgres databases and users (Closes: #573069)
+    - thanks to "J.M.Roth" <jmroth+debbug@iip.lu>
+  * Numerous fixes to unit test internals.
+  * New unit tests covering some of the pgsql support.
+  * Various misc fixes to pgsql support found by said unit tests :)
+  * Fix pgsql createdb code to use template0 when encoding is specified
+    - thanks to John Goerzen <jgoerzen@complete.org> (Closes: #546246) 
+  * A few quotation and unset shell variable related fixes in mysql
+    support found by updated unit tests.
+  * Fix zsh support with unit tests
+  * Remove test/tmp directory in debian/rules clean target
+
+ -- Sean Finney <seanius@debian.org>  Sun, 28 Mar 2010 17:14:26 +0200
+
 dbconfig-common (1.8.45) unstable; urgency=low
 
   * Change behavior for automated installs when no local database is
