@@ -1,7 +1,16 @@
 #! /bin/sh
 
+set -e
+
 cd "`dirname $0`"
-for t in *-tests.sh; do
+
+if [ -n "$*" ]; then
+  tests=$(ls -1r "$@")
+else
+  tests=$(ls -1r *-tests.sh)
+fi
+
+for t in $tests; do
 	printf "# # #\n# # # Test: $t\n# # #\n"
 	printf "# #\n# # Shell: bash\n# #\n"
 	bash $t
