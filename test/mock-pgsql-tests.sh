@@ -59,27 +59,31 @@ test_dbc_pgsql_createdb(){
 
 test_dbc_pgsql_createdb__with_encoding(){
   . ${_dbc_root}/internal/pgsql
-  local dbargsfile dbc_pgsql_createdb_encoding
+  local dbsqlfile dbargsfile dbc_pgsql_createdb_encoding
   log_tc "encoding not specified"
   mockup _dbc_pgsql_check_connect
   mockup -r 1 _dbc_pgsql_check_database
-  mockup _dbc_psql
+  mockup -i _dbc_psql
   dbargsfile="$mockup_cmdline"
+  dbsqlfile="$mockup_inputfile"
   mockup _dbc_pgsql_check_database
   dbc_pgsql_createdb >/dev/null 2>&1
   assertTrue "dbc_pgsql_createdb failed" $?
   assertFilesEqual "_dbc_createdb without encoding" "./data/dbc_pgsql_createdb.psql.noencoding.cmdline" "$dbargsfile"
+  assertFilesEqual "_dbc_createdb input without encoding" "./data/dbc_pgsql_createdb.psql.noencoding.sql" "$dbsqlfile"
 
   log_tc "encoding specified"
   dbc_pgsql_createdb_encoding="UTF-8"
   mockup _dbc_pgsql_check_connect
   mockup -r 1 _dbc_pgsql_check_database
-  mockup _dbc_psql
+  mockup -i _dbc_psql
   dbargsfile="$mockup_cmdline"
+  dbsqlfile="$mockup_inputfile"
   mockup _dbc_pgsql_check_database
   dbc_pgsql_createdb >/dev/null 2>&1
   assertTrue "dbc_pgsql_createdb failed" $?
   assertFilesEqual "_dbc_createdb with encoding" "./data/dbc_pgsql_createdb.psql.encoding.cmdline" "$dbargsfile"
+  assertFilesEqual "_dbc_createdb input with encoding" "./data/dbc_pgsql_createdb.psql.encoding.sql" "$dbsqlfile"
 }
 
 . /usr/share/shunit2/shunit2
