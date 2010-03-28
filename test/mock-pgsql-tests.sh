@@ -66,6 +66,21 @@ test__dbc_psql_local_username(){
   assertEquals "root" "$output"
 }
 
+test__dbc_psql_remote_username(){
+  local output _dbc_asuser
+
+  log_tc "_dbc_asuser=''"
+  output=$(_dbc_psql_remote_username)
+  assertTrue "_dbc_psql_remote_username failed" $?
+  assertEquals "$dbc_dbadmin" "$output"
+
+  log_tc "_dbc_asuser='yes'"
+  _dbc_asuser="yes"
+  output=$(_dbc_psql_remote_username)
+  assertTrue "_dbc_psql_remote_username failed" $?
+  assertEquals "$dbc_dbuser" "$output"
+}
+
 test_dbc_pgsql_createdb(){
   local output
 
