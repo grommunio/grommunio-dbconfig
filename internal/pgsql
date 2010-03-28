@@ -15,15 +15,15 @@ _dbc_psql_local_username(){
 	#	- else ident/localhost: $dbc_dbadmin
 	#	- all others: no change (root)
 	if [ "${_dbc_asuser:-}" ]; then
-		if [ "${dbc_authmethod_user:-}" = "ident" ] && [ ! "$dbc_dbserver" ]; then
-			if id $dbc_dbuser >/dev/null 2>&1; then
+		if [ "${dbc_authmethod_user:-}" = "ident" ] && [ ! "${dbc_dbserver:-}" ]; then
+			if [ "${dbc_dbuser:-}" ] && id $dbc_dbuser >/dev/null 2>&1; then
 				echo $dbc_dbuser
 				return 0
 			else
 				dbc_logline "warning: ident method specified but local account doesn't exist"
 			fi
 		fi
-	elif [ "${dbc_authmethod_admin:-}" = "ident" ] && [ ! "$dbc_dbserver" ]; then
+	elif [ "${dbc_authmethod_admin:-}" = "ident" ] && [ ! "${dbc_dbserver:-}" ]; then
 		echo $dbc_dbadmin
 		return 0
 	fi

@@ -12,6 +12,60 @@ dbc_dbport="testport"
 . `dirname "$0"`/functions
 . ${_dbc_root}/internal/pgsql
 
+# make sure the correct local username is used for all variations
+test__dbc_psql_local_username(){
+  local _dbc_asuser dbc_authmethod_user dbc_authmethod_admin dbc_dbserver
+  local output stderr dbc_dbuser
+
+  dbc_dbuser=""
+
+  log_tc "_dbc_asuser='' dbc_authmethod_admin='' dbc_dbserver=''"
+  output=$(_dbc_psql_local_username)
+  assertTrue "_dbc_psql_local_username failed" $?
+  assertEquals "root" "$output"
+
+  log_tc "_dbc_asuser='' dbc_authmethod_admin='password' dbc_dbserver=''"
+  dbc_authmethod_admin="password"
+  output=$(_dbc_psql_local_username)
+  assertTrue "_dbc_psql_local_username failed" $?
+  assertEquals "root" "$output"
+
+  log_tc "_dbc_asuser='' dbc_authmethod_admin='ident' dbc_dbserver=''"
+  dbc_dbserver=""
+  dbc_authmethod_admin="ident"
+  output=$(_dbc_psql_local_username)
+  assertTrue "_dbc_psql_local_username failed" $?
+  assertEquals "$dbc_dbadmin" "$output"
+
+  log_tc "_dbc_asuser='yes' dbc_dbuser='' dbc_authmethod_user='ident' dbc_dbserver=''"
+  _dbc_asuser="yes"
+  dbc_authmethod_user="ident"
+  dbc_dbserver=""
+  output=$(_dbc_psql_local_username 2>/dev/null)
+  stderr=$(_dbc_psql_local_username 2>&1 >/dev/null)
+  assertTrue "_dbc_psql_local_username failed" $?
+  assertEquals "root" "$output"
+  assertEquals "warning: ident method specified but local account doesn't exist." "$stderr"
+
+  dbc_dbuser=$(id -un)
+  log_tc "_dbc_asuser='yes' dbc_dbuser='$dbc_dbuser' dbc_authmethod_user='ident' dbc_dbserver=''"
+  _dbc_asuser="yes"
+  dbc_authmethod_user="ident"
+  dbc_dbserver=""
+  output=$(_dbc_psql_local_username)
+  assertTrue "_dbc_psql_local_username failed" $?
+  assertEquals "$dbc_dbuser" "$output"
+
+  log_tc "_dbc_asuser='yes' dbc_dbuser='' dbc_authmethod_user='password' dbc_dbserver=''"
+  dbc_dbuser=""
+  _dbc_asuser="yes"
+  dbc_authmethod_user="password"
+  dbc_dbserver=""
+  output=$(_dbc_psql_local_username)
+  assertTrue "_dbc_psql_local_username failed" $?
+  assertEquals "root" "$output"
+}
+
 test_dbc_pgsql_createdb(){
   local output
 
