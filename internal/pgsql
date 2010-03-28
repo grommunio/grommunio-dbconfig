@@ -113,14 +113,13 @@ _dbc_createdb(){
 	if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
 	extra=`_dbc_psql_cmd_args`
 	if [ "${dbc_pgsql_createdb_encoding:-}" ]; then 
-		extrasql=" WITH ENCODING = '$dbc_pgsql_createdb_encoding'"; 
-		template="template0" 
+		extrasql=" WITH TEMPLATE = \"template0\""; 
+		extrasql="$extrasql ENCODING = '$dbc_pgsql_createdb_encoding'"; 
 	fi
-	extra="$extra ${template:-template1}"
 	_dbc_nodb="yes"
 	_dbc_pgsql_exec_command "CREATE DATABASE \"$dbc_dbname\"${extrasql:-}"
-	_dbc_nodb=""
 	retval=$?
+	_dbc_nodb=""
 	_dbc_psql_cmd_cleanup
 	return $retval
 }

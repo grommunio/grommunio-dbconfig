@@ -1,1 +1,1 @@
-'_dbc_psql' '-h' ''\''testserver'\''' '-p' ''\''testport'\''' '-U' ''\''testadmin'\''' 'template0'
+'_dbc_psql' '-h' ''\''testserver'\''' '-p' ''\''testport'\''' '-U' ''\''testadmin'\'''
