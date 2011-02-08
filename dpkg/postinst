@@ -249,13 +249,11 @@ _dbc_find_upgrades(){
 					# if the this version is less than the next sorted one
 					if dpkg --compare-versions $f lt $s; then
 						# insert it here
-						tlist="$tlist $f $s"
+						tlist="$tlist $f"
 						placed="yes"
-					else
-						# it's not less, so append the sorted one and continue
-						tlist="$tlist $s"
 					fi
 				fi
+				tlist="$tlist $s"
 			done
 			# if we still haven't placed it, tack it on to the end of the list
 			if [ ! "${placed:-}" ]; then
