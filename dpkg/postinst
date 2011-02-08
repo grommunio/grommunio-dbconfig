@@ -221,31 +221,31 @@ _dbc_find_upgrades(){
 
 	for f in $sqldir $admsqldir $scriptdir; do
 		if [ -d "$f" ]; then
-			upgradedirs="$upgradedirs $f"
+			upgradedirs="${upgradedirs:+$upgradedirs }$f"
 		fi
 	done
 
-	if [ ! "$upgradedirs" ]; then return 0; fi
+	if [ ! "${upgradedirs:-}" ]; then return 0; fi
 
 	for f in `find $upgradedirs -xtype f -print0 | \
               xargs --no-run-if-empty -0 -n1 basename | sort -n | uniq`; do
 		if dpkg --compare-versions $dbc_oldversion lt $f; then
-			pending="$pending $f"
+			pending="${pending:+$pending }$f"
 		fi
 	done
 
 	# for each pending update
-	for f in $pending; do
+	for f in ${pending:-}; do
 		# if the sorted list is empty
-		if [ ! "$sorted" ]; then
+		if [ ! "${sorted:-}" ]; then
 			sorted="$f"
 		else
 			# a scratch list for a sorted insert of the next version
 			tlist=""
 			# for each already sorted version
-			for s in $sorted; do
+			for s in ${sorted:-}; do
 				# if we haven't already placed it
-				if [ ! "$placed" ]; then
+				if [ ! "${placed:-}" ]; then
 					# if the this version is less than the next sorted one
 					if dpkg --compare-versions $f lt $s; then
 						# insert it here
@@ -258,7 +258,7 @@ _dbc_find_upgrades(){
 				fi
 			done
 			# if we still haven't placed it, tack it on to the end of the list
-			if [ ! "$placed" ]; then
+			if [ ! "${placed:-}" ]; then
 				tlist="$tlist $f"
 			fi
 			# and now reset the placed variable, and update the sorted list
