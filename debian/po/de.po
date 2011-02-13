@@ -413,7 +413,7 @@ msgstr "Nächster Schritt bei der Datenbankinstallation:"
 #. Description
 #: ../dbconfig-common.templates:15002
 msgid "An error occurred while installing the database:"
-msgstr "Ein Fehler ist beim Löschen der Datenbank aufgetreten:"
+msgstr "Ein Fehler ist beim Installieren der Datenbank aufgetreten:"
 
 #. Type: select
 #. Description
