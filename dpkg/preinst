@@ -6,5 +6,8 @@
 ### to anyway.
 ###	
 dbc_go(){
-	dbc_logline "W: use of dbc preinst hooks is now unnecesary and deprecated"
+	if [ -f /usr/share/dbconfig-common/dpkg/common ]; then
+		. /usr/share/dbconfig-common/dpkg/common
+		dbc_logline "W: use of dbc preinst hooks is now unnecesary and deprecated"
+	fi
 }
