@@ -171,7 +171,10 @@ dbc_mysql_createdb(){
 	if _dbc_mysql_check_database "$dbc_dbname"; then
 		dbc_logline "already exists"
 	else
-		_dbc_nodb="yes" dbc_mysql_exec_command "CREATE DATABASE $dbc_dbname"
+		if [ "${dbc_mysql_createdb_encoding:-}" ]; then
+			extrasql=" CHARACTER SET '$dbc_mysql_createdb_encoding'"; 
+		fi
+		_dbc_nodb="yes" dbc_mysql_exec_command "CREATE DATABASE $dbc_dbname${extrasql:-}"
 		ret=$?
 		_dbc_nodb=""
 		if [ "$ret" = "0" ]; then

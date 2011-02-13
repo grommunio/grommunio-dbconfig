@@ -511,6 +511,10 @@ fi
 				<item>specifies encoding for created
 				postgres databases (defaults to:
 				empty/system default)
+			<tag>dbc_mysql_createdb_encoding (used in: <var>postinst</var>)
+				<item>specifies encoding for created
+				mysql databases (defaults to:
+				empty/system default)
 			<tag>dbc_sql_substitutions (used in: <var>postinst</var>, 
 			                            sometimes <var>postrm</var>)
 				<item>if nonempty, specifies that
