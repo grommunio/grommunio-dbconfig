@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2009-02-12 18:00+0930\n"
 "Last-Translator: Clytie Siddall <clytie@riverland.net.au>\n"
 "Language-Team: Vietnamese <vi-VN@googlegroups.com>\n"
+"Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -825,8 +826,8 @@ msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
 msgstr ""
-"Khi máy cục bộ xác thực « ident », máy phục vụ sẽ kiểm tra người sở hữu ổ cắm "
-"UNIX có quyền kết nối không."
+"Khi máy cục bộ xác thực « ident », máy phục vụ sẽ kiểm tra người sở hữu ổ "
+"cắm UNIX có quyền kết nối không."
 
 #. Type: select
 #. Description
@@ -837,8 +838,8 @@ msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
 msgstr ""
-"Xác thực cách « ident » đến máy ở xa thì dùng ident dựa vào RFC 1413 (cũng có "
-"thể rủi ro bảo mật)."
+"Xác thực cách « ident » đến máy ở xa thì dùng ident dựa vào RFC 1413 (cũng "
+"có thể rủi ro bảo mật)."
 
 #. Type: select
 #. Description
@@ -865,8 +866,8 @@ msgid ""
 "For a standard PostgreSQL package installation running on the same host, "
 "\"ident\" is recommended."
 msgstr ""
-"Đối với một quá trình cài đặt gói PostgreSQL tiêu chuẩn chạy trên cùng máy, « "
-"ident » khuyến khích."
+"Đối với một quá trình cài đặt gói PostgreSQL tiêu chuẩn chạy trên cùng máy, "
+"« ident » khuyến khích."
 
 #. Type: select
 #. Description
