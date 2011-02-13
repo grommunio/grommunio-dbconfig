@@ -48,7 +48,7 @@ _dbc_mysql_check_connect(){
 	local constat mycnf
 	constat="bad"
 	mycnf=`_dbc_generate_mycnf`
-	dbc_error=`mysql --defaults-extra-file="$mycnf" </dev/null 2>&1` && constat=good
+	dbc_error=`mysql --defaults-file="$mycnf" </dev/null 2>&1` && constat=good
 	rm -f "$mycnf"
 	if [ "$constat" = "bad" ]; then
 		dbc_logline "$dbc_error"
@@ -86,7 +86,7 @@ dbc_mysql_exec_file(){
 	fi
 
 	mycnf=`_dbc_generate_mycnf`
-	if ! mysql --defaults-extra-file="$mycnf" $l_dbname 2>"$l_errfile" <"$l_sqlfile"; then
+	if ! mysql --defaults-file="$mycnf" $l_dbname 2>"$l_errfile" <"$l_sqlfile"; then
 		l_retval=1
 		dbc_error="mysql said: `cat \"$l_errfile\"`"
 	fi
