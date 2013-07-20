@@ -1,35 +1,27 @@
+# Danish translation  dbconfig-common.
+# Copyright (C) 2011  dbconfig-common og nedenstÃ¥ende oversÃ¦ttere.
+# This file is distributed under the same license as the  dbconfig-common package.
+# Claus Hindsgaul <claus.hindsgaul@gmail.com>, 2005, 2006.
+# Joe Hansen (joedalton2@yahoo.dk), 2011.
 #
-#    Translators, if you are not familiar with the PO format, gettext
-#    documentation is worth reading, especially sections dedicated to
-#    this format, e.g. by running:
-#         info -n '(gettext)PO Files'
-#         info -n '(gettext)Header Entry'
-#    Some information specific to po-debconf are available at
-#            /usr/share/doc/po-debconf/README-trans
-#         or http://www.debian.org/intl/l10n/po-debconf/README-trans#
-#    Developers do not need to manually edit POT or PO files.
-#
-# Claus Hindsgaul <claus_h@image.dk>, 2005.
-# Claus Hindsgaul <claus.hindsgaul@gmail.com>, 2006.
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2009-02-06 07:18+0100\n"
-"PO-Revision-Date: 2006-09-02 10:15+0200\n"
-"Last-Translator: Claus Hindsgaul <claus.hindsgaul@gmail.com>\n"
-"Language-Team: Danish\n"
-"Language: \n"
+"PO-Revision-Date: 2011-03-14 19:25+0200\n"
+"Last-Translator: Joe Hansen <joedalton2@yahoo.dk>\n"
+"Language-Team: Danish <debian-l10n-danish@lists.debian.org>\n"
+"Language: da\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=ISO-8859-1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: KBabel 1.11.4\n"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:2001
 msgid "Will this server be used to access remote databases?"
-msgstr "Skal denne server bruges til at tilgå fjerne databaser?"
+msgstr "Skal denne server bruges til at tilgÃ¥ eksterne databaser?"
 
 #. Type: boolean
 #. Description
@@ -40,79 +32,60 @@ msgid ""
 "database via dbconfig-common, the questions related to remote configuration "
 "are asked with a priority such that they are skipped for most systems."
 msgstr ""
-"For databasetyper, der understøtter dette, understøtter dbconfig-common "
-"opsætning af databaser på fjerne systemer. Når pakkens database installeres "
-"via dbconfig-common, stilles spørgsmål om fjernopsætning med en prioritet, "
-"der gør at de springes over på de fleste systemer."
+"For databasetyper, der understÃ¸tter dette, understÃ¸tter dbconfig-common "
+"opsÃ¦tning af databaser pÃ¥ eksterne systemer. NÃ¥r pakkens database "
+"installeres via dbconfig-common, stilles spÃ¸rgsmÃ¥l om ekstern opsÃ¦tning med "
+"en prioritet der gÃ¸r, at de springes over pÃ¥ de fleste systemer."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:2001
-#, fuzzy
-#| msgid ""
-#| "If you select this option, the default behaviour will be to prompt you "
-#| "with questions related to remote database configuration when you install "
-#| "new packages."
 msgid ""
 "If you select this option, the default behavior will be to prompt you with "
 "questions related to remote database configuration when you install new "
 "packages."
 msgstr ""
-"Hvis du vælger denne indstilling, vil du som udgangspunkt blive stillet "
-"spørgsmålene om opsætning af fjerne databaser, når du installerer nye pakker."
+"Hvis du vÃ¦lger denne indstilling, vil du som udgangspunkt blive stillet "
+"spÃ¸rgsmÃ¥lene om opsÃ¦tning af eksterne databaser, nÃ¥r du installerer nye "
+"pakker."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:2001
 msgid "If you are unsure, you should not select this option."
-msgstr "Hvis du er usikker, bør du ikke vælge denne indstilling."
+msgstr "Hvis du er usikker, bÃ¸r du ikke vÃ¦lge denne indstilling."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid "Keep \"administrative\" database passwords in debconf?"
 msgid "Keep \"administrative\" database passwords?"
-msgstr "Opbevar databaseadministrations-adgangskoder i debconf?"
+msgstr "Opbevar adgangskoder for databaseadministration?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "By default, you will be prompted for all administrator-level database "
-#| "passwords when you configure, upgrade, or remove applications with "
-#| "dbconfig-common.  These passwords will not be stored in debconf for any "
-#| "longer than they are needed."
 msgid ""
 "By default, you will be prompted for all administrator-level database "
 "passwords when you configure, upgrade, or remove applications with dbconfig-"
 "common.  These passwords will not be stored in the configuration database "
 "(debconf) for any longer than they are needed."
 msgstr ""
-"Du vil som udgangspunkt blive spurgt om alle databaseadgangskoder på "
-"administratorniveau, når du afinstallerer, opgraderer eller sætter "
-"programmer op med dbconfig-common. Disse adgangskoder vil ikke blive "
-"opbevaret i debconf længere end højst nødvendigt."
+"Du vil som udgangspunkt blive spurgt om alle databaseadgangskoder pÃ¥ "
+"administratorniveau, nÃ¥r du konfigurerer, opgraderer eller fjerner "
+"programmer med dbconfig-common. Disse adgangskoder vil ikke blive opbevaret "
+"i konfigurationsdatabasen (debconf) lÃ¦ngere end hÃ¸jst nÃ¸dvendigt."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "This behavior can be disabled, in which case the passwords will remain in "
-#| "the debconf password database.  The debconf password database is "
-#| "protected by unix file permissions, though this is less secure and thus "
-#| "not the default setting."
 msgid ""
 "This behavior can be disabled, in which case the passwords will remain in "
 "the database.  That database is protected by Unix file permissions, though "
 "this is less secure and thus not the default setting."
 msgstr ""
-"Denne fremgangsmåde kan deaktiveres, således at adgangskoderne bliver "
-"opbevaret i debconfs adgangskodedatabase. Debconfs adgangskodedatabase er "
-"beskyttet med unix-filrettigheder, hvilket er mindre sikkert og derfor ikke "
-"er standardindstillingen."
+"Denne fremgangsmÃ¥de kan deaktiveres, sÃ¥ledes at adgangskoderne bliver "
+"opbevaret i databasen. Denne database er beskyttet med unix-filrettigheder, "
+"hvilket er mindre sikkert og er derfor ikke standardindstillingen."
 
 #. Type: boolean
 #. Description
@@ -122,29 +95,25 @@ msgid ""
 "time you upgrade a database application with dbconfig-common, you should "
 "choose this option.  Otherwise, you should refuse this option."
 msgstr ""
-"Hvis du ikke vil besværes med at indtaste administratoradgangskoden hver "
-"gang, du opgraderer et databaseprogram med dbconfig-common, skal du vælge "
-"denne indstilling. Ellers bør du afvise den."
+"Hvis du ikke vil besvÃ¦res med at indtaste administratoradgangskoden hver "
+"gang, du opgraderer et databaseprogram med dbconfig-common, skal du vÃ¦lge "
+"denne indstilling. Ellers bÃ¸r du afvise den."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
 msgid "Configure database for ${pkg} with dbconfig-common?"
-msgstr "Sæt databasen for ${pkg} op med dbconfig-common?"
+msgstr "SÃ¦t databasen for ${pkg} op med dbconfig-common?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
-#| msgid ""
-#| "${pkg} must have a database installed and configured before it can be "
-#| "used.  If you like, this can be handled with dbconfig-common."
 msgid ""
 "The ${pkg} package must have a database installed and configured before it "
 "can be used.  This can be optionally handled with dbconfig-common."
 msgstr ""
-"${pkg} skal have installeret og konfigureret en database, før det kan "
-"bruges. Hvis du ønsker det, kan dette håndteres af dbconfig-common."
+"Pakken ${pkg} skal have en database installeret og konfigureret, fÃ¸r den kan "
+"bruges. Dette kan valgfrit hÃ¥ndteres med dbconfig-common."
 
 #. Type: boolean
 #. Description
@@ -155,24 +124,22 @@ msgid ""
 "installed and configured, you should refuse this option.  Details on what "
 "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
 msgstr ""
-"Hvis du er en avanceret databaseadministrator og ved, hvordan du udfører "
-"denne opsætning manuelt, eller hvis din database allerede er installeret og "
+"Hvis du er en avanceret databaseadministrator, og ved hvordan du udfÃ¸rer "
+"denne opsÃ¦tning manuelt, eller hvis din database allerede er installeret og "
 "klargjort, kan du afvise denne valgmulighed. Detaljer om, hvad der skal "
-"gøres, finder du sandsynligvis i /usr/share/doc/${pkg}."
+"gÃ¸res, finder du sandsynligvis i /usr/share/doc/${pkg}."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
 msgid "Otherwise, you should probably choose this option."
-msgstr "Eller bør du nok vælge denne indstilling."
+msgstr "Ellers bÃ¸r du nok vÃ¦lge denne indstilling."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:5001
-#, fuzzy
-#| msgid "Re-install database for ${pkg}?"
 msgid "Reinstall database for ${pkg}?"
-msgstr "Geninstallér databaserne for ${pkg}?"
+msgstr "Geninstaller database for ${pkg}?"
 
 #. Type: boolean
 #. Description
@@ -181,74 +148,58 @@ msgid ""
 "Since you are reconfiguring ${pkg}, you may also want to reinstall the "
 "database which it uses."
 msgstr ""
-"Da du er ved at sætte ${pkg} op igen, er det muligt at du også ønsker at "
+"Da du er ved at sÃ¦tte ${pkg} op igen, er det muligt, at du ogsÃ¥ Ã¸nsker at "
 "geninstallere den database, den benytter."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:5001
-#, fuzzy
-#| msgid ""
-#| "If you wish to re-install the database for ${pkg}, you should select this "
-#| "option.  If you do not wish to do so (if you are reconfiguring the "
-#| "package for unrelated reasons), you should not select this option."
 msgid ""
 "If you wish to reinstall the database for ${pkg}, you should select this "
 "option.  If you do not wish to do so (if you are reconfiguring the package "
 "for unrelated reasons), you should not select this option."
 msgstr ""
-"Hvis du ønsker at geninstallere databasen til ${pkg}, bør du vælge denne "
-"valgmulighed. Hvis du ikke ønsker at gøre dette (hvis du sætter pakken op "
-"igen af andre grunde), bør du ikke vælge denne indstilling."
+"Hvis du Ã¸nsker at geninstallere databasen til ${pkg}, bÃ¸r du vÃ¦lge denne "
+"valgmulighed. Hvis du ikke Ã¸nsker at gÃ¸re dette (hvis du sÃ¦tter pakken op "
+"igen af andre grunde), bÃ¸r du ikke vÃ¦lge denne indstilling."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
 msgid "Perform upgrade on database for ${pkg} with dbconfig-common?"
-msgstr "Gennemfør opgradering af databasen for ${pkg} med dbconfig-common?"
+msgstr "GennemfÃ¸r opgradering af databasen for ${pkg} med dbconfig-common?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
-#, fuzzy
-#| msgid ""
-#| "According to the maintainer for this package, database upgrade operations "
-#| "need to be formed on ${pkg}.  Typically this is due to changes in how a "
-#| "new upstream version of the package needs to store its data."
 msgid ""
 "According to the maintainer for this package, database upgrade operations "
 "need to be performed on ${pkg}.  Typically, this is due to changes in how a "
 "new upstream version of the package needs to store its data."
 msgstr ""
-"Ifølge den ansvarlige for denne pakke, skal der udføres "
-"databaseopgraderinger på ${pkg}. Dette skyldes typisk ændringer i, hvordan "
-"en ny version af de oprindelige program, gemmer sinde data."
+"IfÃ¸lge den ansvarlige for denne pakke, skal der udfÃ¸res "
+"databaseopgraderinger pÃ¥ ${pkg}. Dette skyldes typisk Ã¦ndringer i, hvordan "
+"en ny version af den oprindelige pakke, gemmer sine data."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
-#, fuzzy
-#| msgid ""
-#| "If you want to handle this process manually, you should refuse this "
-#| "option.  Otherwise, you should choose this option. During the upgrade a "
-#| "backup of your database will be made in /var/cache/dbconfig-common/"
-#| "backups, from which the database can be restored in the case of problems."
 msgid ""
 "If you want to handle this process manually, you should refuse this option.  "
 "Otherwise, you should choose this option. During the upgrade, a backup of "
 "the database will be made in /var/cache/dbconfig-common/backups, from which "
 "the database can be restored in the case of problems."
 msgstr ""
-"Hvis du hellere vil udføre denne proces manuelt, skal du afvise denne "
-"valgmulighed. Ellers bør du vælge den. Der vil blive lagt en sikkerhedskopi "
-"af din database i /var/cache/dbconfig-common/backups, hvorfra databasen kan "
-"genskabes, hvis der opstår problemer."
+"Hvis du hellere vil udfÃ¸re denne proces manuelt, skal du afvise denne "
+"valgmulighed. Ellers bÃ¸r du vÃ¦lge den. Under opgraderingen vil der blive "
+"lagt en sikkerhedskopi af din database i /var/cache/dbconfig-common/backups, "
+"hvorfra databasen kan genskabes, hvis der opstÃ¥r problemer."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
 msgid "Deconfigure database for ${pkg} with dbconfig-common?"
-msgstr "Afkonfigurér ${pkg}s database med dbconfig-common?"
+msgstr "Omkonfigurer databasen for ${pkg}s med dbconfig-common?"
 
 #. Type: boolean
 #. Description
@@ -257,8 +208,8 @@ msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database."
 msgstr ""
-"Da du er ved at afinstallere ${pkg}, er det muligt at du ikke længere har "
-"brug for den underliggende database, som den har klargjort og brugt."
+"Da du er ved at afinstallere ${pkg}, er det muligt, at du ikke lÃ¦ngere har "
+"brug for den underliggende database."
 
 #. Type: boolean
 #. Description
@@ -273,8 +224,8 @@ msgid ""
 "If you know that you do want to keep this database, or if you want to handle "
 "the removal of this database manually, you should refuse this option."
 msgstr ""
-"Hvis du ved at du vil beholde denne database, eller hvis du fil fjerne "
-"databasen selv, skal du afvise denne valgmulighed."
+"Hvis du ved, at du vil beholde denne database, eller hvis du selv vil fjerne "
+"databasen, skal du afvise denne valgmulighed."
 
 #. Type: select
 #. Description
@@ -285,73 +236,51 @@ msgstr "Databasetype, der skal bruges af ${pkg}:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:8001
-#, fuzzy
-#| msgid ""
-#| "${pkg} can be configured to use one of many database types. Below, you "
-#| "will be presented with the available choices."
 msgid ""
 "The ${pkg} package can be configured to use one of several database types. "
 "Below, you will be presented with the available choices."
 msgstr ""
-"${pkg} kan sættes op til at bruge en ud af mange databasetyper. Nedenfor kan "
-"du se valgmulighederne."
+"Pakken ${pkg} kan sÃ¦ttes op til at bruge en ud af mange databasetyper. "
+"Nedenfor kan du se valgmulighederne."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
 msgid "Do you want to purge the database for ${pkg}?"
-msgstr "Ønsker du at slette databasen for ${pkg} helt?"
+msgstr "Ã˜nsker du at slette databasen for ${pkg} helt?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer need the database for ${pkg}, this is your chance to "
-#| "remove them."
 msgid ""
 "If you no longer need the database for ${pkg}, you can choose to remove it "
 "now."
 msgstr ""
-"Hvis du ikke længere får brug for databasen til ${pkg}, har du nu mulighed "
-"for at fjerne dem."
+"Hvis du ikke lÃ¦ngere fÃ¥r brug for databasen til ${pkg}, har du nu mulighed "
+"for at fjerne den."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer have need of the data being stored by ${pkg}, you should "
-#| "choose this option.  If you want to hold this data for another time, or "
-#| "if you would rather handle this process manually, you should refuse this "
-#| "option."
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
 "choose this option.  If you want to keep this data, or if you would rather "
 "handle this process manually, you should refuse this option."
 msgstr ""
-"Hvis du ikke længere har brug for de data, der opbevares af ${pkg}, bør du "
-"vælge denne valgmulighed. Hvis du vil beholde disse data til en anden gang, "
-"eller hvis du hellere vil håndtere denne proces selv, skal du afvise denne "
+"Hvis du ikke lÃ¦ngere har brug for de data, der opbevares af ${pkg}, bÃ¸r du "
+"vÃ¦lge denne valgmulighed. Hvis du vil beholde disse data til en anden gang, "
+"eller hvis du hellere vil hÃ¥ndtere denne proces selv, skal du afvise denne "
 "valgmulighed."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:10001
-#, fuzzy
-#| msgid "Do you want to backup the database for ${pkg} before upgrading?"
 msgid "Do you want to back up the database for ${pkg} before upgrading?"
-msgstr "Ønsker du at sikkerhedskopiere ${pkg}'s database før du opgraderer?"
+msgstr "Ã˜nsker du at sikkerhedskopiere databasen for ${pkg} fÃ¸r du opgraderer?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:10001
-#, fuzzy
-#| msgid ""
-#| "The underlying database for ${pkg} needs to be upgraded as part of the "
-#| "installation progress.  Just in case, the database can be backed up "
-#| "before this is done, so that if something goes wrong, you can revert to "
-#| "the previous package version and repopulate your database."
 msgid ""
 "The underlying database for ${pkg} needs to be upgraded as part of the "
 "installation process.  Just in case, the database can be backed up before "
@@ -360,8 +289,8 @@ msgid ""
 msgstr ""
 "Den underliggende database for ${pkg} skal opgraderes som en del af "
 "installationsprocessen. For en sikkerheds skyld kan databasen "
-"sikkerhedskopieres før det sker, så du kan gå tilbage til den gamle "
-"pakkeversion og genskabe din database, hvis noget skulle gå galt."
+"sikkerhedskopieres fÃ¸r det sker, sÃ¥ du kan gÃ¥ tilbage til den gamle "
+"pakkeversion og genskabe din database, hvis noget skulle gÃ¥ galt."
 
 #. Type: password
 #. Description
@@ -369,23 +298,19 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:11001 ../dbconfig-common.templates:12001
 msgid "Password confirmation:"
-msgstr "Bekræft adgangskode:"
+msgstr "BekrÃ¦ft adgangskode:"
 
 #. Type: error
 #. Description
 #: ../dbconfig-common.templates:13001
-#, fuzzy
-#| msgid "Passwords do not match."
 msgid "Password mismatch"
 msgstr "Adgangskoder var ikke ens."
 
 #. Type: error
 #. Description
 #: ../dbconfig-common.templates:13001
-#, fuzzy
-#| msgid "Passwords do not match."
 msgid "The password and its confirmation do not match."
-msgstr "Adgangskoder var ikke ens."
+msgstr "Adgangskoden og dens bekrÃ¦ftelse var ikke ens."
 
 #. Type: select
 #. Choices
@@ -407,7 +332,7 @@ msgstr "afbryd"
 #: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:15001
 #: ../dbconfig-common.templates:16001
 msgid "retry"
-msgstr "prøv igen"
+msgstr "prÃ¸v igen"
 
 #. Type: select
 #. Choices
@@ -415,51 +340,35 @@ msgstr "prøv igen"
 #. Choices
 #: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:15001
 msgid "retry (skip questions)"
-msgstr "prøv igen (spring over spørgsmål)"
+msgstr "prÃ¸v igen (spring over spÃ¸rgsmÃ¥l)"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:14002
 msgid "Next step for database upgrade:"
-msgstr ""
+msgstr "NÃ¦ste trin for databaseopgradering:"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:14002
-#, fuzzy
-#| msgid "An error seems to have occurred while removing the database."
 msgid "An error occurred while upgrading the database:"
-msgstr "Der lader til at være opstået en fejl under fjernelse af databasen."
+msgstr "Der opstod en fejl under opgraderingen af databasen:"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:14002
-#, fuzzy
-#| msgid ""
-#| "Fortunately, there should be a backup of the database made just before "
-#| "the upgrade in ${dbfile}."
 msgid ""
 "Fortunately, ${dbfile} holds a backup of the database, made just before the "
 "upgrade."
 msgstr ""
 "Heldigvis ligger der en sikkerhedskopi af databasen i ${dbfile}, som blev "
-"lavet umiddelbart før opgraderingen."
+"lavet umiddelbart fÃ¸r opgraderingen."
 
 #. Type: select
 #. Description
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:14002 ../dbconfig-common.templates:16002
-#, fuzzy
-#| msgid ""
-#| "At this point, you have the option to retry or abort the operation. If "
-#| "you choose \"retry\", you will be prompted with all the configuration "
-#| "questions once more and another attempt will be made at performing the "
-#| "operation. \"retry (skip questions)\" will immediately attempt the "
-#| "operation again, skipping all questions.  If you choose \"abort\", the "
-#| "operation will fail and you will need to downgrade, reinstall, "
-#| "reconfigure this package, or otherwise manually intervene to continue "
-#| "using it."
 msgid ""
 "If at this point you choose \"retry\", you will be prompted with all the "
 "configuration questions once more and another attempt will be made at "
@@ -469,50 +378,35 @@ msgid ""
 "reconfigure this package, or otherwise manually intervene to continue using "
 "it."
 msgstr ""
-"Du har nu mulighed for at gentage eller afbryde handlingen. Hvis du vælger "
-"\"gentag\", vil du blive stillet alle opsætningsspørgsmålene en gang til, og "
-"det vil blive gjort et nyt forsøg på at gennemføre handlingen. \"gentag "
-"(ingen spørgsmål\") vil gøre et nyt forsøg med det samme uden at gentage "
-"spørgsmålene. Hvis du vælger \"afbryd\", vil handlingen mislykkes og du "
-"bliver nødt til at nedgradere, geninstallere eller sætte pakken op igen "
-"eller på anden måde manuelt tage hånd om den for fortsat at kunne bruge den."
+"Hvis du pÃ¥ dette tidspunkt vÃ¦lger Â»gentagÂ«, vil du blive spurgt om alle "
+"konfigurationsindstillingerne endnu engang og et nyt forsÃ¸g vil blive udfÃ¸rt "
+"for at gennemfÃ¸re handlingen. Â»gentag (spring spÃ¸rgsmÃ¥l over)Â« vil "
+"Ã¸jeblikkelig forsÃ¸ge handlingen igen og springe alle spÃ¸rgsmÃ¥l over. Hvis du "
+"vÃ¦lger Â»afbrydÂ« vil handlingen fejle og du skal nedgradere, geninstallere, "
+"genkonfigurere pakken eller pÃ¥ anden mÃ¥de manuelt sÃ¦tte pakken op igen for "
+"at bruge den."
 
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:15001
 msgid "ignore"
-msgstr "ignorér"
+msgstr "ignorer"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:15002
-#, fuzzy
-#| msgid "Name of your database's administrative user:"
 msgid "Next step for database installation:"
-msgstr "Navnet på din databases administrationsbruger:"
+msgstr "NÃ¦ste trin for databaseinstallation:"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:15002
-#, fuzzy
-#| msgid "An error seems to have occurred while removing the database."
 msgid "An error occurred while installing the database:"
-msgstr "Der lader til at være opstået en fejl under fjernelse af databasen."
+msgstr "Der opstod en fejl under installation af databasen:"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:15002
-#, fuzzy
-#| msgid ""
-#| "At this point, you have the option to retry or abort the operation. If "
-#| "you choose \"retry\", you will be prompted with all the configuration "
-#| "questions once more and another attempt will be made at performing the "
-#| "operation. \"retry (skip questions)\" will immediately attempt the "
-#| "operation again, skipping all questions.  If you choose \"abort\", the "
-#| "operation will fail and you will need to downgrade, reinstall, "
-#| "reconfigure this package, or otherwise manually intervene to continue "
-#| "using it.  If you choose \"ignore\", the operation will continue, "
-#| "ignoring further errors from dbconfig-common."
 msgid ""
 "If at this point you choose \"retry\", you will be prompted with all the "
 "configuration questions once more and another attempt will be made at "
@@ -523,41 +417,30 @@ msgid ""
 "it.  If you choose \"ignore\", the operation will continue, ignoring further "
 "errors from dbconfig-common."
 msgstr ""
-"Du har nu mulighed for at gentage eller afbryde handlingen. Hvis du vælger "
-"\"prøv igen\", vil du blive stillet alle opsætningsspørgsmålene en gang til, "
-"og det vil blive gjort et nyt forsøg på at gennemføre handlingen. \"prøv "
-"igen (spring over spørgsmål\") vil gøre et nyt forsøg med det samme uden at "
-"gentage spørgsmålene. Hvis du vælger \"afbryd\", vil handlingen mislykkes og "
-"du bliver nødt til at nedgradere, geninstallere, sætte pakken op igen eller "
-"på anden måde manuelt tage hånd om den for fortsat at kunne bruge den. Hvis "
-"du vælger \"ignorér\", vil handlingen fortsætte, og yderligere fejl fra "
-"dbconfig-common vil blive ignoreret."
+"Hvis du her vÃ¦lger Â»prÃ¸v igenÂ«, vil du blive stillet alle "
+"opsÃ¦tningsspÃ¸rgsmÃ¥lene en gang til, og det vil blive gjort et nyt forsÃ¸g pÃ¥ "
+"at gennemfÃ¸re handlingen. Â»prÃ¸v igen (spring over spÃ¸rgsmÃ¥l)Â« vil gÃ¸re et "
+"nyt forsÃ¸g med det samme uden at gentage spÃ¸rgsmÃ¥lene. Hvis du vÃ¦lger "
+"Â»afbrydÂ«, vil handlingen mislykkes og du bliver nÃ¸dt til at nedgradere, "
+"geninstallere, sÃ¦tte pakken op igen eller pÃ¥ anden mÃ¥de manuelt tage hÃ¥nd om "
+"den for fortsat at kunne bruge den. Hvis du vÃ¦lger Â»ignorerÂ«, vil handlingen "
+"fortsÃ¦tte, og yderligere fejl fra dbconfig-common vil blive ignoreret."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:16002
 msgid "Next step for database removal:"
-msgstr ""
+msgstr "NÃ¦ste trin for fjernelse af database:"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:16002
-#, fuzzy
-#| msgid "An error seems to have occurred while removing the database."
 msgid "An error occurred while removing the database:"
-msgstr "Der lader til at være opstået en fejl under fjernelse af databasen."
+msgstr "Der opstod en fejl under fjernelse af databasen:"
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:16002
-#, fuzzy
-#| msgid ""
-#| "For some reason it was not possible to perform some of the actions "
-#| "necessary to remove the database for ${pkg}.  At this point you have two "
-#| "options: you can find out what has caused this error and fix it, or you "
-#| "can refuse the offer for help removing the database (the latter implies "
-#| "you will have to remove the database manually).  If it's of any help, "
-#| "this was the error encountered:"
 msgid ""
 "For some reason it was not possible to perform some of the actions necessary "
 "to remove the database for ${pkg}.  At this point you have two options: you "
@@ -565,17 +448,17 @@ msgid ""
 "offer for help removing the database (the latter implies you will have to "
 "remove the database manually)."
 msgstr ""
-"Af en eller anden grund var nogle af de handlinger, der skulle udføres for "
-"at fjerne ${pkg}s database, umulige at gennemføre. Du har nu to muligheder: "
-"du kan finde årsagen til fejlen og rette den, eller du kan afvise tilbuddet "
-"om hjælp til at fjerne databasen (den sidste medfører, at du selv må fjerne "
-"databasen). Hvis det er til nogen hjælp, var det denne fejl, der opstod:"
+"Af en eller anden grund var nogle af de handlinger, der skulle udfÃ¸res for "
+"at fjerne databasen for ${pkg} umulige at gennemfÃ¸re. Du har nu to "
+"muligheder: Du kan finde Ã¥rsagen til fejlen og rette den, eller du kan "
+"afvise tilbuddet om hjÃ¦lp til at fjerne databasen (den sidste medfÃ¸rer, at "
+"du selv mÃ¥ fjerne databasen)."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:17001
 msgid "Next step:"
-msgstr ""
+msgstr "NÃ¦ste trin:"
 
 #. Type: select
 #. Description
@@ -585,6 +468,9 @@ msgid ""
 "installed and configured first, which is not something that can be checked "
 "for automatically."
 msgstr ""
+"Konfiguration af databasen for ${pkg} krÃ¦ver at pakken ${dbpackage} "
+"installeres konfigureres fÃ¸rst, hvilket ikke er noget, som kan tjekkes "
+"automatisk."
 
 #. Type: select
 #. Description
@@ -596,12 +482,17 @@ msgid ""
 "database type by mistake).  If you choose \"ignore\", then installation will "
 "continue as normal."
 msgstr ""
+"Hvis du er i tvivl sÃ¥ vÃ¦lg Â»afbrydÂ«, og installer ${dbpackage} fÃ¸r du "
+"fortsÃ¦tter med konfigurationen af denne pakke. Hvis du vÃ¦lger Â»prÃ¸v igenÂ«, "
+"vil du kunne vÃ¦lge forskellige svar (i tilfÃ¦lde af at du ved en fejl vÃ¦lger "
+"den forkerte databasetype). Hvis du vÃ¦lger Â»ignorerÂ« vil installationen "
+"fortsÃ¦tte som normalt."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:18001
 msgid "Host name of the ${dbvendor} database server for ${pkg}:"
-msgstr "Værtsnavn for ${pkg}s ${dbvendor}-databaseserver:"
+msgstr "VÃ¦rtsnavn for ${pkg}s ${dbvendor}-databaseserver:"
 
 #. Type: select
 #. Description
@@ -610,56 +501,47 @@ msgid ""
 "Please select the remote hostname to use, or select \"new host\" to enter a "
 "new host."
 msgstr ""
-"Vælg det fjerne værtsnavn, der skal benyttes, eller vælg \"ny vært\" for at "
-"angive en ny vært."
+"VÃ¦lg det eksterne vÃ¦rtsnavn, der skal benyttes, eller vÃ¦lg Â»ny vÃ¦rtÂ« for at "
+"angive en ny vÃ¦rt."
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:19001
 msgid "Port number for the ${dbvendor} service:"
-msgstr "${dbvendor}-servicens portnummer:"
+msgstr "${dbvendor}-tjenestens portnummer:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:19001
-#, fuzzy
-#| msgid ""
-#| "If the ${dbvendor} database on the remote host is running on a non-"
-#| "standard port, this is your opportunity to specify what it is.  To use "
-#| "the default port, leave this field blank."
 msgid ""
 "Please specify the port the ${dbvendor} database on the remote host is "
 "running on.  To use the default port, leave this field blank."
 msgstr ""
-"Hvis ${dbvendor}-databasen på den fjerne vært kører på en ikke-standard "
-"port, kan du her angive, hvad den er. Lad feltet stå tomt for at benytte "
+"Angiv venligst porten pÃ¥ databasen for ${dbvendor} som den eksterne vÃ¦rt "
+"kÃ¸rer pÃ¥. For at bruge standardporten efterlades dette felt tomt."
 "standardporten."
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:20001
 msgid "Host running the ${dbvendor} server for ${pkg}:"
-msgstr "Værten, der kører ${dbvendor}-serveren for ${pkg}:"
+msgstr "VÃ¦rten der kÃ¸rer ${dbvendor}-serveren for ${pkg}:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:20001
 msgid "Please provide the hostname of a remote ${dbvendor} server."
-msgstr "Angiv værtsnavnet på den fjern ${dbvendor}-server."
+msgstr "Angiv vÃ¦rtsnavnet pÃ¥ den eksterne server for ${dbvendor}."
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:20001
-#, fuzzy
-#| msgid ""
-#| "Note: you must have already arranged for the administrative account to be "
-#| "able to remotely create databases and grant privileges."
 msgid ""
 "You must have already arranged for the administrative account to be able to "
 "remotely create databases and grant privileges."
 msgstr ""
-"Bemærk: du skal i forvejen have klargjort administrationskontoen, der skal "
-"kunne oprette database og tildele rettigheder udefra."
+"Du skal i forvejen have klargjort administrationskontoen for at kunne "
+"oprette databaser eksternt og tildele rettigheder."
 
 #. Type: string
 #. Description
@@ -672,7 +554,7 @@ msgstr "${dbvendor}-databasenavn for ${pkg}:"
 #: ../dbconfig-common.templates:21001
 msgid ""
 "Please provide a name for the ${dbvendor} database to be used by ${pkg}."
-msgstr "Angiv navnet på den ${dbvendor}-database, der skal bruges af ${pkg}."
+msgstr "Angiv navnet pÃ¥ den ${dbvendor}-database, der skal bruges af ${pkg}."
 
 #. Type: string
 #. Description
@@ -688,9 +570,9 @@ msgid ""
 "database server.  A ${dbvendor} user is not necessarily the same as a system "
 "login, especially if the database is on a remote server."
 msgstr ""
-"Angiv et ${dbvendor}-brugernavn, som ${pkg} kan registrere sig som på "
-"databaseserveren.  En ${dbvendor}-bruger er ikke nødvendigvis det samme som "
-"et systemlogin, især ikke hvis databasen ligger på en anden maskine."
+"Angiv et ${dbvendor}-brugernavn, som ${pkg} kan registrere sig som pÃ¥ "
+"databaseserveren. En ${dbvendor}-bruger er ikke nÃ¸dvendigvis det samme som "
+"et systemlogind, isÃ¦r ikke hvis databasen ligger pÃ¥ en anden maskine."
 
 #. Type: string
 #. Description
@@ -702,7 +584,7 @@ msgid ""
 msgstr ""
 "Det er denne bruger, der kommer til at eje databasen, tabeller og andre "
 "objekter, der bliver oprettet under denne installation. Denne bruger vil "
-"have fuld mulighed for at indsætte, ændre og slette data i databasen."
+"have fuld mulighed for at indsÃ¦tte, Ã¦ndre og slette data i databasen."
 
 #. Type: string
 #. Description
@@ -717,7 +599,7 @@ msgid ""
 "Please provide a path where the ${dbvendor} database file for ${pkg} should "
 "be installed into."
 msgstr ""
-"Angiv en sti, hvor ${dbvendor}-databasefilen til ${pkg}  skal installeres."
+"Angiv en sti, hvor ${dbvendor}-databasefilen til ${pkg} skal installeres."
 
 #. Type: string
 #. Description
@@ -726,8 +608,8 @@ msgid ""
 "The permissions for this directory will be set to match the permissions for "
 "the generated database file."
 msgstr ""
-"Denne mappes rettigheder bliver sat op, så de svarer til den genererede "
-"databasefils."
+"Denne mappes rettigheder bliver sat op, sÃ¥ de svarer til rettighederne for "
+"den oprettede databasefil."
 
 #. Type: select
 #. Choices
@@ -761,9 +643,9 @@ msgid ""
 "select an option from the choices below."
 msgstr ""
 "Som udgangspunkt vil ${pkg} blive sat op til at bruge en MySQL-server gennem "
-"en lokal unix-sokkel (det giver den bedste ydelse). Hvis du ønsker at "
-"forbindelsen sker på en anden måde, eller til en helt anden server, så vælg "
-"en af nedenstående muligheder."
+"en lokal unix-sokkel (det giver den bedste ydelse). Hvis du Ã¸nsker at "
+"forbindelsen sker pÃ¥ en anden mÃ¥de, eller til en helt anden server, sÃ¥ vÃ¦lg "
+"en af nedenstÃ¥ende muligheder."
 
 #. Type: password
 #. Description
@@ -776,81 +658,61 @@ msgstr "MySQL-programadgangskode for ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:29001
-#, fuzzy
-#| msgid ""
-#| "Please provide a password for ${pkg} to register with the database "
-#| "server.  If left blank, a random password will be generated for you."
 msgid ""
 "Please provide a password for ${pkg} to register with the database server.  "
 "If left blank, a random password will be generated."
 msgstr ""
-"Angiv en adgangskode, som ${pkg} kan registrere sig som på databaseserveren. "
-"Hvis du lader feltet stå tomt, vil det blive lavet en tilfældig adgangskode "
-"for dig."
+"Angiv venligst en adgangskode som ${pkg} kan registrere sig som pÃ¥ "
+"databaseserveren. Hvis du lader feltet stÃ¥ tomt, vil det blive lavet en "
+"tilfÃ¦ldig adgangskode."
 
 #. Type: string
 #. Description
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
-#, fuzzy
-#| msgid "Name of your database's administrative user:"
 msgid "Name of the database's administrative user:"
-msgstr "Navnet på din databases administrationsbruger:"
+msgstr "Navnet pÃ¥ din databases administrationsbruger:"
 
 #. Type: string
 #. Description
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
-#, fuzzy
-#| msgid ""
-#| "What is the name of the account with which this package should perform "
-#| "administrative actions?  This user is the one which is able to create new "
-#| "database users."
 msgid ""
 "Please provide the name of the account with which this package should "
 "perform administrative actions.  This user is the one which is able to "
 "create new database users."
 msgstr ""
-"Hvad er navnet på den konto, som pakken skal udføre administrationsarbejde "
-"gennem? Det er den bruger, der kan oprette nye databasebrugere."
+"Angiv venligst navnet pÃ¥ den konto hvormed denne pakke skal udfÃ¸re "
+"administrationsarbejde. Det er den bruger, der kan oprette nye "
+"databasebrugere."
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:26001
-#, fuzzy
-#| msgid ""
-#| "For MySQL, this is almost always \"root\".  Note that this is NOT the "
-#| "same as the UNIX login 'root'."
 msgid ""
 "For MySQL, this is almost always \"root\".  Note that this is NOT the same "
 "as the UNIX login \"root\"."
 msgstr ""
-"For MySQL er det næsten altid \"root\". Bemærk at dette IKKE det samme som "
-"UNIX-login'et 'root'."
+"For MySQL er det nÃ¦sten altid Â»rootÂ«. BemÃ¦rk at dette IKKE er det samme som "
+"UNIX-logindet Â»rootÂ«."
 
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:27001
-#, fuzzy
-#| msgid "Password of your database's administrative user:"
 msgid "Password of the database's administrative user:"
-msgstr "Din databases administrationsbrugers adgangskode:"
+msgstr "Adgangskode for databasens administrationsbruger:"
 
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:27001
-#, fuzzy
-#| msgid ""
-#| "What is the password for the administrative account with which this "
-#| "package should create its MySQL database and user?"
 msgid ""
 "Please provide the password for the administrative account with which this "
 "package should create its MySQL database and user."
 msgstr ""
-"Hvad er adgangskoden til administrationskontoen, som denne pakke skal "
-"oprette sin MySQL-database og -bruger med?"
+"Angiv venligst adgangskoden til administrationskontoen, som denne pakke skal "
+"oprette sin MySQL-database og -bruger med."
 
 #. Type: select
 #. Choices
@@ -874,9 +736,9 @@ msgid ""
 "entirely, select an option from the choices below."
 msgstr ""
 "Som udgangspunkt vil ${pkg} blive sat op til at benytte en PostgreSQL-server "
-"gennem in lokal unix-sokkel (det giver den bedste ydelse).  Hvis du ønsker "
-"at forbindelsen sker på en anden måde, eller til en helt anden server, så "
-"vælg en af nedenstående muligheder."
+"gennem en lokal unix-sokkel (det giver den bedste ydelse). Hvis du Ã¸nsker at "
+"forbindelsen sker pÃ¥ en anden mÃ¥de, eller til en helt anden server, sÃ¥ vÃ¦lg "
+"en af nedenstÃ¥ende muligheder."
 
 #. Type: password
 #. Description
@@ -892,48 +754,36 @@ msgid ""
 "not be used and can be left blank.  Otherwise, PostgreSQL access may need to "
 "be reconfigured to allow password-authenticated access."
 msgstr ""
-"Hvis du benytter \"ident\"-baseret autentificering, vil den angivne "
-"adgangskode ikke blive benyttet, og du kan lade den stå tom. Ellers kan det "
-"være nødvendigt at sætte PostgreSQL-adgangen op igen, for at tillade adgang "
-"med adgangskode."
+"Hvis du benytter Â»ident-baseretÂ« godkendelse, vil den angivne adgangskode "
+"ikke blive benyttet, og du kan lade den stÃ¥ tom. Ellers kan det vÃ¦re "
+"nÃ¸dvendigt at sÃ¦tte PostgreSQL-adgangen op igen, for at tillade adgang med "
+"adgangskode."
 
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:31001
 msgid "Password of your database's administrative user:"
-msgstr "Din databases administrationsbrugers adgangskode:"
+msgstr "Adgangskode for din databases administrationsbruger:"
 
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:31001
-#, fuzzy
-#| msgid ""
-#| "What is the password for the administrative account with which this "
-#| "package should create its MySQL database and user?"
 msgid ""
 "Please provide the password for the account with which this package should "
 "perform administrative actions."
 msgstr ""
-"Hvad er adgangskoden til administrationskontoen, som denne pakke skal "
-"oprette sin MySQL-database og -bruger med?"
+"Angiv venligst adgangskoden til administrationskontoen, som denne pakke skal "
+"udfÃ¸re administrative handlinger med."
 
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:31001
-#, fuzzy
-#| msgid ""
-#| "What is the password for the account with which this package should "
-#| "perform administrative actions?  (For a normal Debian PostgreSQL "
-#| "installation, a database password is not required, since authentication "
-#| "is done at the system level.)"
 msgid ""
 "For a standard PostgreSQL package installation, a database password is not "
 "required, since authentication is done at the system level."
 msgstr ""
-"Hvad er adgangskoden til den konto, som denne pakke skal udføre "
-"administrationsarbejde gennem? (For en almindelig Debian PostgreSQL-"
-"installation kræves ingen adgangskode, da autentifikationen sker på "
-"systemniveau.)"
+"For en almindelig PostgreSQL-pakkeinstallation krÃ¦ves ingen adgangskode for "
+"databasen, da godkendelsen sker pÃ¥ systemniveau."
 
 #. Type: select
 #. Choices
@@ -954,10 +804,8 @@ msgstr "adgangskode"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002
-#, fuzzy
-#| msgid "Method for authenticating PostgreSQL administrator:"
 msgid "Method for authenticating the PostgreSQL administrator:"
-msgstr "Måde at autentificere PostgreSQL-administratoren på:"
+msgstr "MÃ¥de at godkende PostgreSQL-administratoren pÃ¥:"
 
 #. Type: select
 #. Description
@@ -967,9 +815,9 @@ msgid ""
 "connections.  Please select what method the administrative user should use "
 "when connecting to the server."
 msgstr ""
-"PostgreSQL-servere har flere forskellige måder at autentificere forbindelser "
-"på. Vælg hvilken metode, den administrative bruger skal benytte for at "
-"forbinde sig til serveren."
+"PostgreSQL-servere har flere forskellige mÃ¥der at godkende forbindelser pÃ¥. "
+"VÃ¦lg hvilken metode, den administrative bruger skal benytte for at forbinde "
+"sig til serveren."
 
 #. Type: select
 #. Description
@@ -980,8 +828,8 @@ msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the unix socket is allowed to connect."
 msgstr ""
-"Med \"ident\"-autentificering på den lokale maskine vil serveren tjekke om "
-"ejeren af unix-soklen har ret til at forbinde sig."
+"Med Â»ident-godkendelseÂ« pÃ¥ den lokale maskine vil serveren tjekke om ejeren "
+"af unix-soklen har ret til at forbinde sig."
 
 #. Type: select
 #. Description
@@ -992,53 +840,43 @@ msgid ""
 "With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
 "(note this can be considered a security risk)."
 msgstr ""
-"Med \"ident\"-autentificering på en anden maskine vil autentifikationen være "
-"baseret på RFC 1413 (bemærk at det kan anses som en sikkerhedsrisiko)."
+"Med Â»ident-godkendelseÂ« pÃ¥ en anden maskine vil godkendelsen vÃ¦re baseret pÃ¥ "
+"RFC 1413 (bemÃ¦rk at det kan anses som en sikkerhedsrisiko)."
 
 #. Type: select
 #. Description
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "With \"password\" authentication, a password will be passed to the server "
-#| "for use with some authentication backend (such as \"md5\" or \"pam\").  "
-#| "Note that the password is still passed in the clear across network-based "
-#| "connections if your connection is not configured to use SSL."
 msgid ""
 "With \"password\" authentication, a password will be passed to the server "
 "for use with some authentication backend (such as \"md5\" or \"pam\").  Note "
 "that the password is still passed in the clear across network connections if "
 "your connection is not configured to use SSL."
 msgstr ""
-"Mad \"adgangskode\"-autentifikation vil der blive givet en adgangskode til "
-"serveren, som den kan benytte med en eller anden autentifikationsmekanisme "
-"(såsom \"md5\" eller \"pam\"). Bemærk at adgangskoden stadig sendes i klar "
-"tekst over netværksbaserede forbindelser, hvis din forbindelse ikke er sat "
-"op til at benytte SSL."
+"Med Â»adgangskode-godkendelseÂ« vil der blive givet en adgangskode til "
+"serveren, som den kan benytte med en eller anden godkendelsesmekanisme "
+"(sÃ¥som Â»md5Â« eller Â»pamÂ«). BemÃ¦rk at adgangskoden stadig sendes i klar tekst "
+"over netvÃ¦rksbaserede forbindelser, hvis din forbindelse ikke er sat op til "
+"at benytte SSL."
 
 #. Type: select
 #. Description
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "For a default Debian PostgreSQL installation running on the same host, "
-#| "you probably want \"ident\"."
 msgid ""
 "For a standard PostgreSQL package installation running on the same host, "
 "\"ident\" is recommended."
 msgstr ""
-"For en almindelig Debian PostgreSQL-installation, der kører på samme "
-"maskine, bør du nok vælge \"ident\"."
+"For en almindelig PostgreSQL-pakkeinstallation, der kÃ¸rer pÃ¥ samme maskine, "
+"bÃ¸r du nok vÃ¦lge Â»identÂ«."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:33002
 msgid "Method for authenticating PostgreSQL user:"
-msgstr "Måde at autentificere PostgreSQL-bruger på:"
+msgstr "MÃ¥de at godkende PostgreSQL-bruger pÃ¥:"
 
 #. Type: select
 #. Description
@@ -1048,17 +886,15 @@ msgid ""
 "connections.  Please select what method the database user should use when "
 "connecting to the server."
 msgstr ""
-"PostgreSQL-servere har flere forskellige måder at autentificere forbindelser "
-"på. Vælg hvilken metode, databasebrugeren skal benytte for at forbinde sig "
-"til serveren."
+"PostgreSQL-servere har flere forskellige mÃ¥der at godkende forbindelser pÃ¥. "
+"VÃ¦lg hvilken metode, databasebrugeren skal benytte for at forbinde sig til "
+"serveren."
 
 #. Type: note
 #. Description
 #: ../dbconfig-common.templates:34001
-#, fuzzy
-#| msgid "Choose a different PostgreSQL connection method?"
 msgid "PostgreSQL connection method error"
-msgstr "Vil du vælge en anden PostgreSQL-forbindelsesmetode?"
+msgstr "Fejl for PostgreSQL-forbindelsesmetode?"
 
 #. Type: note
 #. Description
@@ -1068,27 +904,19 @@ msgid ""
 "selected for ${pkg} will not work, because it requires the existence of a "
 "local user that does not exist."
 msgstr ""
-"Det ser desværre ud til at den database-forbindelsesmetode, du har valgt til "
-"${pkg} ikke vil fungere, da den er afhængig af eksistensen af en lokal "
-"bruger, der ikke eksisterer."
+"Det ser desvÃ¦rre ud til at den databaseforbindelsesmetode, du har valgt til "
+"${pkg} ikke vil fungere, da den er afhÃ¦ngig af eksistensen af en lokal "
+"bruger, der ikke findes."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:35001
 msgid "Change PostgreSQL configuration automatically?"
-msgstr "Ret PostgreSQL-opsætningen automatisk?"
+msgstr "Ret PostgreSQL-opsÃ¦tningen automatisk?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:35001
-#, fuzzy
-#| msgid ""
-#| "It has been determined that the database installation for ${pkg} can not "
-#| "be automatically accomplished without making changes to your PostgreSQL "
-#| "server's access controls.  It is suggested that this be done by dbconfig-"
-#| "common when your package is installed.  If you would prefer that this be "
-#| "done manually (or not at all), please add the following line to your "
-#| "pg_hba.conf:"
 msgid ""
 "It has been determined that the database installation for ${pkg} can not be "
 "automatically accomplished without making changes to the PostgreSQL server's "
@@ -1096,30 +924,21 @@ msgid ""
 "the package is installed.  If instead you would prefer it done manually, the "
 "following line needs to be added to your pg_hba.conf:"
 msgstr ""
-"Det viser sig at databaseinstallationen for ${pkg} ikke kan foregå "
-"automatisk uden at foretage ændringer i din PostgreSQL-servers "
-"adgangsstyring. Det foreslås at dette gøres af dbconfig-common, når din "
-"pakke er installeret. Hvis du foretrækker at gøre det selv (eller slet "
-"ikke), så filføj følgende linje til din pg_hba.conf:"
+"Det viser sig at databaseinstallationen for ${pkg} ikke kan foregÃ¥ "
+"automatisk uden at foretage Ã¦ndringer i din PostgreSQL-servers "
+"adgangsstyring. Det foreslÃ¥s, at dette gÃ¸res af dbconfig-common, nÃ¥r din "
+"pakke er installeret. Hvis du foretrÃ¦kker at gÃ¸re det selv, sÃ¥ filfÃ¸j "
+"fÃ¸lgende linje til din pg_hba.conf:"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:36001
 msgid "Revert PostgreSQL configuration automatically?"
-msgstr "Genskab den gamle PostgreSQL-opsætning automatisk?"
+msgstr "Genskab den gamle PostgreSQL-opsÃ¦tning automatisk?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:36001
-#, fuzzy
-#| msgid ""
-#| "As ${pkg} is now being removed, it may no longer be necessary to have an "
-#| "access control entry in your PostgreSQL server's configuration. While "
-#| "keeping such an entry will not break any software on your system, it may "
-#| "be seen as a potential security concern.  It is suggested that this be "
-#| "done by dbconfig-common when your package is removed.  If you would "
-#| "prefer that this be done manually (or not at all), please remove the "
-#| "following line from your pg_hba.conf:"
 msgid ""
 "As ${pkg} is now being removed, it may no longer be necessary to have an "
 "access control entry in the PostgreSQL server's configuration. While keeping "
@@ -1128,155 +947,33 @@ msgid ""
 "common when the package is removed. If instead you would prefer it done "
 "manually, the following line needs to be removed from your pg_hba.conf:"
 msgstr ""
-"Da ${pkg} nu bliver fjernet, er det ikke længere nødvendigt at have en "
-"adgangsstyrings-nøgle i din PostgreSQL-servers opsætning. Selvom det ikke "
-"vil forstyrre dit systems programmer at beholde sådan en nøgle, kan den "
-"opfattes som en potentiel sikkerhedsrisiko. Det foreslås at det gøres af "
-"dbconfig-common, når din pakke er fjernet. Hvis du foretrækker at gøre dette "
-"selv (eller slet ikke), så fjern følgende linje fra din pg_hba.conf:"
+"Da ${pkg} nu bliver fjernet, er det ikke lÃ¦ngere nÃ¸dvendigt at have en "
+"adgangsstyringsnÃ¸gle i din PostgreSQL-servers opsÃ¦tning. Selvom det ikke vil "
+"forstyrre dit systems programmer at beholde sÃ¥dan en nÃ¸gle, kan den opfattes "
+"som en potentiel sikkerhedsrisiko. Det foreslÃ¥s, at det gÃ¸res af dbconfig-"
+"common, nÃ¥r din pakke er fjernet. Hvis du foretrÃ¦kker at gÃ¸re dette selv, sÃ¥ "
+"fjern fÃ¸lgende linje fra din pg_hba.conf:"
 
 #. Type: note
 #. Description
 #: ../dbconfig-common.templates:37001
-#, fuzzy
-#| msgid "Please change /etc/postgresql/pg_hba.conf"
 msgid "Modifications needed in /etc/postgresql/pg_hba.conf"
-msgstr "Ret venligst /etc/postgresql/pg_hba.conf"
+msgstr "Ã†ndringer krÃ¦vet i /etc/postgresql/pg_hba.conf"
 
 #. Type: note
 #. Description
 #: ../dbconfig-common.templates:37001
-#, fuzzy
-#| msgid ""
-#| "To get the database for package ${pkg} bootstrapped you have to edit the "
-#| "configuration of your PostgreSQL server. You may be able to find help in "
-#| "the file /usr/share/doc/${pkg}/README.Debian."
 msgid ""
 "To get the database for package ${pkg} bootstrapped you have to edit the "
 "configuration of the PostgreSQL server. You may be able to find help in the "
 "file /usr/share/doc/${pkg}/README.Debian."
 msgstr ""
-"For at få databasen for pakken ${pkg} startet op, skal du rette i "
-"opsætningen af din PostgreSQL-server. Du kan muligvis finde hjælp i filen /"
+"For at fÃ¥ databasen for pakken ${pkg} startet op, skal du rette i "
+"opsÃ¦tningen af din PostgreSQL-server. Du kan muligvis finde hjÃ¦lp i filen /"
 "usr/share/doc/${pkg}/README.Debian."
 
 #. Type: error
 #. Description
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
-msgstr ""
-
-#~ msgid "Otherwise, you should choose this option."
-#~ msgstr "Ellers bør du vælge denne valgmulighed."
-
-#~ msgid "The passwords you supplied do not match.  Please try again."
-#~ msgstr "Du adgangskoder, du angav, var ikke ens. Prøv igen."
-
-#~ msgid "Error upgrading database for ${pkg}.  Retry?"
-#~ msgstr "Fejl under opgradering af ${pkg}'s database. Forøg igen?"
-
-#~ msgid ""
-#~ "An error seems to have occurred while upgrading the database. If it's of "
-#~ "any help, this was the error encountered:"
-#~ msgstr ""
-#~ "Det lader til, at der opstod en fejl under opgraderingen af databasen. "
-#~ "Hvis det er til nogen hjælp, er det denne fejl, som opstod:"
-
-#~ msgid "${error}"
-#~ msgstr "${error}"
-
-#~ msgid "Error installing database for ${pkg}.  Retry?"
-#~ msgstr "Fejl under installationen af ${pkg}'s database. Forsøg igen?"
-
-#~ msgid ""
-#~ "An error seems to have occurred while installing the database. If it's of "
-#~ "any help, this was the error encountered:"
-#~ msgstr ""
-#~ "Det lader til at der opstod en fejl under installation af databasen. Hvis "
-#~ "det er til nogen hjælp, var det denne fejl, der opstod:"
-
-#~ msgid "Error removing database for ${pkg}.  Retry?"
-#~ msgstr "Fejl under afinstallation af ${pkg}'s database. Forsøg igen?"
-
-#~ msgid ""
-#~ "If you would like to reconfigure your application to use a different "
-#~ "method, you should choose this option.  If you know for certain that this "
-#~ "method will work and you want to continue without changing your choice, "
-#~ "you should refuse this option."
-#~ msgstr ""
-#~ "Hvis du ønsker at sætte dit program op til at benytte en anden metode, "
-#~ "bør du vælge denne valgmulighed. Hvis du er sikker på at denne metode vil "
-#~ "fungere, og vil fortsætte uden at ændre dit valg, skal du afvise denne "
-#~ "valgmulighed."
-
-#~ msgid "${pghbaline}"
-#~ msgstr "${pghbaline}"
-
-#~ msgid "PostgreSQL does not support empty passwords."
-#~ msgstr "PostgreSQL understøtter ikke tomme adgangskoder."
-
-#~ msgid "dbconfig-common will attempt to load existing settings"
-#~ msgstr ""
-#~ "dbconfig-common vil forsøge at indlæse de eksisterende indstillinger"
-
-#~ msgid ""
-#~ "dbconfig-common will now attempt to load the pre-existing settings of "
-#~ "${pkg}.  Later, these settings will be validated, and if there is any "
-#~ "problem with loading or using them you will be given the option to enter "
-#~ "them again later."
-#~ msgstr ""
-#~ "Nu vil dbconfig-common prøve at indlæse ${pkg}s eksisterende "
-#~ "indstillinger. Disse indstillinger vil senere blive valideret, og hvis er "
-#~ "er nogen problemer med at indlæse eller benytte dem, vil du senere få "
-#~ "mulighed for at angive dem igen."
-
-#~ msgid ""
-#~ "To enable bootstrapping the PostgreSQL database for ${pkg}, the "
-#~ "configuration of PostgreSQL has to be changed.  It is suggested that this "
-#~ "is done by dbconfig-common when your package is installed."
-#~ msgstr ""
-#~ "For at aktivere opstarten af PostgreSQL-databasen for ${pkg}, skal "
-#~ "PostgreSQLs opsætning ændres. Det foreslås at det gøres af dbconfig-"
-#~ "common, når din pakke er installeret."
-
-#~ msgid ""
-#~ "At this point, you will need to downgrade, reinstall, or reconfigure this "
-#~ "package, or otherwise manually intervene to continue using ${pkg} If it's "
-#~ "of any help, this was the error encountered:"
-#~ msgstr ""
-#~ "Du vil nu være nødt til at nedgradere, geninstallere eller genopsætte "
-#~ "denne pakke, eller på anden måde gribe ind for at kunne fortsætte med at "
-#~ "bruge ${pkg}. Hvis det er til nogen hjælp, er den opståede fejl følgende:"
-
-#~ msgid ""
-#~ "At this point, you will need to reinstall or reconfigure ${pkg}, or "
-#~ "otherwise manually intervene before it will be of any use. If it's of any "
-#~ "help, this was the error encountered:"
-#~ msgstr ""
-#~ "Du vil nu være nødt til at geninstallere eller genopsætte ${pkg} eller på "
-#~ "anden måde gribe ind, får den kan bruges. Hvis det er til nogen hjælp, er "
-#~ "den opståede fejl følgende:"
-
-#~ msgid "If it's of any help, this was the error encountered:"
-#~ msgstr "Hvis det er til nogen hjælp, er den opståede fejl følgende:"
-
-#~ msgid "Keep \"application\" database passwords in debconf?"
-#~ msgstr "Opbevar databaseprogram-adgangskoder i debconf?"
-
-#~ msgid ""
-#~ "By default, you will be prompted for all application-level database "
-#~ "passwords whenever they are needed (which is not very frequent outside of "
-#~ "the initial configuration) by dbconfig-common.  These passwords will not "
-#~ "be stored in debconf for any longer than they are needed."
-#~ msgstr ""
-#~ "Du vil som udgangspunkt blive spurgt om alle databaseadgangskoder på "
-#~ "programniveau, når dbconfig-common har brug for dem (hvilket er ret "
-#~ "sjældent, når den indledende opsætning er overstået). Disse adgangskoder "
-#~ "vil ikke blive opbevaret i debconf længere end højst nødvendigt."
-
-#~ msgid ""
-#~ "If you would rather not be bothered to remember application passwords, "
-#~ "you should choose this option.  Otherwise, you should refuse this option."
-#~ msgstr ""
-#~ "Hvis du ikke vil besværes med at huske programadgangskoder, kan du vælge "
-#~ "denne indstilling. Ellers bør du afvise den."
+msgstr "Tomme adgangskoder er ikke understÃ¸ttet af PostgreSQL"
