@@ -226,7 +226,11 @@ fi
 			<var>dbc_generate_include_args</var> which do
 			what you would expect them to.	<em>note: you
 			will be responsible for removing this file in
-			your <var>postrm</var> script</em>.  when your scripts
+			your <var>postrm</var> script</em>.  <em>note2:
+			the ownership and permissions will only be used
+			when creating the file, so don't rely on this
+			feature if your packages wants to change existing
+			ownership and/or permissions.</em>  when your scripts
 			are run, this environment variable will be
 			exported to your scripts, as well as a variable
 			<var>dbc_config_include</var> which has the same
