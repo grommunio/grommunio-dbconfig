@@ -174,7 +174,7 @@ dbc_mysql_createdb(){
 		if [ "${dbc_mysql_createdb_encoding:-}" ]; then
 			extrasql=" CHARACTER SET '$dbc_mysql_createdb_encoding'"; 
 		fi
-		_dbc_nodb="yes" dbc_mysql_exec_command "CREATE DATABASE $dbc_dbname${extrasql:-}"
+		_dbc_nodb="yes" dbc_mysql_exec_command "CREATE DATABASE \`$dbc_dbname\`${extrasql:-}"
 		ret=$?
 		_dbc_nodb=""
 		if [ "$ret" = "0" ]; then
