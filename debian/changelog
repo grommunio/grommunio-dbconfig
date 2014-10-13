@@ -1,11 +1,14 @@
-dbconfig-common (1.8.47+nmu2) UNRELEASED; urgency=medium
+dbconfig-common (1.8.47+nmu2) unstable; urgency=low
 
   * Non-maintainer upload.
   * Fix pending l10n issues. Debconf translations:
-    - Brazilian Portuguese (Adriano Rafael Gomes). Closes: #764777
-    - Turkish (Atila KOÇ). Closes: #662778
+    - Brazilian Portuguese (Adriano Rafael Gomes) (Closes: #764777)
+    - Turkish (Atila KOÇ) (Closes: #662778)
+  * Leave ownership and permissions of configuration files as they were
+    (Closes: #720517)
+  * Escape database name in create command (Closes: #556507)
 
- -- Paul Gevers <elbrus@debian.org>  Sat, 11 Oct 2014 08:34:17 +0200
+ -- Paul Gevers <elbrus@debian.org>  Mon, 13 Oct 2014 21:01:26 +0200
 
 dbconfig-common (1.8.47+nmu1) unstable; urgency=low
 
