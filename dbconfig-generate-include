@@ -417,8 +417,10 @@ if [ "$outputfile" ]; then
 		mv "$tmpout" "$outputfile"
 	fi
 	check_permissions
-	[ "$owner" ] && chown $owner $outputfile
-	[ "$perms" ] && chmod $perms $outputfile
+	if [ -e "$outputfile" ] ; then
+	    [ "$owner" ] && chown $owner $outputfile
+	    [ "$perms" ] && chmod $perms $outputfile
+	fi
 fi
 
 exit 0
