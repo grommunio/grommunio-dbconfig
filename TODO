@@ -41,6 +41,32 @@
   revoked in mysql.  this is the default in pgsql, but in pgsql the drop
   will fail if the user owns other databases (not so in mysql).
 
-- mysql does not support ssl for the time being (see bug #291945)
+- mysql does not support ssl for the time being (see bug #291945) <- fixed...
 
 - should we remove users completely at purge?
+
+- fix lintian issues (most are trivial)
+
+- commit to git repository (try at least)
+
+- BTS + Launchpad (at least review patches)
+
+- bug 556174 might need additional logic to ask if the debian-sys-maint is
+  allowed to be used (as it only works on local systems). Maybe try first and
+  only ask upon failure. Probably just works if /etc/mysql/debian.cnf exists.
+
+- Biggest bug: should check if mysql is actually running during upgrade
+  706512, but probably also 579319 and maybe more
+
+- no mean no: 429915 (but where does the question come from, is it really
+  dbconfig-common?)
+
+- FIX no-admin patch to use new VAR instead of debconf item (to prevent
+   regression test from failing)
+
+- Think about how mariadb needs to be supported
+
+- LP: #584943 was about THREE issues. Remaining:
+   * old record remaining (should not be a problem as it SHOULD have its
+     permissions revoked)
+   * dpkg-reconfigure (-plow) doesn't ask for dbpass
