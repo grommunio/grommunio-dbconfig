@@ -1,1 +1,1 @@
-'mysql' '--defaults-extra-file=<TMPDIR>/dbconfig-common_my.cnf.XXXXXX' 'testdbname'
+'mysql' '--defaults-file=<TMPDIR>/dbconfig-common_my.cnf.XXXXXX' 'testdbname'
