@@ -1,3 +1,12 @@
+dbconfig-common (1.8.47+nmu3) unstable; urgency=low
+
+  * Non-maintainer upload.
+  * Fix regression introduced in the previous upload, now really
+    preserve permissions during upgrade, thanks to Simon Bruder for
+    reporting and Dominik George for helping triage. (Closes: #767248)
+
+ -- Paul Gevers <elbrus@debian.org>  Sun, 02 Nov 2014 19:19:40 +0100
+
 dbconfig-common (1.8.47+nmu2) unstable; urgency=low
 
   * Non-maintainer upload.
