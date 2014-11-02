@@ -222,6 +222,12 @@ if [ "$outputfile" ]; then
 		echo "unable to create temporary file $tmpout" >&2
 		exit 1
 	fi
+	if [ -e "$outputfile" ] ; then
+		# In order to preserve all local attributes of the
+		# original file, copy them to the tmpout file, so that
+		# later on they are copied back (by ucf or mv command).
+		cp --preserve=all --attributes-only "$outputfile" "$tmpout"
+	fi
 	exec > $tmpout
 fi
 
