@@ -45,6 +45,11 @@ dbc_go(){
 		dbc_command=reconfigure
 	fi
 
+	# if we are here due to an error, raising some question priority
+	if [ "$dbc_raise_priority_after_error" ] ;then
+		dbc_remote_questions_priority=high
+	fi
+
     # check out if they're migrating from a non-dbc version
     if [ "$dbc_oldversion" ] && [ "$dbc_first_version" ] && \
         dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then

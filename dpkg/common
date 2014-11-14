@@ -594,6 +594,9 @@ dbc_missing_db_package_error(){
 			db_fset $dbc_package/$f seen false
 		done
 		
+		# in case the server package is not here because a remote
+		# connection is wanted, raising the priority questions
+		dbc_raise_priority_after_error=true
 		echo "dbconfig-common: $dbc_package $dbc_command: trying again." >&2
                 . /usr/share/dbconfig-common/dpkg/config
                 dbc_go $dbc_package configure $dbc_oldversion
@@ -635,6 +638,9 @@ dbc_install_error(){
 		done
 		
 		echo "dbconfig-common: $dbc_package $dbc_command: trying again." >&2
+		# in case the error occurs because a remote
+		# connection is wanted, raising the priority questions
+		dbc_raise_priority_after_error=true
                 . /usr/share/dbconfig-common/dpkg/config
                 dbc_go $dbc_package configure $dbc_oldversion
                 . /usr/share/dbconfig-common/dpkg/postinst
