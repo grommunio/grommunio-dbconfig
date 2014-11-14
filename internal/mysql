@@ -35,6 +35,7 @@ password	= '${dbc_dbadmpass:-}'
 host		= '${dbc_dbserver:-}'
 port		= '${dbc_dbport:-}'
 socket	  = '/var/run/mysqld/mysqld.sock'
+routines
 
 EOF
 	echo $mycnf

@@ -17,4 +17,5 @@ password        = 'testadmpass'
 host            = 'testserver'
 port            = 'testport'
 socket    = '/var/run/mysqld/mysqld.sock'
+routines
 
