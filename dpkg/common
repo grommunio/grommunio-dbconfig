@@ -222,7 +222,7 @@ dbc_read_package_config(){
 ### the "Debconf is Not a Registry" dilemma.
 ###
 dbc_preseed_package_debconf(){
-	local skip_preseed
+	local skip_preseed tmp_dbtypes
 	_dbc_debug "dbc_preseed_package_debconf() $@"
 	_dbc_sanity_check package || dbc_install_error
 
@@ -267,15 +267,27 @@ dbc_preseed_package_debconf(){
 			db_set $dbc_package/db/app-user "$dbc_dbuser"
 		fi
 
-		# set the app user password
-		if [ "$dbc_dbpass" ]; then
-			db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
+		# In case dbc_dbtype is empty, we need to loop over all
+		# authenticated_dbtypes. See LP: #252882
+		if [ -z "$dbc_dbtype" ]; then
+		    tmp_dbtypes="$dbc_authenticated_dbtypes"
+		else
+		    tmp_dbtypes="$dbc_dbtype"
 		fi
 
-		# set the database administrator name
-		if [ "$dbc_dbadmin" ]; then
-			db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
-		fi
+		for tmp_dbtype in $tmp_dbtypes ; do
+
+		    # set the app user password
+		    if [ "$dbc_dbpass" ]; then
+			db_set $dbc_package/$tmp_dbtype/app-pass "$dbc_dbpass"
+		    fi
+
+		    # set the database administrator name
+		    if [ "$dbc_dbadmin" ]; then
+			db_set $dbc_package/$tmp_dbtype/admin-user "$dbc_dbadmin"
+		    fi
+
+		done
 	fi
 
 	# for remote-capable dbtypes
