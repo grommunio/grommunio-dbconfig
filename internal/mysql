@@ -258,7 +258,7 @@ dbc_mysql_createuser(){
 	l_ret=0
 
 	cat << EOF > "$l_sqlfile"
-GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTIFIED BY '`dbc_mysql_escape_str $dbc_dbpass`';
+GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTIFIED BY '`dbc_mysql_escape_str "$dbc_dbpass"`';
 FLUSH PRIVILEGES;
 EOF
 	if dbc_mysql_check_user; then
