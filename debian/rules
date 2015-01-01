@@ -18,8 +18,11 @@ configure-stamp:
 	dh_testdir
 	touch configure-stamp
 
+build: build-indep build-arch
 
-build: build-stamp
+build-arch: build-stamp
+
+build-indep: build-stamp
 	if test -z "$$dbc_debug"; then make -C doc; fi
 
 build-stamp: configure-stamp 
