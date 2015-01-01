@@ -4,8 +4,8 @@ Priority: optional
 Maintainer: Paul Gevers <elbrus@debian.org>
 Build-Depends: debhelper (>= 5), debiandoc-sgml, po-debconf, ghostscript, texlive-latex-recommended, texlive-latex-extra, texlive-fonts-recommended
 Standards-Version: 3.9.6
-Vcs-Git: git://git.debian.org/git/dbconfig-common/dbconfig-common.git
-Vcs-Browser: http://git.debian.org/?p=dbconfig-common/dbconfig-common.git
+Vcs-Git: git://anonscm.debian.org/dbconfig-common/dbconfig-common.git
+Vcs-Browser: https://anonscm.debian.org/cgit/dbconfig-common/dbconfig-common.git
 
 Package: dbconfig-common
 Architecture: all
