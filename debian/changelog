@@ -1,3 +1,32 @@
+dbconfig-common (1.8.48) experimental; urgency=medium
+
+  * New maintainer (Closes: #773433)
+  * Bump Standards to 3.9.6 (no changes)
+  * Convert to 3.0 (native) source format
+  * Run test suite via autopkgtest
+    - Update test suite info (missed in 1.8.47)
+  * Dump routines during upgrade. Thanks to pdf (Closes: #570098,
+    LP: #520872)
+  * Raise priority upon errors when no localhost server is found, such
+    that db method is asked. Thanks to Vincent Danjean (Closes: #505007)
+  * Fix multiple db support install. Thanks to Sylvain Garcia and Soren
+    Hansen (LP: #252882)
+  * Quote $dbc_dbpass in internal/mysql to allow passwords with space
+    (LP: #584943)
+  * Honor preseeding of ${pkg}/dbconfig-install on initial installation
+    of ${pkg} and (thus) allow the creation of a proper config file with
+    preseeding (Closes: #476946)
+  * Thanks to lintian:
+    - Remove unused-overrides for lintian
+    - Add overrides for package-contains-empty-directory and
+      unused-debconf-template
+    - Update Vcs-* fields in d/control
+    - Add build-* targets to d/rules
+    - Fix typo in man page
+    - Add doc-base registration
+
+ -- Paul Gevers <elbrus@debian.org>  Sat, 03 Jan 2015 19:36:43 +0100
+
 dbconfig-common (1.8.47+nmu3) unstable; urgency=low
 
   * Non-maintainer upload.
