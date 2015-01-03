@@ -199,11 +199,34 @@ dbc_read_package_config(){
 	_dbc_sanity_check package packageconfig || dbc_install_error
 	
 	# first we set some defaults, which will be overridden by the config
+	# This is the crucial place where things can go wrong when preseeding
+	# on first install because dbc_install will just be set to true. Just
+	# a note, preseeding on further reinstall/reconfigure doesn't make
+	# sense, just edit the configuration files appropriately.
+	# See bug 476946
 	dbc_install=true
 	dbc_upgrade=true
 
 	if [ -f $dbc_packageconfig ]; then
 		. $dbc_packageconfig
+	else
+	    # If we are here, there was no previous dbc configuration file
+	    # found so I think we can trust debconf for dbc_install and
+	    # dbc_upgrade if the question was already "seen", i.e. the
+	    # question was preseeded.
+	    # Probably, even unconditionally setting dbc_install/dbc_upgrade
+	    # here to the debconf answer is correct as the templates default
+	    # to true.
+	    db_fget $dbc_package/dbconfig-install seen
+	    if [ "$RET" = "true" ]; then
+		db_get $dbc_package/dbconfig-install
+		dbc_install="$RET"
+	    fi
+	    db_fget $dbc_package/dbconfig-upgrade seen
+	    if [ "$RET" = "true" ]; then
+		db_get $dbc_package/dbconfig-upgrade
+		dbc_upgrade="$RET"
+	    fi
 	fi
 
 	# if dbserver is unset, that means localhost.
@@ -355,10 +378,7 @@ dbc_read_package_debconf(){
 	db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
 	db_get $dbc_package/dbconfig-remove && dbc_remove="$RET"
 
-	# if they don't want help, then we're done and return early
-	if [ "$dbc_install" != "true" ]; then return 0; fi
-	
-	# otherwise, just to make sure dbtype is set...
+	# just to make sure dbtype is set...
 	_dbc_sanity_check dbtype || dbc_install_error
 
 	if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
