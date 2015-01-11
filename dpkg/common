@@ -211,22 +211,11 @@ dbc_read_package_config(){
 		. $dbc_packageconfig
 	else
 	    # If we are here, there was no previous dbc configuration file
-	    # found so I think we can trust debconf for dbc_install and
-	    # dbc_upgrade if the question was already "seen", i.e. the
-	    # question was preseeded.
-	    # Probably, even unconditionally setting dbc_install/dbc_upgrade
-	    # here to the debconf answer is correct as the templates default
-	    # to true.
-	    db_fget $dbc_package/dbconfig-install seen
-	    if [ "$RET" = "true" ]; then
-		db_get $dbc_package/dbconfig-install
-		dbc_install="$RET"
-	    fi
-	    db_fget $dbc_package/dbconfig-upgrade seen
-	    if [ "$RET" = "true" ]; then
-		db_get $dbc_package/dbconfig-upgrade
-		dbc_upgrade="$RET"
-	    fi
+	    # found so I think we can trust debconf
+	    dbc_read_package_debconf
+	    # But let's just make sure we don't alter the debconf state, e.g.
+	    # for preseeded values that haven't been properly identified
+	    db_set $dbc_package/internal/skip-preseed true
 	fi
 
 	# if dbserver is unset, that means localhost.
@@ -367,6 +356,8 @@ dbc_read_package_debconf(){
 	_dbc_sanity_check package || dbc_install_error
 
 	# gracefully fetch this to support multi-dbtype packages
+	# During initial installation dbc_dbtype may be empty after
+	# this step if this is not preseeded.
 	if [ ! "$dbc_hardcoded_dbtype" ]; then
 		db_get $dbc_package/database-type && dbc_dbtype="$RET"
 	fi
@@ -378,21 +369,25 @@ dbc_read_package_debconf(){
 	db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
 	db_get $dbc_package/dbconfig-remove && dbc_remove="$RET"
 
-	# just to make sure dbtype is set...
-	_dbc_sanity_check dbtype || dbc_install_error
-
+	# If dbc_dbtype is not preseeded for multi-dbtype packages, we
+	# assume that also the other db specific templates are not
+	# preseeded. So, if dbc_dbtype is still empty here, we are going
+	# to skip the items that depend on the dbtype. Note that the other
+	# items are processed.
 	if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
 		# get app user
 		db_get $dbc_package/db/app-user && dbc_dbuser="$RET"
 
-		# get the app user password
-		db_get $dbc_package/$dbc_dbtype/app-pass && dbc_dbpass="$RET"
+		if [ "$dbc_dbtype" ] ; then
+		    # get the app user password
+		    db_get $dbc_package/$dbc_dbtype/app-pass && dbc_dbpass="$RET"
 
-		# get the database administrator name
-		db_get $dbc_package/$dbc_dbtype/admin-user && dbc_dbadmin="$RET"
+		    # get the database administrator name
+		    db_get $dbc_package/$dbc_dbtype/admin-user && dbc_dbadmin="$RET"
 
-		# get the database administrator pass
-		db_get $dbc_package/$dbc_dbtype/admin-pass && dbc_dbadmpass="$RET"
+		    # get the database administrator pass
+		    db_get $dbc_package/$dbc_dbtype/admin-pass && dbc_dbadmpass="$RET"
+		fi
 	fi
 
 	if echo "$dbc_remote_dbtypes" | grep -q "$dbc_dbtype"; then
