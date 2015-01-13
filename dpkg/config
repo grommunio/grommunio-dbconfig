@@ -7,7 +7,7 @@ dbc_go(){
 	. /usr/share/dbconfig-common/dpkg/common
 	_dbc_debug "(config) dbc_go() $@"
 
-	dbc_config $@
+	dbc_config "$@"
 
 	db_capb backup
 
@@ -165,7 +165,7 @@ dbc_go(){
 		if [ "$dbc_dbtypes" ]; then
 			db_get $dbc_package/database-type && dbc_dbtype="$RET"
 			# now that we have a dbtype, reload common to set other defaults
-			dbc_config $@
+			dbc_config "$@"
 		fi
 
 		# there's a bit more to do with rdbms that support authentication

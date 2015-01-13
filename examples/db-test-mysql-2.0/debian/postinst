@@ -9,6 +9,6 @@ set -e
 # you can set the default database encoding to something else
 dbc_mysql_createdb_encoding="UTF8"
 dbc_generate_include=php:/etc/db-test-mysql/debian-db.php
-dbc_go db-test-mysql $@
+dbc_go db-test-mysql "$@"
 
 #DEBHELPER#

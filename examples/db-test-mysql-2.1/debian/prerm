@@ -5,6 +5,6 @@ set -e
 
 . /usr/share/debconf/confmodule
 . /usr/share/dbconfig-common/dpkg/prerm.mysql 
-dbc_go db-test-mysql $@
+dbc_go db-test-mysql "$@"
 
 #DEBHELPER#

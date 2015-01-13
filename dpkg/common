@@ -929,7 +929,7 @@ dbc_detect_supported_dbtype(){
 ##
 dbc_detect_installed_dbtype(){
 	_dbc_debug "dbc_detect_installed_dbtype() $@"
-	_dbc_detect_installed_dbtype $@
+	_dbc_detect_installed_dbtype "$@"
 }
 
 ###

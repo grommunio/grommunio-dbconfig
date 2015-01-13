@@ -64,7 +64,7 @@ maintainer scripts should look like this
 . /usr/share/debconf/confmodule
 # source dbconfig-common stuff
 . /usr/share/dbconfig-common/dpkg/postinst.mysql 
-dbc_go foo-mysql $@
+dbc_go foo-mysql "$@"
 
 # ... rest of code ...
 </code>

@@ -5,7 +5,7 @@ dbc_go(){
 	. /usr/share/dbconfig-common/dpkg/common
 	local cfg
 	_dbc_debug "(postrm) dbc_go() $@"
-	dbc_config $@
+	dbc_config "$@"
 
 	if [ "$dbc_command" = "upgrade" ]; then
 		dbc_read_package_config

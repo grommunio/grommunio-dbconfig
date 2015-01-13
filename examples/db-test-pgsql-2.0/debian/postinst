@@ -8,6 +8,6 @@ set -e
 
 # you can set the default database encoding to something else
 dbc_pgsql_createdb_encoding="UTF8"
-dbc_go db-test-pgsql $@
+dbc_go db-test-pgsql "$@"
 
 #DEBHELPER#

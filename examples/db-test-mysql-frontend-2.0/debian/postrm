@@ -8,7 +8,7 @@ if [ -f /usr/share/debconf/confmodule ]; then
 fi
 if [ -f /usr/share/dbconfig-common/dpkg/frontend.postrm.mysql ]; then
 	. /usr/share/dbconfig-common/dpkg/frontend.postrm.mysql 
-	dbc_go db-test-mysql-frontend $@
+	dbc_go db-test-mysql-frontend "$@"
 fi
 
 if [ "$1" = "purge" ]; then

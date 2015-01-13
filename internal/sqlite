@@ -45,7 +45,7 @@ dbc_sqlite_exec_file(){
 ##
 dbc_sqlite_exec_command(){
 	local statement l_sqlfile l_retval
-	statement=$@
+	statement="$@"
 	l_retval=0
 	l_sqlfile=`dbc_mktemp dbconfig-common_sqlfile.XXXXXX`
 	cat << EOF > $l_sqlfile

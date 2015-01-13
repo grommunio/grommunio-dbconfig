@@ -7,7 +7,7 @@ dbc_go(){
 	. /usr/share/dbconfig-common/dpkg/common
 	_dbc_debug "(prerm) dbc_go() $@"
 
-	dbc_config $@
+	dbc_config "$@"
 
 	###
 	### get all the settings we need

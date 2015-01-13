@@ -12,6 +12,6 @@ dbc_generate_include=php:/etc/db-test-sqlite3/debian-db.php
 #dbc_dbfile_owner="root:www-data"
 #dbc_dbfile_perms="0644"
 
-dbc_go db-test-sqlite3 $@
+dbc_go db-test-sqlite3 "$@"
 
 #DEBHELPER#

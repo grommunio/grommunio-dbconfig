@@ -5,6 +5,6 @@ set -e
 
 . /usr/share/debconf/confmodule
 . /usr/share/dbconfig-common/dpkg/postinst 
-dbc_go db-test-multidbtype $@
+dbc_go db-test-multidbtype "$@"
 
 #DEBHELPER#

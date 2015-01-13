@@ -232,7 +232,7 @@ dbc_pgsql_exec_file(){
 _dbc_pgsql_exec_command(){
 	local statement l_sqlfile l_dbname retval
 	retval=0
-	statement=$@
+	statement="$@"
 	l_sqlfile=`dbc_mktemp dbconfig-common_sqlfile.XXXXXX`
 	if [ -z "${_dbc_nodb:-}" ]; then
 		l_dbname="$dbc_dbname"

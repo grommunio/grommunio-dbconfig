@@ -107,7 +107,7 @@
 # source dbconfig-common shell library, and call the hook function
 if [ -f /usr/share/dbconfig-common/dpkg/config.mysql ]; then
 	. /usr/share/dbconfig-common/dpkg/config.mysql 
-	dbc_go foo-mysql $@
+	dbc_go foo-mysql "$@"
 fi
 
 # ... rest of your code ...
@@ -350,7 +350,7 @@ fi
 . /usr/share/debconf/confmodule
 # source dbconfig-common stuff
 . /usr/share/dbconfig-common/dpkg/postinst 
-dbc_go foo-mysql $@
+dbc_go foo-mysql "$@"
 
 # ... rest of your code ...
 			</example>
@@ -373,7 +373,7 @@ if [ -f /usr/share/dbconfig-common/dpkg/config ]; then
 
 	# source dbconfig-common stuff
 	. /usr/share/dbconfig-common/dpkg/config 
-	dbc_go foo-mysql $@
+	dbc_go foo-mysql "$@"
 fi
 
 # ... rest of your code ...
