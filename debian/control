@@ -17,7 +17,7 @@ Description: common framework for packaging database applications
  Debian packages.
  .
  It can:
-  - support MySQL, PostgreSQL, and sqlite based applications;
+  - support MySQL, PostgreSQL, and SQLite based applications;
   - create or remove databases and database users;
   - access local or remote databases;
   - upgrade/modify databases when upstream changes database structure;
