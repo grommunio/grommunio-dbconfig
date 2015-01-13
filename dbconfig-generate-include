@@ -314,7 +314,6 @@ php)
 ## database access settings in php format
 ## automatically generated from $inputfile
 ## by $0
-## `date -R`
 ##
 ## by default this file is managed via ucf, so you shouldn't have to
 ## worry about manual changes being silently discarded.  *however*,
@@ -339,7 +338,6 @@ perl)
 ## database access settings in perl format
 ## automatically generated from $inputfile
 ## by $0
-## `date -R`
 ##
 ## by default this file is managed via ucf, so you shouldn't have to
 ## worry about manual changes being silently discarded.  *however*,
@@ -365,7 +363,6 @@ cpp)
  * why you would ever need this, who knows? :)
  * automatically generated from $inputfile
  * by $0
- * `date -R`
  *
  * by default this file is managed via ucf, so you shouldn't have to
  * worry about manual changes being silently discarded.  *however*,
