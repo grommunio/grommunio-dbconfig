@@ -533,6 +533,12 @@ fi
 				authentication method for the package's
 				database user to "password" (defaults
 				to: empty)
+			<tag>dbc_config_allow_backup (used in <var>config</var>)
+				<item>if nonempty, dbconfig-common
+				will allow its state machine to backup past
+				the beginning, such that packages allowing
+				backup in there own config script to work
+				transparently.
 			</taglist>
 
 		<sect1 id="debugging"> Debugging problems with <package>dbconfig-common</package>

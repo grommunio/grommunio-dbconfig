@@ -368,6 +368,9 @@ dbc_go(){
 		fi
 
 		if [ $STATE -lt 1 ]; then
+			if [ "$dbc_config_allow_backup" ]; then
+				return 30
+			fi
 			exit 10
 		fi
 	done
