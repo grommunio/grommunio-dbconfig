@@ -183,7 +183,8 @@ dbc_go(){
 				fi
 
 				# this is the file into which upgrade backups go
-				dbc_dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype	
+				nowtime=`date +%Y-%m-%d-%H.%M.%S`
+				dbc_dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype_$nowtime
 				dbc_logline "creating database backup in $dbc_dumpfile"
 				# backup before we upgrade
 				_dbc_asuser=""
