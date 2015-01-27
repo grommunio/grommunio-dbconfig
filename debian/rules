@@ -91,3 +91,47 @@ binary-indep: build install
 
 binary: binary-indep binary-arch
 .PHONY: build clean binary-indep binary-arch binary install configure
+.PHONY: test_install_examples test_run_testsuite test_all
+
+test_all: test_testsuite test_install_examples
+
+test_install_dbc:
+ifneq ($(shell dpkg-query -W -f'$${db:Status-Status}' dbconfig-common), installed)
+	# Install the just build dbconfig-common if it exists
+	if [ -f ../dbconfig-common_*_all.deb ] ; then \
+		dpkg -i ../dbconfig-common_*_all.deb ; \
+	else \
+		apt-get install dbconfig-common ; \
+	fi
+endif
+
+test_install_examples: examples/db-test-multidbtype_2.0_all.deb \
+examples/db-test-mysql-frontend_2.0_all.deb \
+examples/db-test-mysql-perl_2.0_all.deb \
+examples/db-test-mysql_2.0_all.deb \
+examples/db-test-mysql_2.1_all.deb \
+examples/db-test-pgsql-migration_1.9_all.deb \
+examples/db-test-pgsql-migration_2.0_all.deb \
+examples/db-test-pgsql_2.0_all.deb \
+examples/db-test-sqlite3_2.0_all.deb \
+examples/db-test-sqlite_2.0_all.deb \
+test_install_dbc
+
+# Install examples dependencies
+ifneq ($(shell dpkg-query -W -f'$${db:Status-Status}' mysql-server), installed)
+	apt-get install -y --force-yes --no-install-recommends mysql-client postgresql mysql-server sqlite sqlite3
+endif
+
+	debian/tests/install_examples.sh
+
+test_testsuite: test_install_dbc
+
+# Install testsuite dependencies
+ifneq ($(shell dpkg-query -W -f'$${db:Status-Status}' shunit2), installed)
+	apt-get install -y --force-yes --no-install-recommends shunit2 mysql-client postgresql zsh
+endif
+
+	TMPDIR=/tmp test/runtests.sh
+
+examples/db-test-%.deb:
+	cd examples ; ./buildpackages.sh
