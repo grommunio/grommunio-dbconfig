@@ -18,7 +18,7 @@ dbc_go(){
 			ucf -p "$cfg" || true
 			ucfr -p "$dbc_package" "$cfg"
 		fi
-		# forget everything we ever new related to debconf+dbc
+		# forget everything we ever knew related to debconf+dbc
 		for t in $dbc_register_templates; do
 			db_unregister $dbc_package/$t || true
 		done
