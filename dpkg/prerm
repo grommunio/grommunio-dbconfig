@@ -31,11 +31,15 @@ dbc_go(){
 
 		###
 		### ask the admin if we should help with removal
+		### but only if they didn't see the question before
+		### or if we are here after an error
 		###
 		if [ "$dbc_remove" ]; then 
 			db_set $dbc_package/dbconfig-remove "$dbc_remove"
 		fi
-		db_fset $dbc_package/dbconfig-remove seen false
+		if [ "$dbc_tried_again" ]; then
+			db_fset $dbc_package/dbconfig-remove seen false
+		fi
 		db_input high $dbc_package/dbconfig-remove || true
 		db_go || true
 		db_get $dbc_package/dbconfig-remove && dbc_remove="$RET"
@@ -74,8 +78,12 @@ dbc_go(){
 
 		###
 		### ask the admin if the database should be purged
+		### but only if they didn't see the question before
+		### or if we are here after an error
 		###
-		db_fset $dbc_package/purge seen false
+		if [ "$dbc_tried_again" ]; then
+		    db_fset $dbc_package/purge seen false
+		fi
 		db_input high $dbc_package/purge || true
 		db_go || true
 		db_get $dbc_package/purge

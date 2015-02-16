@@ -164,8 +164,12 @@ dbc_go(){
 			# if there are any upgrades to be applied
 			if [ "$upgrades_pending" ]; then
 				# ask if they want our help in the process at all
+				# but only if they didn't see the question before
+				# or if we are here after an error
 				db_set $dbc_package/dbconfig-upgrade $dbc_upgrade
-				db_fset $dbc_package/dbconfig-upgrade seen false
+				if [ "$dbc_tried_again" ]; then
+				    db_fset $dbc_package/dbconfig-upgrade seen false
+				fi
 				db_input high $dbc_package/dbconfig-upgrade || true
 				db_go || true
 				db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
