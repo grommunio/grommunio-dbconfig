@@ -150,6 +150,11 @@ dbc_sqlite_dropdb(){
 			else
 				dbc_logline "success"
 			fi
+			if [ "${dbc_basepath}" = "${dbc_default_basepath}" ] ; then 
+			    # Make sure we clean up any empty directory as well
+			    # see bug 775226
+			    rmdir --parents --ignore-fail-on-non-empty "${dbc_basepath}"
+			fi
 		else
 			dbc_logline "failed"
 			dbc_error="Database removal failed"
