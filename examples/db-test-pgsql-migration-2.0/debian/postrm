@@ -11,4 +11,12 @@ if [ -f /usr/share/dbconfig-common/dpkg/postrm.pgsql ]; then
 fi
 dbc_go db-test-pgsql-migration "$@"
 
+if [ "$1" = "purge" ]; then
+	rm -f /etc/db-test-pgsql-migration/db.new.conf
+	if which ucf >/dev/null 2>&1; then
+		ucf --purge /etc/db-test-pgsql-migration/db.new.conf
+		ucfr --purge db-test-pgsql-migration /etc/db-test-pgsql-migration/db.new.conf
+	fi
+fi
+
 #DEBHELPER#
