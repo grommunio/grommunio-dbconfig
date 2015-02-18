@@ -161,6 +161,9 @@ dbc_go(){
 			db_get $dbc_package/database-type && dbc_dbtype="$RET"
 			# now that we have a dbtype, reload common to set other defaults
 			dbc_config "$@"
+			# Also re-register the templates, as otherwise $dbvendor will
+			# not be replaced in the following questions
+			dbc_register_debconf
 		fi
 
 		# there's a bit more to do with rdbms that support authentication
