@@ -1,3 +1,26 @@
+dbconfig-common (1.8.49) experimental; urgency=medium
+
+  * More preseeding fixes (Closes: #619362)
+  * Allow packages to backup during config from dbconfig-common state
+    machine (Closes: #504983)
+  * Convert sqlite to SQLite in description (Closes: #570332)
+  * Quote $@ just to be safe (Closes: #750412)
+  * Remove date from the d-g-i generated config files, to reduce
+    any ucf noise (Closes: #727653)
+  * Move debian packaging VCS to collab-maint
+  * Add date string to backup filename to prevent overwriting good
+    backup in case of issues (Closes: #708511)
+  * Add test script and d/rules logic to install the examples for
+    debugging (to be converted into an autopkgtest eventually)
+  * Fix postrm script of db-test-pgsql-migration-2.0 to remove
+    configuration file and unregister from ucf
+  * Clean up empty directories where the SQLite database lived
+    (Closes: #775226)
+  * Reset password during reconfigure (Closes: #573524)
+  * Re-register templates after database type selection (Closes: #570178)
+
+ -- Paul Gevers <elbrus@debian.org>  Wed, 18 Feb 2015 16:12:20 +0100
+
 dbconfig-common (1.8.48) experimental; urgency=medium
 
   * New maintainer (Closes: #773433)
