@@ -78,6 +78,8 @@ dbc_go(){
 		# for our future postinst selves so we know we *should* run the code
 		# that would otherwise think we were upgrading
 		db_set $dbc_package/internal/reconfiguring true
+		# Make sure we reset variables that we fset to seen
+		dbc_dbpass=""
 	fi
 
 	##
