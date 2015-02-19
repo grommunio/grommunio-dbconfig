@@ -904,6 +904,7 @@ dbc_postinst_cleanup(){
 		fi
 	fi
 	db_reset $dbc_package/internal/skip-preseed
+	db_reset $dbc_package/internal/reconfiguring
 }
 
 ##

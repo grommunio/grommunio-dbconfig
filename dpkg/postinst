@@ -26,7 +26,13 @@ dbc_go(){
 		###
 		### if they don't want our help, quit
 		###
-		if [ "$dbc_install" != "true" ]; then return 0; fi
+		if [ "$dbc_install" != "true" ]; then
+			# Probably a little too much in most cases, but it is possible
+			# that the app password is loaded or that the user backed up after
+			# providing the admin password and decided not too install in the end
+			dbc_postinst_cleanup
+			return 0
+		fi
 
 		# export the config file if it exists, for the scripts
 		if [ "$dbc_generate_include" ]; then
@@ -40,16 +46,16 @@ dbc_go(){
 		if [ "$dbc_oldversion" ]; then
 			# read that little crumb left in config if we're reconfiguring
 			db_get $dbc_package/internal/reconfiguring && reconfiguring="$RET"
-			# and set it back to false
-			db_reset $dbc_package/internal/reconfiguring
 			# if not, we're definitely upgrading
 			if [ "$reconfiguring" = "false" ]; then
 				upgrading="yes"
 			else
 				db_get $dbc_package/dbconfig-reinstall && reinstall=$RET
-				db_reset $dbc_package/dbconfig-reinstall
 				# if they've said they don't want to reinstall stuff...
-				if [ "$reinstall" = "false" ]; then return 0; fi
+				if [ "$reinstall" = "false" ]; then
+				    dbc_postinst_cleanup
+				    return 0
+				fi
 			fi
 		fi
 
