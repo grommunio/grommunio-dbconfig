@@ -38,6 +38,19 @@ dbc_go(){
 	dbc_read_package_config
 	dbc_preseed_package_debconf
 
+	# Find out whether the database has been purged on a previous occasion. If
+	# so, we'll have to give the user a chance to re-install it.
+	#
+	# We need some check if the package is removed, but not purged.
+	# An alternative over using this is to add a new internal template.
+	# The drawback of this solution is that preseeding the answer to
+	# the purge question is ignored (reset) during package installation
+	# so if required this needs to be preseeded when removing the package.
+	db_get $dbc_package/purge
+	if [ "$RET" = true ]; then
+		dbc_command=reconfigure
+	fi
+
 	# if we are here due to an error, raising some question priority
 	if [ "$dbc_raise_priority_after_error" ] ;then
 		dbc_remote_questions_priority=high
