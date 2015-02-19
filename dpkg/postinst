@@ -193,6 +193,7 @@ dbc_go(){
 				# backup before we upgrade
 				_dbc_asuser=""
 				$dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database"
+				[ "$dbc_tried_again" ] && return 0
 			fi
 
 			# now perform the updates
