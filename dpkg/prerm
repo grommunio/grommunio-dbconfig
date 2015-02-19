@@ -59,6 +59,7 @@ dbc_go(){
 			if ! sh -c "$rmscript \"$@\""; then
 				dbc_error="$rmscript existed with non-zero status"
 				dbc_remove_error "running maintainer removal hook"
+				[ "$dbc_tried_again" ] && return 0
 			fi
 			dbc_logline "done"
 		fi
@@ -73,6 +74,7 @@ dbc_go(){
 				$dbc_sqlfile_cmd $tsubstfile || dbc_remove_error "running maintainer removal sql hook"
 				rm -f $tsubstfile
 			fi
+			[ "$dbc_tried_again" ] && return 0
 			dbc_logline "done"
 		fi
 
@@ -109,9 +111,11 @@ dbc_go(){
 			dumpfile=`mktemp /var/tmp/$dbc_package.$dbc_dbname.$nowtime.$dbc_dbtype.XXXXXX`
 			if [ ! -f $dumpfile ]; then
 				dbc_remove_error "creating temporary file for database dump"
+				[ "$dbc_tried_again" ] && return 0
 			fi
 			dbc_logline "dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $dumpfile"
 			$dbc_dump_cmd $dumpfile || dbc_remove_error "dumping database"
+			[ "$dbc_tried_again" ] && return 0
 			dbc_logline "dbconfig-common: dropping $dbc_dbtype database $dbc_dbname"
 			$dbc_dropdb_cmd || dbc_remove_error "dropping database"
 			[ "$dbc_tried_again" ] && return 0

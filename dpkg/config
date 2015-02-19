@@ -52,7 +52,7 @@ dbc_go(){
 	fi
 
 	# if we are here due to an error, raising some question priority
-	if [ "$dbc_raise_priority_after_error" ] ;then
+	if [ "$dbc_retry_after_error" ] ;then
 		dbc_remote_questions_priority=high
 	fi
 
@@ -81,7 +81,7 @@ dbc_go(){
 	fi
 
 	# the first question we ask will differ depending on how we're invoked
-	if [ "$migrating" ]; then
+	if [ "$migrating" ] || [ "$dbc_retry_after_error" = "upgrade" ] ; then
 		install_question="$dbc_package/dbconfig-upgrade"
 	elif [ "$dbc_command" = "configure" ]; then
 		install_question="$dbc_package/dbconfig-install"
