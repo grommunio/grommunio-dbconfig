@@ -61,13 +61,30 @@ dbc_config(){
 	if [ -f $dbc_globalconfig ]; then
 		. $dbc_globalconfig
 	fi
+
+	###
+	### Allow priorities to be flexible
+	###
+	if [ ! "$dbc_prio_low" ] ; then
+	    dbc_prio_low="low"
+	fi
+	if [ ! "$dbc_prio_medium" ] ; then
+	    dbc_prio_medium="medium"
+	fi
+	if [ ! "$dbc_prio_high" ] ; then
+	    dbc_prio_high="high"
+	fi
+	if [ ! "$dbc_prio_critical" ] ; then
+	    dbc_prio_critical="critical"
+	fi
+	
 	# set the priority of "remote database" related questions for
 	# the database types that support it
 	if [ "$dbc_remote_questions_default" = "true" ]; then
-		dbc_remote_questions_priority="high"
+		dbc_remote_questions_priority=$dbc_prio_high
 		dbc_default_pgsql_authmethod_admin="password"
 	else
-		dbc_remote_questions_priority="low"
+		dbc_remote_questions_priority=$dbc_prio_low
 		dbc_default_pgsql_authmethod_admin="ident"
 	fi
 
@@ -602,7 +619,7 @@ dbc_missing_db_package_error(){
 	question="$dbc_package/missing-db-package-error"
 	db_fset $question seen false
 	db_subst $question dbpackage $1
-	db_input critical $question || true
+	db_input $dbc_prio_critical $question || true
 	db_go || true
 	db_get $question
 	_dbc_on_error_option="$RET"
@@ -644,7 +661,7 @@ dbc_install_error(){
 	fi
 	db_fset $dbc_package/install-error seen false
 	db_subst $dbc_package/install-error error $dbc_error
-	db_input critical $dbc_package/install-error || true
+	db_input $dbc_prio_critical $dbc_package/install-error || true
 	db_go || true
 	db_get $dbc_package/install-error
 	_dbc_on_error_option="$RET"
@@ -712,7 +729,7 @@ dbc_upgrade_error(){
 	db_fset $dbc_package/upgrade-error seen false
 	db_subst $dbc_package/upgrade-error error $dbc_error
 	db_subst $dbc_package/upgrade-error dbfile $dbc_dumpfile
-	db_input critical $dbc_package/upgrade-error || true
+	db_input $dbc_prio_critical $dbc_package/upgrade-error || true
 	db_go || true
         db_get $dbc_package/upgrade-error
         _dbc_on_error_option="$RET"
@@ -751,7 +768,7 @@ dbc_remove_error(){
 	echo $dbc_error >&2
 	db_fset $dbc_package/remove-error seen false
 	db_subst $dbc_package/remove-error error $dbc_error
-	db_input critical $dbc_package/remove-error || true
+	db_input $dbc_prio_critical $dbc_package/remove-error || true
 	db_go || true
 
         db_get $dbc_package/remove-error
@@ -815,13 +832,13 @@ dbc_get_admin_pass(){
 	# make sure the passwords are the same, safely
 	while [ ! "$have_admin_pass" ]; do
 		# get the administrative password
-		db_input high $dbc_package/$dbc_dbtype/admin-pass || true
+		db_input $dbc_prio_high $dbc_package/$dbc_dbtype/admin-pass || true
 		db_go || true
 		db_get $dbc_package/$dbc_dbtype/admin-pass
 		pass1="$RET"
 
 		if [ "$dbc_dbtype" = "pgsql" ] && [ ! "$pass1" ]; then
-			db_input high $dbc_package/pgsql/no-empty-passwords || true
+			db_input $dbc_prio_high $dbc_package/pgsql/no-empty-passwords || true
 			db_reset $dbc_package/$dbc_dbtype/admin-pass
 			db_fset $dbc_package/$dbc_dbtype/admin-pass seen false
 			db_go || true
@@ -857,14 +874,14 @@ dbc_get_app_pass(){
 		db_fset $dbc_package/app-password-confirm seen false
 
 		# get the appistrative password
-		db_input high $dbc_package/$dbc_dbtype/app-pass || true
+		db_input $dbc_prio_high $dbc_package/$dbc_dbtype/app-pass || true
 		db_go || true
 		db_get $dbc_package/$dbc_dbtype/app-pass
 		pass1="$RET"
 
 		# get the password again, if it is not empty
 		if [ "$pass1" ]; then
-			db_input high $dbc_package/app-password-confirm || true
+			db_input $dbc_prio_high $dbc_package/app-password-confirm || true
 			db_go || true
 			db_get $dbc_package/app-password-confirm
 			pass2="$RET"
@@ -878,7 +895,7 @@ dbc_get_app_pass(){
 			# tell them the passwords didn't match, loop again
 			db_reset $dbc_package/$dbc_dbtype/app-pass
 			db_fset $dbc_package/$dbc_dbtype/app-pass seen false
-			db_input high $dbc_package/passwords-do-not-match || true
+			db_input $dbc_prio_high $dbc_package/passwords-do-not-match || true
 			db_go || true
 		fi
 	done

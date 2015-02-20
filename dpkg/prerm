@@ -40,7 +40,7 @@ dbc_go(){
 		if [ "$dbc_tried_again" ]; then
 			db_fset $dbc_package/dbconfig-remove seen false
 		fi
-		db_input high $dbc_package/dbconfig-remove || true
+		db_input $dbc_prio_high $dbc_package/dbconfig-remove || true
 		db_go || true
 		db_get $dbc_package/dbconfig-remove && dbc_remove="$RET"
 
@@ -86,7 +86,7 @@ dbc_go(){
 		if [ "$dbc_tried_again" ]; then
 		    db_fset $dbc_package/purge seen false
 		fi
-		db_input high $dbc_package/purge || true
+		db_input $dbc_prio_high $dbc_package/purge || true
 		db_go || true
 		db_get $dbc_package/purge
 		dbc_purge="$RET"

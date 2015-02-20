@@ -64,12 +64,11 @@ dbc_go(){
 
 	# if this is a frontend app, then the user/db type questions get
 	# a raised priority
-	userdb_prio="low"
 	if [ "$dbc_frontend" ]; then
-		userdb_prio="medium"
+		userdb_prio="$dbc_prio_medium"
 		need_adminpw="false"
 	else
-		userdb_prio="low"
+		userdb_prio="$dbc_prio_low"
 	fi
 
 	# and if they're upgrading from any previous version, we *may*
@@ -118,7 +117,7 @@ dbc_go(){
 	case "$STATE" in
 	# state 1 - ask if they want our help at all
 	1)
-		db_input high $install_question || true
+		db_input $dbc_prio_high $install_question || true
 	;;
 	# state 2 - check to see if they do. 
 	#         - see if this is an upgrade newly supporting dbc
@@ -165,7 +164,7 @@ dbc_go(){
 				dbc_dbtype="$default_dbtype"
 			fi
 			db_set $dbc_package/database-type "$dbc_dbtype"
-			db_input high $dbc_package/database-type || true
+			db_input $dbc_prio_high $dbc_package/database-type || true
 		fi
 	;;
 	# state 3 - multidb support part 2, pre-seeding, get conn. method
@@ -266,7 +265,7 @@ dbc_go(){
 					_preconf_list="new host, $_preconf_list"
 					db_subst $dbc_package/remote/host hosts "$_preconf_list"
 					# and then ask them for one
-					db_input high $dbc_package/remote/host || true
+					db_input $dbc_prio_high $dbc_package/remote/host || true
 				fi
 			# but if it is unix socket, forget all the host stuff
 			else
@@ -288,7 +287,7 @@ dbc_go(){
 				# if they've chosen "new host" or the host list was empty
 				if [ ! "$host" ] || [ "$host" = "new host" ]; then
 					# prompt them for a new hostname
-					db_input high $dbc_package/remote/newhost || true
+					db_input $dbc_prio_high $dbc_package/remote/newhost || true
 				fi
 			fi
 		fi
@@ -324,7 +323,7 @@ dbc_go(){
 		if [ "$dbc_dbtype" = "pgsql" ] && [ ! "$dbc_frontend" ]; then
 			# postgresql provides multiple auth types, and ssl
 			# get the admin auth method
-			db_input low $dbc_package/pgsql/authmethod-admin || true
+			db_input $dbc_prio_low $dbc_package/pgsql/authmethod-admin || true
 		fi
 	;;
 	# state 8 - pgsql auth stuff, part 2
@@ -340,7 +339,7 @@ dbc_go(){
 			if [ ! "${dbc_authmethod_user}" ]; then
 				db_set $dbc_package/pgsql/authmethod-user "$authmethod_admin"
 			fi
-			db_input medium $dbc_package/pgsql/authmethod-user || true
+			db_input $dbc_prio_medium $dbc_package/pgsql/authmethod-user || true
 		fi
 	;;
 	# state 9 - admin/app user/pass, dbname
@@ -361,7 +360,7 @@ dbc_go(){
 
 		if echo "$dbc_fs_dbtypes" | grep -q "$dbc_dbtype"; then
 			# check the path / permissions to install to
-			db_input low $dbc_package/db/basepath || true
+			db_input $dbc_prio_low $dbc_package/db/basepath || true
 		fi
 
 		# get the name of the database to use
