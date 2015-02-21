@@ -51,9 +51,12 @@ dbc_go(){
 		dbc_command=reconfigure
 	fi
 
-	# if we are here due to an error, raising some question priority
+	# if we are here due to an error, raising question priorities
 	if [ "$dbc_retry_after_error" ] ;then
-		dbc_remote_questions_priority=high
+		dbc_remote_questions_priority="$dbc_prio_high"
+		dbc_prio_low="$dbc_prio_high"
+		dbc_prio_medium="$dbc_prio_high"
+		dbc_prio_high="$dbc_prio_critical"
 	fi
 
     # check out if they're migrating from a non-dbc version
