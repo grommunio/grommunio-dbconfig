@@ -12,7 +12,11 @@
 ##
 dbc_logpart(){
 	printf "$* " >&2
-	printf "$* " >> $_dbc_logfile
+	# in principle this file should exist, but some people put
+	# /var/log on tmpfs (bug 705335), so lets not crash on that
+	if [ -f "$_dbc_logfile" ] ; then
+	    printf "$* " >> $_dbc_logfile
+	fi
 }
 
 ##
@@ -20,7 +24,11 @@ dbc_logpart(){
 ##
 dbc_logline(){
 	printf "$*.\n" >&2
-	printf "$*.\n" >> $_dbc_logfile
+	# in principle this file should exist, but some people put
+	# /var/log on tmpfs (bug 705335), so lets not crash on that
+	if [ -f "$_dbc_logfile" ] ; then
+	    printf "$*.\n" >> $_dbc_logfile
+	fi
 }
 
 ###
