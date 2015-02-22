@@ -617,179 +617,126 @@ dbc_missing_db_package_error(){
 	local question
 	echo "warning: database package not installed?" >&2
 	question="$dbc_package/missing-db-package-error"
-	db_fset $question seen false
 	db_subst $question dbpackage $1
-	db_input $dbc_prio_critical $question || true
-	db_go || true
-	db_get $question
-	_dbc_on_error_option="$RET"
-
-	if [ "${DEBIAN_FRONTEND:-}" = "noninteractive" ]; then
-		_dbc_on_error_option="ignore"
-	fi
-	
-	if [ "$_dbc_on_error_option" = "abort" ]; then
-		dbc_abort
-	fi
-	
-	if [ "$_dbc_on_error_option" = "retry" ]; then
-		# forget that we've seen all the debconf questions
-		for f in $dbc_register_templates; do
-			db_fset $dbc_package/$f seen false
-		done
-		
-		# in case the server package is not here because a remote
-		# connection is wanted, raising the priority questions
-		dbc_retry_after_error=missing_db_package
-		echo "dbconfig-common: $dbc_package $dbc_command: trying again." >&2
-                . /usr/share/dbconfig-common/dpkg/config
-                dbc_go $dbc_package $dbc_command $dbc_oldversion
-                . /usr/share/dbconfig-common/dpkg/postinst
-		dbc_go $dbc_package $dbc_command $dbc_oldversion 
-		dbc_tried_again="yes"
-	fi
+	dbc_retry_after_error=missing_db_package
+	_dbc_recover_error
 }
 
 ##
 ## what to do when something goes wrong during install
 ##
 dbc_install_error(){
+	local question
 	echo "error encountered $1:" >&2
 	echo $dbc_error >&2
-	if [ "$_dbc_no_act" ]; then
-		return 0;
-	fi
-	db_fset $dbc_package/install-error seen false
-	db_subst $dbc_package/install-error error $dbc_error
-	db_input $dbc_prio_critical $dbc_package/install-error || true
-	db_go || true
-	db_get $dbc_package/install-error
-	_dbc_on_error_option="$RET"
-
-	if [ "${DEBIAN_FRONTEND:-}" = "noninteractive" ]; then
-		echo "dbconfig-common: $dbc_package $dbc_command: noninteractive fail." >&2
-		_dbc_on_error_option="ignore"
-	fi
-	
-	if [ "$_dbc_on_error_option" = "abort" ]; then
-		dbc_abort
-	fi
-	
-	if [ "$_dbc_on_error_option" = "retry" ]; then
-		# forget that we've seen all the debconf questions
-		for f in $dbc_register_templates; do
-			db_fset $dbc_package/$f seen false
-		done
-		
-		# in case the error occurs because a remote
-		# connection is wanted, raising the priority questions
-		dbc_retry_after_error=install
-		echo "dbconfig-common: $dbc_package $dbc_command: trying again." >&2
-                . /usr/share/dbconfig-common/dpkg/config
-                dbc_go $dbc_package $dbc_command $dbc_oldversion
-                . /usr/share/dbconfig-common/dpkg/postinst
-		dbc_go $dbc_package $dbc_command $dbc_oldversion 
-		dbc_tried_again="yes"
-	fi
-	
-	if [ "$_dbc_on_error_option" = "retry (skip questions)" ]; then
-		echo "dbconfig-common: $dbc_package $dbc_command: trying again (skip questions)." >&2
-                . /usr/share/dbconfig-common/dpkg/postinst
-		dbc_go $dbc_package $dbc_command $dbc_oldversion 
-		dbc_tried_again="yes"
-	fi
-
-	if [ "$_dbc_on_error_option" = "ignore" ]; then
-		echo "dbconfig-common: $dbc_package $dbc_command: ignoring errors from here forwards" 2>&1
-		# XXX this would be better
-		_dbc_no_act="true"
-		dbc_checkuser_cmd=true
-		dbc_createdb_cmd=true
-		dbc_createuser_cmd=true
-		dbc_dbvendor=true
-		dbc_default_admin=true
-		dbc_default_dbuser=true
-		dbc_dropdb_cmd=true
-		dbc_dropuser_cmd=true
-		dbc_dump_cmd=true
-		dbc_register_templates=true
-		dbc_sqlexec_cmd=true
-		dbc_sqlfile_cmd=true
-		dbc_use_dbuser=true
-		return 0
-	fi
+	question="$dbc_package/install-error"
+	db_subst $question error $dbc_error
+	dbc_retry_after_error=install
+	_dbc_recover_error
 }
 
 ##
 ## what to do when something goes wrong during upgrade
 ##
 dbc_upgrade_error(){
+	local question
 	echo "error encountered $1:" >&2
 	echo $dbc_error >&2
-	db_fset $dbc_package/upgrade-error seen false
-	db_subst $dbc_package/upgrade-error error $dbc_error
-	db_subst $dbc_package/upgrade-error dbfile $dbc_dumpfile
-	db_input $dbc_prio_critical $dbc_package/upgrade-error || true
-	db_go || true
-        db_get $dbc_package/upgrade-error
-        _dbc_on_error_option="$RET"
-
-        if [ "$_dbc_on_error_option" = "abort" ]; then
-			dbc_abort
-        fi
-
-        if [ "$_dbc_on_error_option" = "retry" ]; then
-        	# forget that we've seen all the debconf questions
-        	for f in $dbc_register_templates; do
-               		db_fset $dbc_package/$f seen false
-        	done
-		dbc_retry_after_error=upgrade
-		echo "dbconfig-common: $dbc_package $dbc_command: retrying." >&2
-                . /usr/share/dbconfig-common/dpkg/config
-                dbc_go $dbc_package $dbc_command $dbc_oldversion
-                . /usr/share/dbconfig-common/dpkg/postinst
-		dbc_go $dbc_package $dbc_command $dbc_oldversion
-		dbc_tried_again="yes"
-        fi
-
-	if [ "$_dbc_on_error_option" = "retry (skip questions)" ]; then
-		echo "dbconfig-common: $dbc_package $dbc_command: trying again." >&2
-                . /usr/share/dbconfig-common/dpkg/postinst
-		dbc_go $dbc_package $dbc_command $dbc_oldversion 
-		dbc_tried_again="yes"
-	fi
+	question="$dbc_package/upgrade-error"
+	db_subst $question error $dbc_error
+	db_subst $question dbfile $dbc_dumpfile
+	dbc_retry_after_error=upgrade
+	_dbc_recover_error
 }
 
 ##
 ## what to do when something goes wrong during remove
 ##
 dbc_remove_error(){
+	local question
 	echo "error encountered $1:" >&2
 	echo $dbc_error >&2
-	db_fset $dbc_package/remove-error seen false
-	db_subst $dbc_package/remove-error error $dbc_error
-	db_input $dbc_prio_critical $dbc_package/remove-error || true
-	db_go || true
+	question="$dbc_package/remove-error"
+	db_subst $question error $dbc_error
+	# Don't define dbc_retry_after_error here, it is needed in
+	# _dbc_recover_error
+	# dbc_retry_after_error=remove
+	_dbc_recover_error
+}
 
-        db_get $dbc_package/remove-error
-        _dbc_on_error_option="$RET"
+#
+# Generic code called by dbc_*_error
+#
+_dbc_recover_error(){
+    if [ "$_dbc_no_act" ]; then
+	return 0;
+    fi
+    db_fset $question seen false
+    db_input $dbc_prio_critical $question || true
+    db_go || true
+    db_get $question
+    _dbc_on_error_option="$RET"
 
-	if [ "$_dbc_on_error_option" = "abort" ]; then
-		dbc_abort
+    if [ "$dbc_retry_after_error" = "install" ] || [ "$dbc_retry_after_error" = "missing_db_package" ] ; then
+	if [ "${DEBIAN_FRONTEND:-}" = "noninteractive" ]; then
+	    echo "dbconfig-common: $dbc_package $dbc_command: noninteractive fail." >&2
+	    _dbc_on_error_option="ignore"
 	fi
+    fi
 
-	if [ "$_dbc_on_error_option" = "retry" ]; then
-		# forget that we've seen all the debconf questions
-		for f in $dbc_register_templates; do
-			db_fset $dbc_package/$f seen false
-		done
-		echo "dbconfig-common: $dbc_package $dbc_command: retrying." >&2
-		. /usr/share/dbconfig-common/dpkg/config
-		dbc_go $dbc_package $dbc_command $dbc_oldversion
-		. /usr/share/dbconfig-common/dpkg/prerm
-		dbc_go $dbc_package $dbc_command $dbc_oldversion
-		dbc_tried_again="yes"
+    if [ "$_dbc_on_error_option" = "abort" ]; then
+	dbc_abort
+    fi
+
+    if [ "$_dbc_on_error_option" = "retry" ]; then
+        # forget that we've seen all the debconf questions
+        for f in $dbc_register_templates; do
+            db_fset $dbc_package/$f seen false
+        done
+	echo "dbconfig-common: $dbc_package $dbc_command: trying again." >&2
+        . /usr/share/dbconfig-common/dpkg/config
+        dbc_go $dbc_package $dbc_command $dbc_oldversion
+	# remove errors shouldn't call postinst
+	if [ "$dbc_retry_after_error" ] ; then
+            . /usr/share/dbconfig-common/dpkg/postinst
+	else
+	    . /usr/share/dbconfig-common/dpkg/prerm
 	fi
+	dbc_go $dbc_package $dbc_command $dbc_oldversion
+	dbc_tried_again="yes"
+    fi
+
+    if [ "$_dbc_on_error_option" = "retry (skip questions)" ]; then
+	echo "dbconfig-common: $dbc_package $dbc_command: trying again (skip questions)." >&2
+	# remove errors shouldn't call postinst
+	if [ "$dbc_retry_after_error" ] ; then
+            . /usr/share/dbconfig-common/dpkg/postinst
+	else
+	    . /usr/share/dbconfig-common/dpkg/prerm
+	fi
+	dbc_go $dbc_package $dbc_command $dbc_oldversion 
+	dbc_tried_again="yes"
+    fi
+
+    if [ "$_dbc_on_error_option" = "ignore" ]; then
+	echo "dbconfig-common: $dbc_package $dbc_command: ignoring errors from here forwards" 2>&1
+	# XXX this would be better
+	_dbc_no_act="true"
+	dbc_checkuser_cmd=true
+	dbc_createdb_cmd=true
+	dbc_createuser_cmd=true
+	dbc_dbvendor=true
+	dbc_default_admin=true
+	dbc_default_dbuser=true
+	dbc_dropdb_cmd=true
+	dbc_dropuser_cmd=true
+	dbc_dump_cmd=true
+	dbc_register_templates=true
+	dbc_sqlexec_cmd=true
+	dbc_sqlfile_cmd=true
+	dbc_use_dbuser=true
+	return 0
+    fi
 }
 
 ##
