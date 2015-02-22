@@ -173,9 +173,6 @@ dbc_go(){
 				# but only if they didn't see the question before
 				# or if we are here after an error
 				db_set $dbc_package/dbconfig-upgrade $dbc_upgrade
-				if [ "$dbc_tried_again" ]; then
-				    db_fset $dbc_package/dbconfig-upgrade seen false
-				fi
 				db_input $dbc_prio_high $dbc_package/dbconfig-upgrade || true
 				db_go || true
 				db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
