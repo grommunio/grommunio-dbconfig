@@ -98,6 +98,8 @@ dbc_go(){
 			fi
 
 			# dump the database into a temporary file
+			# Note: nearly equal logic exists in postinst; probably
+			# should stay in sync
 			nowtime=`date +%Y-%m-%d-%H.%M`
 			if [ ! `dirname /var/tmp/$dbc_package` = /var/tmp ]; then
 				mkdir -p `dirname /var/tmp/$dbc_package`

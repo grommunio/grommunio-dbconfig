@@ -2,7 +2,7 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dbc_dumpfile _dbc_asuser reinstall
+	local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dbc_dumpfile _dbc_asuser reinstall nowtime
 
 	. /usr/share/dbconfig-common/dpkg/common
 	_dbc_debug "(postinst) dbc_go() $@"
@@ -92,7 +92,33 @@ dbc_go(){
 			###
 			$dbc_createuser_cmd || dbc_install_error "creating user"
 			[ "$dbc_tried_again" ] && return 0
-	
+
+			###
+			### If we are reconfiguring, we should empty the old database
+			### to prevent errors like "table exists". Dropping it is the
+			### easiest way to do that.
+			###
+			if [ "$reconfiguring" = "true" ]; then
+			    # dump the database into a temporary file
+			    # Note: nearly equal logic exists in prerm; probably
+			    # should stay in sync
+			    nowtime=`date +%Y-%m-%d-%H.%M`
+			    if [ ! `dirname /var/tmp/$dbc_package` = /var/tmp ]; then
+				mkdir -p `dirname /var/tmp/$dbc_package`
+			    fi
+			    dbc_dumpfile=`mktemp /var/tmp/$dbc_package.$dbc_dbname.$nowtime.$dbc_dbtype.XXXXXX`
+			    if [ ! -f $dbc_dumpfile ]; then
+				dbc_install_error "creating temporary file for database dump"
+				[ "$dbc_tried_again" ] && return 0
+			    fi
+			    dbc_logline "dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $dbc_dumpfile"
+			    $dbc_dump_cmd $dbc_dumpfile || dbc_install_error "dumping old database"
+			    [ "$dbc_tried_again" ] && return 0
+			    dbc_logline "dbconfig-common: dropping old $dbc_dbtype database $dbc_dbname"
+			    $dbc_dropdb_cmd || dbc_install_error "dropping old database"
+			    [ "$dbc_tried_again" ] && return 0
+			fi
+			
 			###
 			### create the database
 			###
