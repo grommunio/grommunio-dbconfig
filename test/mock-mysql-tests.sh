@@ -425,6 +425,7 @@ test_dbc_mysql_dump(){
 
   log_tc "mysqldump succeeds"
   mockup _dbc_mysql_check_connect
+  mockup _dbc_mysql_check_database
   mockup -o ./data/dbc_logline.simple.txt mysqldump 
   dbc_mysql_dump good
   assertTrue "mysql dump should have succeeded" $?
@@ -432,6 +433,7 @@ test_dbc_mysql_dump(){
 
   log_tc "mysqldump fails"
   mockup _dbc_mysql_check_connect
+  mockup _dbc_mysql_check_database
   mockup -r 1 -o ./data/dbc_logline.simple.txt mysqldump 
   dbc_mysql_dump bad
   assertFalse "mysql dump should have failed" $?

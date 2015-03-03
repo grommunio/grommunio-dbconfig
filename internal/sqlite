@@ -184,9 +184,14 @@ dbc_sqlite_dump(){
 	dumpfile=$1
 	old_umask=`umask`
 	_dbc_sanity_check dbname $dbc_dbtype || return 1
-	umask 0066
-	dbc_sqlite_exec_command ".dump" > "$dumpfile"
-	ret=$?
-	umask $old_umask
-	return $ret
+	if _dbc_sqlite_check_database "$dbc_dbname"; then
+		umask 0066
+		dbc_sqlite_exec_command ".dump" > "$dumpfile"
+		ret=$?
+		umask $old_umask
+		return $ret
+	else
+		dbc_logline "database does not exist"
+		return 0
+	fi
 }

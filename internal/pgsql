@@ -446,7 +446,11 @@ dbc_pgsql_dump(){
 	dumpfile=$1
 	_dbc_sanity_check dbuser dbname dbadmin pg_dump || return 1
 	_dbc_pgsql_check_connect || return 1
-	_dbc_pg_dump $dumpfile
+	if _dbc_pgsql_check_database "$dbc_dbname"; then
+		_dbc_pg_dump $dumpfile
+	else
+		dbc_logline "database does not exist"
+	fi
 }
 
 ##
