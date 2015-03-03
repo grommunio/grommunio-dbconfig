@@ -87,7 +87,7 @@ dbc_config(){
 		dbc_remote_questions_priority=$dbc_prio_low
 		dbc_default_pgsql_authmethod_admin="ident"
 	fi
-
+	
 	dbc_set_dbtype_defaults $dbc_dbtype
 }
 
@@ -370,7 +370,7 @@ dbc_preseed_package_debconf(){
 
 		# set whether or not they want to force SSL
 		if [ "$dbc_ssl" = "true" ]; then
-			db_set $dbc_package/pgsql/method "tcp/ip + ssl"
+			db_set $dbc_package/pgsql/method "TCP/IP + SSL"
 		fi
 	;;
 	esac
@@ -452,7 +452,7 @@ dbc_read_package_debconf(){
 
 		# get whether or not they want to force SSL
 		db_get $dbc_package/pgsql/method && dbc_method="$RET"
-		if [ "$dbc_method" = "tcp/ip + ssl" ]; then
+		if [ "$dbc_method" = "TCP/IP + SSL" ]; then
 			dbc_ssl="true"
 		fi
 	;;
@@ -494,7 +494,7 @@ dbc_write_package_config(){
 		dbc_dbtype="$dbc_hardcoded_dbtype"
 	fi
 	# and a check for ssl
-	if [ "$dbc_method" = "tcp/ip + ssl" ]; then
+	if [ "$dbc_method" = "TCP/IP + SSL" ]; then
 		dbc_ssl="true"
 	fi
 

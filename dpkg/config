@@ -38,6 +38,27 @@ dbc_go(){
 	dbc_read_package_config
 	dbc_preseed_package_debconf
 
+	# Migrate some debconf answers prior to dbc 1.8.50 to the new
+	# choices of the templates (can be removed after Debian Stretch)
+	if [ "$dbc_dbtype" = "mysql" ] ; then
+	    db_get $dbc_package/mysql/method
+	    if [ "$RET" = "unix socket" ] ; then
+		db_set $dbc_package/mysql/method "Unix socket"
+	    elif [ "$RET" = "tcp/ip" ] ; then
+		db_set $dbc_package/mysql/method "TCP/IP"
+	    fi
+	fi
+	if [ "$dbc_dbtype" = "pgsql" ] ; then
+	    db_get $dbc_package/pgsql/method
+	    if [ "$RET" = "unix socket" ] ; then
+		db_set $dbc_package/pgsql/method "Unix socket"
+	    elif [ "$RET" = "tcp/ip" ] ; then
+		db_set $dbc_package/pgsql/method "TCP/IP"
+	    elif [ "$RET" = "tcp/ip + ssl" ] ; then
+		db_set $dbc_package/pgsql/method "TCP/IP + SSL"
+	    fi
+	fi
+
 	# Find out whether the database has been purged on a previous occasion. If
 	# so, we'll have to give the user a chance to re-install it.
 	#
@@ -237,7 +258,7 @@ dbc_go(){
 				db_set $dbc_package/remote/port "$dbc_dbport"
 			fi
 			if [ "$dbc_ssl" = "true" ] && [ "$dbc_dbtype" = "pgsql" ]; then
-				db_set $dbc_package/pgsql/method "tcp/ip + ssl"
+				db_set $dbc_package/pgsql/method "TCP/IP + SSL"
 			fi
 			db_input $dbc_remote_questions_priority $dbc_package/$dbc_dbtype/method || true
 		fi
@@ -255,7 +276,7 @@ dbc_go(){
 
 		if echo "$dbc_remote_dbtypes" | grep -q "$dbc_dbtype"; then
 			# if package/method == tcp/ip or tcp/ip + ssl
-			if [ "$dbc_method" != "unix socket" ]; then
+			if [ "$dbc_method" != "Unix socket" ]; then
 				# look at the hosts used in any other dbconfig-using
 				# package, and create a list of hosts.
 				_preconf_list=` (
@@ -285,7 +306,7 @@ dbc_go(){
 	# state 5 - get host / port info if necessary
 	5)
 		if echo "$dbc_remote_dbtypes" | grep -q "$dbc_dbtype"; then
-			if [ "$dbc_method" != "unix socket" ]; then
+			if [ "$dbc_method" != "Unix socket" ]; then
 				if [ "$_preconf_list" ]; then
 					db_get $dbc_package/remote/host 
 					host=$RET
@@ -302,7 +323,7 @@ dbc_go(){
 	# state 6 - do stuff based on host/port selection
 	6)
 		if echo "$dbc_remote_dbtypes" | grep -q "$dbc_dbtype"; then
-			if [ "$dbc_method" != "unix socket" ]; then
+			if [ "$dbc_method" != "Unix socket" ]; then
 				if [ ! "$host" ] || [ "$host" = "new host" ]; then
 					db_get $dbc_package/remote/newhost 
 					newhost="$RET"
@@ -472,7 +493,7 @@ dbc_migrate() {
 		db_set $dbc_package/remote/newhost "$dbc_dbserver"
 		db_set $dbc_package/remote/port "$dbc_dbport"
 		if [ "$dbc_dbserver" ]; then
-			db_set $dbc_package/$dbc_dbtype/method "tcp/ip"
+			db_set $dbc_package/$dbc_dbtype/method "TCP/IP"
 		fi
 	fi
 
