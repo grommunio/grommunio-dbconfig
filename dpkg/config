@@ -95,6 +95,9 @@ dbc_go(){
 		db_set $dbc_package/internal/reconfiguring true
 		# Make sure we reset variables that we fset to seen
 		dbc_dbpass=""
+		# as we are reinstalling, we should know $dbc_dbtype so we can safely
+		# call dbc_forget_app_password
+		dbc_forget_app_password
 	fi
 
 	##
