@@ -30,7 +30,6 @@ preseed(){
 	    # In pbuilder env, installation fails, so don't try during purge
 	    echo $PACKAGE ${PACKAGE}/dbconfig-remove boolean true       | debconf-set-selections
 	fi
-	echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
 	# Next line isn't honored of course
 	# echo $PACKAGE ${PACKAGE}/install-error select ignore            | debconf-set-selections
 	echo $PACKAGE ${PACKAGE}/mysql/admin-user string $ROOT_USER     | debconf-set-selections
@@ -58,6 +57,11 @@ install_and_purge(){
 	egrep "^dbc_" $CONF || true
     fi
     echo
+    # Preseeding purge does not work during install because dbc will think
+    # it is a reinstallation
+    if [ $PRESEED = true ] ; then
+	echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
+    fi
     preseed
     apt-get purge -y ${PACKAGE}
 
@@ -102,11 +106,17 @@ for FRONTEND in $FRONTENDS ; do
 	dpkg -i ${PACKAGE}_2.0_all.deb
 	preseed
 	dpkg -i ${PACKAGE}_2.1_all.deb
+	if [ $PRESEED = true ] ; then
+	    echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
+	fi
 	preseed
 	apt-get purge -y ${PACKAGE}
     fi
     preseed
     dpkg -i ${PACKAGE}_2.1_all.deb
+    if [ $PRESEED = true ] ; then
+	echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
+    fi
     preseed
     apt-get purge -y ${PACKAGE}
 
@@ -119,6 +129,9 @@ for FRONTEND in $FRONTENDS ; do
     dpkg -i ${PACKAGE}_1.9_all.deb
     preseed
     dpkg -i ${PACKAGE}_2.0_all.deb
+    if [ $PRESEED = true ] ; then
+	echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
+    fi
     preseed
     apt-get purge -y ${PACKAGE}
     install_and_purge
