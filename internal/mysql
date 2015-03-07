@@ -12,10 +12,35 @@
 ## pass configuration options securely to the mysql client
 ##
 _dbc_generate_mycnf(){
-	local mycnf l_date
+	local mycnf l_date _dbc_asuser
 	mycnf=`dbc_mktemp dbconfig-common_my.cnf.XXXXXX` || return 1
 	l_date=`date`
-	cat << EOF > "$mycnf"
+	if [ "${_dbc_asuser:-}" ]; then
+	    cat << EOF > "$mycnf"
+# temporary my.cnf generated for usage by dbconfig-common 
+# generated on $l_date
+# if you're reading this, it probably means something went wrong and
+# for some strange reason dbconfig-common was not able to clean up after itself.
+# you can safely delete this file
+
+[client]
+user		= '${dbc_dbuser:-}'
+password	= '${dbc_dbpass:-}'
+host		= '${dbc_dbserver:-}'
+port		= '${dbc_dbport:-}'
+socket	  = '/var/run/mysqld/mysqld.sock'
+
+[mysqldump]
+user		= '${dbc_dbuser:-}'
+password	= '${dbc_dbpass:-}'
+host		= '${dbc_dbserver:-}'
+port		= '${dbc_dbport:-}'
+socket	  = '/var/run/mysqld/mysqld.sock'
+routines
+
+EOF
+	else
+	    	    cat << EOF > "$mycnf"
 # temporary my.cnf generated for usage by dbconfig-common 
 # generated on $l_date
 # if you're reading this, it probably means something went wrong and
@@ -38,6 +63,7 @@ socket	  = '/var/run/mysqld/mysqld.sock'
 routines
 
 EOF
+	fi
 	echo $mycnf
 }
 
@@ -340,7 +366,11 @@ EOF
 ##
 dbc_mysql_dump(){
 	local mycnf dumperr db dumpfile old_umask
-	_dbc_sanity_check dbname dbadmin mysql || return 1
+	if [ "${_dbc_asuser:-}" ]; then
+	    _dbc_sanity_check dbname dbuser mysql || return 1
+	else
+	    _dbc_sanity_check dbname dbadmin mysql || return 1
+	fi
 	_dbc_mysql_check_connect || return 1
 	dumpfile=$1
 	dumperr=0
