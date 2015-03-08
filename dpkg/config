@@ -446,7 +446,7 @@ dbc_migrate() {
 		done
 		db_set $dbc_package/db/app-user "$dbc_dbuser"
 		db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
-		db_set $dbc_package/password-confirm "$dbc_dbpass"
+		db_set $dbc_package/app-password-confirm "$dbc_dbpass"
 	fi
 	if echo "$dbc_remote_dbtypes" | grep -q "$dbc_dbtype"; then
 		for f in remote/host remote/newhost remote/port ; do
