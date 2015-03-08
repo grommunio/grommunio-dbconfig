@@ -17,7 +17,13 @@ dbc_go(){
 	dbc_set_dbtype_defaults $dbc_dbtype
 
 	if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
+	    if [ "$dbc_dbtype" = "pgsql" ] && \
+		   [ "$dbc_authmethod_admin" = "ident" ]; 
+	    then
+		need_admin_pw=""
+	    else
 		need_admin_pw="yup"
+	    fi
 	else
 		need_admin_pw=""
 	fi 
@@ -52,6 +58,10 @@ dbc_go(){
 		rmsql=/usr/share/dbconfig-common/data/$dbc_package/remove/$dbc_dbtype
 		# run the script if it exists
 		if [ -f "$rmscript" ]; then
+			# get the admin user password
+			if [ "$need_admin_pw" ]; then
+			    dbc_get_admin_pass
+			fi
 			dbc_logpart "running maintainer removal script hook... "
 			if ! sh -c "$rmscript \"$@\""; then
 				dbc_error="$rmscript existed with non-zero status"
@@ -62,6 +72,10 @@ dbc_go(){
 		fi
 		# run the sql if it exists
 		if [ -f "$rmsql" ]; then
+			# get the admin user password
+			if [ "$need_admin_pw" ]; then
+			    dbc_get_admin_pass
+			fi
 			dbc_logpart "running maintainer removal sql hook... "
 			if [ ! "$dbc_sql_substitutions" ]; then
 				$dbc_sqlfile_cmd $rmsql || dbc_remove_error "running maintainer removal sql hook"
@@ -84,12 +98,6 @@ dbc_go(){
 		db_go || true
 		db_get $dbc_package/purge
 		dbc_purge="$RET"
-
-		if [ "$dbc_dbtype" = "pgsql" ] && \
-		   [ "$dbc_authmethod_admin" = "ident" ]; 
-		then
-			need_admin_pw=""
-		fi
 
 		if [ "$dbc_purge" = "true" ]; then
 			# get the admin user password
