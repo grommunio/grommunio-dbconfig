@@ -668,6 +668,7 @@ dbc_remove_error(){
 # Generic code called by dbc_*_error
 #
 _dbc_recover_error(){
+    local _debian_frontend
     if [ "$_dbc_no_act" ]; then
 	return 0;
     fi
@@ -678,7 +679,10 @@ _dbc_recover_error(){
     _dbc_on_error_option="$RET"
 
     if [ "$dbc_retry_after_error" = "install" ] || [ "$dbc_retry_after_error" = "missing_db_package" ] ; then
-	if [ "${DEBIAN_FRONTEND:-}" = "noninteractive" ]; then
+	# It seems $DEBIAN_FRONTEND is sometimes spelled Noninteractive
+	# see LP: #1406700
+	_debian_frontend="`echo ${DEBIAN_FRONTEND:-} | tr '[:upper:]' '[:lower:]'`"
+	if [ "$_debian_frontend" = "noninteractive" ]; then
 	    echo "dbconfig-common: $dbc_package $dbc_command: noninteractive fail." >&2
 	    _dbc_on_error_option="ignore"
 	fi
