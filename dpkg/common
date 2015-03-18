@@ -212,6 +212,7 @@ EOF
 }
 
 dbc_read_package_config(){
+    local _tmp_dbuser _tmp_basepath _tmp_dbname
 	_dbc_debug "dbc_read_package_config() $@"
 	_dbc_sanity_check package packageconfig || dbc_install_error
 	
@@ -229,10 +230,19 @@ dbc_read_package_config(){
 	else
 	    # If we are here, there was no previous dbc configuration file
 	    # found so I think we can trust debconf
+	    # Turns out we cannot fully... According to the documentation
+	    # package maintainers can provide several variables in their config.
+	    if [ "$dbc_dbuser" ] ; then _tmp_dbuser="$dbc_dbuser" ; fi
+	    if [ "$dbc_basepath" ] ; then _tmp_basepath="$dbc_basepath" ; fi
+	    if [ "$dbc_dbname" ] ; then _tmp_dbuser="$dbc_dbname" ; fi
 	    dbc_read_package_debconf
+	    if [ ! "$dbc_dbuser" ] ; then dbc_dbuser="$_tmp_dbuser" ; fi
+	    if [ ! "$dbc_basepath" ] ; then dbc_basepath="$_tmp_basepath" ; fi
+	    if [ ! "$dbc_dbname" ] ; then dbc_dbuser="$_tmp_dbname" ; fi
 	    # But let's just make sure we don't alter the debconf state, e.g.
 	    # for preseeded values that haven't been properly identified
-	    db_set $dbc_package/internal/skip-preseed true
+	    # No, we shouldn't as then the above values will not be preseeded
+	    #db_set $dbc_package/internal/skip-preseed true
 	fi
 
 	# if dbserver is unset, that means localhost.
