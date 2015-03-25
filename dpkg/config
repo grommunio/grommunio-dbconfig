@@ -356,13 +356,6 @@ dbc_go(){
 			# who's the admin user
 			if [ ! "$dbc_frontend" ]; then
 				db_input $userdb_prio $dbc_package/$dbc_dbtype/admin-user || true
-				if [ "$need_adminpw" != "false" ]; then
-				    if ! dbc_get_admin_pass ; then
-					# Make sure that we can also backup from password questions
-					STATE=$(($STATE - 1))
-					continue
-				    fi
-				fi
 			fi
 			db_input $userdb_prio $dbc_package/db/app-user || true
 			if ! dbc_get_app_pass ; then
@@ -380,7 +373,18 @@ dbc_go(){
 
 		# get the name of the database to use
 		db_input $userdb_prio $dbc_package/db/dbname || true
-	;;
+		;;
+	# state 10 admin password (we need to have the admin-user to fill the
+	# template properly
+	10)
+	    if [ "$need_adminpw" != "false" ]; then
+		if ! dbc_get_admin_pass ; then
+		    # Make sure that we can also backup from password questions
+		    STATE=$(($STATE - 1))
+		    continue
+		fi
+	    fi
+	    ;;
 	# * - end state
 	*)
 		break

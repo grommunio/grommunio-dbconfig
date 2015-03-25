@@ -803,7 +803,7 @@ dbc_forget_app_password(){
 ##	usage: dbc_get_admin_pass package dbtype
 ##
 dbc_get_admin_pass(){
-	local have_admin_pass pass1
+	local have_admin_pass pass1 _tmp_dbadmin
 	_dbc_debug "dbc_get_admin_pass() $@"
 
 	db_fget $dbc_package/$dbc_dbtype/admin-pass seen 
@@ -813,6 +813,10 @@ dbc_get_admin_pass(){
 
 	# make sure the passwords are the same, safely
 	while [ ! "$have_admin_pass" ]; do
+		# To prevent mistakes where people forgot which admin-user they used
+		# let's put the account name into the template.
+		db_get $dbc_package/$dbc_dbtype/admin-user && _tmp_dbadmin="$RET"
+		db_subst $dbc_package/$dbc_dbtype/admin-pass dbadmin "$_tmp_dbadmin"
 		# get the administrative password
 		db_input $dbc_prio_high $dbc_package/$dbc_dbtype/admin-pass || true
 		if [ $dbc_statefull ] ; then
