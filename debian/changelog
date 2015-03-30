@@ -1,3 +1,40 @@
+dbconfig-common (1.8.50) experimental; urgency=medium
+
+  * Prevent running upgrades twice on error (Closes: #708339)
+  * Revert (undocumented) purge logic change in 1.8.48.
+  * Fix and unify error handling (Closes: #581646, #497035, #723885)
+  * Move reset internal/reconfiguring from postinst to dbc_postinst_cleanup
+  * Replace all debconf priorities with a variable (Closes: #607171)
+  * Raise priorities when retrying after error
+  * Check for existance of dbc_logfile before writing (Closes: #705335)
+  * Remove some unneeded code
+  * Drop database during reinstall (Closes: #665742)
+  * Check if database exists before dropping
+  * Fix for #573524 was incomplete, also forget passwords in debconf during
+    reconfigure (they can be filled during dbc_preseed_package_debconf)
+  * Only ask for dbadmin password if needed for updates (Closes: 599896)
+  * Fix typo in dbc_migrate: password-confirm -> app-password-confirm
+  * Fix prerm to ask admin_pass if needed during maintainer code
+    (Closes: #705222)
+  * Unify the error handling; also (Closes: #723885)
+  * Make check for DEBIAN_FRONTEND case insensitive (LP: #1406700)
+  * Don't use dbc_dballow as variable name in dbconfig-generate-include
+    (Closes: #533777)
+  * Fix regression in one of the previous uploads which broke preseeding
+    by packages using dbconfig-common
+  * Allow the admin to specify the domain for the GRANT calls (MySQL)
+    (Closes: #673840, #506511)
+  * Allow backup from password questions (Closes: #703365)
+  * Insert the name of the dbadmin into the debconf templates to avoid
+    confusion
+  * Improvements to the test script
+  * Update d/copyright to machine-readable format
+  * Update TODO
+  * Update Debconf templates, including review from debian-l10n. No
+    call for review on purpose yet.
+
+ -- Paul Gevers <elbrus@debian.org>  Mon, 30 Mar 2015 20:46:21 +0200
+
 dbconfig-common (1.8.49) experimental; urgency=medium
 
   * More preseeding fixes (Closes: #619362)
