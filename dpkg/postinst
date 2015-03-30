@@ -2,7 +2,7 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dbc_dumpfile _dbc_asuser reinstall nowtime
+	local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dbc_dumpfile _dbc_asuser reinstall nowtime need_adminpw
 
 	. /usr/share/dbconfig-common/dpkg/common
 	_dbc_debug "(postinst) dbc_go() $@"
@@ -191,6 +191,10 @@ dbc_go(){
 
 		if [ "$upgrading" ]; then
 
+			# Initialize need_adminpw to false, only set to true when we find
+			# upgrade queries that require admin rights to avoid needless
+			# querying the sysadmin
+			need_adminpw="false"
 			upgrades_pending=`_dbc_find_upgrades`
 
 			# if there are any upgrades to be applied
@@ -207,12 +211,14 @@ dbc_go(){
 				if [ "$dbc_upgrade" != "true" ]; then return 0; fi
 
 				# get the admin password if it's needed
-				if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
+				if [ "$need_adminpw" != "false" ] ; then
+				    if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
 					if [ ! "$dbc_frontend" ]; then
 						if [ ! "$dbc_dbtype" = "pgsql" ] || [ ! "$dbc_authmethod_admin" = "ident" ]; then
 							dbc_get_admin_pass
 						fi
 					fi
+				    fi
 				fi
 
 				# this is the file into which upgrade backups go
@@ -220,8 +226,9 @@ dbc_go(){
 				dbc_dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype_$nowtime
 				dbc_logline "creating database backup in $dbc_dumpfile"
 				# backup before we upgrade
-				_dbc_asuser=""
+				_dbc_asuser="yes" # This used to be empty, but isn't needed, is it?
 				$dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database"
+				_dbc_asuser=""
 				[ "$dbc_tried_again" ] && return 0
 			fi
 
@@ -271,6 +278,11 @@ _dbc_find_upgrades(){
 
 	# for each pending update
 	for f in ${pending:-}; do
+	    if [ -f "$admsqldir/$f" ] ; then
+		# If the pending update was in the dbadmin dir we
+		# need the adminpw
+		need_adminpw="true"
+	    fi
 		# if the sorted list is empty
 		if [ ! "${sorted:-}" ]; then
 			sorted="$f"
