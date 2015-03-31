@@ -493,7 +493,11 @@ dbc_migrate() {
 		db_set $dbc_package/remote/newhost "$dbc_dbserver"
 		db_set $dbc_package/remote/port "$dbc_dbport"
 		if [ "$dbc_dbserver" ]; then
+		    if [ "$dbc_ssl" ]; then
+			db_set $dbc_package/$dbc_dbtype/method "TCP/IP + SSL"
+		    else
 			db_set $dbc_package/$dbc_dbtype/method "TCP/IP"
+		    fi
 		fi
 	fi
 
