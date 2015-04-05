@@ -85,11 +85,13 @@ test_dbc_pgsql_createdb(){
   local output
 
   log_tc "checkconnect fails"
+  mockup _dbc_sanity_check
   mockup -r 1 _dbc_pgsql_check_connect
   dbc_pgsql_createdb
   assertFalse "dbc_pgsql_createdb (checkconnect) should have failed" $?
 
   log_tc "database already exists"
+  mockup _dbc_sanity_check
   mockup _dbc_pgsql_check_connect
   mockup _dbc_pgsql_check_database
   output=`dbc_pgsql_createdb 2>&1`
@@ -98,6 +100,7 @@ test_dbc_pgsql_createdb(){
 
   log_tc "database does not exist, creation successful"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_pgsql_check_connect
   mockup -r 1 _dbc_pgsql_check_database
   mockup _dbc_createdb
@@ -108,6 +111,7 @@ test_dbc_pgsql_createdb(){
 
   log_tc "database does not exist, creation failed"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_pgsql_check_connect
   mockup -r 1 _dbc_pgsql_check_database
   mockup -r 1 _dbc_createdb
@@ -116,6 +120,7 @@ test_dbc_pgsql_createdb(){
   assertEquals "creating database testdbname: failed." "$output"
 
   log_tc "database does not exist, creation ok, verify failed"
+  mockup _dbc_sanity_check
   mockup _dbc_pgsql_check_connect
   mockup -r 1 _dbc_pgsql_check_database
   mockup _dbc_createdb
@@ -130,6 +135,7 @@ test_dbc_pgsql_createdb__with_encoding(){
   . ${_dbc_root}/internal/pgsql
   local dbsqlfile dbargsfile dbc_pgsql_createdb_encoding
   log_tc "encoding not specified"
+  mockup _dbc_sanity_check
   mockup _dbc_pgsql_check_connect
   mockup -r 1 _dbc_pgsql_check_database
   mockup -i _dbc_psql
@@ -143,6 +149,7 @@ test_dbc_pgsql_createdb__with_encoding(){
 
   log_tc "encoding specified"
   dbc_pgsql_createdb_encoding="UTF-8"
+  mockup _dbc_sanity_check
   mockup _dbc_pgsql_check_connect
   mockup -r 1 _dbc_pgsql_check_database
   mockup -i _dbc_psql

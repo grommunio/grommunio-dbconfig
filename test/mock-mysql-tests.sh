@@ -126,11 +126,13 @@ test_dbc_mysql_createdb(){
   local output
 
   log_tc "checkconnect fails"
+  mockup _dbc_sanity_check
   mockup -r 1 _dbc_mysql_check_connect
   dbc_mysql_createdb >/dev/null 
   assertFalse "dbc_mysql_createdb (checkconnect) should have failed" $?
 
   log_tc "database already exists"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup _dbc_mysql_check_database
   output=`dbc_mysql_createdb 2>&1`
@@ -139,6 +141,7 @@ test_dbc_mysql_createdb(){
 
   log_tc "database does not exist, creation successful"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup -r 1 _dbc_mysql_check_database
   mockup dbc_mysql_exec_command
@@ -149,6 +152,7 @@ test_dbc_mysql_createdb(){
 
   log_tc "database does not exist, creation failed"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup -r 1 _dbc_mysql_check_database
   mockup -r 1 dbc_mysql_exec_command
@@ -157,6 +161,7 @@ test_dbc_mysql_createdb(){
   assertEquals "creating database testdbname: failed." "$output"
 
   log_tc "database does not exist, creation ok, verify failed"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup -r 1 _dbc_mysql_check_database
   mockup dbc_mysql_exec_command
@@ -171,11 +176,13 @@ test_dbc_mysql_dropdb(){
   local output
 
   log_tc "unable to connect"
+  mockup _dbc_sanity_check
   mockup -r 1 _dbc_mysql_check_connect
   dbc_mysql_dropdb
   assertFalse "dbc_mysql_dropdb should have failed to connect" $?
 
   log_tc "database does not exist"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup -r 1 _dbc_mysql_check_database
   output=`dbc_mysql_dropdb 2>&1`
@@ -184,6 +191,7 @@ test_dbc_mysql_dropdb(){
 
   log_tc "database exists, drop successful"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup _dbc_mysql_check_database
   mockup dbc_mysql_exec_command
@@ -195,6 +203,7 @@ test_dbc_mysql_dropdb(){
 
   log_tc "database exists, drop failed"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup _dbc_mysql_check_database
   mockup -r 1 dbc_mysql_exec_command
@@ -205,6 +214,7 @@ test_dbc_mysql_dropdb(){
 
   log_tc "database exists, drop ok, verify failed"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup _dbc_mysql_check_database
   mockup dbc_mysql_exec_command
@@ -249,12 +259,14 @@ test_dbc_mysql_createuser(){
   #       log message
 
   log_tc "connect fails"
+  mockup _dbc_sanity_check
   mockup -r 1 _dbc_mysql_check_connect
   output=`dbc_mysql_createuser 2>&1`
   assertFalse "dbc_mysql_createuser should have failed to connect" $?
 
   log_tc "local host, user does not exist, creation success, verify ok"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup -r 1 dbc_mysql_check_user
   mockup -i mysql
@@ -268,6 +280,7 @@ test_dbc_mysql_createuser(){
   log_tc "remote host, user does not exist, creation success, verify ok"
   cat </dev/null > "$_dbc_logfile"
   dbc_dballow="host2"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup -r 1 dbc_mysql_check_user
   mockup -i mysql
@@ -280,6 +293,7 @@ test_dbc_mysql_createuser(){
 
   log_tc "local host, user exists"
   dbc_dballow="localhost"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup dbc_mysql_check_user
   output=`dbc_mysql_createuser 2>&1`
@@ -288,6 +302,7 @@ test_dbc_mysql_createuser(){
 
   log_tc "local host, user does not exist, creation success, verify fails"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup -r 1 dbc_mysql_check_user
   mockup -i -o ./data/dbc_mysql_check_user.localhost.exists.stdout.txt mysql
@@ -298,6 +313,7 @@ test_dbc_mysql_createuser(){
 
   log_tc "local host, user does not exist, creation fails"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup -r 1 dbc_mysql_check_user
   mockup -r 1 dbc_mysql_exec_file
@@ -307,6 +323,7 @@ test_dbc_mysql_createuser(){
 
   log_tc "remote host, user exists"
   export dbc_dballow="host2"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup dbc_mysql_check_user
   output=`dbc_mysql_createuser 2>&1`
@@ -315,6 +332,7 @@ test_dbc_mysql_createuser(){
 
   log_tc "remote host, user does not exist, creation success, verify fails"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup -r 1 dbc_mysql_check_user
   mockup dbc_mysql_exec_file
@@ -325,6 +343,7 @@ test_dbc_mysql_createuser(){
 
   log_tc "remote host, user does not exist, creation fails"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup -r 1 dbc_mysql_check_user
   mockup -r 1 dbc_mysql_exec_file
@@ -363,12 +382,14 @@ test_dbc_mysql_dropuser(){
   #         log msg
 
   log_tc "connect fails"
+  mockup _dbc_sanity_check
   mockup -r 1 _dbc_mysql_check_connect
   dbc_mysql_dropuser 2>/dev/null
   assertFalse "dbc_mysql_dropuser should have failed to connect" $?
 
   . ${_dbc_root}/internal/mysql
   log_tc "localhost, user exists, revoke fails"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup dbc_mysql_check_user
   mockup -i -r 1 mysql
@@ -379,6 +400,7 @@ test_dbc_mysql_dropuser(){
 
   log_tc "localhost, user exists, revoke succeeds, (TODO verify ok)"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup dbc_mysql_check_user
   mockup dbc_mysql_exec_file
@@ -393,6 +415,7 @@ test_dbc_mysql_dropuser(){
   export dbc_dballow="host2"
   cat </dev/null > "$_dbc_logfile"
   log_tc "remote, user exists, revoke fails"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup dbc_mysql_check_user
   mockup -i -r 1 mysql
@@ -403,6 +426,7 @@ test_dbc_mysql_dropuser(){
 
   log_tc "remote, user exists, revoke succeeds, (TODO verify ok)"
   cat </dev/null > "$_dbc_logfile"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup dbc_mysql_check_user
   mockup dbc_mysql_exec_file
@@ -424,6 +448,7 @@ test_dbc_mysql_dump(){
   rm -f ./tmp/mockup/mockup.control
 
   log_tc "mysqldump succeeds"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup _dbc_mysql_check_database
   mockup -o ./data/dbc_logline.simple.txt mysqldump 
@@ -432,6 +457,7 @@ test_dbc_mysql_dump(){
   assertTrue "mysql dump should have created a dumpfile" "[ -s good ]"
 
   log_tc "mysqldump fails"
+  mockup _dbc_sanity_check
   mockup _dbc_mysql_check_connect
   mockup _dbc_mysql_check_database
   mockup -r 1 -o ./data/dbc_logline.simple.txt mysqldump 

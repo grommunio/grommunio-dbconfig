@@ -1,2 +1,2 @@
 Test-Command: TMPDIR=/tmp test/runtests.sh
-Depends: shunit2, mysql-client, postgresql, zsh
+Depends: shunit2, zsh
