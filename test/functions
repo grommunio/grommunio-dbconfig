@@ -28,7 +28,8 @@ subst_tmpfile(){
 	template="$1"
 	logfile="$2"
 	match="`echo \"$template\" | sed -e 's/XXXXXX/....../'`"
-	sed -i -e "s,$match,$template,g" "$logfile"
+	# Don't do the substitution when we're skipping in case the file doesn't exist
+	(isSkipping && [ ! -f "$logfile" ]) || sed -i -e "s,$match,$template,g" "$logfile"
 }
 
 assertFileExists(){
@@ -55,7 +56,7 @@ assertFileEmpty(){
 	ret=$?
 
 	assertTrue "$msg" $ret
-	[ $ret -eq 0 ] || head "$f" >&2
+	[ $ret -eq 0 ] || isSkipping || head "$f" >&2
 }
 
 assertDirectoryEmpty(){
@@ -70,7 +71,7 @@ assertDirectoryEmpty(){
 	[ -d "$d" ] && [ -z "`ls \"$d\"`" ]
 	ret=$?
 	assertTrue "$msg" $ret
-	[ $ret -eq 0 ] || ls "$d" >&2
+	[ $ret -eq 0 ] || isSkipping || ls "$d" >&2
 }
 
 assertFilesEqual(){
@@ -89,10 +90,10 @@ assertFilesEqual(){
 	"$@" "$f1" "$f2" > $outfile 2>$errfile
 	assertTrue "$msg" "[ $? -eq 0 ]"
 	if [ -s "$errfile" ]; then
-		cat $errfile
+	    isSkipping || cat $errfile
 	fi
 	if [ -s "$outfile" ]; then
-		cat $outfile
+	    isSkipping || cat $outfile
 	fi
 }
 
