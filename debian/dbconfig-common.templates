@@ -159,8 +159,9 @@ _Description: Next step for database upgrade:
  .
  ${error}
  .
- Fortunately, ${dbfile} holds a backup of the database, made just before
- the upgrade. Your options are:
+ Fortunately, ${dbfile} should hold a backup of the database, made just before
+ the upgrade (unless the error occurred during backup creation, in which case
+ no changes will have been applied yet). Your options are:
   * abort - Causes the operation to fail; you will need to downgrade,
     reinstall, reconfigure this package, or otherwise manually intervene
     to continue using it. This will usually also impact your ability to
