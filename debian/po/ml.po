@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig 1.0\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2009-02-06 07:18+0100\n"
+"POT-Creation-Date: 2015-05-19 15:29+0200\n"
 "PO-Revision-Date: 2007-05-26 15:24+0530\n"
 "Last-Translator: Swathanthra malayalam computing <smc-discuss@googlegroups."
 "com>\n"
@@ -29,9 +29,16 @@ msgstr "ഈ സേവകനെ വിദൂരത്തിലുള്ള ഡാ
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:2001
+#, fuzzy
+#| msgid ""
+#| "For the database types that support it, dbconfig-common includes support "
+#| "for configuring databases on remote systems.  When installing a package's "
+#| "database via dbconfig-common, the questions related to remote "
+#| "configuration are asked with a priority such that they are skipped for "
+#| "most systems."
 msgid ""
 "For the database types that support it, dbconfig-common includes support for "
-"configuring databases on remote systems.  When installing a package's "
+"configuring databases on remote systems. When installing a package's "
 "database via dbconfig-common, the questions related to remote configuration "
 "are asked with a priority such that they are skipped for most systems."
 msgstr ""
@@ -83,8 +90,8 @@ msgstr "\"ഭരണ\" ഡാറ്റാബേസ് അടയാളവാക്
 msgid ""
 "By default, you will be prompted for all administrator-level database "
 "passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common.  These passwords will not be stored in the configuration database "
-"(debconf) for any longer than they are needed."
+"common. These passwords will be stored in debconf's configuration database "
+"only for as long as they are needed."
 msgstr ""
 "dbconfig-common ഉപയോഗിച്ച് നിങ്ങള്‍ പ്രയോഗങ്ങള്‍ ക്രമീകരിയ്ക്കുകയോ പുതുക്കുകയോ അല്ലെങ്കില്‍ നീക്കം "
 "ചെയ്യുകയോ ആണെങ്കില്‍ ഭരണ-തലത്തിലുള്ള ഡാറ്റാബേസ് അടയാളവാക്കുകള്‍ക്കായി സൂചന നല്‍കുന്നതായിരിയ്ക്കും. "
@@ -101,8 +108,8 @@ msgstr ""
 #| "not the default setting."
 msgid ""
 "This behavior can be disabled, in which case the passwords will remain in "
-"the database.  That database is protected by Unix file permissions, though "
-"this is less secure and thus not the default setting."
+"the debconf database. This database is protected by Unix file permissions, "
+"though this is less secure and thus not the default setting."
 msgstr ""
 "ഈ പെരുമാറ്റം പ്രാവര്‍ത്തികമല്ലാതാക്കാം, അങ്ങനെയുള്ള സന്ദര്‍ഭങ്ങളില്‍ അടയാളവാക്കുകള്‍ ഡെബ്കോണ്‍ഫ് "
 "അടയാളവാക്ക് ഡാറ്റാബേസില്‍ തന്നെയിരിയ്ക്കും. ഡെബ്കോണ്‍ഫ് അടയാളവാക്ക് ഡാറ്റാവേസ് യുണിക്സ് ഫയല്‍ "
@@ -116,7 +123,7 @@ msgstr ""
 msgid ""
 "If you would rather not be bothered for an administrative password every "
 "time you upgrade a database application with dbconfig-common, you should "
-"choose this option.  Otherwise, you should refuse this option."
+"choose this option. Otherwise, you should refuse this option."
 msgstr ""
 "dbconfig-common ഉപയോഗിച്ച് ഒരു ഡാറ്റാബേസ് പ്രയോഗം ഓരോ തവണയും പുതുക്കുമ്പോള്‍ ഒരു ഭരണ "
 "അടയാളവാക്കിനായി ശല്യപ്പെടുത്താന്‍ നിങ്ങളാഗ്രഹിയ്ക്കുന്നില്ലെങ്കില്‍ ഈ ഐച്ഛികം നിങ്ങള്‍ "
@@ -137,7 +144,7 @@ msgstr "dbconfig-common ഉപയോഗിച്ച്  ${pkg} ന്റെ ഡ�
 #| "used.  If you like, this can be handled with dbconfig-common."
 msgid ""
 "The ${pkg} package must have a database installed and configured before it "
-"can be used.  This can be optionally handled with dbconfig-common."
+"can be used. This can be optionally handled with dbconfig-common."
 msgstr ""
 "${pkg} ഉപയോഗിച്ച് തുടങ്ങുന്നതിന് മുമ്പ് ഒരു ഡാറ്റാബേസ് ഇന്‍സ്റ്റാള്‍ ചെയ്തിരിയ്ക്കുകയും "
 "ക്രമീകരിച്ചിരിയ്ക്കുകയും വേണമെന്ന് നിര്‍ബന്ധമുണ്ട്. നിങ്ങള്‍ക്കിഷ്ടമാണെങ്കില്‍ ഇത് dbconfig-common "
@@ -146,10 +153,16 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
+#, fuzzy
+#| msgid ""
+#| "If you are an advanced database administrator and know that you want to "
+#| "perform this configuration manually, or if your database has already been "
+#| "installed and configured, you should refuse this option.  Details on what "
+#| "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
 msgid ""
 "If you are an advanced database administrator and know that you want to "
 "perform this configuration manually, or if your database has already been "
-"installed and configured, you should refuse this option.  Details on what "
+"installed and configured, you should refuse this option. Details on what "
 "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
 msgstr ""
 "നിങ്ങളൊരു കേമനായ ഡാറ്റാബേസ് ഭരണാധികാരിയും ഈ ക്രമീകരണം തന്നത്താന്‍ ചെയ്യാനാഗ്രഹിക്കുന്നുണ്ട് "
@@ -191,12 +204,31 @@ msgstr ""
 #| "package for unrelated reasons), you should not select this option."
 msgid ""
 "If you wish to reinstall the database for ${pkg}, you should select this "
-"option.  If you do not wish to do so (if you are reconfiguring the package "
+"option. If you do not wish to do so (if you are reconfiguring the package "
 "for unrelated reasons), you should not select this option."
 msgstr ""
 "${pkg} നായി ഡാറ്റാബേസ് വീണ്ടും ഇന്‍സ്റ്റാള്‍ ചെയ്യാന്‍ നിങ്ങളാഗ്രഹിയ്ക്കുന്നുണ്ടെങ്കില്‍ നിങ്ങള്‍ ഈ "
 "ഐച്ഛികം തിരഞ്ഞെടുക്കണം. അങ്ങനെ ചെയ്യാന്‍ നിങ്ങളാഗ്രഹിക്കുന്നില്ലെങ്കില്‍ (ഇതുമായി ബന്ധമില്ലാത്ത "
 "കാരണങ്ങളാലാണ് നിങ്ങള്‍ പാക്കേജ് പുനക്രമീകരിയ്ക്കുന്നതെങ്കില്‍) നിങ്ങള്‍ ഈ ഐച്ഛികം തിരഞ്ഞെടുക്കരുത്."
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:5001
+msgid ""
+"Warning: if you opt to reinstall the database and install it under a name "
+"that already exists, the old database will be dropped without further "
+"questions. In that case a backup of the original database is made in /var/"
+"tmp/."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:5001
+msgid ""
+"Warning: if you change the name of the database, the old database will not "
+"be removed. If you change the name of the user that connects to the "
+"database, the privileges of the original user will not be revoked."
+msgstr ""
 
 #. Type: boolean
 #. Description
@@ -214,7 +246,7 @@ msgstr "dbconfig-common ഉപയോഗിച്ച്  ${pkg} നായി ഡ�
 #| "new upstream version of the package needs to store its data."
 msgid ""
 "According to the maintainer for this package, database upgrade operations "
-"need to be performed on ${pkg}.  Typically, this is due to changes in how a "
+"need to be performed on ${pkg}. Typically, this is due to changes in how a "
 "new upstream version of the package needs to store its data."
 msgstr ""
 "ഈ പാക്കേജിന്റെ ചുമതലക്കാരന്റെ അഭിപ്രായത്തില്‍ ${pkg} ല്‍ ഡാറ്റാബേസ് പുതുക്കല്‍ നടപടികള്‍ "
@@ -226,7 +258,7 @@ msgstr ""
 #: ../dbconfig-common.templates:6001
 #, fuzzy
 msgid ""
-"If you want to handle this process manually, you should refuse this option.  "
+"If you want to handle this process manually, you should refuse this option. "
 "Otherwise, you should choose this option. During the upgrade, a backup of "
 "the database will be made in /var/cache/dbconfig-common/backups, from which "
 "the database can be restored in the case of problems."
@@ -248,7 +280,8 @@ msgstr "dbconfig-common ഉപയോഗിച്ച് ${pkg} ക്രമീക
 #, fuzzy
 msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
-"underlying database."
+"underlying database and the privileges for the user associated with this "
+"package."
 msgstr ""
 "നിങ്ങള്‍ ${pkg} നീക്കം ചെയ്യുന്നതായത് കൊണ്ട് നിങ്ങള്‍ക്ക് ഉപയോഗിയ്ക്കാന്‍ ക്രമീകരിച്ച ബന്ധപ്പെട്ട "
 "ഡാറ്റാബേസ് ഇനിയും ആവശ്യമില്ലാതിരിയ്ക്കാന്‍ വഴിയുണ്ട്."
@@ -256,7 +289,11 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-msgid "If you like, database removal can be handled with dbconfig-common."
+#, fuzzy
+#| msgid "If you like, database removal can be handled with dbconfig-common."
+msgid ""
+"Please choose whether database removal and privilege revocation should be "
+"handled with dbconfig-common."
 msgstr ""
 "നിങ്ങളാഗ്രഹിയ്ക്കുന്നെങ്കില്‍ ഡാറ്റാബേസ് നീക്കം ചെയ്യുന്നത് dbconfig-common ഉപയോഗിച്ച് കൈകാര്യം "
 "ചെയ്യാം."
@@ -265,11 +302,13 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:7001
 msgid ""
-"If you know that you do want to keep this database, or if you want to handle "
-"the removal of this database manually, you should refuse this option."
+"If you choose this option, dbconfig-common will check if ${pkg} provided "
+"scripts and database commands to undo package specific operations and run "
+"them if they exist. Then it will ask if you want to purge the database and "
+"revoke the standard privileges for the user of ${pkg}. If you don't want any "
+"of this, or if you want to handle this manually, you should refuse this "
+"option."
 msgstr ""
-"ഈ ഡാറ്റാബേസ് സൂക്ഷിയ്ക്കണമെന്നോ ഡാറ്റാബേസ് നീക്കം ചെയ്യുന്നത് തന്നത്താന്‍ ചെയ്യണമെന്നോ "
-"നിങ്ങള്‍ക്കറിയാമെങ്കില്‍ നിങ്ങള്‍ ഈ ഐച്ഛികം നിരസിയ്ക്കണം."
 
 #. Type: select
 #. Description
@@ -294,7 +333,9 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-msgid "Do you want to purge the database for ${pkg}?"
+#, fuzzy
+#| msgid "Do you want to purge the database for ${pkg}?"
+msgid "Purge the database for ${pkg}?"
 msgstr "${pkg} ന് വേണ്ടി ഡാറ്റാബേസ് നശിപ്പിച്ച് കളയാന്‍ നിങ്ങളാഗ്രഹിയ്ക്കുന്നുണ്ടോ?"
 
 #. Type: boolean
@@ -305,8 +346,9 @@ msgstr "${pkg} ന് വേണ്ടി ഡാറ്റാബേസ് നശ�
 #| "If you no longer need the database for ${pkg}, this is your chance to "
 #| "remove them."
 msgid ""
-"If you no longer need the database for ${pkg}, you can choose to remove it "
-"now."
+"If you no longer need the database for ${pkg} and the privileges of the "
+"database user of ${pkg}, you can choose to remove the database and revoke "
+"the privileges now."
 msgstr ""
 "${pkg} ന് നിങ്ങള്‍ക്ക് ഡാറ്റാബേസ് ഇനിയാവളശ്യമില്ലെങ്കില്‍ അത് നീക്കം ചെയ്യാനുള്ള നിങ്ങളുടെ "
 "അവസരമാണിത്."
@@ -317,7 +359,7 @@ msgstr ""
 #, fuzzy
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
-"choose this option.  If you want to keep this data, or if you would rather "
+"choose this option. If you want to keep this data, or if you would rather "
 "handle this process manually, you should refuse this option."
 msgstr ""
 "${pkg} സൂക്ഷിച്ച് വച്ചിരിയ്ക്കുന്ന ഡാറ്റ നിങ്ങള്‍ക്ക് ഇനി മുതല്‍ ആവശ്യമില്ലെങ്കില്‍ നിങ്ങള് ഈ ഐച്ഛികം "
@@ -329,7 +371,7 @@ msgstr ""
 #: ../dbconfig-common.templates:10001
 #, fuzzy
 #| msgid "Do you want to backup the database for ${pkg} before upgrading?"
-msgid "Do you want to back up the database for ${pkg} before upgrading?"
+msgid "Back up the database for ${pkg} before upgrading?"
 msgstr ""
 "അപ്‌​ഗ്രേഡ് ചെയ്യുന്നതിന് മുമ്പേ ${pkg} ന് വേണ്ടിയുള്ള ഡാറ്റാബേസ് ബായ്ക്കപ്പ് ചെയ്യാന് "
 "നിങ്ങളാഗ്രഹിയ്ക്കുന്നുണ്ടോ?"
@@ -345,7 +387,7 @@ msgstr ""
 #| "the previous package version and repopulate your database."
 msgid ""
 "The underlying database for ${pkg} needs to be upgraded as part of the "
-"installation process.  Just in case, the database can be backed up before "
+"installation process. Just in case, the database can be backed up before "
 "this is done, so that if something goes wrong, you can revert to the "
 "previous package version and repopulate the database."
 msgstr ""
@@ -404,9 +446,23 @@ msgstr "വീണ്ടും ശ്രമിയ്ക്കുക"
 #. Choices
 #. Type: select
 #. Choices
+#. Type: select
+#. Choices
 #: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:15001
+#: ../dbconfig-common.templates:16001
 msgid "retry (skip questions)"
 msgstr "(ചോദ്യങ്ങളൊഴിവാക്കി) വീണ്ടും ശ്രമിയ്ക്കുക"
+
+#. Type: select
+#. Choices
+#. Type: select
+#. Choices
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:15001
+#: ../dbconfig-common.templates:16001
+msgid "ignore"
+msgstr "അവഗണിയ്ക്കുക"
 
 #. Type: select
 #. Description
@@ -425,53 +481,23 @@ msgstr "ഡാറ്റാബേസ് ഇന്‍സ്റ്റാള്‍ �
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:14002
-#, fuzzy
-#| msgid ""
-#| "Fortunately, there should be a backup of the database made just before "
-#| "the upgrade in ${dbfile}."
 msgid ""
-"Fortunately, ${dbfile} holds a backup of the database, made just before the "
-"upgrade."
-msgstr "ഭാഗ്യത്തിന് അപ്‌‌ഗ്രേഡിന് തൊട്ടു മുമ്പെടുത്ത ഒരു ബായ്ക്കപ്പ് ${dbfile} ല്‍ ഉണ്ട്."
-
-#. Type: select
-#. Description
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:14002 ../dbconfig-common.templates:16002
-#, fuzzy
-#| msgid ""
-#| "At this point, you have the option to retry or abort the operation. If "
-#| "you choose \"retry\", you will be prompted with all the configuration "
-#| "questions once more and another attempt will be made at performing the "
-#| "operation. \"retry (skip questions)\" will immediately attempt the "
-#| "operation again, skipping all questions.  If you choose \"abort\", the "
-#| "operation will fail and you will need to downgrade, reinstall, "
-#| "reconfigure this package, or otherwise manually intervene to continue "
-#| "using it."
-msgid ""
-"If at this point you choose \"retry\", you will be prompted with all the "
-"configuration questions once more and another attempt will be made at "
-"performing the operation. \"retry (skip questions)\" will immediately "
-"attempt the operation again, skipping all questions.  If you choose \"abort"
-"\", the operation will fail and you will need to downgrade, reinstall, "
-"reconfigure this package, or otherwise manually intervene to continue using "
-"it."
+"Fortunately, ${dbfile} should hold a backup of the database, made just "
+"before the upgrade (unless the error occurred during backup creation, in "
+"which case no changes will have been applied yet). Your options are:\n"
+" * abort - Causes the operation to fail; you will need to downgrade,\n"
+"   reinstall, reconfigure this package, or otherwise manually intervene\n"
+"   to continue using it. This will usually also impact your ability to\n"
+"   install other packages until the installation failure is resolved.\n"
+" * retry - Prompts once more with all the configuration questions\n"
+"   (including ones you may have missed due to the debconf priority\n"
+"   setting) and makes another attempt at performing the operation.\n"
+" * retry (skip questions) - Immediately attempts the operation again,\n"
+"   skipping all questions. This is normally useful only if you have\n"
+"   solved the underlying problem since the time the error occurred.\n"
+" * ignore - Continues the operation ignoring dbconfig-common errors.\n"
+"   This will usually leave this package without a functional database."
 msgstr ""
-"ഇവിടെ വച്ച് ഈ പ്രവൃത്തി വീണ്ടും ശ്രമിയ്ക്കാനോ ഇതില്‍ നിന്നും പിന്തിരിയാനോ നിങ്ങള്‍ക്കവസരമുണ്ട്. "
-"നിങ്ങള്‍ \"വീണ്ടും ശ്രമിയ്ക്കുക\" എന്ന് തിരഞ്ഞെടുത്താല്‍ എല്ലാ ക്രമീകരണ ചോദ്യങ്ങള്‍ക്കായും സൂചിപ്പിച്ച് "
-"കൊണ്ട് ഈ പ്രവൃത്തി വീണ്ടും ചെയ്യാനായി ഒരിയ്ക്കല്‍ കൂടി ശ്രമിയ്ക്കുന്നതായിരിയ്ക്കും. "
-"\"(ചോദ്യങ്ങളൊഴിവാക്കി) വീണ്ടും ശ്രമിയ്ക്കുക\" എന്നാണെങ്കില്‍ ഇപ്പോള്‍ തന്നെ എല്ലാ "
-"ചോദ്യങ്ങളുമൊഴിവാക്കി വീണ്ടും ശ്രമിയ്ക്കുന്നതായിരിയ്ക്കും. നിങ്ങള്‍ \"പിന്തിരിയുക\" എന്ന് "
-"തിരഞ്ഞെടുത്താല്‍ ഈ പ്രവൃത്തി പരാജയപ്പെടുകയും നിങ്ങള്‍ക്ക് ഈ പാക്കേജ് ഡൌണ്‍‌ഗ്രേഡ് പുനരിന്‍സ്റ്റാള്‍ "
-"പുനക്രമീകരണം അല്ലെങ്കില്‍ തന്നത്താനുള്ള ഇടപെടല്‍ ഇവയിലേതെങ്കിലും ചെയ്താല്‍ മാത്രമേ ഇത് "
-"തുടര്‍ന്നുപയോഗിയ്ക്കാന്‍ സാധിയ്ക്കൂ."
-
-#. Type: select
-#. Choices
-#: ../dbconfig-common.templates:15001
-msgid "ignore"
-msgstr "അവഗണിയ്ക്കുക"
 
 #. Type: select
 #. Description
@@ -492,36 +518,21 @@ msgstr "ഡാറ്റാബേസ് ഇന്‍സ്റ്റാള്‍ �
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:15002
-#, fuzzy
-#| msgid ""
-#| "At this point, you have the option to retry or abort the operation. If "
-#| "you choose \"retry\", you will be prompted with all the configuration "
-#| "questions once more and another attempt will be made at performing the "
-#| "operation. \"retry (skip questions)\" will immediately attempt the "
-#| "operation again, skipping all questions.  If you choose \"abort\", the "
-#| "operation will fail and you will need to downgrade, reinstall, "
-#| "reconfigure this package, or otherwise manually intervene to continue "
-#| "using it.  If you choose \"ignore\", the operation will continue, "
-#| "ignoring further errors from dbconfig-common."
 msgid ""
-"If at this point you choose \"retry\", you will be prompted with all the "
-"configuration questions once more and another attempt will be made at "
-"performing the operation. \"retry (skip questions)\" will immediately "
-"attempt the operation again, skipping all questions.  If you choose \"abort"
-"\", the operation will fail and you will need to downgrade, reinstall, "
-"reconfigure this package, or otherwise manually intervene to continue using "
-"it.  If you choose \"ignore\", the operation will continue, ignoring further "
-"errors from dbconfig-common."
+"Your options are:\n"
+" * abort - Causes the operation to fail; you will need to downgrade,\n"
+"   reinstall, reconfigure this package, or otherwise manually intervene\n"
+"   to continue using it. This will usually also impact your ability to\n"
+"   install other packages until the installation failure is resolved.\n"
+" * retry - Prompts once more with all the configuration questions\n"
+"   (including ones you may have missed due to the debconf priority\n"
+"   setting) and makes another attempt at performing the operation.\n"
+" * retry (skip questions) - Immediately attempts the operation again,\n"
+"   skipping all questions. This is normally useful only if you have\n"
+"   solved the underlying problem since the time the error occurred.\n"
+" * ignore - Continues the operation ignoring dbconfig-common errors.\n"
+"   This will usually leave this package without a functional database."
 msgstr ""
-"ഇവിടെ വച്ച് ഈ പ്രവൃത്തി വീണ്ടും ശ്രമിയ്ക്കാനോ ഇതില്‍ നിന്നും പിന്തിരിയാനോ നിങ്ങള്‍ക്കവസരമുണ്ട്. "
-"നിങ്ങള്‍ \"വീണ്ടും ശ്രമിയ്ക്കുക\" എന്ന് തിരഞ്ഞെടുത്താല്‍ എല്ലാ ക്രമീകരണ ചോദ്യങ്ങള്‍ക്കായും സൂചിപ്പിച്ച് "
-"കൊണ്ട് ഈ പ്രവൃത്തി വീണ്ടും ചെയ്യാനായി ഒരിയ്ക്കല്‍ കൂടി ശ്രമിയ്ക്കുന്നതായിരിയ്ക്കും. "
-"\"(ചോദ്യങ്ങളൊഴിവാക്കി) വീണ്ടും ശ്രമിയ്ക്കുക\" എന്നാണെങ്കില്‍ ഇപ്പോള്‍ തന്നെ എല്ലാ "
-"ചോദ്യങ്ങളുമൊഴിവാക്കി വീണ്ടും ശ്രമിയ്ക്കുന്നതായിരിയ്ക്കും. നിങ്ങള്‍ \"പിന്തിരിയുക\" എന്ന് "
-"തിരഞ്ഞെടുത്താല്‍ ഈ പ്രവൃത്തി പരാജയപ്പെടുകയും നിങ്ങള്‍ക്ക് ഈ പാക്കേജ് ഡൌണ്‍‌ഗ്രേഡ് പുനരിന്‍സ്റ്റാള്‍ "
-"പുനക്രമീകരണം അല്ലെങ്കില്‍ തന്നത്താനുള്ള ഇടപെടല്‍ ഇവയിലേതെങ്കിലും ചെയ്താല്‍ മാത്രമേ ഇത് "
-"തുടര്‍ന്നുപയോഗിയ്ക്കാന്‍ സാധിയ്ക്കൂ. നിങ്ങള്‍ \"അവഗണിയ്ക്കുക\" എന്നാണ് തിരഞ്ഞെടുത്തതെങ്കില്‍ dbconfig-"
-"common ല്‍ നിന്നുള്ള എല്ലാ പിഴവുകളും അവഗണിച്ചുകൊണ്ട് പ്രവൃത്തി തുടരുന്നതായിരിയ്ക്കും."
 
 #. Type: select
 #. Description
@@ -540,26 +551,22 @@ msgstr "ഡാറ്റാബേസ് ഇന്‍സ്റ്റാള്‍ �
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:16002
-#, fuzzy
-#| msgid ""
-#| "For some reason it was not possible to perform some of the actions "
-#| "necessary to remove the database for ${pkg}.  At this point you have two "
-#| "options: you can find out what has caused this error and fix it, or you "
-#| "can refuse the offer for help removing the database (the latter implies "
-#| "you will have to remove the database manually).  If it's of any help, "
-#| "this was the error encountered:"
 msgid ""
-"For some reason it was not possible to perform some of the actions necessary "
-"to remove the database for ${pkg}.  At this point you have two options: you "
-"can find out what has caused this error and fix it, or you can refuse the "
-"offer for help removing the database (the latter implies you will have to "
-"remove the database manually)."
+"As a result it was not possible to remove the database for ${pkg}. Your "
+"options are:\n"
+" * abort - Causes the operation to fail; you will need to downgrade,\n"
+"   reinstall, reconfigure this package, or otherwise manually intervene\n"
+"   to continue using it. This will usually also impact your ability to\n"
+"   install other packages until the installation failure is resolved.\n"
+" * retry - Prompts once more with all the configuration questions\n"
+"   (including ones you may have missed due to the debconf priority\n"
+"   setting) and makes another attempt at performing the operation.\n"
+" * retry (skip questions) - Immediately attempts the operation again,\n"
+"   skipping all questions. This is normally useful only if you have\n"
+"   solved the underlying problem since the time the error occurred.\n"
+" * ignore - Continues the operation ignoring dbconfig-common errors.\n"
+"   This will usually leave the database and user privileges in place."
 msgstr ""
-"ഏതോ ചില കാരണങ്ങളാല്‍ ${pkg} നായി ഡാറ്റാബേസ് നീക്കംചെയ്യുന്നതിനാവശ്യമായ ചില "
-"നടപടികളുകളുമായി മുന്നോട്ട് പോകാന്‍ സാധിച്ചില്ല. ഇവിടെ വച്ച് നിങ്ങള്‍ക്ക് രണ്ട് വഴികളുണ്ട്: നിങ്ങള്‍ക്ക് "
-"ഈ പിഴവ് പറ്റാന്‍ കാരണമെന്താണെന്ന് കണ്ടുപിടിച്ച് തിരുത്തുകയോ അല്ലെങ്കില്‍ ഡാറ്റാബേസ് നീക്കം ചെയ്യാന്‍ "
-"സഹായത്തിനായുള്ള ഈ വാഗ്ദാനം നിരസിയ്ക്കാം (രണ്ടാമത്തേതിനര്‍ത്ഥം നിങ്ങള്‍ തന്നത്താന്‍ ഡാറ്റാബേസ് "
-"നീക്കം ചെയ്യേണ്ടി വരുമെന്നാണ്). ഇതാണ് പറ്റിയ പിഴവ്, ഇതെന്തിനെങ്കിലും സഹായിയ്ക്കുമെങ്കില്‍:"
 
 #. Type: select
 #. Description
@@ -580,11 +587,16 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:17001
 msgid ""
-"If in doubt, you should choose \"abort\", and install ${dbpackage} before "
-"continuing with the configuration of this package.  If you choose \"retry\", "
-"you will be allowed to choose different answers (in case you chose the wrong "
-"database type by mistake).  If you choose \"ignore\", then installation will "
-"continue as normal."
+"Your options are: * abort - Choose this when in doubt and install "
+"${dbpackage} before\n"
+"  continuing with the configuration of this package. This causes the\n"
+"  installation of ${pkg} to fail for now.\n"
+"* retry - Prompts once more with all the configuration questions\n"
+"  (including ones you may have missed due to the debconf priority\n"
+"  setting) and makes another attempt at performing the operation.\n"
+"  Choose this if you chose the wrong database type by mistake.\n"
+"* ignore - Continues the operation ignoring dbconfig-common errors.\n"
+"  This will usually leave this package without a functional database."
 msgstr ""
 
 #. Type: select
@@ -619,7 +631,7 @@ msgstr "${dbvendor} സേവനത്തിന്റെ പോര്‍ട്�
 #| "the default port, leave this field blank."
 msgid ""
 "Please specify the port the ${dbvendor} database on the remote host is "
-"running on.  To use the default port, leave this field blank."
+"running on. To use the default port, leave this field blank."
 msgstr ""
 "വിദൂര ഹോസ്റ്റിലുള്ള ${dbvendor} ഡാറ്റാബേസ് ഒരു സാധാരണമല്ലാത്ത പോര്‍ട്ടിലാണ് "
 "പ്രവര്‍ത്തിച്ചുകൊണ്ടിരിയ്ക്കുന്നതെങ്കില്‍ അതേതാണെന്ന് സൂചിപ്പിയ്ക്കാന്‍ ഇതാണ് നിങ്ങള്‍ക്കുള്ള അവസരം. "
@@ -673,9 +685,14 @@ msgstr "${pkg} നായി ${dbvendor} ഉപയോക്തൃനാമം:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:22001
+#, fuzzy
+#| msgid ""
+#| "Please provide a ${dbvendor} username for ${pkg} to register with the "
+#| "database server.  A ${dbvendor} user is not necessarily the same as a "
+#| "system login, especially if the database is on a remote server."
 msgid ""
 "Please provide a ${dbvendor} username for ${pkg} to register with the "
-"database server.  A ${dbvendor} user is not necessarily the same as a system "
+"database server. A ${dbvendor} user is not necessarily the same as a system "
 "login, especially if the database is on a remote server."
 msgstr ""
 "ദയവായി ${pkg} ന് ഡാറ്റാബേസ് സെര്‍വറില്‍ പേര് ചേര്‍ക്കാന്‍ ഒരു ${dbvendor} ഉപയോക്തൃനാമം നല്‍കുക. "
@@ -685,14 +702,35 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:22001
+#, fuzzy
+#| msgid ""
+#| "This is the user which will own the database, tables and other objects to "
+#| "be created by this installation.  This user will have complete freedom to "
+#| "insert, change or delete data in the database."
 msgid ""
-"This is the user which will own the database, tables and other objects to be "
-"created by this installation.  This user will have complete freedom to "
-"insert, change or delete data in the database."
+"This is the user which will own the database, tables, and other objects to "
+"be created by this installation. This user will have complete freedom to "
+"insert, change, or delete data in the database."
 msgstr ""
 "ഈ ഉപയോക്താവാണ് ഈ ഇന്‍സ്റ്റളേഷന്‍ സൃഷ്ടിയ്ക്കാന്‍ പോകുന്ന ഡാറ്റാബേസുകളും പട്ടികകളും മറ്റ് വസ്തുക്കളുടേയും "
 "ഉടമയാകാന്‍ പോകുന്നത്. ഈ ഉപയോക്താവിന് ഡാറ്റ ചേര്‍ക്കാനും മാറ്റാനും അല്ലെങ്കില്‍ നീക്കം ചെയ്യാനും "
 "പൂര്‍ണ സ്വാതന്ത്ര്യമുണ്ടായിരിയ്ക്കും."
+
+#. Type: string
+#. Description
+#: ../dbconfig-common.templates:22001
+msgid ""
+"If your username contains an @, you need to specify the domain as well (see "
+"below)."
+msgstr ""
+
+#. Type: string
+#. Description
+#: ../dbconfig-common.templates:22001
+msgid ""
+"Advanced usage: if you need to define the domain that the user will log in "
+"from, you can write \"username@domain\"."
+msgstr ""
 
 #. Type: string
 #. Description
@@ -724,7 +762,9 @@ msgstr ""
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
-msgid "unix socket"
+#, fuzzy
+#| msgid "unix socket"
+msgid "Unix socket"
 msgstr "യുണിക്സ് സോക്കറ്റ്"
 
 #. Type: select
@@ -732,8 +772,8 @@ msgstr "യുണിക്സ് സോക്കറ്റ്"
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
-msgid "tcp/ip"
-msgstr "ടിസിപി/ഐപി (tcp/ip)"
+msgid "TCP/IP"
+msgstr ""
 
 #. Type: select
 #. Description
@@ -744,11 +784,17 @@ msgstr "${pkg} ന്റെ മൈസീക്വല്‍ (MySQL) ഡാറ്�
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:24002
+#, fuzzy
+#| msgid ""
+#| "By default, ${pkg} will be configured to use a MySQL server through a "
+#| "local unix socket (this provides the best performance). However, if you "
+#| "would like to connect with a different method, or to a different server "
+#| "entirely, select an option from the choices below."
 msgid ""
 "By default, ${pkg} will be configured to use a MySQL server through a local "
-"unix socket (this provides the best performance). However, if you would like "
-"to connect with a different method, or to a different server entirely, "
-"select an option from the choices below."
+"Unix socket (this provides the best performance). To connect with a "
+"different method, or to a different server entirely, select the appropriate "
+"option from the choices here."
 msgstr ""
 "ഡിഫാള്‍ട്ടായി പ്രാദേശിക യുണിക്സ് സോക്കറ്റ് വഴി ഒരു മൈസീക്വല്‍ (MySQL) സെര്‍വര്‍ "
 "ഉപയോഗിയ്ക്കാനായിട്ടാണ് ${pkg} ക്രമീകരിയ്ക്കുന്നത് (ഇതാണ് ഏറ്റവും മികച്ച പ്രകടനം നല്‍കുന്നത്). "
@@ -772,7 +818,7 @@ msgstr "${pkg} നു വേണ്ട മൈസീക്വല്‍ (MySQL) പ
 #| "Please provide a password for ${pkg} to register with the database "
 #| "server.  If left blank, a random password will be generated for you."
 msgid ""
-"Please provide a password for ${pkg} to register with the database server.  "
+"Please provide a password for ${pkg} to register with the database server. "
 "If left blank, a random password will be generated."
 msgstr ""
 "ദയവായി ${pkg} ന് ഡാറ്റാബേസ് സെര്‍വറുമായി രജിസ്റ്റര്‍ ചെയ്യാന്‍ ഒരു അടയാളവാക്ക് നല്‍കുക. വെറുതെ "
@@ -800,7 +846,7 @@ msgstr "നിങ്ങളുടെ ഡാറ്റാബേസിന്റെ �
 #| "database users."
 msgid ""
 "Please provide the name of the account with which this package should "
-"perform administrative actions.  This user is the one which is able to "
+"perform administrative actions. This user is the one with the power to "
 "create new database users."
 msgstr ""
 "ഈ പാക്കേജ് നടത്തിപ്പുപരമായ നടപടികള്‍ ചെയ്യേണ്ട അക്കൌണ്ടിന്റെ പേരെന്താണ്? പുതിയ ഡാറ്റാബേസ് "
@@ -814,8 +860,8 @@ msgstr ""
 #| "For MySQL, this is almost always \"root\".  Note that this is NOT the "
 #| "same as the UNIX login 'root'."
 msgid ""
-"For MySQL, this is almost always \"root\".  Note that this is NOT the same "
-"as the UNIX login \"root\"."
+"For MySQL, this is almost always \"root\". Note that this is not the same as "
+"the Unix login \"root\"."
 msgstr ""
 "മൈസീക്വലി (MySQL) നിത് ഏതാണ്ടെല്ലായ്പോഴും \"root\" ആണ്. യുണിക്സ് ലോഗിനായ 'root' ന് "
 "സമമല്ലിതെന്ന് പ്രത്യേകം ശ്രദ്ധിയ്ക്കുക."
@@ -836,8 +882,8 @@ msgstr "നിങ്ങളുടെ ഡാറ്റാബേസിന്റെ �
 #| "What is the password for the administrative account with which this "
 #| "package should create its MySQL database and user?"
 msgid ""
-"Please provide the password for the administrative account with which this "
-"package should create its MySQL database and user."
+"Please provide the password for the administrative account \"${dbadmin}\" "
+"with which this package should create its MySQL database and user."
 msgstr ""
 "ഈ പാക്കേജ് ഇതിന്റെ മൈസീക്വല്‍ (MySQL) ഡാറ്റാബേസും ഉപയോക്താവും സൃഷ്ടിനുപയോഗിയ്ക്കേണ്ട "
 "നടത്തിപ്പുകാരനായ ഉപയോക്താവിന്റെ അടയാളവാക്കെന്താണ്?"
@@ -845,8 +891,8 @@ msgstr ""
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:28001
-msgid "tcp/ip + ssl"
-msgstr "ടിസിപി/ഐപി + എസ്എസ്എല്‍ (tcp/ip + ssl)"
+msgid "TCP/IP + SSL"
+msgstr ""
 
 #. Type: select
 #. Description
@@ -857,11 +903,17 @@ msgstr "${pkg} ന്റെ പോസ്റ്റ്​ഗ്രെസീക്�
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28002
+#, fuzzy
+#| msgid ""
+#| "By default, ${pkg} will be configured to use a PostgreSQL server through "
+#| "a local unix socket (this provides the best performance). However, if you "
+#| "would like to connect with a different method, or to a different server "
+#| "entirely, select an option from the choices below."
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through a "
-"local unix socket (this provides the best performance). However, if you "
-"would like to connect with a different method, or to a different server "
-"entirely, select an option from the choices below."
+"local Unix socket (this provides the best performance). To connect with a "
+"different method, or to a different server entirely, select the appropriate "
+"option from the choices here."
 msgstr ""
 "ഡിഫാള്‍ട്ടായി പ്രാദേശിക യുണിക്സ് സോക്കറ്റ് വഴി ഒരു പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) സെര്‍വര്‍ "
 "ഉപയോഗിയ്ക്കാനായിട്ടാണ് ${pkg} ക്രമീകരിയ്ക്കുന്നത് (ഇതാണ് ഏറ്റവും മികച്ച പ്രകടനം നല്‍കുന്നത്). "
@@ -878,10 +930,15 @@ msgstr "${pkg} നു വേണ്ട പോസ്റ്റ്​ഗ്രെസ
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:29001
+#, fuzzy
+#| msgid ""
+#| "If you are using \"ident\" based authentication, the supplied password "
+#| "will not be used and can be left blank.  Otherwise, PostgreSQL access may "
+#| "need to be reconfigured to allow password-authenticated access."
 msgid ""
-"If you are using \"ident\" based authentication, the supplied password will "
-"not be used and can be left blank.  Otherwise, PostgreSQL access may need to "
-"be reconfigured to allow password-authenticated access."
+"If you are using \"ident\" authentication, the supplied password will not be "
+"used and can be left blank. Otherwise, PostgreSQL access may need to be "
+"reconfigured to allow password-authenticated access."
 msgstr ""
 "നിങ്ങള്‍ \"ഐഡന്റ് (ident)\" അധിഷ്ടിതമായ തിരിച്ചറിയലാണ് ഉപയോഗിയ്ക്കുന്നതെങ്കില്‍ നല്‍കിയ "
 "അടയാളവാക്ക് ഉപയോഗിയ്ക്കുന്നതല്ല എന്നത് കൊണ്ട് തന്നെ അത് വെറുതെ ഇടാവുന്നതാണ്. അതല്ല എന്നുണ്ടെങ്കില്‍ "
@@ -902,8 +959,8 @@ msgstr "നിങ്ങളുടെ ഡാറ്റാബേസിന്റെ �
 #| "What is the password for the administrative account with which this "
 #| "package should create its MySQL database and user?"
 msgid ""
-"Please provide the password for the account with which this package should "
-"perform administrative actions."
+"Please provide the password for the ${dbadmin} account with which this "
+"package should perform administrative actions."
 msgstr ""
 "ഈ പാക്കേജ് ഇതിന്റെ മൈസീക്വല്‍ (MySQL) ഡാറ്റാബേസും ഉപയോക്താവും സൃഷ്ടിനുപയോഗിയ്ക്കേണ്ട "
 "നടത്തിപ്പുകാരനായ ഉപയോക്താവിന്റെ അടയാളവാക്കെന്താണ്?"
@@ -918,8 +975,8 @@ msgstr ""
 #| "installation, a database password is not required, since authentication "
 #| "is done at the system level.)"
 msgid ""
-"For a standard PostgreSQL package installation, a database password is not "
-"required, since authentication is done at the system level."
+"For a standard PostgreSQL installation, a database password is not required, "
+"since authentication is done at the system level."
 msgstr ""
 "ഈ പാക്കേജ് നടത്തിപ്പുപരമായ നടപടികള്‍ ചെയ്യാന്‍ ഉപയോഗിയ്ക്കേണ്ട അക്കൌണ്ടിന്റെ അടയാളവാക്കെന്താണ്? "
 "(ഒരു സാധാരണ ഡെബിയന്‍ പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) ഇന്‍സ്റ്റളേഷന് തിരിച്ചറിയല്‍ സിസ്റ്റം "
@@ -952,9 +1009,14 @@ msgstr "പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (Postgre
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002
+#, fuzzy
+#| msgid ""
+#| "PostgreSQL servers provide several different mechanisms for "
+#| "authenticating connections.  Please select what method the administrative "
+#| "user should use when connecting to the server."
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
-"connections.  Please select what method the administrative user should use "
+"connections. Please select what method the administrative user should use "
 "when connecting to the server."
 msgstr ""
 "പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) സെര്‍വറുകള്‍ തിരിച്ചറിയാനായി പല വ്യത്യസ്ത തിരിച്ചറിയല്‍ "
@@ -966,9 +1028,13 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#, fuzzy
+#| msgid ""
+#| "With \"ident\" authentication on the local machine, the server will check "
+#| "that the owner of the unix socket is allowed to connect."
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
-"that the owner of the unix socket is allowed to connect."
+"that the owner of the Unix socket is allowed to connect."
 msgstr ""
 "പ്രാദേശിക മഷീനിലെ \"ഐഡന്റ് (ident)\" തിരിച്ചറിയലില്‍ സെര്‍വര്‍ യുണിക്സ് സോക്കറ്റ് ഉടമ "
 "ബന്ധപ്പെടാന്‍ അനുമതിയുള്ളതാണോ എന്ന് പരിശോദിയ്ക്കും."
@@ -978,9 +1044,13 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#, fuzzy
+#| msgid ""
+#| "With \"ident\" authentication to remote hosts, RFC 1413 based ident is "
+#| "used (note this can be considered a security risk)."
 msgid ""
-"With \"ident\" authentication to remote hosts, RFC 1413 based ident is used "
-"(note this can be considered a security risk)."
+"With \"ident\" authentication to remote hosts, RFC-1413-based ident is used "
+"(which can be considered a security risk)."
 msgstr ""
 " വിദൂര ഹോസ്റ്റുകളിലേയ്ക്കുള്ള \"ഐഡന്റ് (ident)\" തിരിച്ചറിയലില്‍ ആര്‍എഫ്‌സി (RFC) 1413 "
 "അധിഷ്ടിത ഐഡന്റ് (ident) ആണ് ഉപയോഗിയ്ക്കുന്നത് (ഇത് ഒരു സുരക്ഷാ വിപത്‌സാധ്യതയായിട്ടാണ് "
@@ -999,7 +1069,7 @@ msgstr ""
 #| "connections if your connection is not configured to use SSL."
 msgid ""
 "With \"password\" authentication, a password will be passed to the server "
-"for use with some authentication backend (such as \"md5\" or \"pam\").  Note "
+"for use with some authentication backend (such as \"MD5\" or \"PAM\"). Note "
 "that the password is still passed in the clear across network connections if "
 "your connection is not configured to use SSL."
 msgstr ""
@@ -1019,8 +1089,8 @@ msgstr ""
 #| "For a default Debian PostgreSQL installation running on the same host, "
 #| "you probably want \"ident\"."
 msgid ""
-"For a standard PostgreSQL package installation running on the same host, "
-"\"ident\" is recommended."
+"For a standard PostgreSQL installation running on the same host, \"ident\" "
+"is recommended."
 msgstr ""
 "ഒരേ ഹോസ്റ്റില്‍ പ്രവര്‍ത്തിച്ചുകൊണ്ടിരിയ്ക്കുന്ന ഒരു ഡിഫാള്‍ട്ടായിട്ടുള്ള ഡെബിയന്‍ പോസ്റ്റ്​ഗ്രെസീക്വല്‍ "
 "(PostgreSQL) ഇന്‍സ്റ്റളേഷന് നിങ്ങള്‍ക്ക് വേണ്ടത് ഒരു പക്ഷേ \"ഐഡന്റ് (ident)\" ആയിരിയ്ക്കും."
@@ -1034,9 +1104,14 @@ msgstr "പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (Postgre
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:33002
+#, fuzzy
+#| msgid ""
+#| "PostgreSQL servers provide several different mechanisms for "
+#| "authenticating connections.  Please select what method the database user "
+#| "should use when connecting to the server."
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
-"connections.  Please select what method the database user should use when "
+"connections. Please select what method the database user should use when "
 "connecting to the server."
 msgstr ""
 "പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) സെര്‍വറുകള്‍ ബന്ധങ്ങള്‍ തിരിച്ചറിയാനായി പല വ്യത്യസ്ത "
@@ -1081,10 +1156,10 @@ msgstr "പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (Postgre
 #| "done manually (or not at all), please add the following line to your "
 #| "pg_hba.conf:"
 msgid ""
-"It has been determined that the database installation for ${pkg} can not be "
+"It has been determined that the database installation for ${pkg} cannot be "
 "automatically accomplished without making changes to the PostgreSQL server's "
-"access controls.  It is suggested that this be done by dbconfig-common when "
-"the package is installed.  If instead you would prefer it done manually, the "
+"access controls. It is suggested that this be done by dbconfig-common when "
+"the package is installed. If instead you would prefer to do it manually, the "
 "following line needs to be added to your pg_hba.conf:"
 msgstr ""
 "${pkg} നായുള്ള ഡാറ്റാബേസ് ഇന്‍സ്റ്റളേഷന്‍ പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) സെര്‍വറിന്റെ സമീപന "
@@ -1115,8 +1190,8 @@ msgid ""
 "As ${pkg} is now being removed, it may no longer be necessary to have an "
 "access control entry in the PostgreSQL server's configuration. While keeping "
 "such an entry will not break any software on the system, it may be seen as a "
-"potential security concern.  It is suggested that this be done by dbconfig-"
-"common when the package is removed. If instead you would prefer it done "
+"potential security concern. It is suggested that this be done by dbconfig-"
+"common when the package is removed. If instead you would prefer to do it "
 "manually, the following line needs to be removed from your pg_hba.conf:"
 msgstr ""
 "${pkg} ഇപ്പേള്‍ നീക്കം ചെയ്തു കൊണ്ടിരിയ്ക്കുന്നതിനാല്‍ നിങ്ങളുടെ പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) "
@@ -1157,6 +1232,110 @@ msgstr ""
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr ""
+
+#~ msgid ""
+#~ "If you know that you do want to keep this database, or if you want to "
+#~ "handle the removal of this database manually, you should refuse this "
+#~ "option."
+#~ msgstr ""
+#~ "ഈ ഡാറ്റാബേസ് സൂക്ഷിയ്ക്കണമെന്നോ ഡാറ്റാബേസ് നീക്കം ചെയ്യുന്നത് തന്നത്താന്‍ ചെയ്യണമെന്നോ "
+#~ "നിങ്ങള്‍ക്കറിയാമെങ്കില്‍ നിങ്ങള്‍ ഈ ഐച്ഛികം നിരസിയ്ക്കണം."
+
+#, fuzzy
+#~| msgid ""
+#~| "Fortunately, there should be a backup of the database made just before "
+#~| "the upgrade in ${dbfile}."
+#~ msgid ""
+#~ "Fortunately, ${dbfile} holds a backup of the database, made just before "
+#~ "the upgrade."
+#~ msgstr "ഭാഗ്യത്തിന് അപ്‌‌ഗ്രേഡിന് തൊട്ടു മുമ്പെടുത്ത ഒരു ബായ്ക്കപ്പ് ${dbfile} ല്‍ ഉണ്ട്."
+
+#, fuzzy
+#~| msgid ""
+#~| "At this point, you have the option to retry or abort the operation. If "
+#~| "you choose \"retry\", you will be prompted with all the configuration "
+#~| "questions once more and another attempt will be made at performing the "
+#~| "operation. \"retry (skip questions)\" will immediately attempt the "
+#~| "operation again, skipping all questions.  If you choose \"abort\", the "
+#~| "operation will fail and you will need to downgrade, reinstall, "
+#~| "reconfigure this package, or otherwise manually intervene to continue "
+#~| "using it."
+#~ msgid ""
+#~ "If at this point you choose \"retry\", you will be prompted with all the "
+#~ "configuration questions once more and another attempt will be made at "
+#~ "performing the operation. \"retry (skip questions)\" will immediately "
+#~ "attempt the operation again, skipping all questions.  If you choose "
+#~ "\"abort\", the operation will fail and you will need to downgrade, "
+#~ "reinstall, reconfigure this package, or otherwise manually intervene to "
+#~ "continue using it."
+#~ msgstr ""
+#~ "ഇവിടെ വച്ച് ഈ പ്രവൃത്തി വീണ്ടും ശ്രമിയ്ക്കാനോ ഇതില്‍ നിന്നും പിന്തിരിയാനോ നിങ്ങള്‍ക്കവസരമുണ്ട്. "
+#~ "നിങ്ങള്‍ \"വീണ്ടും ശ്രമിയ്ക്കുക\" എന്ന് തിരഞ്ഞെടുത്താല്‍ എല്ലാ ക്രമീകരണ ചോദ്യങ്ങള്‍ക്കായും "
+#~ "സൂചിപ്പിച്ച് കൊണ്ട് ഈ പ്രവൃത്തി വീണ്ടും ചെയ്യാനായി ഒരിയ്ക്കല്‍ കൂടി ശ്രമിയ്ക്കുന്നതായിരിയ്ക്കും. "
+#~ "\"(ചോദ്യങ്ങളൊഴിവാക്കി) വീണ്ടും ശ്രമിയ്ക്കുക\" എന്നാണെങ്കില്‍ ഇപ്പോള്‍ തന്നെ എല്ലാ "
+#~ "ചോദ്യങ്ങളുമൊഴിവാക്കി വീണ്ടും ശ്രമിയ്ക്കുന്നതായിരിയ്ക്കും. നിങ്ങള്‍ \"പിന്തിരിയുക\" എന്ന് "
+#~ "തിരഞ്ഞെടുത്താല്‍ ഈ പ്രവൃത്തി പരാജയപ്പെടുകയും നിങ്ങള്‍ക്ക് ഈ പാക്കേജ് ഡൌണ്‍‌ഗ്രേഡ് പുനരിന്‍സ്റ്റാള്‍ "
+#~ "പുനക്രമീകരണം അല്ലെങ്കില്‍ തന്നത്താനുള്ള ഇടപെടല്‍ ഇവയിലേതെങ്കിലും ചെയ്താല്‍ മാത്രമേ ഇത് "
+#~ "തുടര്‍ന്നുപയോഗിയ്ക്കാന്‍ സാധിയ്ക്കൂ."
+
+#, fuzzy
+#~| msgid ""
+#~| "At this point, you have the option to retry or abort the operation. If "
+#~| "you choose \"retry\", you will be prompted with all the configuration "
+#~| "questions once more and another attempt will be made at performing the "
+#~| "operation. \"retry (skip questions)\" will immediately attempt the "
+#~| "operation again, skipping all questions.  If you choose \"abort\", the "
+#~| "operation will fail and you will need to downgrade, reinstall, "
+#~| "reconfigure this package, or otherwise manually intervene to continue "
+#~| "using it.  If you choose \"ignore\", the operation will continue, "
+#~| "ignoring further errors from dbconfig-common."
+#~ msgid ""
+#~ "If at this point you choose \"retry\", you will be prompted with all the "
+#~ "configuration questions once more and another attempt will be made at "
+#~ "performing the operation. \"retry (skip questions)\" will immediately "
+#~ "attempt the operation again, skipping all questions.  If you choose "
+#~ "\"abort\", the operation will fail and you will need to downgrade, "
+#~ "reinstall, reconfigure this package, or otherwise manually intervene to "
+#~ "continue using it.  If you choose \"ignore\", the operation will "
+#~ "continue, ignoring further errors from dbconfig-common."
+#~ msgstr ""
+#~ "ഇവിടെ വച്ച് ഈ പ്രവൃത്തി വീണ്ടും ശ്രമിയ്ക്കാനോ ഇതില്‍ നിന്നും പിന്തിരിയാനോ നിങ്ങള്‍ക്കവസരമുണ്ട്. "
+#~ "നിങ്ങള്‍ \"വീണ്ടും ശ്രമിയ്ക്കുക\" എന്ന് തിരഞ്ഞെടുത്താല്‍ എല്ലാ ക്രമീകരണ ചോദ്യങ്ങള്‍ക്കായും "
+#~ "സൂചിപ്പിച്ച് കൊണ്ട് ഈ പ്രവൃത്തി വീണ്ടും ചെയ്യാനായി ഒരിയ്ക്കല്‍ കൂടി ശ്രമിയ്ക്കുന്നതായിരിയ്ക്കും. "
+#~ "\"(ചോദ്യങ്ങളൊഴിവാക്കി) വീണ്ടും ശ്രമിയ്ക്കുക\" എന്നാണെങ്കില്‍ ഇപ്പോള്‍ തന്നെ എല്ലാ "
+#~ "ചോദ്യങ്ങളുമൊഴിവാക്കി വീണ്ടും ശ്രമിയ്ക്കുന്നതായിരിയ്ക്കും. നിങ്ങള്‍ \"പിന്തിരിയുക\" എന്ന് "
+#~ "തിരഞ്ഞെടുത്താല്‍ ഈ പ്രവൃത്തി പരാജയപ്പെടുകയും നിങ്ങള്‍ക്ക് ഈ പാക്കേജ് ഡൌണ്‍‌ഗ്രേഡ് പുനരിന്‍സ്റ്റാള്‍ "
+#~ "പുനക്രമീകരണം അല്ലെങ്കില്‍ തന്നത്താനുള്ള ഇടപെടല്‍ ഇവയിലേതെങ്കിലും ചെയ്താല്‍ മാത്രമേ ഇത് "
+#~ "തുടര്‍ന്നുപയോഗിയ്ക്കാന്‍ സാധിയ്ക്കൂ. നിങ്ങള്‍ \"അവഗണിയ്ക്കുക\" എന്നാണ് തിരഞ്ഞെടുത്തതെങ്കില്‍ "
+#~ "dbconfig-common ല്‍ നിന്നുള്ള എല്ലാ പിഴവുകളും അവഗണിച്ചുകൊണ്ട് പ്രവൃത്തി തുടരുന്നതായിരിയ്ക്കും."
+
+#, fuzzy
+#~| msgid ""
+#~| "For some reason it was not possible to perform some of the actions "
+#~| "necessary to remove the database for ${pkg}.  At this point you have two "
+#~| "options: you can find out what has caused this error and fix it, or you "
+#~| "can refuse the offer for help removing the database (the latter implies "
+#~| "you will have to remove the database manually).  If it's of any help, "
+#~| "this was the error encountered:"
+#~ msgid ""
+#~ "For some reason it was not possible to perform some of the actions "
+#~ "necessary to remove the database for ${pkg}.  At this point you have two "
+#~ "options: you can find out what has caused this error and fix it, or you "
+#~ "can refuse the offer for help removing the database (the latter implies "
+#~ "you will have to remove the database manually)."
+#~ msgstr ""
+#~ "ഏതോ ചില കാരണങ്ങളാല്‍ ${pkg} നായി ഡാറ്റാബേസ് നീക്കംചെയ്യുന്നതിനാവശ്യമായ ചില "
+#~ "നടപടികളുകളുമായി മുന്നോട്ട് പോകാന്‍ സാധിച്ചില്ല. ഇവിടെ വച്ച് നിങ്ങള്‍ക്ക് രണ്ട് വഴികളുണ്ട്: "
+#~ "നിങ്ങള്‍ക്ക് ഈ പിഴവ് പറ്റാന്‍ കാരണമെന്താണെന്ന് കണ്ടുപിടിച്ച് തിരുത്തുകയോ അല്ലെങ്കില്‍ ഡാറ്റാബേസ് "
+#~ "നീക്കം ചെയ്യാന്‍ സഹായത്തിനായുള്ള ഈ വാഗ്ദാനം നിരസിയ്ക്കാം (രണ്ടാമത്തേതിനര്‍ത്ഥം നിങ്ങള്‍ "
+#~ "തന്നത്താന്‍ ഡാറ്റാബേസ് നീക്കം ചെയ്യേണ്ടി വരുമെന്നാണ്). ഇതാണ് പറ്റിയ പിഴവ്, ഇതെന്തിനെങ്കിലും "
+#~ "സഹായിയ്ക്കുമെങ്കില്‍:"
+
+#~ msgid "tcp/ip"
+#~ msgstr "ടിസിപി/ഐപി (tcp/ip)"
+
+#~ msgid "tcp/ip + ssl"
+#~ msgstr "ടിസിപി/ഐപി + എസ്എസ്എല്‍ (tcp/ip + ssl)"
 
 #~ msgid "Otherwise, you should choose this option."
 #~ msgstr "അല്ലെങ്കില്‍ നിങ്ങള്‍ ഈ ഐച്ഛികം തിരഞ്ഞെടുക്കണം."
