@@ -234,15 +234,15 @@ _Description: Next step:
  checked for automatically.
  .
  Your options are:
- * abort - Choose this when in doubt and install ${dbpackage} before
-   continuing with the configuration of this package. This causes the
-   installation of ${pkg} to fail for now.
- * retry - Prompts once more with all the configuration questions
-   (including ones you may have missed due to the debconf priority
-   setting) and makes another attempt at performing the operation.
-   Choose this if you chose the wrong database type by mistake.
- * ignore - Continues the operation ignoring dbconfig-common errors.
-   This will usually leave this package without a functional database.
+  * abort - Choose this when in doubt and install ${dbpackage} before
+    continuing with the configuration of this package. This causes the
+    installation of ${pkg} to fail for now.
+  * retry - Prompts once more with all the configuration questions
+    (including ones you may have missed due to the debconf priority
+    setting) and makes another attempt at performing the operation.
+    Choose this if you chose the wrong database type by mistake.
+  * ignore - Continues the operation ignoring dbconfig-common errors.
+    This will usually leave this package without a functional database.
 
 Template: dbconfig-common/remote/host
 Type: select
