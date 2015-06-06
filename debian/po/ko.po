@@ -3,14 +3,14 @@
 # Copyright (C) 2007 THE dbconfig-common'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the dbconfig-common package.
 # Sunjae Park <darehanl@gmail.com>, 2007.
-# Changwoo Ryu <cwryu@debian.org>, 2009.
+# Changwoo Ryu <cwryu@debian.org>, 2009, 2015.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2015-05-19 15:29+0200\n"
-"PO-Revision-Date: 2009-02-07 00:27+0900\n"
+"PO-Revision-Date: 2015-05-20 09:42+0900\n"
 "Last-Translator: Changwoo Ryu <cwryu@debian.org>\n"
 "Language-Team: Korean <debian-l10n-korean@lists.debian.org>\n"
 "Language: ko\n"
@@ -28,13 +28,6 @@ msgstr "이 서버가 원격 데이터베이스에 접속합니까?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:2001
-#, fuzzy
-#| msgid ""
-#| "For the database types that support it, dbconfig-common includes support "
-#| "for configuring databases on remote systems.  When installing a package's "
-#| "database via dbconfig-common, the questions related to remote "
-#| "configuration are asked with a priority such that they are skipped for "
-#| "most systems."
 msgid ""
 "For the database types that support it, dbconfig-common includes support for "
 "configuring databases on remote systems. When installing a package's "
@@ -72,47 +65,25 @@ msgstr "\"관리자용\" 데이터베이스 암호를 debconf에 저장해 두�
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "By default, you will be prompted for all administrator-level database "
-#| "passwords when you configure, upgrade, or remove applications with "
-#| "dbconfig-common.  These passwords will not be stored in the configuration "
-#| "database (debconf) for any longer than they are needed."
 msgid ""
 "By default, you will be prompted for all administrator-level database "
 "passwords when you configure, upgrade, or remove applications with dbconfig-"
 "common. These passwords will be stored in debconf's configuration database "
 "only for as long as they are needed."
-msgstr ""
-"기본값을 사용하는 경우에는 dbconfig-common을 통해 응용프로그램을 설정하거나, "
-"업그레이드하거나, 제거할 때마다 관리자용 데이터베이스의 암호를 물어봅니다. 암"
-"호는 설정 데이터베이스에 (debconf에) 저장하지 않습니다."
+msgstr "기본값을 사용하는 경우에는 dbconfig-common을 통해 응용프로그램을 설정하거나, 업그레이드하거나, 제거할 때마다 관리자용 데이터베이스의 암호를 물어봅니다. 암호는 debconf의 설정 데이터베이스에 저장하지 않습니다."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "This behavior can be disabled, in which case the passwords will remain in "
-#| "the database.  That database is protected by Unix file permissions, "
-#| "though this is less secure and thus not the default setting."
 msgid ""
 "This behavior can be disabled, in which case the passwords will remain in "
 "the debconf database. This database is protected by Unix file permissions, "
 "though this is less secure and thus not the default setting."
-msgstr ""
-"이 기본 방식과 다르게 하면, 이 암호를 설정 데이터베이스에 저장합니다. 이 설"
-"정 데이터베이스는 유닉스 파일 권한을 통해 보호되지만, 보안상 덜 안전하므로 기"
-"본값이 아닙니다."
+msgstr "이 기본 방식과 다르게 하면, 이 암호를 debconf 설정 데이터베이스에 저장합니다. 이 설정 데이터베이스는 유닉스 파일 권한을 통해 보호되지만, 보안상 덜 안전하므로 기본값이 아닙니다."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "If you would rather not be bothered for an administrative password every "
-#| "time you upgrade a database application with dbconfig-common, you should "
-#| "choose this option.  Otherwise, you should refuse this option."
 msgid ""
 "If you would rather not be bothered for an administrative password every "
 "time you upgrade a database application with dbconfig-common, you should "
@@ -131,10 +102,6 @@ msgstr "${pkg}의 데이터베이스를 dbconfig-common으로 설정하시겠습
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
-#| msgid ""
-#| "The ${pkg} package must have a database installed and configured before "
-#| "it can be used.  This can be optionally handled with dbconfig-common."
 msgid ""
 "The ${pkg} package must have a database installed and configured before it "
 "can be used. This can be optionally handled with dbconfig-common."
@@ -145,12 +112,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
-#| msgid ""
-#| "If you are an advanced database administrator and know that you want to "
-#| "perform this configuration manually, or if your database has already been "
-#| "installed and configured, you should refuse this option.  Details on what "
-#| "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
 msgid ""
 "If you are an advanced database administrator and know that you want to "
 "perform this configuration manually, or if your database has already been "
@@ -186,11 +147,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:5001
-#, fuzzy
-#| msgid ""
-#| "If you wish to reinstall the database for ${pkg}, you should select this "
-#| "option.  If you do not wish to do so (if you are reconfiguring the "
-#| "package for unrelated reasons), you should not select this option."
 msgid ""
 "If you wish to reinstall the database for ${pkg}, you should select this "
 "option. If you do not wish to do so (if you are reconfiguring the package "
@@ -208,7 +164,7 @@ msgid ""
 "that already exists, the old database will be dropped without further "
 "questions. In that case a backup of the original database is made in /var/"
 "tmp/."
-msgstr ""
+msgstr "주의: 데이터베이스를 다시 설치하겠다고 선택한 다음 기존의 데이터베이스와 같은 이름으로 설치하면, 기존의 설정 데이터베이스를 지웁니다. 이 경우 기존 데이터베이스의 백업이 /var/tmp/ 위치에 만들어집니다."
 
 #. Type: boolean
 #. Description
@@ -217,7 +173,7 @@ msgid ""
 "Warning: if you change the name of the database, the old database will not "
 "be removed. If you change the name of the user that connects to the "
 "database, the privileges of the original user will not be revoked."
-msgstr ""
+msgstr "주의: 데이터베이스의 이름을 바꾸면, 기존 데이터베이스를 제거하지 않습니다. 데이터베이스에 연결하는 사용자의 이름을 바꾸면, 기존 사용자의 권한을 취소하지 않습니다."
 
 #. Type: boolean
 #. Description
@@ -229,11 +185,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
-#, fuzzy
-#| msgid ""
-#| "According to the maintainer for this package, database upgrade operations "
-#| "need to be performed on ${pkg}.  Typically, this is due to changes in how "
-#| "a new upstream version of the package needs to store its data."
 msgid ""
 "According to the maintainer for this package, database upgrade operations "
 "need to be performed on ${pkg}. Typically, this is due to changes in how a "
@@ -246,12 +197,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
-#, fuzzy
-#| msgid ""
-#| "If you want to handle this process manually, you should refuse this "
-#| "option.  Otherwise, you should choose this option. During the upgrade, a "
-#| "backup of the database will be made in /var/cache/dbconfig-common/"
-#| "backups, from which the database can be restored in the case of problems."
 msgid ""
 "If you want to handle this process manually, you should refuse this option. "
 "Otherwise, you should choose this option. During the upgrade, a backup of "
@@ -273,29 +218,19 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
-#| msgid ""
-#| "Since you are removing ${pkg}, it's possible that you no longer want the "
-#| "underlying database."
 msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database and the privileges for the user associated with this "
 "package."
-msgstr ""
-"${pkg} 패키지를 제거할 예정이므로, 이 패키지의 데이터베이스도 필요 없을 수도 "
-"있습니다."
+msgstr "${pkg} 패키지를 제거할 예정이므로, 이 패키지의 데이터베이스와 이 패키지와 관련된 사용자 권한이 필요 없을 수도 있습니다."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
-#| msgid "If you like, database removal can be handled with dbconfig-common."
 msgid ""
 "Please choose whether database removal and privilege revocation should be "
 "handled with dbconfig-common."
-msgstr ""
-"필요하면 dbconfig-common을 이용해 데이터베이스를 제거하는 작업도 할 수 있습니"
-"다."
+msgstr "설정 데이터베이스 제거와 권한 취소를 dbconfig-common에서 처리할지 여부를 선택하십시오."
 
 #. Type: boolean
 #. Description
@@ -307,7 +242,7 @@ msgid ""
 "revoke the standard privileges for the user of ${pkg}. If you don't want any "
 "of this, or if you want to handle this manually, you should refuse this "
 "option."
-msgstr ""
+msgstr "이 옵션을 선택하면, dbconfig-common에서는 ${pkg}에 패키지별 실행 취소 스크립트와 데이터베이스 명령이 있는지 확인하고, 있으면 실행합니다. 그러면 데이터베이스를 완전히 지울지 여부를 물어보고, ${pkg} 패키지와 관련된 사용자 권한을 취소합니다. 이렇게 하지 않고 싶거나 이 과정을 수동으로 하고 싶으면, 이 옵션을 거절하십시오."
 
 #. Type: select
 #. Description
@@ -328,33 +263,21 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid "Do you want to purge the database for ${pkg}?"
 msgid "Purge the database for ${pkg}?"
 msgstr "${pkg}의 데이터베이스를 완전히 지우시겠습니까?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer need the database for ${pkg}, you can choose to remove "
-#| "it now."
 msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
 "database user of ${pkg}, you can choose to remove the database and revoke "
 "the privileges now."
-msgstr ""
-"${pkg}에서 사용하는 데이터베이스가 필요없으면, 지금 제거할 수 있습니다."
+msgstr "${pkg}에서 사용하는 데이터베이스와 이 패키지와 관련된 사용자 권한이 필요없으면, 지금 제거할 수 있습니다."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer have need of the data being stored by ${pkg}, you should "
-#| "choose this option.  If you want to keep this data, or if you would "
-#| "rather handle this process manually, you should refuse this option."
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
 "choose this option. If you want to keep this data, or if you would rather "
@@ -366,20 +289,12 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:10001
-#, fuzzy
-#| msgid "Do you want to back up the database for ${pkg} before upgrading?"
 msgid "Back up the database for ${pkg} before upgrading?"
 msgstr "업그레이드하기 전에 ${pkg}의 데이터베이스를 백업하시겠습니까?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:10001
-#, fuzzy
-#| msgid ""
-#| "The underlying database for ${pkg} needs to be upgraded as part of the "
-#| "installation process.  Just in case, the database can be backed up before "
-#| "this is done, so that if something goes wrong, you can revert to the "
-#| "previous package version and repopulate the database."
 msgid ""
 "The underlying database for ${pkg} needs to be upgraded as part of the "
 "installation process. Just in case, the database can be backed up before "
@@ -487,6 +402,18 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
+"다행히, ${dbfile}에 업그레이드 전에 만든 데이터베이스 백업이 들어 있습니다. (백업을 만들 때 오류가 발생하지 않았다면. 오류가 발생했다면 아무 것도 만들지 않습니다.) 다음 중 하나를 할 수 있습니다:\n"
+" * 중지 - 작업을 실패한 상태로 중지합니다. 이 상태에서는 이 패키지를\n"
+"   다운그레이드, 다시 설치, 다시 설정하거나 수동으로 무언가 해야\n"
+"   사용할 수 있습니다. 이 상태를 해결하지 않으면 다른 패키지 설치에\n"
+"   문제가 발생할 수도 있습니다.\n"
+" * 다시 시도 - 설정 질문을 다시 한번 더 하고 (debconf 우선 순위 설정\n"
+"   때문에 건너 뛴 질문까지 포함) 같은 작업을 한 번 더 시도합니다.\n"
+" * 다시 시도 (질문 건너뛰기) - 질문을 건너뛰고, 즉시 같은 동작을 다시\n"
+"   시도합니다. 오류가 발생했을 때 문제점을 내부에서 수정한 경우에\n"
+"   사용합니다.\n"
+" * 무시 - dbconfig-common 오류를 무시하고 작업을 계속합니다. 이렇게\n"
+"   하면 보통 이 패키지에 올바른 설정 데이터베이스가 없는 상태가 됩니다."
 
 #. Type: select
 #. Description
@@ -518,6 +445,18 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
+"다음 중 하나를 할 수 있습니다:\n"
+" * 중지 - 작업을 실패한 상태로 중지합니다. 이 상태에서는 이 패키지를\n"
+"   다운그레이드, 다시 설치, 다시 설정하거나 수동으로 무언가 해야\n"
+"   사용할 수 있습니다. 이 상태를 해결하지 않으면 다른 패키지 설치에\n"
+"   문제가 발생할 수도 있습니다.\n"
+" * 다시 시도 - 설정 질문을 다시 한번 더 하고 (debconf 우선 순위 설정\n"
+"   때문에 건너 뛴 질문까지 포함) 같은 작업을 한 번 더 시도합니다.\n"
+" * 다시 시도 (질문 건너뛰기) - 질문을 건너뛰고, 즉시 같은 동작을 다시\n"
+"   시도합니다. 오류가 발생했을 때 문제점을 내부에서 수정한 경우에\n"
+"   사용합니다.\n"
+" * 무시 - dbconfig-common 오류를 무시하고 작업을 계속합니다. 이렇게\n"
+"   하면 보통 이 패키지에 올바른 설정 데이터베이스가 없는 상태가 됩니다."
 
 #. Type: select
 #. Description
@@ -550,6 +489,18 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave the database and user privileges in place."
 msgstr ""
+"결과적으로 ${pkg}의 데이터베이스를 제거할 수 없었습니다. 다음 중 하나를 할 수 있습니다:\n"
+" * 중지 - 작업을 실패한 상태로 중지합니다. 이 상태에서는 이 패키지를\n"
+"   다운그레이드, 다시 설치, 다시 설정하거나 수동으로 무언가 해야\n"
+"   사용할 수 있습니다. 이 상태를 해결하지 않으면 다른 패키지 설치에\n"
+"   문제가 발생할 수도 있습니다.\n"
+" * 다시 시도 - 설정 질문을 다시 한번 더 하고 (debconf 우선 순위 설정\n"
+"   때문에 건너 뛴 질문까지 포함) 같은 작업을 한 번 더 시도합니다.\n"
+" * 다시 시도 (질문 건너뛰기) - 질문을 건너뛰고, 즉시 같은 동작을 다시\n"
+"   시도합니다. 오류가 발생했을 때 문제점을 내부에서 수정한 경우에\n"
+"   사용합니다.\n"
+" * 무시 - dbconfig-common 오류를 무시하고 작업을 계속합니다. 이렇게\n"
+"   하면 보통 이 패키지에 올바른 설정 데이터베이스가 없는 상태가 됩니다."
 
 #. Type: select
 #. Description
@@ -583,6 +534,15 @@ msgid ""
 "* ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "  This will usually leave this package without a functional database."
 msgstr ""
+"다음 중 하나를 할 수 있습니다:\n"
+" * 중지 - 잘 모르겠으면 이 옵션을 선택하십시오. 이 패키지의 설정을\n"
+"   계속하기 전에 ${dbpackage} 패키지를 설치합니다. ${pkg} 패키지\n"
+"   설치를 실패로 취급합니다.\n"
+" * 다시 시도 - 설정 질문을 다시 한번 더 하고 (debconf 우선 순위 설정\n"
+"   때문에 건너 뛴 질문까지 포함) 같은 작업을 한 번 더 시도합니다.\n"
+"   실수로 데이터베이스 종류를 잘못 선택했다면 이 옵션을 선택하십시오.\n"
+" * 무시 - dbconfig-common 오류를 무시하고 작업을 계속합니다. 이렇게\n"
+"   하면 보통 이 패키지에 올바른 설정 데이터베이스가 없는 상태가 됩니다."
 
 #. Type: select
 #. Description
@@ -609,10 +569,6 @@ msgstr "${dbvendor} 서비스의 포트 번호:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:19001
-#, fuzzy
-#| msgid ""
-#| "Please specify the port the ${dbvendor} database on the remote host is "
-#| "running on.  To use the default port, leave this field blank."
 msgid ""
 "Please specify the port the ${dbvendor} database on the remote host is "
 "running on. To use the default port, leave this field blank."
@@ -664,11 +620,6 @@ msgstr "${pkg}에서 사용하는 ${dbvendor} 사용자 이름:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:22001
-#, fuzzy
-#| msgid ""
-#| "Please provide a ${dbvendor} username for ${pkg} to register with the "
-#| "database server.  A ${dbvendor} user is not necessarily the same as a "
-#| "system login, especially if the database is on a remote server."
 msgid ""
 "Please provide a ${dbvendor} username for ${pkg} to register with the "
 "database server. A ${dbvendor} user is not necessarily the same as a system "
@@ -681,11 +632,6 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:22001
-#, fuzzy
-#| msgid ""
-#| "This is the user which will own the database, tables and other objects to "
-#| "be created by this installation.  This user will have complete freedom to "
-#| "insert, change or delete data in the database."
 msgid ""
 "This is the user which will own the database, tables, and other objects to "
 "be created by this installation. This user will have complete freedom to "
@@ -701,7 +647,7 @@ msgstr ""
 msgid ""
 "If your username contains an @, you need to specify the domain as well (see "
 "below)."
-msgstr ""
+msgstr "사용자 이름에 @ 문자가 들어 있는 경우, 도메인도 같이 써야 합니다. (아래 참고.)"
 
 #. Type: string
 #. Description
@@ -709,7 +655,7 @@ msgstr ""
 msgid ""
 "Advanced usage: if you need to define the domain that the user will log in "
 "from, you can write \"username@domain\"."
-msgstr ""
+msgstr "고급 사용: 사용자의 로그인 위치를 뜻하는 도메인을 지정하려면 \"username@domain\" 같이 쓰십시오."
 
 #. Type: string
 #. Description
@@ -738,8 +684,6 @@ msgstr "이 디렉터리의 권한은 생성된 데이터베이스 파일에 맞
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
-#, fuzzy
-#| msgid "unix socket"
 msgid "Unix socket"
 msgstr "유닉스 소켓"
 
@@ -749,7 +693,7 @@ msgstr "유닉스 소켓"
 #. Choices
 #: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
 msgid "TCP/IP"
-msgstr ""
+msgstr "TCP/IP"
 
 #. Type: select
 #. Description
@@ -760,12 +704,6 @@ msgstr "${pkg}에서 사용할 MySQL 데이터베이스에 접속할 방식:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:24002
-#, fuzzy
-#| msgid ""
-#| "By default, ${pkg} will be configured to use a MySQL server through a "
-#| "local unix socket (this provides the best performance). However, if you "
-#| "would like to connect with a different method, or to a different server "
-#| "entirely, select an option from the choices below."
 msgid ""
 "By default, ${pkg} will be configured to use a MySQL server through a local "
 "Unix socket (this provides the best performance). To connect with a "
@@ -787,10 +725,6 @@ msgstr "${pkg}에서 사용할 MySQL 응용 프로그램의 암호:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:29001
-#, fuzzy
-#| msgid ""
-#| "Please provide a password for ${pkg} to register with the database "
-#| "server.  If left blank, a random password will be generated."
 msgid ""
 "Please provide a password for ${pkg} to register with the database server. "
 "If left blank, a random password will be generated."
@@ -811,11 +745,6 @@ msgstr "데이터베이스 관리자의 계정의 이름:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
-#, fuzzy
-#| msgid ""
-#| "Please provide the name of the account with which this package should "
-#| "perform administrative actions.  This user is the one which is able to "
-#| "create new database users."
 msgid ""
 "Please provide the name of the account with which this package should "
 "perform administrative actions. This user is the one with the power to "
@@ -827,16 +756,10 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:26001
-#, fuzzy
-#| msgid ""
-#| "For MySQL, this is almost always \"root\".  Note that this is NOT the "
-#| "same as the UNIX login \"root\"."
 msgid ""
 "For MySQL, this is almost always \"root\". Note that this is not the same as "
 "the Unix login \"root\"."
-msgstr ""
-"MySQL에서는 대부분 \"root\"입니다. 참고로 이 계정은 유닉스의 'root' 로그인과"
-"는 다릅니다."
+msgstr "MySQL에서는 대부분 \"root\"입니다. 참고로 이 계정은 유닉스의 \"root\" 로그인과는 다릅니다."
 
 #. Type: password
 #. Description
@@ -847,22 +770,16 @@ msgstr "데이터베이스 관리자 계정의 암호:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:27001
-#, fuzzy
-#| msgid ""
-#| "Please provide the password for the administrative account with which "
-#| "this package should create its MySQL database and user."
 msgid ""
 "Please provide the password for the administrative account \"${dbadmin}\" "
 "with which this package should create its MySQL database and user."
-msgstr ""
-"이 패키지가 MySQL 데이터베이스와 사용자를 생성할 때 사용할 관리자 계정의 암호"
-"를 입력하십시오."
+msgstr "이 패키지가 MySQL 데이터베이스와 사용자를 생성할 때 사용할 관리자 계정 \"${dbadmin}\"의 암호를 입력하십시오."
 
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:28001
 msgid "TCP/IP + SSL"
-msgstr ""
+msgstr "TCP/IP + SSL"
 
 #. Type: select
 #. Description
@@ -873,12 +790,6 @@ msgstr "${pkg}에서 사용할 PostgreSQL 데이터베이스에 접속할 방식
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28002
-#, fuzzy
-#| msgid ""
-#| "By default, ${pkg} will be configured to use a PostgreSQL server through "
-#| "a local unix socket (this provides the best performance). However, if you "
-#| "would like to connect with a different method, or to a different server "
-#| "entirely, select an option from the choices below."
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through a "
 "local Unix socket (this provides the best performance). To connect with a "
@@ -899,11 +810,6 @@ msgstr "${pkg}의 PostgreSQL 응용프로그램 암호:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:29001
-#, fuzzy
-#| msgid ""
-#| "If you are using \"ident\" based authentication, the supplied password "
-#| "will not be used and can be left blank.  Otherwise, PostgreSQL access may "
-#| "need to be reconfigured to allow password-authenticated access."
 msgid ""
 "If you are using \"ident\" authentication, the supplied password will not be "
 "used and can be left blank. Otherwise, PostgreSQL access may need to be "
@@ -922,23 +828,14 @@ msgstr "데이터베이스 관리자 계정의 암호:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:31001
-#, fuzzy
-#| msgid ""
-#| "Please provide the password for the account with which this package "
-#| "should perform administrative actions."
 msgid ""
 "Please provide the password for the ${dbadmin} account with which this "
 "package should perform administrative actions."
-msgstr ""
-"이 패키지가 관리 작업을 수행할 때 사용할 관리자 계정의 암호를 입력하십시오."
+msgstr "이 패키지가 관리 작업을 수행할 때 사용할 ${dbadmin} 관리자 계정의 암호를 입력하십시오."
 
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:31001
-#, fuzzy
-#| msgid ""
-#| "For a standard PostgreSQL package installation, a database password is "
-#| "not required, since authentication is done at the system level."
 msgid ""
 "For a standard PostgreSQL installation, a database password is not required, "
 "since authentication is done at the system level."
@@ -971,11 +868,6 @@ msgstr "PostgreSQL 관리자를 인증하는 방식:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002
-#, fuzzy
-#| msgid ""
-#| "PostgreSQL servers provide several different mechanisms for "
-#| "authenticating connections.  Please select what method the administrative "
-#| "user should use when connecting to the server."
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections. Please select what method the administrative user should use "
@@ -989,10 +881,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "With \"ident\" authentication on the local machine, the server will check "
-#| "that the owner of the unix socket is allowed to connect."
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the Unix socket is allowed to connect."
@@ -1005,10 +893,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "With \"ident\" authentication to remote hosts, RFC 1413 based ident is "
-#| "used (note this can be considered a security risk)."
 msgid ""
 "With \"ident\" authentication to remote hosts, RFC-1413-based ident is used "
 "(which can be considered a security risk)."
@@ -1021,12 +905,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "With \"password\" authentication, a password will be passed to the server "
-#| "for use with some authentication backend (such as \"md5\" or \"pam\").  "
-#| "Note that the password is still passed in the clear across network "
-#| "connections if your connection is not configured to use SSL."
 msgid ""
 "With \"password\" authentication, a password will be passed to the server "
 "for use with some authentication backend (such as \"MD5\" or \"PAM\"). Note "
@@ -1042,10 +920,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "For a standard PostgreSQL package installation running on the same host, "
-#| "\"ident\" is recommended."
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"ident\" "
 "is recommended."
@@ -1062,11 +936,6 @@ msgstr "PostgreSQL 사용자 인증 방식:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "PostgreSQL servers provide several different mechanisms for "
-#| "authenticating connections.  Please select what method the database user "
-#| "should use when connecting to the server."
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections. Please select what method the database user should use when "
@@ -1101,13 +970,6 @@ msgstr "PostgreSQL 설정을 자동으로 변경하시겠습니까?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:35001
-#, fuzzy
-#| msgid ""
-#| "It has been determined that the database installation for ${pkg} can not "
-#| "be automatically accomplished without making changes to the PostgreSQL "
-#| "server's access controls.  It is suggested that this be done by dbconfig-"
-#| "common when the package is installed.  If instead you would prefer it "
-#| "done manually, the following line needs to be added to your pg_hba.conf:"
 msgid ""
 "It has been determined that the database installation for ${pkg} cannot be "
 "automatically accomplished without making changes to the PostgreSQL server's "
@@ -1129,15 +991,6 @@ msgstr "PostgreSQL 설정을 이전으로 되돌리시겠습니까?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:36001
-#, fuzzy
-#| msgid ""
-#| "As ${pkg} is now being removed, it may no longer be necessary to have an "
-#| "access control entry in the PostgreSQL server's configuration. While "
-#| "keeping such an entry will not break any software on the system, it may "
-#| "be seen as a potential security concern.  It is suggested that this be "
-#| "done by dbconfig-common when the package is removed. If instead you would "
-#| "prefer it done manually, the following line needs to be removed from your "
-#| "pg_hba.conf:"
 msgid ""
 "As ${pkg} is now being removed, it may no longer be necessary to have an "
 "access control entry in the PostgreSQL server's configuration. While keeping "
@@ -1175,81 +1028,3 @@ msgstr ""
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "PostgreSQL에서 빈 문자열 암호는 지원하지 않습니다"
-
-#~ msgid ""
-#~ "If you know that you do want to keep this database, or if you want to "
-#~ "handle the removal of this database manually, you should refuse this "
-#~ "option."
-#~ msgstr ""
-#~ "이 데이터베이스를 유지하고 싶거나, 이 데이터베이스를 수동으로 제거하려는 "
-#~ "경우, 이 옵션을 선택하지 마십시오."
-
-#~ msgid ""
-#~ "Fortunately, ${dbfile} holds a backup of the database, made just before "
-#~ "the upgrade."
-#~ msgstr ""
-#~ "다행히 업그레이드하기 전에 백업한 데이터베이스가 ${dbfile} 파일에 있습니"
-#~ "다."
-
-#~ msgid ""
-#~ "If at this point you choose \"retry\", you will be prompted with all the "
-#~ "configuration questions once more and another attempt will be made at "
-#~ "performing the operation. \"retry (skip questions)\" will immediately "
-#~ "attempt the operation again, skipping all questions.  If you choose "
-#~ "\"abort\", the operation will fail and you will need to downgrade, "
-#~ "reinstall, reconfigure this package, or otherwise manually intervene to "
-#~ "continue using it."
-#~ msgstr ""
-#~ "여기서 \"다시 시도\"를 선택하면, 지금까지 질문을 모두 다시 제시하고 이 작"
-#~ "업을 다시 수행합니다. \"다시 시도 (질문 건너 뛰기)\"를 선택하면 질문을 모"
-#~ "두 건너뛰고, 바로 작업을 다시 수행합니다. \"중지\"를 선택하면 작업이 실패"
-#~ "로 끝나므로, 패키지를 다운그레이드하거나, 다시 설치하거나, 다시 설정하거"
-#~ "나, 아니면 수동으로 관여해야 계속 이 패키지를 사용할 수 있습니다."
-
-#~ msgid ""
-#~ "If at this point you choose \"retry\", you will be prompted with all the "
-#~ "configuration questions once more and another attempt will be made at "
-#~ "performing the operation. \"retry (skip questions)\" will immediately "
-#~ "attempt the operation again, skipping all questions.  If you choose "
-#~ "\"abort\", the operation will fail and you will need to downgrade, "
-#~ "reinstall, reconfigure this package, or otherwise manually intervene to "
-#~ "continue using it.  If you choose \"ignore\", the operation will "
-#~ "continue, ignoring further errors from dbconfig-common."
-#~ msgstr ""
-#~ "여기서 \"다시 시도\"를 선택하면, 지금까지 질문을 모두 다시 제시하고 이 작"
-#~ "업을 다시 수행합니다. \"다시 시도 (질문 건너 뛰기)\"를 선택하면 질문을 모"
-#~ "두 건너뛰고, 바로 작업을 다시 수행합니다. \"중지\"를 선택하면 작업이 실패"
-#~ "로 끝나므로, 패키지를 다운그레이드하거나, 다시 설치하거나, 다시 설정하거"
-#~ "나, 아니면 수동으로 관여해야 계속 이 패키지를 사용할 수 있습니다. \"무시"
-#~ "\"를 선택하면, 작업을 계속 수행하면서 dbconfig-common에서 발생한 오류는 무"
-#~ "시합니다."
-
-#~ msgid ""
-#~ "For some reason it was not possible to perform some of the actions "
-#~ "necessary to remove the database for ${pkg}.  At this point you have two "
-#~ "options: you can find out what has caused this error and fix it, or you "
-#~ "can refuse the offer for help removing the database (the latter implies "
-#~ "you will have to remove the database manually)."
-#~ msgstr ""
-#~ "무슨 이유에서인지 ${pkg}에서 사용하는 데이터베이스를 제거하는 작업 일부를 "
-#~ "진행할 수 없습니다. 여기서 두 가지 중 하나를 선택할 수 있습니다: 오류의 원"
-#~ "인을 밝혀내서 고치든지, 데이터베이스 제거 작업을 거절하든지 할 수 있습니"
-#~ "다. (후자의 경우 데이터베이스를 직접 제거해야 합니다.)"
-
-#~ msgid ""
-#~ "If in doubt, you should choose \"abort\", and install ${dbpackage} before "
-#~ "continuing with the configuration of this package.  If you choose \"retry"
-#~ "\", you will be allowed to choose different answers (in case you chose "
-#~ "the wrong database type by mistake).  If you choose \"ignore\", then "
-#~ "installation will continue as normal."
-#~ msgstr ""
-#~ "잘 모르겠으면, \"중지\"를 선택하고 패키지 설정을 계속하기 전에 "
-#~ "${dbpackage} 패키지를 설치하십시오. \"다시 시도\"를 선택하면 여러가지 중"
-#~ "에 하나를 선택할 수 있습니다. (실수로 올바르지 않은 데이터베이스를 선택하"
-#~ "는 경우입니다.) \"무시\"를 선택하면 설치는 일반적인 방법으로 계속합니다."
-
-#~ msgid "tcp/ip"
-#~ msgstr "TCP/IP"
-
-#~ msgid "tcp/ip + ssl"
-#~ msgstr "TCP/IP + SSL"

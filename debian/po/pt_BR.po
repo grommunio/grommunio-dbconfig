@@ -2,14 +2,14 @@
 # Copyright (C) 2010 THE dbconfig-common'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the dbconfig-common package.
 # Eder L. Marques <eder@edermarques.net>, 2011.
-# Adriano Rafael Gomes <adrianorg@arg.eti.br>, 2014.
+# Adriano Rafael Gomes <adrianorg@arg.eti.br>, 2014-2015.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common 1.8.47+nmu1\n"
+"Project-Id-Version: dbconfig-common 1.8.51\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2015-05-19 15:29+0200\n"
-"PO-Revision-Date: 2014-10-10 20:02-0300\n"
+"PO-Revision-Date: 2015-05-19 22:12-0300\n"
 "Last-Translator: Adriano Rafael Gomes <adrianorg@arg.eti.br>\n"
 "Language-Team: Brazilian Portuguese <debian-l10n-portuguese@lists.debian."
 "org>\n"
@@ -28,7 +28,6 @@ msgstr "Este servidor será usado para acessar bancos de dados remotos?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:2001
-#, fuzzy
 #| msgid ""
 #| "For the database types that support it, dbconfig-common includes support "
 #| "for configuring databases on remote systems.  When installing a package's "
@@ -74,7 +73,6 @@ msgstr "Manter as senhas de administração dos bancos de dados?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
 #| msgid ""
 #| "By default, you will be prompted for all administrator-level database "
 #| "passwords when you configure, upgrade, or remove applications with "
@@ -88,13 +86,12 @@ msgid ""
 msgstr ""
 "Por padrão, você será questionado sobre todas as senhas de nível "
 "administrativo dos bancos de dados quando você configura, atualiza ou remove "
-"aplicativos com o dbconfig-common. Essas senhas não serão armazenadas no "
-"banco de dados de configuração (debconf) por mais tempo que o necessário."
+"aplicativos com o dbconfig-common. Essas senhas serão armazenadas no banco "
+"de dados de configuração do debconf somente pelo tempo necessário."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
 #| msgid ""
 #| "This behavior can be disabled, in which case the passwords will remain in "
 #| "the database.  That database is protected by Unix file permissions, "
@@ -105,13 +102,13 @@ msgid ""
 "though this is less secure and thus not the default setting."
 msgstr ""
 "Esse comportamento pode ser desabilitado, neste caso as senhas permanecerão "
-"no banco de dados. Este banco de dados é protegido por permissões de arquivo "
-"Unix, porém isso é menos seguro e portanto não é a configuração padrão."
+"no banco de dados do debconf. Este banco de dados é protegido por permissões "
+"de arquivo Unix, porém isso é menos seguro e portanto não é a configuração "
+"padrão."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
 #| msgid ""
 #| "If you would rather not be bothered for an administrative password every "
 #| "time you upgrade a database application with dbconfig-common, you should "
@@ -134,7 +131,6 @@ msgstr "Configurar banco de dados para ${pkg} com dbconfig-common?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
 #| msgid ""
 #| "The ${pkg} package must have a database installed and configured before "
 #| "it can be used.  This can be optionally handled with dbconfig-common."
@@ -148,7 +144,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
 #| msgid ""
 #| "If you are an advanced database administrator and know that you want to "
 #| "perform this configuration manually, or if your database has already been "
@@ -191,7 +186,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:5001
-#, fuzzy
 #| msgid ""
 #| "If you wish to reinstall the database for ${pkg}, you should select this "
 #| "option.  If you do not wish to do so (if you are reconfiguring the "
@@ -215,6 +209,10 @@ msgid ""
 "questions. In that case a backup of the original database is made in /var/"
 "tmp/."
 msgstr ""
+"Aviso: caso você opte por reinstalar o banco de dados e o instale usando um "
+"nome que já existe, o banco de dados antigo será removido sem mais "
+"perguntas. Nesse caso, uma cópia de segurança do banco de dados original é "
+"feita em /var/tmp/."
 
 #. Type: boolean
 #. Description
@@ -224,6 +222,9 @@ msgid ""
 "be removed. If you change the name of the user that connects to the "
 "database, the privileges of the original user will not be revoked."
 msgstr ""
+"Aviso: caso você mude o nome do banco de dados, o banco de dados anterior "
+"não será removido. Caso você mude o nome do usuário que conecta ao banco de "
+"dados, os privilégios do usuário original não serão revogados."
 
 #. Type: boolean
 #. Description
@@ -234,7 +235,6 @@ msgstr "Atualizar o banco de dados do ${pkg} com o dbconfig-common?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
-#, fuzzy
 #| msgid ""
 #| "According to the maintainer for this package, database upgrade operations "
 #| "need to be performed on ${pkg}.  Typically, this is due to changes in how "
@@ -252,7 +252,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
-#, fuzzy
 #| msgid ""
 #| "If you want to handle this process manually, you should refuse this "
 #| "option.  Otherwise, you should choose this option. During the upgrade, a "
@@ -279,7 +278,6 @@ msgstr "Desconfigurar o banco de dados para ${pkg} com o dbconfig-common?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
 #| msgid ""
 #| "Since you are removing ${pkg}, it's possible that you no longer want the "
 #| "underlying database."
@@ -289,19 +287,19 @@ msgid ""
 "package."
 msgstr ""
 "Já que você está removendo o ${pkg}, é possível que você não queira mais o "
-"banco de dados relacionado a ele."
+"banco de dados relacionado a ele nem os privilégios para o usuário associado "
+"a esse pacote."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
 #| msgid "If you like, database removal can be handled with dbconfig-common."
 msgid ""
 "Please choose whether database removal and privilege revocation should be "
 "handled with dbconfig-common."
 msgstr ""
-"Se você quiser, a remoção do banco de dados pode ser feita pelo dbconfig-"
-"common."
+"Por favor, escolha se a remoção de banco de dados e a revogação de "
+"privilégios deve ser feita pelo dbconfig-common."
 
 #. Type: boolean
 #. Description
@@ -314,6 +312,12 @@ msgid ""
 "of this, or if you want to handle this manually, you should refuse this "
 "option."
 msgstr ""
+"Caso você escolha essa opção, o dbconfig-common verificará se o ${pkg} "
+"forneceu scripts e comandos de banco de dados para desfazer operações "
+"específicas do pacote e os executará caso existam. Então ele perguntará se "
+"você quer remover o banco de dados e revogar os privilégios padrão para o "
+"usuário do ${pkg}. Caso você não queira nada disso, ou caso queira fazer "
+"isso manualmente, você deve recusar essa opção."
 
 #. Type: select
 #. Description
@@ -334,15 +338,13 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
 #| msgid "Do you want to purge the database for ${pkg}?"
 msgid "Purge the database for ${pkg}?"
-msgstr "Você quer apagar o banco de dados para ${pkg}?"
+msgstr "Remover o banco de dados para ${pkg}?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
 #| msgid ""
 #| "If you no longer need the database for ${pkg}, you can choose to remove "
 #| "it now."
@@ -351,13 +353,13 @@ msgid ""
 "database user of ${pkg}, you can choose to remove the database and revoke "
 "the privileges now."
 msgstr ""
-"Se você não precisa mais do banco de dados para o ${pkg}, você pode escolher "
-"removê-lo agora."
+"Se você não precisa mais do banco de dados para o ${pkg}, nem dos "
+"privilégios do usuário do banco de dados do ${pkg}, você pode escolher "
+"remover o banco de dados e revogar os privilégios agora."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
 #| msgid ""
 #| "If you no longer have need of the data being stored by ${pkg}, you should "
 #| "choose this option.  If you want to keep this data, or if you would "
@@ -374,17 +376,14 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:10001
-#, fuzzy
 #| msgid "Do you want to back up the database for ${pkg} before upgrading?"
 msgid "Back up the database for ${pkg} before upgrading?"
 msgstr ""
-"Você quer fazer uma cópia de segurança do banco de dados do ${pkg} antes de "
-"atualizar?"
+"Fazer uma cópia de segurança do banco de dados do ${pkg} antes de atualizar?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:10001
-#, fuzzy
 #| msgid ""
 #| "The underlying database for ${pkg} needs to be upgraded as part of the "
 #| "installation process.  Just in case, the database can be backed up before "
@@ -498,6 +497,25 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
+"Felizmente, ${dbfile} deve conter uma cópia de segurança do banco de dados, "
+"feita imediatamente antes da atualização (a menos que o erro tenha ocorrido "
+"durante a criação da cópia de segurança, em tal caso, nenhuma alteração terá "
+"sido aplicada ainda). As suas opções são:\n"
+" * cancelar - Faz a operação falhar; você terá que rebaixar a versão,\n"
+"   reinstalar, reconfigurar este pacote, ou então intervir manualmente\n"
+"   para continuar a usá-lo. Isso também geralmente impactará na\n"
+"   capacidade de instalar outros pacotes até que a falha na instalação\n"
+"   seja resolvida.\n"
+" * tentar novamente - Repete todas as questões sobre configuração\n"
+"   (incluindo aquelas que você pode ter perdido devido à configuração\n"
+"   de prioridade do debconf) e faz outra tentativa de executar a\n"
+"   operação.\n"
+" * tentar novamente (pular as questões) - Imediatamente tenta executar\n"
+"   a operação novamente, pulando todas as questões. Isso normalmente é\n"
+"   útil somente caso você tenha resolvido o problema subjacente desde\n"
+"   o momento em que o erro ocorreu.\n"
+" * ignorar - Continua a operação ignorando os erros do dbconfig-common.\n"
+"   Isso geralmente deixará este pacote sem um banco de dados funcional."
 
 #. Type: select
 #. Description
@@ -529,6 +547,22 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
+"As suas opções são:\n"
+" * cancelar - Faz a operação falhar; você terá que rebaixar a versão,\n"
+"   reinstalar, reconfigurar este pacote, ou então intervir manualmente\n"
+"   para continuar a usá-lo. Isso também geralmente impactará na\n"
+"   capacidade de instalar outros pacotes até que a falha na instalação\n"
+"   seja resolvida.\n"
+" * tentar novamente - Repete todas as questões sobre configuração\n"
+"   (incluindo aquelas que você pode ter perdido devido à configuração\n"
+"   de prioridade do debconf) e faz outra tentativa de executar a\n"
+"   operação.\n"
+" * tentar novamente (pular as questões) - Imediatamente tenta executar\n"
+"   a operação novamente, pulando todas as questões. Isso normalmente é\n"
+"   útil somente caso você tenha resolvido o problema subjacente desde\n"
+"   o momento em que o erro ocorreu.\n"
+" * ignorar - Continua a operação ignorando os erros do dbconfig-common.\n"
+"   Isso geralmente deixará este pacote sem um banco de dados funcional."
 
 #. Type: select
 #. Description
@@ -561,6 +595,24 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave the database and user privileges in place."
 msgstr ""
+"Como resultado, não foi possível remover o banco de dados para o ${pkg}. As "
+"suas opções são:\n"
+" * cancelar - Faz a operação falhar; você terá que rebaixar a versão,\n"
+"   reinstalar, reconfigurar este pacote, ou então intervir manualmente\n"
+"   para continuar a usá-lo. Isso também geralmente impactará na\n"
+"   capacidade de instalar outros pacotes até que a falha na instalação\n"
+"   seja resolvida.\n"
+" * tentar novamente - Repete todas as questões sobre configuração\n"
+"   (incluindo aquelas que você pode ter perdido devido à configuração\n"
+"   de prioridade do debconf) e faz outra tentativa de executar a\n"
+"   operação.\n"
+" * tentar novamente (pular as questões) - Imediatamente tenta executar\n"
+"   a operação novamente, pulando todas as questões. Isso normalmente é\n"
+"   útil somente caso você tenha resolvido o problema subjacente desde\n"
+"   o momento em que o erro ocorreu.\n"
+" * ignorar - Continua a operação ignorando os erros do dbconfig-common.\n"
+"   Isso geralmente deixará o banco de dados e os privilégios de usuário\n"
+"   intocados."
 
 #. Type: select
 #. Description
@@ -578,7 +630,7 @@ msgid ""
 msgstr ""
 "Configurar o banco de dados para ${pkg} requer que o pacote ${dbpackage} "
 "seja instalado e configurado primeiro, o que não é algo que possa ser "
-"checado automaticamente."
+"verificado automaticamente."
 
 #. Type: select
 #. Description
@@ -595,6 +647,17 @@ msgid ""
 "* ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "  This will usually leave this package without a functional database."
 msgstr ""
+"As suas opções são:\n"
+" * cancelar - Escolha esta opção quando estiver em dúvida e instale o\n"
+"   o ${dbpackage} antes de continuar com a configuração deste pacote.\n"
+"   Isso faz a instalação do ${pkg} falhar por enquanto.\n"
+" * tentar novamente - Repete todas as questões sobre configuração\n"
+"   (incluindo aquelas que você pode ter perdido devido à configuração\n"
+"   de prioridade do debconf) e faz outra tentativa de executar a\n"
+"   operação. Escolha esta opção caso você tenha escolhido o tipo\n"
+"   errado de banco de dados por engano.\n"
+" * ignorar - Continua a operação ignorando os erros do dbconfig-common.\n"
+"   Isso geralmente deixará este pacote sem um banco de dados funcional."
 
 #. Type: select
 #. Description
@@ -621,7 +684,6 @@ msgstr "Número de porta para o serviço ${dbvendor}:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:19001
-#, fuzzy
 #| msgid ""
 #| "Please specify the port the ${dbvendor} database on the remote host is "
 #| "running on.  To use the default port, leave this field blank."
@@ -679,7 +741,6 @@ msgstr "Usuário ${dbvendor} para o ${pkg}:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:22001
-#, fuzzy
 #| msgid ""
 #| "Please provide a ${dbvendor} username for ${pkg} to register with the "
 #| "database server.  A ${dbvendor} user is not necessarily the same as a "
@@ -697,7 +758,6 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:22001
-#, fuzzy
 #| msgid ""
 #| "This is the user which will own the database, tables and other objects to "
 #| "be created by this installation.  This user will have complete freedom to "
@@ -718,6 +778,8 @@ msgid ""
 "If your username contains an @, you need to specify the domain as well (see "
 "below)."
 msgstr ""
+"Caso o seu nome de usuário contenha um \"@\", você precisa especificar o "
+"domínio também (veja abaixo)."
 
 #. Type: string
 #. Description
@@ -726,6 +788,8 @@ msgid ""
 "Advanced usage: if you need to define the domain that the user will log in "
 "from, you can write \"username@domain\"."
 msgstr ""
+"Uso avançado: caso você precise definir o domínio a partir do qual o usuário "
+"logará, você pode escrever \"nome_do_usuário@domínio\"."
 
 #. Type: string
 #. Description
@@ -758,10 +822,9 @@ msgstr ""
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
-#, fuzzy
 #| msgid "unix socket"
 msgid "Unix socket"
-msgstr "socket unix"
+msgstr "socket Unix"
 
 #. Type: select
 #. Choices
@@ -769,7 +832,7 @@ msgstr "socket unix"
 #. Choices
 #: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
 msgid "TCP/IP"
-msgstr ""
+msgstr "TCP/IP"
 
 #. Type: select
 #. Description
@@ -780,7 +843,6 @@ msgstr "Método de conexão para a base de dados MySQL do ${pkg}:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:24002
-#, fuzzy
 #| msgid ""
 #| "By default, ${pkg} will be configured to use a MySQL server through a "
 #| "local unix socket (this provides the best performance). However, if you "
@@ -793,9 +855,9 @@ msgid ""
 "option from the choices here."
 msgstr ""
 "Por padrão, o ${pkg} será configurado para usar um servidor MySQL através de "
-"um socket unix local (isso fornece o melhor desempenho). No entanto, se você "
-"quiser conectar com um método diferente, ou a um servidor totalmente "
-"diferente, selecione uma opção entre as alternativas abaixo."
+"um socket Unix local (isso fornece o melhor desempenho). Para conectar com "
+"um método diferente, ou a um servidor totalmente diferente, selecione a "
+"opção apropriada entre as alternativas apresentadas aqui."
 
 #. Type: password
 #. Description
@@ -808,7 +870,6 @@ msgstr "Senha MySQL da aplicação para o ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:29001
-#, fuzzy
 #| msgid ""
 #| "Please provide a password for ${pkg} to register with the database "
 #| "server.  If left blank, a random password will be generated."
@@ -832,7 +893,6 @@ msgstr "Nome do usuário administrativo do banco de dados:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
-#, fuzzy
 #| msgid ""
 #| "Please provide the name of the account with which this package should "
 #| "perform administrative actions.  This user is the one which is able to "
@@ -843,13 +903,12 @@ msgid ""
 "create new database users."
 msgstr ""
 "Por favor, forneça o nome da conta com a qual este pacote deverá executar "
-"ações administrativas. Este usuário é o que é capaz de criar novos usuários "
-"do banco de dados."
+"ações administrativas. Este usuário é o que tem o poder de criar novos "
+"usuários do banco de dados."
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:26001
-#, fuzzy
 #| msgid ""
 #| "For MySQL, this is almost always \"root\".  Note that this is NOT the "
 #| "same as the UNIX login \"root\"."
@@ -857,8 +916,8 @@ msgid ""
 "For MySQL, this is almost always \"root\". Note that this is not the same as "
 "the Unix login \"root\"."
 msgstr ""
-"Para o MySQL, quase sempre esse usuário se chama \"root\". Note que ele NÃO "
-"é o mesmo que o login UNIX \"root\"."
+"Para o MySQL, quase sempre esse usuário se chama \"root\". Note que ele não "
+"é o mesmo que o login Unix \"root\"."
 
 #. Type: password
 #. Description
@@ -869,7 +928,6 @@ msgstr "Senha do usuário administrativo do banco de dados:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:27001
-#, fuzzy
 #| msgid ""
 #| "Please provide the password for the administrative account with which "
 #| "this package should create its MySQL database and user."
@@ -877,14 +935,14 @@ msgid ""
 "Please provide the password for the administrative account \"${dbadmin}\" "
 "with which this package should create its MySQL database and user."
 msgstr ""
-"Por favor, forneça a senha da conta administrativa com a qual este pacote "
-"deve criar seu banco de dados MySQL e seu usuário."
+"Por favor, forneça a senha da conta administrativa \"${dbadmin}\" com a qual "
+"este pacote deve criar seu banco de dados MySQL e seu usuário."
 
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:28001
 msgid "TCP/IP + SSL"
-msgstr ""
+msgstr "TCP/IP + SSL"
 
 #. Type: select
 #. Description
@@ -895,7 +953,6 @@ msgstr "Método de conexão para a base de dados PostgreSQL do ${pkg}:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28002
-#, fuzzy
 #| msgid ""
 #| "By default, ${pkg} will be configured to use a PostgreSQL server through "
 #| "a local unix socket (this provides the best performance). However, if you "
@@ -908,9 +965,9 @@ msgid ""
 "option from the choices here."
 msgstr ""
 "Por padrão, o ${pkg} será configurado para usar um servidor PostgreSQL "
-"através de um socket unix local (isso fornece o melhor desempenho). No "
-"entanto, se você quiser conectar com um método diferente, ou a um servidor "
-"totalmente diferente, selecione uma opção entre as alternativas abaixo."
+"através de um socket Unix local (isso fornece o melhor desempenho). Para "
+"conectar com um método diferente, ou a um servidor totalmente diferente, "
+"selecione a opção apropriada entre as alternativas apresentadas aqui."
 
 #. Type: password
 #. Description
@@ -921,7 +978,6 @@ msgstr "Senha da aplicação PostgreSQL para o ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:29001
-#, fuzzy
 #| msgid ""
 #| "If you are using \"ident\" based authentication, the supplied password "
 #| "will not be used and can be left blank.  Otherwise, PostgreSQL access may "
@@ -931,10 +987,10 @@ msgid ""
 "used and can be left blank. Otherwise, PostgreSQL access may need to be "
 "reconfigured to allow password-authenticated access."
 msgstr ""
-"Se você está usando autenticação baseada em \"ident\", a senha fornecida não "
-"será usada e pode ser deixada em branco. Caso contrário, o acesso ao "
-"PostgreSQL pode precisar ser reconfigurado para permitir o acesso baseado em "
-"autenticação por senha."
+"Se você está usando autenticação \"ident\", a senha fornecida não será usada "
+"e pode ser deixada em branco. Caso contrário, o acesso ao PostgreSQL pode "
+"precisar ser reconfigurado para permitir o acesso baseado em autenticação "
+"por senha."
 
 #. Type: password
 #. Description
@@ -945,7 +1001,6 @@ msgstr "Senha do seu usuário administrativo do banco de dados:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:31001
-#, fuzzy
 #| msgid ""
 #| "Please provide the password for the account with which this package "
 #| "should perform administrative actions."
@@ -953,13 +1008,12 @@ msgid ""
 "Please provide the password for the ${dbadmin} account with which this "
 "package should perform administrative actions."
 msgstr ""
-"Por favor, informe a senha para a conta com a qual esse pacote deve executar "
-"ações administrativas."
+"Por favor, informe a senha para a conta ${dbadmin} com a qual esse pacote "
+"deve executar ações administrativas."
 
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:31001
-#, fuzzy
 #| msgid ""
 #| "For a standard PostgreSQL package installation, a database password is "
 #| "not required, since authentication is done at the system level."
@@ -967,8 +1021,8 @@ msgid ""
 "For a standard PostgreSQL installation, a database password is not required, "
 "since authentication is done at the system level."
 msgstr ""
-"Para uma instalação padrão do pacote PostgreSQL, uma senha do banco de dados "
-"não é necessária, já que a autenticação é feita em nível de sistema."
+"Para uma instalação padrão do PostgreSQL, uma senha do banco de dados não é "
+"necessária, já que a autenticação é feita em nível de sistema."
 
 #. Type: select
 #. Choices
@@ -995,7 +1049,6 @@ msgstr "Método para autenticar o administrador do PostgreSQL:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002
-#, fuzzy
 #| msgid ""
 #| "PostgreSQL servers provide several different mechanisms for "
 #| "authenticating connections.  Please select what method the administrative "
@@ -1014,7 +1067,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
 #| msgid ""
 #| "With \"ident\" authentication on the local machine, the server will check "
 #| "that the owner of the unix socket is allowed to connect."
@@ -1023,14 +1075,13 @@ msgid ""
 "that the owner of the Unix socket is allowed to connect."
 msgstr ""
 "Com autenticação \"ident\" na máquina local, o servidor verificará que ao "
-"dono do socket unix é permitido conectar."
+"dono do socket Unix é permitido conectar."
 
 #. Type: select
 #. Description
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
 #| msgid ""
 #| "With \"ident\" authentication to remote hosts, RFC 1413 based ident is "
 #| "used (note this can be considered a security risk)."
@@ -1038,15 +1089,14 @@ msgid ""
 "With \"ident\" authentication to remote hosts, RFC-1413-based ident is used "
 "(which can be considered a security risk)."
 msgstr ""
-"Com autenticação \"ident\" para máquinas remotas, o ident baseado no RFC "
-"1413 é usado (note que isso pode ser considerado um risco de segurança)."
+"Com autenticação \"ident\" para máquinas remotas, o ident baseado na RFC "
+"1413 é usado (o que pode ser considerado um risco de segurança)."
 
 #. Type: select
 #. Description
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
 #| msgid ""
 #| "With \"password\" authentication, a password will be passed to the server "
 #| "for use with some authentication backend (such as \"md5\" or \"pam\").  "
@@ -1059,7 +1109,7 @@ msgid ""
 "your connection is not configured to use SSL."
 msgstr ""
 "Com autenticação \"password\", uma senha será passada ao servidor para uso "
-"com algum backend de autenticação (como \"md5\" ou \"pam\"). Note que a "
+"com algum backend de autenticação (como \"MD5\" ou \"PAM\"). Note que a "
 "senha continua a ser passada em texto puro através das conexões de rede se "
 "sua conexão não está configurada para usar SSL."
 
@@ -1068,7 +1118,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
 #| msgid ""
 #| "For a standard PostgreSQL package installation running on the same host, "
 #| "\"ident\" is recommended."
@@ -1076,8 +1125,8 @@ msgid ""
 "For a standard PostgreSQL installation running on the same host, \"ident\" "
 "is recommended."
 msgstr ""
-"Para uma instalação padrão do pacote PostgreSQL executando na mesma máquina, "
-"o \"ident\" é recomendado."
+"Para uma instalação padrão do PostgreSQL executando na mesma máquina, o "
+"\"ident\" é recomendado."
 
 #. Type: select
 #. Description
@@ -1088,7 +1137,6 @@ msgstr "Método para autenticar o usuário PostgreSQL:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:33002
-#, fuzzy
 #| msgid ""
 #| "PostgreSQL servers provide several different mechanisms for "
 #| "authenticating connections.  Please select what method the database user "
@@ -1129,7 +1177,6 @@ msgstr "Mudar a configuração do PostgreSQL automaticamente?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:35001
-#, fuzzy
 #| msgid ""
 #| "It has been determined that the database installation for ${pkg} can not "
 #| "be automatically accomplished without making changes to the PostgreSQL "
@@ -1158,7 +1205,6 @@ msgstr "Reverter a configuração do PostgreSQL automaticamente?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:36001
-#, fuzzy
 #| msgid ""
 #| "As ${pkg} is now being removed, it may no longer be necessary to have an "
 #| "access control entry in the PostgreSQL server's configuration. While "
