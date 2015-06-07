@@ -70,7 +70,10 @@ msgid ""
 "passwords when you configure, upgrade, or remove applications with dbconfig-"
 "common. These passwords will be stored in debconf's configuration database "
 "only for as long as they are needed."
-msgstr "기본값을 사용하는 경우에는 dbconfig-common을 통해 응용프로그램을 설정하거나, 업그레이드하거나, 제거할 때마다 관리자용 데이터베이스의 암호를 물어봅니다. 암호는 debconf의 설정 데이터베이스에 저장하지 않습니다."
+msgstr ""
+"기본값을 사용하는 경우에는 dbconfig-common을 통해 응용프로그램을 설정하거나, "
+"업그레이드하거나, 제거할 때마다 관리자용 데이터베이스의 암호를 물어봅니다. 암"
+"호는 debconf의 설정 데이터베이스에 저장하지 않습니다."
 
 #. Type: boolean
 #. Description
@@ -79,7 +82,10 @@ msgid ""
 "This behavior can be disabled, in which case the passwords will remain in "
 "the debconf database. This database is protected by Unix file permissions, "
 "though this is less secure and thus not the default setting."
-msgstr "이 기본 방식과 다르게 하면, 이 암호를 debconf 설정 데이터베이스에 저장합니다. 이 설정 데이터베이스는 유닉스 파일 권한을 통해 보호되지만, 보안상 덜 안전하므로 기본값이 아닙니다."
+msgstr ""
+"이 기본 방식과 다르게 하면, 이 암호를 debconf 설정 데이터베이스에 저장합니"
+"다. 이 설정 데이터베이스는 유닉스 파일 권한을 통해 보호되지만, 보안상 덜 안전"
+"하므로 기본값이 아닙니다."
 
 #. Type: boolean
 #. Description
@@ -164,7 +170,10 @@ msgid ""
 "that already exists, the old database will be dropped without further "
 "questions. In that case a backup of the original database is made in /var/"
 "tmp/."
-msgstr "주의: 데이터베이스를 다시 설치하겠다고 선택한 다음 기존의 데이터베이스와 같은 이름으로 설치하면, 기존의 설정 데이터베이스를 지웁니다. 이 경우 기존 데이터베이스의 백업이 /var/tmp/ 위치에 만들어집니다."
+msgstr ""
+"주의: 데이터베이스를 다시 설치하겠다고 선택한 다음 기존의 데이터베이스와 같"
+"은 이름으로 설치하면, 기존의 설정 데이터베이스를 지웁니다. 이 경우 기존 데이"
+"터베이스의 백업이 /var/tmp/ 위치에 만들어집니다."
 
 #. Type: boolean
 #. Description
@@ -173,7 +182,10 @@ msgid ""
 "Warning: if you change the name of the database, the old database will not "
 "be removed. If you change the name of the user that connects to the "
 "database, the privileges of the original user will not be revoked."
-msgstr "주의: 데이터베이스의 이름을 바꾸면, 기존 데이터베이스를 제거하지 않습니다. 데이터베이스에 연결하는 사용자의 이름을 바꾸면, 기존 사용자의 권한을 취소하지 않습니다."
+msgstr ""
+"주의: 데이터베이스의 이름을 바꾸면, 기존 데이터베이스를 제거하지 않습니다. 데"
+"이터베이스에 연결하는 사용자의 이름을 바꾸면, 기존 사용자의 권한을 취소하지 "
+"않습니다."
 
 #. Type: boolean
 #. Description
@@ -222,7 +234,9 @@ msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database and the privileges for the user associated with this "
 "package."
-msgstr "${pkg} 패키지를 제거할 예정이므로, 이 패키지의 데이터베이스와 이 패키지와 관련된 사용자 권한이 필요 없을 수도 있습니다."
+msgstr ""
+"${pkg} 패키지를 제거할 예정이므로, 이 패키지의 데이터베이스와 이 패키지와 관"
+"련된 사용자 권한이 필요 없을 수도 있습니다."
 
 #. Type: boolean
 #. Description
@@ -230,7 +244,9 @@ msgstr "${pkg} 패키지를 제거할 예정이므로, 이 패키지의 데이�
 msgid ""
 "Please choose whether database removal and privilege revocation should be "
 "handled with dbconfig-common."
-msgstr "설정 데이터베이스 제거와 권한 취소를 dbconfig-common에서 처리할지 여부를 선택하십시오."
+msgstr ""
+"설정 데이터베이스 제거와 권한 취소를 dbconfig-common에서 처리할지 여부를 선택"
+"하십시오."
 
 #. Type: boolean
 #. Description
@@ -242,7 +258,12 @@ msgid ""
 "revoke the standard privileges for the user of ${pkg}. If you don't want any "
 "of this, or if you want to handle this manually, you should refuse this "
 "option."
-msgstr "이 옵션을 선택하면, dbconfig-common에서는 ${pkg}에 패키지별 실행 취소 스크립트와 데이터베이스 명령이 있는지 확인하고, 있으면 실행합니다. 그러면 데이터베이스를 완전히 지울지 여부를 물어보고, ${pkg} 패키지와 관련된 사용자 권한을 취소합니다. 이렇게 하지 않고 싶거나 이 과정을 수동으로 하고 싶으면, 이 옵션을 거절하십시오."
+msgstr ""
+"이 옵션을 선택하면, dbconfig-common에서는 ${pkg}에 패키지별 실행 취소 스크립"
+"트와 데이터베이스 명령이 있는지 확인하고, 있으면 실행합니다. 그러면 데이터베"
+"이스를 완전히 지울지 여부를 물어보고, ${pkg} 패키지와 관련된 사용자 권한을 취"
+"소합니다. 이렇게 하지 않고 싶거나 이 과정을 수동으로 하고 싶으면, 이 옵션을 "
+"거절하십시오."
 
 #. Type: select
 #. Description
@@ -273,7 +294,9 @@ msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
 "database user of ${pkg}, you can choose to remove the database and revoke "
 "the privileges now."
-msgstr "${pkg}에서 사용하는 데이터베이스와 이 패키지와 관련된 사용자 권한이 필요없으면, 지금 제거할 수 있습니다."
+msgstr ""
+"${pkg}에서 사용하는 데이터베이스와 이 패키지와 관련된 사용자 권한이 필요없으"
+"면, 지금 제거할 수 있습니다."
 
 #. Type: boolean
 #. Description
@@ -402,7 +425,9 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
-"다행히, ${dbfile}에 업그레이드 전에 만든 데이터베이스 백업이 들어 있습니다. (백업을 만들 때 오류가 발생하지 않았다면. 오류가 발생했다면 아무 것도 만들지 않습니다.) 다음 중 하나를 할 수 있습니다:\n"
+"다행히, ${dbfile}에 업그레이드 전에 만든 데이터베이스 백업이 들어 있습니다. "
+"(백업을 만들 때 오류가 발생하지 않았다면. 오류가 발생했다면 아무 것도 만들지 "
+"않습니다.) 다음 중 하나를 할 수 있습니다:\n"
 " * 중지 - 작업을 실패한 상태로 중지합니다. 이 상태에서는 이 패키지를\n"
 "   다운그레이드, 다시 설치, 다시 설정하거나 수동으로 무언가 해야\n"
 "   사용할 수 있습니다. 이 상태를 해결하지 않으면 다른 패키지 설치에\n"
@@ -489,7 +514,8 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave the database and user privileges in place."
 msgstr ""
-"결과적으로 ${pkg}의 데이터베이스를 제거할 수 없었습니다. 다음 중 하나를 할 수 있습니다:\n"
+"결과적으로 ${pkg}의 데이터베이스를 제거할 수 없었습니다. 다음 중 하나를 할 "
+"수 있습니다:\n"
 " * 중지 - 작업을 실패한 상태로 중지합니다. 이 상태에서는 이 패키지를\n"
 "   다운그레이드, 다시 설치, 다시 설정하거나 수동으로 무언가 해야\n"
 "   사용할 수 있습니다. 이 상태를 해결하지 않으면 다른 패키지 설치에\n"
@@ -523,16 +549,16 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:17001
 msgid ""
-"Your options are: * abort - Choose this when in doubt and install "
-"${dbpackage} before\n"
-"  continuing with the configuration of this package. This causes the\n"
-"  installation of ${pkg} to fail for now.\n"
-"* retry - Prompts once more with all the configuration questions\n"
-"  (including ones you may have missed due to the debconf priority\n"
-"  setting) and makes another attempt at performing the operation.\n"
-"  Choose this if you chose the wrong database type by mistake.\n"
-"* ignore - Continues the operation ignoring dbconfig-common errors.\n"
-"  This will usually leave this package without a functional database."
+"Your options are:\n"
+" * abort - Choose this when in doubt and install ${dbpackage} before\n"
+"   continuing with the configuration of this package. This causes the\n"
+"   installation of ${pkg} to fail for now.\n"
+" * retry - Prompts once more with all the configuration questions\n"
+"   (including ones you may have missed due to the debconf priority\n"
+"   setting) and makes another attempt at performing the operation.\n"
+"   Choose this if you chose the wrong database type by mistake.\n"
+" * ignore - Continues the operation ignoring dbconfig-common errors.\n"
+"   This will usually leave this package without a functional database."
 msgstr ""
 "다음 중 하나를 할 수 있습니다:\n"
 " * 중지 - 잘 모르겠으면 이 옵션을 선택하십시오. 이 패키지의 설정을\n"
@@ -647,7 +673,9 @@ msgstr ""
 msgid ""
 "If your username contains an @, you need to specify the domain as well (see "
 "below)."
-msgstr "사용자 이름에 @ 문자가 들어 있는 경우, 도메인도 같이 써야 합니다. (아래 참고.)"
+msgstr ""
+"사용자 이름에 @ 문자가 들어 있는 경우, 도메인도 같이 써야 합니다. (아래 참"
+"고.)"
 
 #. Type: string
 #. Description
@@ -655,7 +683,9 @@ msgstr "사용자 이름에 @ 문자가 들어 있는 경우, 도메인도 같�
 msgid ""
 "Advanced usage: if you need to define the domain that the user will log in "
 "from, you can write \"username@domain\"."
-msgstr "고급 사용: 사용자의 로그인 위치를 뜻하는 도메인을 지정하려면 \"username@domain\" 같이 쓰십시오."
+msgstr ""
+"고급 사용: 사용자의 로그인 위치를 뜻하는 도메인을 지정하려면 "
+"\"username@domain\" 같이 쓰십시오."
 
 #. Type: string
 #. Description
@@ -759,7 +789,9 @@ msgstr ""
 msgid ""
 "For MySQL, this is almost always \"root\". Note that this is not the same as "
 "the Unix login \"root\"."
-msgstr "MySQL에서는 대부분 \"root\"입니다. 참고로 이 계정은 유닉스의 \"root\" 로그인과는 다릅니다."
+msgstr ""
+"MySQL에서는 대부분 \"root\"입니다. 참고로 이 계정은 유닉스의 \"root\" 로그인"
+"과는 다릅니다."
 
 #. Type: password
 #. Description
@@ -773,7 +805,9 @@ msgstr "데이터베이스 관리자 계정의 암호:"
 msgid ""
 "Please provide the password for the administrative account \"${dbadmin}\" "
 "with which this package should create its MySQL database and user."
-msgstr "이 패키지가 MySQL 데이터베이스와 사용자를 생성할 때 사용할 관리자 계정 \"${dbadmin}\"의 암호를 입력하십시오."
+msgstr ""
+"이 패키지가 MySQL 데이터베이스와 사용자를 생성할 때 사용할 관리자 계정 "
+"\"${dbadmin}\"의 암호를 입력하십시오."
 
 #. Type: select
 #. Choices
@@ -831,7 +865,9 @@ msgstr "데이터베이스 관리자 계정의 암호:"
 msgid ""
 "Please provide the password for the ${dbadmin} account with which this "
 "package should perform administrative actions."
-msgstr "이 패키지가 관리 작업을 수행할 때 사용할 ${dbadmin} 관리자 계정의 암호를 입력하십시오."
+msgstr ""
+"이 패키지가 관리 작업을 수행할 때 사용할 ${dbadmin} 관리자 계정의 암호를 입력"
+"하십시오."
 
 #. Type: password
 #. Description
