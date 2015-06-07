@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-05-19 15:29+0200\n"
+"POT-Creation-Date: 2015-06-07 21:03+0200\n"
 "PO-Revision-Date: 2009-02-07 16:48+0100\n"
 "Last-Translator: Miroslav Kure <kurem@debian.cz>\n"
 "Language-Team: Czech <debian-l10n-czech@lists.debian.org>\n"
@@ -473,6 +473,10 @@ msgstr "Při aktualizaci databáze se objevila chyba:"
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
 #: ../dbconfig-common.templates:14002
 msgid ""
 "Fortunately, ${dbfile} should hold a backup of the database, made just "
@@ -506,6 +510,10 @@ msgstr "Při instalaci databáze se objevila chyba:"
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
 #: ../dbconfig-common.templates:15002
 msgid ""
 "Your options are:\n"
@@ -537,6 +545,10 @@ msgstr "Při odstraňování databáze se objevila chyba:"
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
 #: ../dbconfig-common.templates:16002
 msgid ""
 "As a result it was not possible to remove the database for ${pkg}. Your "
@@ -574,6 +586,12 @@ msgstr ""
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
+#. Additionally, ${dbpackage} can be replaced with "mysql-server", so
+#. that length suits, but ${pkg} usually will expand more.
 #: ../dbconfig-common.templates:17001
 msgid ""
 "Your options are:\n"

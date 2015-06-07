@@ -154,6 +154,11 @@ Type: select
 __Choices: abort, retry, retry (skip questions), ignore
 Default: abort
 #flag:translate!:3
+#flag:comment:4
+# Translators, note that the bullets have a leading space which means
+# that debconf will not word-wrap those lines. This means that you
+# will have to make sure that all lines in the list end with \n and
+# you will have to keep the lines below 72 characters to avoid problems.
 _Description: Next step for database upgrade:
  An error occurred while upgrading the database:
  .
@@ -180,6 +185,11 @@ Type: select
 __Choices: abort, retry, retry (skip questions), ignore
 Default: abort
 #flag:translate!:3
+#flag:comment:4
+# Translators, note that the bullets have a leading space which means
+# that debconf will not word-wrap those lines. This means that you
+# will have to make sure that all lines in the list end with \n and
+# you will have to keep the lines below 72 characters to avoid problems.
 _Description: Next step for database installation:
  An error occurred while installing the database:
  .
@@ -204,6 +214,11 @@ Type: select
 __Choices: abort, retry, retry (skip questions), ignore
 Default: abort
 #flag:translate!:3
+#flag:comment:4
+# Translators, note that the bullets have a leading space which means
+# that debconf will not word-wrap those lines. This means that you
+# will have to make sure that all lines in the list end with \n and
+# you will have to keep the lines below 72 characters to avoid problems.
 _Description: Next step for database removal:
  An error occurred while removing the database:
  .
@@ -228,6 +243,13 @@ Template: dbconfig-common/missing-db-package-error
 Type: select
 Choices: abort, retry, ignore
 Default: abort
+#flag:comment:3
+# Translators, note that the bullets have a leading space which means
+# that debconf will not word-wrap those lines. This means that you
+# will have to make sure that all lines in the list end with \n and
+# you will have to keep the lines below 72 characters to avoid problems.
+# Additionally, ${dbpackage} can be replaced with "mysql-server", so
+# that length suits, but ${pkg} usually will expand more.
 _Description: Next step:
  Configuring the database for ${pkg} requires the package ${dbpackage}
  to be installed and configured first, which is not something that can be

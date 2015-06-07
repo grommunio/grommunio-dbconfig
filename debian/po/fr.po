@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fr\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-05-19 15:29+0200\n"
+"POT-Creation-Date: 2015-06-07 21:03+0200\n"
 "PO-Revision-Date: 2009-06-27 14:19+0200\n"
 "Last-Translator: Christian Perrier <bubulle@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -486,6 +486,10 @@ msgstr ""
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
 #: ../dbconfig-common.templates:14002
 msgid ""
 "Fortunately, ${dbfile} should hold a backup of the database, made just "
@@ -519,6 +523,10 @@ msgstr "Une erreur s'est produite lors de la création de la base de données."
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
 #: ../dbconfig-common.templates:15002
 msgid ""
 "Your options are:\n"
@@ -551,6 +559,10 @@ msgstr ""
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
 #: ../dbconfig-common.templates:16002
 msgid ""
 "As a result it was not possible to remove the database for ${pkg}. Your "
@@ -589,6 +601,12 @@ msgstr ""
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
+#. Additionally, ${dbpackage} can be replaced with "mysql-server", so
+#. that length suits, but ${pkg} usually will expand more.
 #: ../dbconfig-common.templates:17001
 msgid ""
 "Your options are:\n"
