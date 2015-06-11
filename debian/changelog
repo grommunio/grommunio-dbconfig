@@ -1,3 +1,23 @@
+dbconfig-common (1.8.51) unstable; urgency=medium
+
+  * Upload to unstable
+  * Extend regression tests
+  * Fix typo in manpage of dbconfig-generate-inlude (Closes: #782280)
+  * Minor improvement to the templates + updated translations
+    - Basque by Iñaki Larrañaga Murgoitio (Closes: #788371)
+    - Brazilian Portuguese by Adriano Rafael Gomes (Closes: #787216)
+    - Catalan by Innocent De Marchi (Closes: #787307)
+    - Danish by Joe Hansen (Closes: #787370)
+    - Dutch by me
+    - French by Julien Patriarca (Closes: #788309)
+    - German by Helge Kreutzmann (Closes: #787296)
+    - Italian by Giuseppe Sacco
+    - Korean by Changwoo Ryu (Closes: #785769)
+    - Russian by Yuri Kozlov (Closes: #786451)
+    - Turkish by Atila KOÇ (Closes: #787401)
+
+ -- Paul Gevers <elbrus@debian.org>  Thu, 11 Jun 2015 20:22:58 +0200
+
 dbconfig-common (1.8.50) experimental; urgency=medium
 
   * Prevent running upgrades twice on error (Closes: #708339)
