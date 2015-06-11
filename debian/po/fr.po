@@ -4,20 +4,21 @@
 #
 # Translators:
 # Christian Perrier <bubulle@debian.org>, 2005, 2006, 2009.
+# Julien Patriarca <leatherface@debian.org>, 2015.
 msgid ""
 msgstr ""
 "Project-Id-Version: fr\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2015-06-07 21:03+0200\n"
-"PO-Revision-Date: 2009-06-27 14:19+0200\n"
-"Last-Translator: Christian Perrier <bubulle@debian.org>\n"
+"PO-Revision-Date: 2015-05-21 08:58+0100\n"
+"Last-Translator: Julien Patriarca <leatherface@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Poedit-SourceCharset: iso-8859-1\n"
-"X-Generator: KBabel 1.11.4\n"
+"X-Generator: Poedit 1.7.6\n"
 
 #. Type: boolean
 #. Description
@@ -29,13 +30,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:2001
-#, fuzzy
-#| msgid ""
-#| "For the database types that support it, dbconfig-common includes support "
-#| "for configuring databases on remote systems.  When installing a package's "
-#| "database via dbconfig-common, the questions related to remote "
-#| "configuration are asked with a priority such that they are skipped for "
-#| "most systems."
 msgid ""
 "For the database types that support it, dbconfig-common includes support for "
 "configuring databases on remote systems. When installing a package's "
@@ -45,9 +39,8 @@ msgstr ""
 "Pour les gestionnaires de bases de données qui le permettent, dbconfig-"
 "common gère la configuration des bases de données sur des systèmes distants. "
 "Lorsque dbconfig-common crée des bases de données pour un paquet, les "
-"questions relatives à la configuration de bases de données distantes sont "
-"posées avec une priorité qui les rendra invisibles sur la plupart des "
-"systèmes."
+"questions relatives à la configuration distante sont posées avec une "
+"priorité qui les rendra invisibles sur la plupart des systèmes."
 
 #. Type: boolean
 #. Description
@@ -77,12 +70,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "By default, you will be prompted for all administrator-level database "
-#| "passwords when you configure, upgrade, or remove applications with "
-#| "dbconfig-common.  These passwords will not be stored in the configuration "
-#| "database (debconf) for any longer than they are needed."
 msgid ""
 "By default, you will be prompted for all administrator-level database "
 "passwords when you configure, upgrade, or remove applications with dbconfig-"
@@ -93,43 +80,33 @@ msgstr ""
 "bases de données lors de chaque configuration, mise à jour ou suppression "
 "des applications qui utilisent dbconfig-common. Ces mots de passe ne seront "
 "pas conservés plus longtemps que nécessaire dans la base de données de "
-"configuration (« debconf »)."
+"configuration debconf."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "This behavior can be disabled, in which case the passwords will remain in "
-#| "the database.  That database is protected by Unix file permissions, "
-#| "though this is less secure and thus not the default setting."
 msgid ""
 "This behavior can be disabled, in which case the passwords will remain in "
 "the debconf database. This database is protected by Unix file permissions, "
 "though this is less secure and thus not the default setting."
 msgstr ""
-"Ce comportement peut être désactivé ; les mots de passe seront alors "
-"conservés dans la base de données. Celle-ci est protégée par les permissions "
-"d'accès aux fichiers correspondants. Cependant, ce comportement moins "
-"sécurisé n'est pas le réglage par défaut."
+"Ce comportement peut être désactivé, les mots de passe seront alors "
+"conservés dans la base de données debconf. La base de données est protégée "
+"par les permissions d'accès aux fichiers correspondants Unix, cependant, ce "
+"comportement moins sécurisé n'est pas le réglage par défaut."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "If you would rather not be bothered for an administrative password every "
-#| "time you upgrade a database application with dbconfig-common, you should "
-#| "choose this option.  Otherwise, you should refuse this option."
 msgid ""
 "If you would rather not be bothered for an administrative password every "
 "time you upgrade a database application with dbconfig-common, you should "
 "choose this option. Otherwise, you should refuse this option."
 msgstr ""
 "Pour ne pas avoir à indiquer un mot de passe d'administration à chaque fois "
-"que vous mettez à jour avec dbconfig-common une application utilisant une "
-"base de données, vous pouvez choisir cette option. Dans le cas contraire, ne "
-"la choisissez pas."
+"que vous mettez à jour avec dbconfig-common la base de données d'une "
+"application, vous pouvez choisir cette option. Dans le cas contraire, ne la "
+"choisissez pas."
 
 #. Type: boolean
 #. Description
@@ -140,38 +117,27 @@ msgstr "Faut-il configurer la base de données de ${pkg} avec dbconfig-common ?
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
-#| msgid ""
-#| "The ${pkg} package must have a database installed and configured before "
-#| "it can be used.  This can be optionally handled with dbconfig-common."
 msgid ""
 "The ${pkg} package must have a database installed and configured before it "
 "can be used. This can be optionally handled with dbconfig-common."
 msgstr ""
 "Le paquet ${pkg} a besoin d'une base de données installée et configurée "
-"avant de pouvoir être utilisé. Si vous le souhaitez, dbconfig-common peut "
-"prendre cette opération en charge."
+"avant de pouvoir être utilisé. Ceci peut si nécessaire être géré par "
+"dbconfig-common."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
-#| msgid ""
-#| "If you are an advanced database administrator and know that you want to "
-#| "perform this configuration manually, or if your database has already been "
-#| "installed and configured, you should refuse this option.  Details on what "
-#| "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
 msgid ""
 "If you are an advanced database administrator and know that you want to "
 "perform this configuration manually, or if your database has already been "
 "installed and configured, you should refuse this option. Details on what "
 "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
 msgstr ""
-"Si vous êtes un administrateur de bases de données expérimenté et si vous "
-"savez que vous voulez procéder à cette configuration vous-même, ou si votre "
-"base de données est déjà installée et configurée, vous pouvez refuser cette "
-"option. Des précisions sur la procédure se trouvent dans /usr/share/doc/"
-"${pkg}."
+"Si vous êtes un administrateur de bases de données expérimenté et savez que "
+"vous voulez procéder à cette configuration vous-même, ou si votre base de "
+"données est déjà installée et configurée, vous pouvez refuser cette option. "
+"Des précisions sur la procédure se trouvent dans /usr/share/doc/${pkg}."
 
 #. Type: boolean
 #. Description
@@ -198,19 +164,14 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:5001
-#, fuzzy
-#| msgid ""
-#| "If you wish to reinstall the database for ${pkg}, you should select this "
-#| "option.  If you do not wish to do so (if you are reconfiguring the "
-#| "package for unrelated reasons), you should not select this option."
 msgid ""
 "If you wish to reinstall the database for ${pkg}, you should select this "
 "option. If you do not wish to do so (if you are reconfiguring the package "
 "for unrelated reasons), you should not select this option."
 msgstr ""
 "Si vous souhaitez réinstaller la base de données de ${pkg}, vous devriez "
-"choisir cette option. Dans le cas contraire, ou si vous reconfigurez le "
-"paquet pour d'autres raisons, ne la choisissez pas."
+"choisir cette option. Dans le cas contraire, (ou si vous reconfigurez le "
+"paquet pour d'autres raisons), ne la choisissez pas."
 
 #. Type: boolean
 #. Description
@@ -221,6 +182,10 @@ msgid ""
 "questions. In that case a backup of the original database is made in /var/"
 "tmp/."
 msgstr ""
+"Avertissement : Si vous choisissez de réinstaller la base de données avec un "
+"nom qui existe déjà, la base de données précédente sera écrasée sans autre "
+"avertissement. Dans ce cas une sauvegarde de la première base de données est "
+"effectuée dans /var/tmp."
 
 #. Type: boolean
 #. Description
@@ -230,6 +195,10 @@ msgid ""
 "be removed. If you change the name of the user that connects to the "
 "database, the privileges of the original user will not be revoked."
 msgstr ""
+"Avetissement : Si vous modifiez le nom de la base de doonées, la base de "
+"données précédente ne sera pas supprimée. Si vous modifiez le nom de "
+"l'utilisateur qui se connecte à la base de données, les droits du premier "
+"utilisateur ne seront pas révoqués."
 
 #. Type: boolean
 #. Description
@@ -241,11 +210,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
-#, fuzzy
-#| msgid ""
-#| "According to the maintainer for this package, database upgrade operations "
-#| "need to be performed on ${pkg}.  Typically, this is due to changes in how "
-#| "a new upstream version of the package needs to store its data."
 msgid ""
 "According to the maintainer for this package, database upgrade operations "
 "need to be performed on ${pkg}. Typically, this is due to changes in how a "
@@ -253,17 +217,11 @@ msgid ""
 msgstr ""
 "Selon le responsable de ce paquet, une mise à jour de la base de données "
 "pour ${pkg} est nécessaire. Cela est habituellement dû à des changements "
-"dans la manière dont le nouveau paquet enregistre ses données."
+"dans la manière dont la nouvelle version du paquet enregistre ses données."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
-#, fuzzy
-#| msgid ""
-#| "If you want to handle this process manually, you should refuse this "
-#| "option.  Otherwise, you should choose this option. During the upgrade, a "
-#| "backup of the database will be made in /var/cache/dbconfig-common/"
-#| "backups, from which the database can be restored in the case of problems."
 msgid ""
 "If you want to handle this process manually, you should refuse this option. "
 "Otherwise, you should choose this option. During the upgrade, a backup of "
@@ -272,7 +230,7 @@ msgid ""
 msgstr ""
 "Si vous désirez vous occuper de ce processus vous-même, vous pouvez refuser "
 "cette option. Sinon, acceptez-la. Lors d'une mise à jour, une sauvegarde de "
-"la base de données sera effectuée dans /var/cache/dbconfig-common/backups ; "
+"la base de données sera effectuée dans /var/cache/dbconfig-common/backups, "
 "en cas de problème, vous pourrez restaurer les données à partir de celle-ci. "
 
 #. Type: boolean
@@ -286,28 +244,23 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
-#| msgid ""
-#| "Since you are removing ${pkg}, it's possible that you no longer want the "
-#| "underlying database."
 msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database and the privileges for the user associated with this "
 "package."
 msgstr ""
 "Comme vous supprimez ${pkg}, il est possible que vous ne vouliez plus "
-"utiliser la base de données qui lui était liée."
+"utiliser la base de données et l'utilisateur qui lui était liés."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
-#| msgid "If you like, database removal can be handled with dbconfig-common."
 msgid ""
 "Please choose whether database removal and privilege revocation should be "
 "handled with dbconfig-common."
 msgstr ""
-"Si vous le souhaitez, dbconfig-common peut supprimer la base de données."
+"Veuillez choisir si dbconfig-common doit supprimer la base de données et "
+"révoquer les droits."
 
 #. Type: boolean
 #. Description
@@ -341,25 +294,20 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid "Do you want to purge the database for ${pkg}?"
 msgid "Purge the database for ${pkg}?"
-msgstr "Faut-il purger la base de données pour ${pkg} ?"
+msgstr "Purger la base de données pour ${pkg} ?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer need the database for ${pkg}, you can choose to remove "
-#| "it now."
 msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
 "database user of ${pkg}, you can choose to remove the database and revoke "
 "the privileges now."
 msgstr ""
-"Si vous n'avez plus besoin de la base de données pour ${pkg}, vous pouvez "
-"choisir de la supprimer maintenant."
+"Si vous n'avez plus besoin de la base de données pour ainsi que des droits "
+"utilisateur pour ${pkg}, vous pouvez choisir de la supprimer et de révoquer "
+"les droits maintenant."
 
 #. Type: boolean
 #. Description
