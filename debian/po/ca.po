@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.8.51\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-05-19 15:29+0200\n"
+"POT-Creation-Date: 2015-06-07 21:03+0200\n"
 "PO-Revision-Date: 2015-05-28 19:00+0100\n"
 "Last-Translator: Innocent De Marchi <tangram.peces@gmail.com>\n"
 "Language-Team: catalan <debian-l10n-catalan@lists.debian.org>\n"
@@ -425,6 +425,10 @@ msgstr "S'ha produït un error mentre es suprimia la base de dades."
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
 #: ../dbconfig-common.templates:14002
 msgid ""
 "Fortunately, ${dbfile} should hold a backup of the database, made just "
@@ -476,6 +480,10 @@ msgstr "S'ha produït un error durant la instal lació de la base de dades:"
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
 #: ../dbconfig-common.templates:15002
 msgid ""
 "Your options are:\n"
@@ -495,7 +503,7 @@ msgstr ""
 "Les opcions són:\n"
 " * avortar - Provoca que l'operació falli; vosté haurà tornar endarrere,\n"
 "   reinstal·lar, reconfigurar el paquet, o bé resoldre la situació\n"
-"   manualment per a continuar fet servir el paquet. La instal·lació\n
+"   manualment per a continuar fet servir el paquet. La instal·lació\n"
 "   d'altres paquets es pot veure afectada mentre es resol l'error en la\n"
 "   instal·lació.\n"
 " * tornar a intentar - Es repeteixen les preguntes sobre la configuració\n"
@@ -506,7 +514,7 @@ msgstr ""
 "   immediatament, sense realitzar preguntes. Aquesta opció és útil si\n"
 "   vosté ja ha resolt el problema subjacent responsable de l'error.\n"
 " * ignorar - Continua l'operació ignorant els errors de «dbconfig-common».\n"
-"   En aquests cas, deixa el paquet sense la base de dades funcional.   "
+"   En aquests cas, deixa el paquet sense la base de dades funcional."
 
 #. Type: select
 #. Description
@@ -522,6 +530,10 @@ msgstr "S'ha produït un error mentre es suprimia la base de dades."
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
 #: ../dbconfig-common.templates:16002
 msgid ""
 "As a result it was not possible to remove the database for ${pkg}. Your "
@@ -577,6 +589,12 @@ msgstr ""
 
 #. Type: select
 #. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
+#. Additionally, ${dbpackage} can be replaced with "mysql-server", so
+#. that length suits, but ${pkg} usually will expand more.
 #: ../dbconfig-common.templates:17001
 msgid ""
 "Your options are:\n"
@@ -597,7 +615,7 @@ msgstr ""
 " * tornar a intentar - Repeteix totes les preguntes sobre la configuració\n"
 "   (incloses les que s'han perdut degut a la configuració de prioritats de\n"
 "   «debconf» i fa un altra intent de realitzar l'operació.\n"
-"   Seleccioni aquesta opció si es va equivocar en seleccionar el tipus de "
+"   Seleccioni aquesta opció si es va equivocar en seleccionar el tipus de\n"
 "   base de dades.\n"
 " * ignorar - Continua l'operació ignorant els errors de «dbconfig-common».\n"
 "   En aquests cas, deixa el paquet sense la base de dades funcional."
