@@ -1,3 +1,10 @@
+dbconfig-common (1.8.52) unstable; urgency=medium
+
+  * Forgot to install dbconfig-common for the CI tests
+  * Update French translation by Julien Patriarca (Closes: #789908)
+
+ -- Paul Gevers <elbrus@debian.org>  Fri, 26 Jun 2015 13:42:50 +0200
+
 dbconfig-common (1.8.51) unstable; urgency=medium
 
   * Upload to unstable
