@@ -41,7 +41,7 @@ clean:
 install: build
 	dh_testdir
 	dh_testroot
-	dh_clean -k 
+	dh_prep
 	dh_installdirs
 	if test -z "$$dbc_debug"; then dh_installdocs; fi
 	debian/credit-xlators > ${DOC}/TRANSLATORS
@@ -122,7 +122,7 @@ ifneq ($(shell dpkg-query -W -f'$${db:Status-Status}' mysql-server), installed)
 	apt-get install -y --force-yes --no-install-recommends mysql-client postgresql mysql-server sqlite sqlite3
 endif
 
-	debian/tests/install_examples.sh
+	debian/tests/install-examples
 
 test_testsuite: test_install_dbc
 

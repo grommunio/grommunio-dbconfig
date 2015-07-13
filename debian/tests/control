@@ -1,2 +1,6 @@
 Test-Command: TMPDIR=/tmp test/runtests.sh
 Depends: @, shunit2, zsh
+
+Tests: install-examples
+Depends: @, debhelper, mysql-client, mysql-server, postgresql, sqlite, sqlite3
+Restrictions: needs-root, breaks-testbed, allow-stderr
