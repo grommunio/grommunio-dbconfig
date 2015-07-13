@@ -11,6 +11,7 @@ Package: dbconfig-common
 Architecture: all
 Depends: ucf (>= 0.28), ${misc:Depends}
 Suggests: virtual-mysql-client | mysql-client | postgresql-client
+Breaks: bandwidthd-pgsql (<< 2.0.1+cvs20090917-9~)
 Description: common framework for packaging database applications
  This package presents a policy and implementation for
  managing various databases used by applications included in
