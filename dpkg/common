@@ -234,11 +234,11 @@ dbc_read_package_config(){
 	    # package maintainers can provide several variables in their config.
 	    if [ "$dbc_dbuser" ] ; then _tmp_dbuser="$dbc_dbuser" ; fi
 	    if [ "$dbc_basepath" ] ; then _tmp_basepath="$dbc_basepath" ; fi
-	    if [ "$dbc_dbname" ] ; then _tmp_dbuser="$dbc_dbname" ; fi
+	    if [ "$dbc_dbname" ] ; then _tmp_dbname="$dbc_dbname" ; fi
 	    dbc_read_package_debconf
 	    if [ ! "$dbc_dbuser" ] ; then dbc_dbuser="$_tmp_dbuser" ; fi
 	    if [ ! "$dbc_basepath" ] ; then dbc_basepath="$_tmp_basepath" ; fi
-	    if [ ! "$dbc_dbname" ] ; then dbc_dbuser="$_tmp_dbname" ; fi
+	    if [ ! "$dbc_dbname" ] ; then dbc_dbname="$_tmp_dbname" ; fi
 	    # But let's just make sure we don't alter the debconf state, e.g.
 	    # for preseeded values that haven't been properly identified
 	    # No, we shouldn't as then the above values will not be preseeded
