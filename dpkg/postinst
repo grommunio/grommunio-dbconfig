@@ -135,7 +135,7 @@ dbc_go(){
 			if [ -f "$dbc_scriptfile" ]; then
 				dbc_logpart "populating database via scriptfile... "
 				if ! sh -c "$dbc_scriptfile $*"; then
-					dbc_error="$dbc_scriptfile exited with non-zero status"
+					dbc_error="$dbc_scriptfile exited with non-zero status\nIf the script logged anything about what went wrong,\n it can be found in /var/log/apt/term.log."
 					dbc_install_error "populating database"
 					[ "$dbc_tried_again" ] && return 0
 				fi
