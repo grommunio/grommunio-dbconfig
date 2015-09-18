@@ -79,9 +79,12 @@
 		<sect1 id="depends">update package dependencies
 			<p>
 			Your package needs to depend on <package>dbconfig-common</package>.
-			Also you should add Recommends for the command line client packages
+			Also you should at least add Recommends for the command line client packages
 			of the database types you support, e.g. <package>mysql-client</package> or
-			<package>postgresql-client</package>.
+			<package>postgresql-client</package>. However, because of the way the
+			Debian dependency system works, it is recommended to actually Depends on the
+			command line client (for more rational, see Debian
+			<url id="https://bugs.debian.org/793599" name="bug 793599">).
 		<sect1 id="hooks">putting hooks into the maintainer scripts
 			<p>
 			in the <var>config</var>, <var>postinst</var>,
