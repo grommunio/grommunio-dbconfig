@@ -10,7 +10,7 @@ export DEBCONF_DEBUG=developer
 export dbc_debug=true
 
 preseed(){
-    # see bug 578960
+    # Maybe a bug in debconf (but not bug 779920) or in dbconfig-common
     /usr/share/debconf/fix_db.pl 2> /dev/null
 
     if [ $PRESEED = true ] ; then
@@ -102,8 +102,8 @@ for FRONTEND in $FRONTENDS ; do
 
     PACKAGE=db-test-mysql
     install_and_purge
-    # Updating fails without preseeding as the admin password is not available
-    # This should be fixed of course, bug 599896
+    # Updating fails without preseeding as the admin password was not available
+    # during installation, so installation failed. Ergo, nothing to update.
     if [ $PRESEED = true ] ; then
 	preseed
 	dpkg -i ${PACKAGE}_2.0_all.deb
