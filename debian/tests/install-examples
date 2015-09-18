@@ -49,6 +49,9 @@ preseed(){
 install_and_purge(){
     CONF=/etc/dbconfig-common/${PACKAGE}.conf
     echo
+    if [ ! -f ${PACKAGE}_2.0_all.deb ] ; then
+        ./buildpackages.sh
+    fi
     preseed
     dpkg -i ${PACKAGE}_2.0_all.deb
     if [ -f $CONF ] ; then
