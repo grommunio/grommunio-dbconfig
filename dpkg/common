@@ -689,9 +689,7 @@ dbc_remove_error(){
 	echo $dbc_error >&2
 	question="$dbc_package/remove-error"
 	db_subst $question error $dbc_error
-	# Don't define dbc_retry_after_error here, it is needed in
-	# _dbc_recover_error
-	# dbc_retry_after_error=remove
+	dbc_retry_after_error=remove
 	_dbc_recover_error
 }
 
@@ -709,7 +707,7 @@ _dbc_recover_error(){
     db_get $question
     _dbc_on_error_option="$RET"
 
-    if [ "$dbc_retry_after_error" = "install" ] || [ "$dbc_retry_after_error" = "missing_db_package" ] ; then
+    if [ "$dbc_retry_after_error" != "upgrade" ] ; then
 	# It seems $DEBIAN_FRONTEND is sometimes spelled Noninteractive
 	# see LP: #1406700
 	_debian_frontend="`echo ${DEBIAN_FRONTEND:-} | tr '[:upper:]' '[:lower:]'`"
@@ -732,7 +730,7 @@ _dbc_recover_error(){
         . /usr/share/dbconfig-common/dpkg/config
         dbc_go $dbc_package $dbc_command $dbc_oldversion
 	# remove errors shouldn't call postinst
-	if [ "$dbc_retry_after_error" ] ; then
+	if [ "$dbc_retry_after_error" != "remove" ] ; then
             . /usr/share/dbconfig-common/dpkg/postinst
 	else
 	    . /usr/share/dbconfig-common/dpkg/prerm
@@ -744,7 +742,7 @@ _dbc_recover_error(){
     if [ "$_dbc_on_error_option" = "retry (skip questions)" ]; then
 	echo "dbconfig-common: $dbc_package $dbc_command: trying again (skip questions)." >&2
 	# remove errors shouldn't call postinst
-	if [ "$dbc_retry_after_error" ] ; then
+	if [ "$dbc_retry_after_error" != "remove" ] ; then
             . /usr/share/dbconfig-common/dpkg/postinst
 	else
 	    . /usr/share/dbconfig-common/dpkg/prerm
