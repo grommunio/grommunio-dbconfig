@@ -44,3 +44,31 @@
 *  Fix postinst to use _dbc_asuser when appropriate   
    
 *  Add testcase that tests admin remove scripts (#705222)
+
+*  Switch to shorthand dh
+
+*  Update examples to debhelper 9 (shorthand)
+
+*  Swith package structure to dbconfig-<dbtype>
+
+*  debconf is not a registry should not lead to dbconfig-common has its own
+   registry (which is currently the case)
+
+*  Provide config parsers (as requested in 690390(?) against debconf)
+
+*  Get dbconfig-common mentioned in policy
+
+*  Remove some of the upgrade code if no package depends on it make things easier
+
+*  Improve first dbconfig-common question to:
+   - warn against cornercases -> don't use dbconfig-common then
+   - mention the server side packages (should be easier with splitted dbconfig)
+
+*  More databases (e.g. mongodb)
+
+*  Support DSN: apperently python has multiple ways of making the connection
+
+*  Rumors have it that the default way to connect to mariadb is like "postgresql"
+   ident.
+
+*  Postgresql renamed ident to peer (I should ask Christoph)
