@@ -1,3 +1,22 @@
+dbconfig-common (1.8.53) unstable; urgency=medium
+
+  * Add Breaks: bandwidthd-pgsql (<< 2.0.1+cvs20090917-9~)
+    (Closes: #791622)
+  * Rename install_examples.sh and add it to autopkgtest list
+  * Add extended regression tests to autopkgtest list
+  * Extend error message upon script error (Closes: #506510)
+  * Fix preseeding by package (Closes: #793816)
+  * Allow noninteractive remove mode to fail (Closes: #793599)
+  * Update documentation with a note that packages depending on
+    dbconfig-common are recommended to depend on the command line
+    client required for the database they support. The solution to
+    fix this (bug 353617) is quite involved, so it needs some proper
+    preparation.
+  * Bump debhelper compat level to 9
+  * Remove convenience targets in d/rules (adt-run does a better job)
+
+ -- Paul Gevers <elbrus@debian.org>  Mon, 21 Sep 2015 20:35:32 +0200
+
 dbconfig-common (1.8.52) unstable; urgency=medium
 
   * Forgot to install dbconfig-common for the CI tests
