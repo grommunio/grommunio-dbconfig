@@ -129,18 +129,24 @@ purge_tmp(){
 }
 
 setUp(){
+	# Probably all database type tests are going to overload this function
+	# they probably need a copy of whatever is below, so keep in sync
 	purge_tmp
 	tc_case_no=0
 }
 
-tearDown(){ 
+tearDown(){
 	if ls "$MOCKUP_WORKDIR" | grep -qE '^(done)?[0-9]*\.errors\.'; then
 		for f in `ls $MOCKUP_WORKDIR/*.errors.*`; do
 			test -s "$f"
 			ret=$?
 			assertFalse "mockup errors found" $ret
-			[ $ret -ne 0 ] || ( echo "$f:"; cat "$f" )
+			[ $ret -ne 0 ] || ( echo "  $f:"; cat "$f" )
 		done
+	fi
+	if [ -f "$MOCKUP_WORKDIR"/mockup.control ] ; then
+		# grep "(){$" "$MOCKUP_WORKDIR"/mockup.control | sed 's/(){//'
+		unset -f `grep "(){$" "$MOCKUP_WORKDIR"/mockup.control | sed 's/(){//'`
 	fi
 	assertDirectoryEmpty "cruft files left behind" "$TMPDIR" 
 } 

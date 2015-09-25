@@ -19,7 +19,7 @@ MOCKUP_WORKDIR=${MOCKUP_WORKDIR:-${TMPDIR}/mockup-$$}
 
 # record internal mockup program failure
 mockup_fail(){
-  echo "MOCKUP ERROR: $@" >> "${errorfile:-/dev/stderr}"
+  echo "    MOCKUP ERROR: $@" >> "${errorfile:-/dev/stderr}"
   return 127
 }
 
