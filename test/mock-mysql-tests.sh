@@ -8,8 +8,8 @@ setUp(){
     # Overload the setUp function from ./functions, but make sure
     # we still perform those two commands it contains by
     # copying them here
-	purge_tmp
-	tc_case_no=0
+    purge_tmp
+    tc_case_no=0
 
     dbc_dbname="testdbname"
     dbc_dbuser="testdbuser"
@@ -122,7 +122,7 @@ test_dbc_mysql_db_installed_mock(){
     dbc_common_db_installed
 }
 
-test_dbc_mysql_db_installed_real(){ 
+test_dbc_mysql_db_installed_real(){
     [ _run_for_real ] && dbc_common_db_installed
 }
 
