@@ -15,7 +15,7 @@
 # documentation for examples
 set -u
 
-MOCKUP_WORKDIR=${MOCKUP_WORKDIR:-${TMPDIR}/mockup-$$}
+MOCKUP_WORKDIR=${MOCKUP_WORKDIR:-${TMPDIR:-}/mockup-$$}
 
 # record internal mockup program failure
 mockup_fail(){
