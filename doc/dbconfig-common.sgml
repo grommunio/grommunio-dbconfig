@@ -533,15 +533,6 @@ fi
             
 <chapt id="moreinfo">More Information (and how to help)
     <p>
-    If you're interested in helping out, or just want to keep tabs on the state
-    of the project, you are invited to check out the
-    <url id="https://alioth.debian.org/projects/dbconfig-common" name="alioth
-    project page">, which is used primarily for the mailing list and cvs
-    repository).
-    </p>
-    <p> XXX mention mailing lists
-
-    <p>
     Currently, there's a fair amount of work left to be done:
 
     <list>
