@@ -66,18 +66,18 @@ _dbc_psql_cmd_args(){
     local extra remoteuser
 
     # if a dbserver is specified, use it
-    if [ "$dbc_dbserver" ]; then
+    if [ "${dbc_dbserver:-}" ]; then
         extra="-h '$dbc_dbserver'";
         # but if they specify a password, we should add the host explictly too
     elif [ "${_dbc_asuser:-}" ] && [ "$dbc_dbpass" ]; then
         extra="-h localhost";
-    elif [ "$dbc_dbadmpass" ]; then
+    elif [ "${dbc_dbadmpass:-}" ]; then
         extra="-h localhost";
     fi
     # add port settings if nonempty
-    if [ "$dbc_dbport" ]; then extra="$extra -p '$dbc_dbport'"; fi
+    if [ "${dbc_dbport:-}" ]; then extra="$extra -p '$dbc_dbport'"; fi
     # determine the database user name
-    extra="$extra -U '`_dbc_psql_remote_username`'"
+    extra="${extra:-} -U '`_dbc_psql_remote_username`'"
 
     echo $extra
 }
@@ -98,7 +98,7 @@ _dbc_psql(){
     if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
     extra=`_dbc_psql_cmd_args`
     _dbc_debug "su -s /bin/sh $localuser -c \"env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set \"ON_ERROR_STOP=1\" -q $extra $*\" 2>&1"
-    dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set "ON_ERROR_STOP=1" -q $extra $*" 2>&1` || retval=$?
+    dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set \"ON_ERROR_STOP=1\" -q $extra $*" 2>&1` || retval=$?
     _dbc_psql_cmd_cleanup
     return $retval
 }
@@ -130,7 +130,7 @@ _dbc_dropdb(){
     PGSSLMODE="prefer"
     retval=0
     _dbc_psql_cmd_setup
-    if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
+    if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
     extra=`_dbc_psql_cmd_args`
     _dbc_debug "su -s /bin/sh $localuser -c \"env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropdb $extra $*\" 2>&1"
     dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropdb $extra $*" 2>&1` || retval=$?
@@ -148,7 +148,7 @@ _dbc_createuser(){
     PGSSLMODE="prefer"
     retval=0
     _dbc_psql_cmd_setup
-    if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
+    if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
     extra=`_dbc_psql_cmd_args`
     dbc_dbname="template1"
     _dbc_pgsql_exec_command "CREATE USER \"$dbc_dbuser\" WITH PASSWORD '`dbc_pgsql_escape_str $dbc_dbpass`'" || retval=$?
@@ -162,7 +162,7 @@ _dbc_dropuser(){
     PGSSLMODE="prefer"
     retval=0
     _dbc_psql_cmd_setup
-    if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
+    if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
     extra=`_dbc_psql_cmd_args`
     _dbc_debug "su -s /bin/sh $localuser -c \"env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropuser $extra $*\" 2>&1"
     dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropuser $extra $*" 2>&1` || retval=$?
@@ -179,7 +179,7 @@ _dbc_pg_dump(){
     PGSSLMODE="prefer"
     retval=0
     _dbc_psql_cmd_setup
-    if [ "$dbc_ssl" ]; then PGSSLMODE="require"; fi
+    if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
     old_umask=`umask`
     umask 0066
     extra=`_dbc_psql_cmd_args`
@@ -197,7 +197,7 @@ _dbc_pg_dump(){
 _dbc_pgsql_check_connect(){
     local constat extra _dbc_asuser
     constat="bad"
-    if ! _dbc_psql $extra template1 < /dev/null; then
+    if ! _dbc_psql ${extra:-} template1 < /dev/null; then
         dbc_logline "unable to connect to postgresql server"
         return 1
     fi
@@ -209,16 +209,25 @@ _dbc_pgsql_check_connect(){
 ##	note this is done without passing any sensitive info on the cmdline
 ##
 dbc_pgsql_exec_file(){
-    local l_sqlfile retval
+    local l_sqlfile l_dbname retval
     l_sqlfile=$1
 
     if [ ! "$l_sqlfile" ]; then
         dbc_error="no file supplied to execute"
         dbc_log="no file supplied to execute"
         return 1
+    elif [ ! -f "$l_sqlfile" ]; then
+        dbc_error="file $l_sqlfile missing"
+        dbc_log="file $l_sqlfile missing"
+        return 1
     fi
 
-    _dbc_psql $dbc_dbname < "$l_sqlfile"
+    l_dbname=
+    if [ ! "${_dbc_nodb:-}" ]; then
+        l_dbname="$dbc_dbname"
+    fi
+
+    _dbc_psql ${l_dbname:-} < "$l_sqlfile"
     retval=$?
     return $retval
 }
@@ -241,7 +250,7 @@ _dbc_pgsql_exec_command(){
     cat << EOF > "$l_sqlfile"
 $statement
 EOF
-    _dbc_psql $extra ${l_dbname:-} < "$l_sqlfile" || retval=$?
+    _dbc_psql ${extra:-} ${l_dbname:-} < "$l_sqlfile" || retval=$?
     rm -f "$l_sqlfile"
     return $retval
 }
@@ -252,7 +261,7 @@ EOF
 _dbc_pgsql_check_database(){
     local dbc_dbname _dbc_asuser extra
     dbc_dbname=$1
-    _dbc_psql $extra $dbc_dbname </dev/null 2>/dev/null
+    _dbc_psql ${extra:-} $dbc_dbname </dev/null 2>/dev/null
     return $?
 }
 
