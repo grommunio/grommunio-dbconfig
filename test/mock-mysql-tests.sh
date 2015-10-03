@@ -19,6 +19,9 @@ setUp(){
     dbc_dbserver="testserver"
     dbc_dbport="testport"
     test_dbtype="mysql"
+    mock_command="mysql"
+    nodb_command="show databases;"
+    withdb_command="show tables;"
     skip_mock=""
 
     # For testing with a real database
@@ -78,12 +81,14 @@ test_dbc_mysql_check_user(){
     dbc_common_check_user
 }
 
+# Continue with mock/real couples
+
 test_dbc_mysql_createdb_mock(){
     dbc_common_createdb
 }
 
 test_dbc_mysql_createdb_real(){
-    [ _run_for_real ] && dbc_common_createdb
+    _run_for_real && dbc_common_createdb
 }
 
 test_dbc_mysql_dropdb_mock(){
@@ -91,7 +96,7 @@ test_dbc_mysql_dropdb_mock(){
 }
 
 test_dbc_mysql_dropdb_real(){
-    [ _run_for_real ] && dbc_common_dropdb
+    _run_for_real && dbc_common_dropdb
 }
 
 test_dbc_mysql_createuser_mock(){
@@ -99,7 +104,7 @@ test_dbc_mysql_createuser_mock(){
 }
 
 test_dbc_mysql_createuser_real(){
-    [ _run_for_real ] && dbc_common_createuser
+    _run_for_real && dbc_common_createuser
 }
 
 test_dbc_mysql_dropuser_mock(){
@@ -107,15 +112,31 @@ test_dbc_mysql_dropuser_mock(){
 }
 
 test_dbc_mysql_dropuser_real(){
-    [ _run_for_real ] && dbc_common_dropuser
+    _run_for_real && dbc_common_dropuser
 }
 
 test_dbc_mysql_dump_mock(){
+    local TMPDIR
+    # The TMPDIR of functions doesn't work... should be fixed of course
+    # but until that time...
+    if [ "${ADTTMP:-}" ] ; then
+        TMPDIR="$ADTTMP"
+    else
+        TMPDIR='/tmp/'
+    fi
     dbc_common_dump
 }
 
 test_dbc_mysql_dump_real(){
-    [ _run_for_real ] && dbc_common_dump
+    local TMPDIR
+    # The TMPDIR of functions doesn't work... should be fixed of course
+    # but until that time...
+    if [ "${ADTTMP:-}" ] ; then
+        TMPDIR="$ADTTMP"
+    else
+        TMPDIR='/tmp/'
+    fi
+    _run_for_real && dbc_common_dump
 }
 
 test_dbc_mysql_db_installed_mock(){
@@ -123,7 +144,7 @@ test_dbc_mysql_db_installed_mock(){
 }
 
 test_dbc_mysql_db_installed_real(){
-    [ _run_for_real ] && dbc_common_db_installed
+    _run_for_real && dbc_common_db_installed
 }
 
 test_dbc_mysql_escape_str(){

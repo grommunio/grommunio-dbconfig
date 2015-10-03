@@ -1,16 +1,40 @@
 #!/bin/sh
 
-dbc_dbname="testdbname"
-dbc_dbuser="testdbuser"
-dbc_dbadmin="testadmin"
-dbc_dbpass="testdbpass"
-dbc_dbadmpass="testadmpass"
-dbc_dbserver="testserver"
-dbc_dbport="testport"
-
 # get some common functions
 . `dirname "$0"`/functions
-. ${_dbc_root}/internal/pgsql
+. `dirname "$0"`/common
+
+setUp(){
+    # Overload the setUp function from ./functions, but make sure
+    # we still perform those two commands it contains by
+    # copying them here
+    purge_tmp
+    tc_case_no=0
+
+    dbc_dbname="testdbname"
+    dbc_dbuser="testdbuser"
+    dbc_dbadmin="testadmin"
+    dbc_dbpass="testdbpass"
+    dbc_dbadmpass="testadmpass"
+    dbc_authmethod_admin="password"
+    dbc_authmethod_user="password"
+    dbc_dbserver="testserver"
+    dbc_dbport="testport"
+    test_dbtype="pgsql"
+    mock_command="psql"
+    nodb_command="SELECT datname FROM pg_database;"
+    withdb_command="\d"
+    skip_mock=""
+
+    # For testing with a real database
+    dbc_dbadmin_real="postgres"
+    dbc_dbadmpass_real="" # Must be empty to have the right logic
+    dbc_authmethod_admin_real="ident"
+    dbc_dbserver_real=""
+    dbc_dbport_real=""
+
+    . ${_dbc_root}/internal/pgsql
+}
 
 # make sure the correct local username is used for all variations
 test__dbc_psql_local_username(){
@@ -81,54 +105,68 @@ test__dbc_psql_remote_username(){
     assertEquals "$dbc_dbuser" "$output"
 }
 
-test_dbc_pgsql_createdb(){
-    local output
+#test_psql_check_connect_mock(){
+#    common_check_connect
+#}
 
-    log_tc "checkconnect fails"
-    mockup _dbc_sanity_check
-    mockup -r 1 _dbc_pgsql_check_connect
-    dbc_pgsql_createdb
-    assertFalse "dbc_pgsql_createdb (checkconnect) should have failed" $?
+test_psql_check_connect_real(){
+    local TMPDIR
+    # The TMPDIR of functions doesn't work... should be fixed of course
+    # but until that time...
+    if [ "${ADTTMP:-}" ] ; then
+        TMPDIR="$ADTTMP"
+    else
+        TMPDIR='/tmp/'
+    fi
+    _run_for_real && common_check_connect
+}
 
-    log_tc "database already exists"
-    mockup _dbc_sanity_check
-    mockup _dbc_pgsql_check_connect
-    mockup _dbc_pgsql_check_database
-    output=`dbc_pgsql_createdb 2>&1`
-    assertTrue "dbc_pgsql_createdb (exists) failed" $?
-    assertEquals "creating database testdbname: already exists." "$output"
+#test_dbc_psql_exec_file_mock(){
+#    dbc_common_exec_file
+#}
 
-    log_tc "database does not exist, creation successful"
-    cat </dev/null > "$_dbc_logfile"
-    mockup _dbc_sanity_check
-    mockup _dbc_pgsql_check_connect
-    mockup -r 1 _dbc_pgsql_check_database
-    mockup _dbc_createdb
-    mockup _dbc_pgsql_check_database
-    dbc_pgsql_createdb >/dev/null 2>&1
-    assertTrue "dbc_pgsql_createdb failed" $?
-    assertFilesEqual "./data/dbc_pgsql_createdb.verifyok.txt" "$_dbc_logfile"
+test_dbc_psql_exec_file_real(){
+    local TMPDIR
+    # The TMPDIR of functions doesn't work... should be fixed of course
+    # but until that time...
+    if [ "${ADTTMP:-}" ] ; then
+        TMPDIR="$ADTTMP"
+    else
+        TMPDIR='/tmp/'
+    fi
+    # second testcase failing until createdb fixed
+    _run_for_real && dbc_common_exec_file
+}
 
-    log_tc "database does not exist, creation failed"
-    cat </dev/null > "$_dbc_logfile"
-    mockup _dbc_sanity_check
-    mockup _dbc_pgsql_check_connect
-    mockup -r 1 _dbc_pgsql_check_database
-    mockup -r 1 _dbc_createdb
-    output=`dbc_pgsql_createdb 2>&1`
-    assertFalse "dbc_pgsql_createdb should have failed" $?
-    assertEquals "creating database testdbname: failed." "$output"
+# The following tests would need themselfs to pass to be able
+# to test them and if they fail a lot of other tests already fail
 
-    log_tc "database does not exist, creation ok, verify failed"
-    mockup _dbc_sanity_check
-    mockup _dbc_pgsql_check_connect
-    mockup -r 1 _dbc_pgsql_check_database
-    mockup _dbc_createdb
-    mockup -r 1 _dbc_pgsql_check_database
-    cat </dev/null > "$_dbc_logfile"
-    dbc_pgsql_createdb >/dev/null 2>&1
-    assertFalse "dbc_pgsql_createdb should have failed" $?
-    assertFilesEqual "./data/dbc_pgsql_createdb.verifyfail.txt" "$_dbc_logfile"
+#test_psql_exec_command(){
+#    common_exec_command
+#}
+#
+#test_dbc_psql_check_database(){
+#    dbc_common_check_database
+#}
+#
+#test_dbc_psql_check_user(){
+#    dbc_common_check_user
+#}
+
+#test_dbc_pgsql_createdb_mock(){
+#    dbc_common_createdb
+#}
+
+test_dbc_pgsql_createdb_real(){
+    local TMPDIR
+    # The TMPDIR of functions doesn't work... should be fixed of course
+    # but until that time...
+    if [ "${ADTTMP:-}" ] ; then
+        TMPDIR="$ADTTMP"
+    else
+        TMPDIR='/tmp/'
+    fi
+    _run_for_real && dbc_common_createdb
 }
 
 test_dbc_pgsql_createdb__with_encoding(){
@@ -160,6 +198,113 @@ test_dbc_pgsql_createdb__with_encoding(){
     assertTrue "dbc_pgsql_createdb failed" $?
     assertFilesEqual "_dbc_createdb with encoding" "./data/dbc_pgsql_createdb.psql.encoding.cmdline" "$dbargsfile"
     assertFilesEqual "_dbc_createdb input with encoding" "./data/dbc_pgsql_createdb.psql.encoding.sql" "$dbsqlfile"
+}
+
+#test_dbc_psql_dropdb_mock(){
+#    dbc_common_dropdb
+#}
+
+test_dbc_psql_dropdb_real(){
+    local TMPDIR
+    # The TMPDIR of functions doesn't work... should be fixed of course
+    # but until that time...
+    if [ "${ADTTMP:-}" ] ; then
+        TMPDIR="$ADTTMP"
+    else
+        TMPDIR='/tmp/'
+    fi
+    _run_for_real && dbc_common_dropdb
+}
+
+#test_dbc_psql_createuser_mock(){
+#    dbc_common_createuser
+#}
+
+test_dbc_psql_createuser_real(){
+    local TMPDIR
+    # The TMPDIR of functions doesn't work... should be fixed of course
+    # but until that time...
+    if [ "${ADTTMP:-}" ] ; then
+        TMPDIR="$ADTTMP"
+    else
+        TMPDIR='/tmp/'
+    fi
+    _run_for_real && dbc_common_createuser
+}
+
+#test_dbc_psql_dropuser_mock(){
+#    dbc_common_dropuser
+#}
+
+test_dbc_psql_dropuser_real(){
+    local TMPDIR
+    # The TMPDIR of functions doesn't work... should be fixed of course
+    # but until that time...
+    if [ "${ADTTMP:-}" ] ; then
+        TMPDIR="$ADTTMP"
+    else
+        TMPDIR='/tmp/'
+    fi
+    _run_for_real && dbc_common_dropuser
+}
+
+#test_dbc_psql_dump_mock(){
+#    dbc_common_dump
+#}
+
+test_dbc_psql_dump_real(){
+    local TMPDIR
+    # The TMPDIR of functions doesn't work... should be fixed of course
+    # but until that time...
+    if [ "${ADTTMP:-}" ] ; then
+        TMPDIR="$ADTTMP"
+    else
+        TMPDIR='/tmp/'
+    fi
+    _run_for_real && dbc_common_dump
+}
+
+# The common test for this doesn't work for postgresql as it fails
+# to find /usr/bin/find
+#test_dbc_psql_db_installed_mock(){
+#    dbc_common_db_installed
+#}
+
+test_dbc_psql_db_installed_real(){
+    local TMPDIR
+    # The TMPDIR of functions doesn't work... should be fixed of course
+    # but until that time...
+    if [ "${ADTTMP:-}" ] ; then
+        TMPDIR="$ADTTMP"
+    else
+        TMPDIR='/tmp/'
+    fi
+    _run_for_real && dbc_common_db_installed
+}
+
+test_dbc_psql_escape_str(){
+    dbc_common_escape_str
+}
+
+
+_real_connect_vars(){
+    dbc_dbadmin=$dbc_dbadmin_real
+    dbc_dbadmpass=$dbc_dbadmpass_real
+    dbc_authmethod_admin=$dbc_authmethod_admin_real
+    dbc_dbserver=$dbc_dbserver_real
+    dbc_dbport=$dbc_dbport_real
+    mockup_cmdline=x
+    mockup_inputfile=y
+}
+
+_run_for_real(){
+    if [ "${dbc_test_with_client:-}" ] ; then
+        skip_mock=true
+        _real_connect_vars
+    else
+        echo "  Skipped"
+        return 1
+    fi
 }
 
 . /usr/share/shunit2/shunit2
