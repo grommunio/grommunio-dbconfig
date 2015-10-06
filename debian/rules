@@ -44,7 +44,9 @@ install: build
 	dh_prep
 	dh_installdirs
 	if test -z "$$dbc_debug"; then dh_installdocs; fi
-	debian/credit-xlators > ${DOC}/TRANSLATORS
+	# The ordering of the files for processing depends on locale, so
+	# set it for reproducible builds
+	LC_ALL=C debian/credit-xlators > ${DOC}/TRANSLATORS
 	install -m 644 AFL ${TMPDIR}/usr/share/doc/dbconfig-common/
 	mkdir -p ${TMPDIR}/etc/dbconfig-common
 	cp -Pr dpkg ${TMPDIR}/usr/share/dbconfig-common/
