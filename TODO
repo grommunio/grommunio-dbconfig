@@ -68,7 +68,11 @@
 
 *  Support DSN: apperently python has multiple ways of making the connection
 
-*  Rumors have it that the default way to connect to mariadb is like "postgresql"
-   ident.
+*  Rumors have it that the default way to connect to mariadb is like "PostgreSQL"
+   peer.
 
-*  Postgresql renamed ident to peer (I should ask Christoph)
+*  Check if the fix for 703277 actually works (see 703374)
+   - Unix socket doesn't work for typical package where user != system user
+   - ident for admin only works with socket (or needs password which is probably not what we want)
+
+
