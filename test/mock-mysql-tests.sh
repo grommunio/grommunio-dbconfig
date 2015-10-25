@@ -48,6 +48,13 @@ test_generate_mycnf(){
     assertTrue "_dbc_generate_mycnf returned error" $?
     assertFilesEqual ./data/generate_mycnf.txt "$cnf"
     rm -f "$cnf"
+
+    _dbc_asuser="yes"
+    cnf=`_dbc_generate_mycnf`
+    assertTrue "_dbc_generate_mycnf returned error" $?
+    assertFilesEqual ./data/generate_mycnf_asuser.txt "$cnf"
+    rm -f "$cnf"
+    _dbc_asuser=""
 }
 
 test_mysql_check_connect_mock(){

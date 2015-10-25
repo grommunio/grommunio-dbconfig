@@ -12,7 +12,7 @@
 ## pass configuration options securely to the mysql client
 ##
 _dbc_generate_mycnf(){
-    local mycnf l_date _dbc_asuser
+    local mycnf l_date
     mycnf=`dbc_mktemp dbconfig-common_my.cnf.XXXXXX` || return 1
     l_date=`date`
     if [ "${_dbc_asuser:-}" ]; then
