@@ -285,16 +285,15 @@ dbc_go(){
 					eval \`dbconfig-generate-include --dbserver=_s $f | grep -v '^#'\`
 					[ "$_s" ] && echo $_s
 				done
+                echo localhost
 				) | sort | uniq`
 				# turn the list into a comma separated list if it exists
 				# and then substitute it into the list of available hosts
-				if [ "$_preconf_list" ]; then
 					_preconf_list=`echo $_preconf_list | sed -e 's/ /, /g'`
 					_preconf_list="new host, $_preconf_list"
 					db_subst $dbc_package/remote/host hosts "$_preconf_list"
 					# and then ask them for one
 					db_input $dbc_prio_high $dbc_package/remote/host || true
-				fi
 			# but if it is unix socket, forget all the host stuff
 			else
 				db_reset $dbc_package/remote/host || true
@@ -358,14 +357,9 @@ dbc_go(){
 	8)
 		if [ "$dbc_dbtype" = "pgsql" ] && [ ! "$dbc_frontend" ]; then
 			db_get $dbc_package/pgsql/authmethod-admin && authmethod_admin="$RET"
-			# if we are using ident, we don't need passwords
+			# if we are using peer/ident, we don't need passwords
 			if [ "$authmethod_admin" = "ident" ]; then
 				need_adminpw="false"
-			fi
-			# default the user auth method to the admin method
-			# ...but only if the answer hasn't already been specified.
-			if [ ! "${dbc_authmethod_user}" ]; then
-				db_set $dbc_package/pgsql/authmethod-user "$authmethod_admin"
 			fi
 			db_input $dbc_prio_medium $dbc_package/pgsql/authmethod-user || true
 		fi

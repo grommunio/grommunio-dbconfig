@@ -492,9 +492,9 @@ fi
                 (<var>dbconfig-generate-include -f template</var>) before being
                 executed. (defaults to: empty)
             <tag>dbc_authmethod_user (used in <var>config</var>)
-                <item>If set to "password", dbconfig-common will set the
+                <item>If set to "ident", dbconfig-common will set the
                 default postgres authentication method for the package's
-                database user to "password". (defaults to: empty)
+                database user to "ident". (defaults to: empty)
             <tag>dbc_config_allow_backup (used in <var>config</var>)
                 <item>If nonempty, dbconfig-common will allow its state machine
                 to backup past the beginning, such that packages allowing

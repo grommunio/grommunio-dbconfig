@@ -26,6 +26,9 @@ _dbc_psql_local_username(){
     elif [ "${dbc_authmethod_admin:-}" = "ident" ] && [ ! "${dbc_dbserver:-}" ]; then
         echo $dbc_dbadmin
         return 0
+    elif [ "${dbc_authmethod_admin:-}" = "ident" ] && [ "${dbc_dbserver:-}" = "localhost" ]; then
+        echo $dbc_dbadmin
+        return 0
     fi
     echo root
 }
@@ -65,12 +68,16 @@ EOF
 _dbc_psql_cmd_args(){
     local extra remoteuser
 
-    # if a dbserver is specified, use it
-    if [ "${dbc_dbserver:-}" ]; then
+    # if a dbserver is specified, use it, except for admin peer connections
+    if [ "${_dbc_asuser:-}" ] && [ "${dbc_dbserver:-}" ]; then
         extra="-h '$dbc_dbserver'";
         # but if they specify a password, we should add the host explictly too
     elif [ "${_dbc_asuser:-}" ] && [ "$dbc_dbpass" ]; then
         extra="-h localhost";
+        # exclude admin peer connections
+    elif [ "${dbc_dbserver:-}" ] && [ "${dbc_dbserver:-}" != "localhost" ]; then
+        extra="-h '$dbc_dbserver'";
+        # so if we have a password, we should add the host explictly too
     elif [ "${dbc_dbadmpass:-}" ]; then
         extra="-h localhost";
     fi
@@ -97,8 +104,8 @@ _dbc_psql(){
     _dbc_psql_cmd_setup
     if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
     extra=`_dbc_psql_cmd_args`
-    _dbc_debug "su -s /bin/sh $localuser -c \"env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set \"ON_ERROR_STOP=1\" -q $extra $*\" 2>&1"
-    dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set \"ON_ERROR_STOP=1\" -q $extra $*" 2>&1` || retval=$?
+    _dbc_debug "su -s /bin/sh $localuser -c \"env HOME='${_dbc_pgsql_tmpdir}' PGPASSFILE='${_dbc_pgsql_tmpdir}/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set \\\"ON_ERROR_STOP=1\\\" -q $extra $*\" 2>&1"
+    dbc_error=`su -s /bin/sh $localuser -c "env HOME='${_dbc_pgsql_tmpdir}' PGPASSFILE='${_dbc_pgsql_tmpdir}/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set \"ON_ERROR_STOP=1\" -q $extra $*" 2>&1` || retval=$?
     _dbc_psql_cmd_cleanup
     return $retval
 }

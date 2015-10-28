@@ -356,19 +356,18 @@ _Description: Password of the database's administrative user:
 Template: dbconfig-common/pgsql/method
 Type: select
 __Choices: Unix socket, TCP/IP, TCP/IP + SSL
-Default: Unix socket
+Default: TCP/IP
 _Description: Connection method for PostgreSQL database of ${pkg}:
- By default, ${pkg} will be configured to use a PostgreSQL server
- through a local Unix socket (this provides the best performance).
- To connect with a different method, or to a different server entirely,
- select the appropriate option from the choices here.
+ By default, ${pkg} will be configured to use a PostgreSQL server through
+ TCP/IP because that method works in most circumstances. To connect with a
+ different method, select the appropriate option from the choices here.
 
 Template: dbconfig-common/pgsql/app-pass
 Type: password
 _Description: PostgreSQL application password for ${pkg}:
  Please provide a password for ${pkg} to register with the database
  server. If left blank, a random password will be generated.
- . 
+ .
  If you are using "ident" authentication, the supplied password will not
  be used and can be left blank. Otherwise, PostgreSQL access may need to
  be reconfigured to allow password-authenticated access.
@@ -401,6 +400,7 @@ _Description: Method for authenticating the PostgreSQL administrator:
  .
  With "ident" authentication on the local machine, the server will
  check that the owner of the Unix socket is allowed to connect.
+ PostgreSQL itself calls this peer authentication.
  .
  With "ident" authentication to remote hosts, RFC-1413-based ident is
  used (which can be considered a security risk).
@@ -416,6 +416,7 @@ _Description: Method for authenticating the PostgreSQL administrator:
 Template: dbconfig-common/pgsql/authmethod-user
 Type: select
 __Choices: ident, password
+Default: password
 _Description: Method for authenticating PostgreSQL user:
  PostgreSQL servers provide several different mechanisms for authenticating
  connections. Please select what method the database user should use
@@ -423,6 +424,7 @@ _Description: Method for authenticating PostgreSQL user:
  .
  With "ident" authentication on the local machine, the server will
  check that the owner of the Unix socket is allowed to connect.
+ PostgreSQL itself calls this peer authentication.
  .
  With "ident" authentication to remote hosts, RFC-1413-based ident is
  used (which can be considered a security risk).
@@ -433,10 +435,12 @@ _Description: Method for authenticating PostgreSQL user:
  connections if your connection is not configured to use SSL.
  .
  For a standard PostgreSQL installation running on the same host,
- "ident" is recommended.
+ "password" is recommended, because typically the system username
+ doesn't match the database username.
 
 Template: dbconfig-common/pgsql/no-user-choose-other-method
 Type: note
+# This template is currently unused
 _Description: PostgreSQL connection method error
  Unfortunately, it seems that the database connection method you
  have selected for ${pkg} will not work, because it requires the existence
@@ -446,6 +450,7 @@ Template: dbconfig-common/pgsql/changeconf
 Type: boolean
 Default: false
 #flag:translate!:3
+# This template is currently unused
 _Description: Change PostgreSQL configuration automatically?
  It has been determined that the database installation for ${pkg}
  cannot be automatically accomplished without making changes to
@@ -460,6 +465,7 @@ Template: dbconfig-common/pgsql/revertconf
 Type: boolean
 Default: false
 #flag:translate!:3
+# This template is currently unused
 _Description: Revert PostgreSQL configuration automatically?
  As ${pkg} is now being removed, it may no longer be necessary to
  have an access control entry in the PostgreSQL server's configuration.
@@ -473,6 +479,7 @@ _Description: Revert PostgreSQL configuration automatically?
 
 Template: dbconfig-common/pgsql/manualconf
 Type: note
+# This template is currently unused
 _Description: Modifications needed in /etc/postgresql/pg_hba.conf
  To get the database for package ${pkg} bootstrapped you have
  to edit the configuration of the PostgreSQL server. You may be able to

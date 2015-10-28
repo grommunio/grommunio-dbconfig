@@ -358,7 +358,7 @@ dbc_preseed_package_debconf(){
 
 	case $dbc_dbtype in
 	"pgsql")
-		# ident based auth doesn't need a password
+		# peer/ident based auth doesn't need a password
 		if [ "$dbc_authmethod_admin" != "ident" ]; then
 			# set the database administrator pass
 			db_set $dbc_package/pgsql/admin-pass "$dbc_dbadmpass"
