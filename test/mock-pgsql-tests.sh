@@ -28,7 +28,7 @@ setUp(){
 
     # For testing with a real database
     dbc_dbadmin_real="postgres"
-    dbc_dbadmpass_real="" # Must be empty to have the right logic
+    dbc_dbadmpass_real="" # Must be empty to have the default peer login
     dbc_authmethod_admin_real="ident"
     dbc_dbserver_real=""
     dbc_dbport_real=""
@@ -42,6 +42,8 @@ test__dbc_psql_local_username(){
     local output stderr dbc_dbuser
 
     dbc_dbuser=""
+    dbc_authmethod_admin=""
+    dbc_dbserver=""
 
     log_tc "_dbc_asuser='' dbc_authmethod_admin='' dbc_dbserver=''"
     output=$(_dbc_psql_local_username)
@@ -136,6 +138,40 @@ test_dbc_psql_exec_file_real(){
     fi
     # second testcase failing until createdb fixed
     _run_for_real && dbc_common_exec_file
+}
+
+test_dbc_psql_admin_passwd_real(){
+    local TMPDIR sqlcmd dbc_dbadmpass_real
+    # The TMPDIR of functions doesn't work... should be fixed of course
+    # but until that time...
+    if [ "${ADTTMP:-}" ] ; then
+        TMPDIR="$ADTTMP"
+    else
+        TMPDIR='/tmp/'
+    fi
+    if _run_for_real ; then
+        # First we have to make sure that the postgresql user actually
+        # has a password with which it can log in
+        dbc_dbadmpass_real="$(date | md5sum)"
+        sqlcmd=`mktemp -t`
+        echo "alter user postgres with password '$dbc_dbadmpass_real';" > "$sqlcmd"
+        _dbc_nodb=true
+        dbc_pgsql_exec_file "$sqlcmd"
+        _dbc_nodb=
+        assertTrue "Must be able to change password before next test" $?
+        rm -f "$sqlcmd"
+
+        # Then we use that new password to try and log in (mind that
+        # defining a dbadmpass already makes the switch from peer to passwd
+        dbc_dbadmpass="$dbc_dbadmpass_real"
+        dbc_common_exec_file
+
+        # And check that it fails with the wrong password (so we are sure
+        # it is really done via password auth).
+        dbc_dbadmpass="wrongPassWord"
+        _dbc_pgsql_check_connect 2>/dev/null
+        assertFalse "Connecting with wrong password should have failed" $?
+    fi
 }
 
 # The following tests would need themselfs to pass to be able
@@ -289,7 +325,7 @@ test_dbc_psql_escape_str(){
 
 _real_connect_vars(){
     dbc_dbadmin=$dbc_dbadmin_real
-    dbc_dbadmpass=$dbc_dbadmpass_real
+    dbc_dbadmpass=${dbc_dbadmpass_real:-}
     dbc_authmethod_admin=$dbc_authmethod_admin_real
     dbc_dbserver=$dbc_dbserver_real
     dbc_dbport=$dbc_dbport_real
