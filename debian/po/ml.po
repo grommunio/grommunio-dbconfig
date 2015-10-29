@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig 1.0\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-06-07 21:03+0200\n"
+"POT-Creation-Date: 2015-10-28 22:11+0100\n"
 "PO-Revision-Date: 2007-05-26 15:24+0530\n"
 "Last-Translator: Swathanthra malayalam computing <smc-discuss@googlegroups."
 "com>\n"
@@ -928,10 +928,9 @@ msgstr "${pkg} ന്റെ പോസ്റ്റ്​ഗ്രെസീക്�
 #| "would like to connect with a different method, or to a different server "
 #| "entirely, select an option from the choices below."
 msgid ""
-"By default, ${pkg} will be configured to use a PostgreSQL server through a "
-"local Unix socket (this provides the best performance). To connect with a "
-"different method, or to a different server entirely, select the appropriate "
-"option from the choices here."
+"By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
+"IP because that method works in most circumstances. To connect with a "
+"different method, select the appropriate option from the choices here."
 msgstr ""
 "ഡിഫാള്‍ട്ടായി പ്രാദേശിക യുണിക്സ് സോക്കറ്റ് വഴി ഒരു പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) സെര്‍വര്‍ "
 "ഉപയോഗിയ്ക്കാനായിട്ടാണ് ${pkg} ക്രമീകരിയ്ക്കുന്നത് (ഇതാണ് ഏറ്റവും മികച്ച പ്രകടനം നല്‍കുന്നത്). "
@@ -1052,7 +1051,8 @@ msgstr ""
 #| "that the owner of the unix socket is allowed to connect."
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
-"that the owner of the Unix socket is allowed to connect."
+"that the owner of the Unix socket is allowed to connect. PostgreSQL itself "
+"calls this peer authentication."
 msgstr ""
 "പ്രാദേശിക മഷീനിലെ \"ഐഡന്റ് (ident)\" തിരിച്ചറിയലില്‍ സെര്‍വര്‍ യുണിക്സ് സോക്കറ്റ് ഉടമ "
 "ബന്ധപ്പെടാന്‍ അനുമതിയുള്ളതാണോ എന്ന് പരിശോദിയ്ക്കും."
@@ -1099,9 +1099,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:32002
 #, fuzzy
 #| msgid ""
 #| "For a default Debian PostgreSQL installation running on the same host, "
@@ -1136,8 +1134,24 @@ msgstr ""
 "തിരിച്ചറിയല്‍ പ്രവര്‍ത്തനവിധങ്ങളും നല്‍കുന്നുണ്ട്. ദയവായി ഡാറ്റാബേസ് ഉപയോക്താവ്  സെര്‍വറുമായി "
 "ബന്ധപ്പെടുമ്പോള്‍ ഏത് രീതി ഉപയോഗിയ്ക്കണമെന്ന് തിരഞ്ഞെടുക്കുക."
 
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:33002
+#, fuzzy
+#| msgid ""
+#| "For a default Debian PostgreSQL installation running on the same host, "
+#| "you probably want \"ident\"."
+msgid ""
+"For a standard PostgreSQL installation running on the same host, \"password"
+"\" is recommended, because typically the system username doesn't match the "
+"database username."
+msgstr ""
+"ഒരേ ഹോസ്റ്റില്‍ പ്രവര്‍ത്തിച്ചുകൊണ്ടിരിയ്ക്കുന്ന ഒരു ഡിഫാള്‍ട്ടായിട്ടുള്ള ഡെബിയന്‍ പോസ്റ്റ്​ഗ്രെസീക്വല്‍ "
+"(PostgreSQL) ഇന്‍സ്റ്റളേഷന് നിങ്ങള്‍ക്ക് വേണ്ടത് ഒരു പക്ഷേ \"ഐഡന്റ് (ident)\" ആയിരിയ്ക്കും."
+
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:34001
 #, fuzzy
 #| msgid "Choose a different PostgreSQL connection method?"
@@ -1146,6 +1160,7 @@ msgstr "വ്യത്യസ്തമായൊരു പോസ്റ്റ്�
 
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:34001
 msgid ""
 "Unfortunately, it seems that the database connection method you have "
@@ -1158,12 +1173,14 @@ msgstr ""
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:35001
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) ക്രമീകരണം സ്വതേ മാറ്റണോ?"
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:35001
 #, fuzzy
 #| msgid ""
@@ -1188,12 +1205,14 @@ msgstr ""
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:36001
 msgid "Revert PostgreSQL configuration automatically?"
 msgstr "പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) ക്രമീകരണം സ്വതേ പഴയരൂപത്തിലേയ്ക്കാക്കണോ?"
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:36001
 #, fuzzy
 #| msgid ""
@@ -1222,6 +1241,7 @@ msgstr ""
 
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:37001
 #, fuzzy
 #| msgid "Please change /etc/postgresql/pg_hba.conf"
@@ -1230,6 +1250,7 @@ msgstr "ദയവായി /etc/postgresql/pg_hba.conf മാറ്റുക"
 
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:37001
 #, fuzzy
 #| msgid ""

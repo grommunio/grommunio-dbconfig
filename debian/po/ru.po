@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.8.51\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-06-07 21:03+0200\n"
+"POT-Creation-Date: 2015-10-28 22:11+0100\n"
 "PO-Revision-Date: 2015-05-21 22:29+0300\n"
 "Last-Translator: Yuri Kozlov <yuray@komyakino.ru>\n"
 "Language-Team: Russian <debian-l10n-russian@lists.debian.org>\n"
@@ -860,11 +860,16 @@ msgstr "Метод подключения к базе данных PostgreSQL д
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28002
+#, fuzzy
+#| msgid ""
+#| "By default, ${pkg} will be configured to use a PostgreSQL server through "
+#| "a local Unix socket (this provides the best performance). To connect with "
+#| "a different method, or to a different server entirely, select the "
+#| "appropriate option from the choices here."
 msgid ""
-"By default, ${pkg} will be configured to use a PostgreSQL server through a "
-"local Unix socket (this provides the best performance). To connect with a "
-"different method, or to a different server entirely, select the appropriate "
-"option from the choices here."
+"By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
+"IP because that method works in most circumstances. To connect with a "
+"different method, select the appropriate option from the choices here."
 msgstr ""
 "По умолчанию, ${pkg} будет настроен на использование сервера PostgreSQL "
 "через локальный сокет Unix (это обеспечивает наилучшую производительность). "
@@ -955,9 +960,14 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#, fuzzy
+#| msgid ""
+#| "With \"ident\" authentication on the local machine, the server will check "
+#| "that the owner of the Unix socket is allowed to connect."
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
-"that the owner of the Unix socket is allowed to connect."
+"that the owner of the Unix socket is allowed to connect. PostgreSQL itself "
+"calls this peer authentication."
 msgstr ""
 "При аутентификации «ident» на локальной машине, сервер проверит, что "
 "владельцу сокета Unix разрешено подключение."
@@ -992,9 +1002,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:32002
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"ident\" "
 "is recommended."
@@ -1020,14 +1028,31 @@ msgstr ""
 "аутентификации подключений. Выберите, какой метод должен использовать "
 "пользователь базы данных для подключения к серверу."
 
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:33002
+#, fuzzy
+#| msgid ""
+#| "For a standard PostgreSQL installation running on the same host, \"ident"
+#| "\" is recommended."
+msgid ""
+"For a standard PostgreSQL installation running on the same host, \"password"
+"\" is recommended, because typically the system username doesn't match the "
+"database username."
+msgstr ""
+"Для работающего на этой же машине стандартно установленного PostgreSQL "
+"рекомендуется использовать «ident»."
+
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:34001
 msgid "PostgreSQL connection method error"
 msgstr "Ошибка метода подключения к PostgreSQL"
 
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:34001
 msgid ""
 "Unfortunately, it seems that the database connection method you have "
@@ -1040,12 +1065,14 @@ msgstr ""
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:35001
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "Изменить настройки PostgreSQL автоматически?"
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:35001
 msgid ""
 "It has been determined that the database installation for ${pkg} cannot be "
@@ -1062,12 +1089,14 @@ msgstr ""
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:36001
 msgid "Revert PostgreSQL configuration automatically?"
 msgstr "Возвратить настройки PostgreSQL автоматически?"
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:36001
 msgid ""
 "As ${pkg} is now being removed, it may no longer be necessary to have an "
@@ -1086,12 +1115,14 @@ msgstr ""
 
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:37001
 msgid "Modifications needed in /etc/postgresql/pg_hba.conf"
 msgstr "Требуются изменения в /etc/postgresql/pg_hba.conf"
 
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:37001
 msgid ""
 "To get the database for package ${pkg} bootstrapped you have to edit the "

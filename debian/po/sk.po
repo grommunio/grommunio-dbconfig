@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-06-07 21:03+0200\n"
+"POT-Creation-Date: 2015-10-28 22:11+0100\n"
 "PO-Revision-Date: 2009-02-06 17:11+0100\n"
 "Last-Translator: Ivan Masár <helix84@centrum.sk>\n"
 "Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
@@ -901,10 +901,9 @@ msgstr "Spôsob pripojenia databázy PostgreSQL balíka ${pkg}:"
 #| "would like to connect with a different method, or to a different server "
 #| "entirely, select an option from the choices below."
 msgid ""
-"By default, ${pkg} will be configured to use a PostgreSQL server through a "
-"local Unix socket (this provides the best performance). To connect with a "
-"different method, or to a different server entirely, select the appropriate "
-"option from the choices here."
+"By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
+"IP because that method works in most circumstances. To connect with a "
+"different method, select the appropriate option from the choices here."
 msgstr ""
 "Štandardne bude balík ${pkg} nakonfigurovaný, aby používal PostgreSQL server "
 "pomocou lokálnych unix socketov (čo poskytuje najlepší výkon). Avšak ak "
@@ -1018,7 +1017,8 @@ msgstr ""
 #| "that the owner of the unix socket is allowed to connect."
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
-"that the owner of the Unix socket is allowed to connect."
+"that the owner of the Unix socket is allowed to connect. PostgreSQL itself "
+"calls this peer authentication."
 msgstr ""
 "Pri overovaní „ident“ na lokálnom stroji server skontroluje, či má vlastník "
 "unix socketu povolenie pripojiť sa."
@@ -1063,9 +1063,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#. Type: select
-#. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:32002
 #, fuzzy
 #| msgid ""
 #| "For a standard PostgreSQL package installation running on the same host, "
@@ -1100,14 +1098,31 @@ msgstr ""
 "spojení. Prosím, zvoľte, ktorú metódu má použiť používateľ pri pripájaní k "
 "serveru."
 
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:33002
+#, fuzzy
+#| msgid ""
+#| "For a standard PostgreSQL package installation running on the same host, "
+#| "\"ident\" is recommended."
+msgid ""
+"For a standard PostgreSQL installation running on the same host, \"password"
+"\" is recommended, because typically the system username doesn't match the "
+"database username."
+msgstr ""
+"V prípade štandardnej inštalácie PostgreSQL bežiacej na rovnakom stroji sa "
+"odporúča „ident“."
+
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:34001
 msgid "PostgreSQL connection method error"
 msgstr "Chyba metódy pripojenia k PostgreSQL"
 
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:34001
 msgid ""
 "Unfortunately, it seems that the database connection method you have "
@@ -1120,12 +1135,14 @@ msgstr ""
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:35001
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "Automaticky zmeniť konfiguráciu PostgreSQL?"
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:35001
 #, fuzzy
 #| msgid ""
@@ -1149,12 +1166,14 @@ msgstr ""
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:36001
 msgid "Revert PostgreSQL configuration automatically?"
 msgstr "Vrátiť automaticky konfiguráciu PostgreSQL?"
 
 #. Type: boolean
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:36001
 #, fuzzy
 #| msgid ""
@@ -1183,12 +1202,14 @@ msgstr ""
 
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:37001
 msgid "Modifications needed in /etc/postgresql/pg_hba.conf"
 msgstr "Je potrebné upraviť /etc/postgresql/pg_hba.conf"
 
 #. Type: note
 #. Description
+#. This template is currently unused
 #: ../dbconfig-common.templates:37001
 msgid ""
 "To get the database for package ${pkg} bootstrapped you have to edit the "
