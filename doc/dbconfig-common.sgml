@@ -23,7 +23,7 @@
     <p>
     <package>dbconfig-common</package> can:
     <list>
-        <item>support mysql, postgresql and sqlite based applications
+        <item>support MySQL, PostgreSQL and SQLite based applications
         <item>create databases and database users
         <item>access local or remote databases
         <item>upgrade/modify databases when upstream changes
@@ -151,7 +151,7 @@ fi
             <p>
             The first location is for the majority of situations, in which the
             database can be constructed from it's native language (SQL for
-            mysql/postgresql, for example). The data will be fed to the
+            MySQL/PostgreSQL, for example). The data will be fed to the
             underlying database using the credentials of the database user. The
             second location is like the first location, but will be run using
             the credentials of the database administrator. <em>Warning</em>:
@@ -199,7 +199,7 @@ fi
             uses <package>dbconfig-common</package> already has a /bin/sh
             includable format config file, but it may be more convenient to
             have something in the native language of the package. For example,
-            packaging a php/mysql web app would be a lot easier if there were
+            packaging a php/MySQL web app would be a lot easier if there were
             already a file existing with all the information in php includable
             format.
 
@@ -273,7 +273,7 @@ fi
         <sect1 id="updates">Database changes in new versions of your package
             <p>
             Occasionally, the upstream authors will modify the underlying
-            databases between versions of their software. For example, in mysql
+            databases between versions of their software. For example, in MySQL
             applications column names may change, move to new tables, or the
             data itself may need to be modified in newer upstream versions of a
             package.
@@ -433,7 +433,7 @@ fi
                 package name)
             <tag>dbc_basepath (used in: <var>config</var>)
                 <item>Database storage directory for local (filesystem) based
-                database types. Not applicable for RDBMs like mysql and
+                database types. Not applicable for RDBMs like MySQL and
                 postgres. (defaults to: /var/lib/dbconfig-common)
             <tag>dbc_dbname (used in: <var>config</var>)
                 <item>Name of database resource to which to connect. (defaults
@@ -483,7 +483,7 @@ fi
                 <item>Specifies encoding for created postgres databases.
                 (defaults to: empty/system default)
             <tag>dbc_mysql_createdb_encoding (used in: <var>postinst</var>)
-                <item>Specifies encoding for created mysql databases. (defaults
+                <item>Specifies encoding for created MySQL databases. (defaults
                 to: empty/system default)
             <tag>dbc_sql_substitutions (used in: <var>postinst</var>,
                                         sometimes <var>postrm</var>)
