@@ -1,7 +1,4 @@
-usr/sbin
-usr/share/dbconfig-common/dpkg
-usr/share/dbconfig-common/internal
+etc/dbconfig-common
 usr/share/dbconfig-common/data
 var/cache/dbconfig-common/backups
-usr/share/doc/dbconfig-common
 var/log/dbconfig-common
