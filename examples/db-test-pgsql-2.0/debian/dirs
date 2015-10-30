@@ -1,3 +1,2 @@
-usr/share/db-test-pgsql
-usr/share/dbconfig-common/data/db-test-pgsql/install
+etc/db-test-pgsql
 usr/share/dbconfig-common/data/db-test-pgsql/upgrade/pgsql
