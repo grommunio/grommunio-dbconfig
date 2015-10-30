@@ -44,25 +44,38 @@ _dbc_debug(){
 ## internal check for an installed db client package
 ##
 _dbc_detect_installed_dbtype(){
+    # Since the dbconfig-<database> split these checks are in principle a lot
+    # simpler, but keep the old checks as fallback for 1) packages still
+    # depending on dbc and 2) the multidb supported case where the used
+    # dbc-<dbtype> is removed.
     _dbc_debug "_dbc_detect_installed_dbtype() $@"
-    # see if the dbtype is already installed.  this is still not 100% accurate
     case "$1" in
         mysql)
-            if ! which mysql >/dev/null; then
-                return 1
+            if [ ! -f /usr/share/dbconfig-common/internal/dbc-mysql ] ; then
+                if ! which mysql >/dev/null; then
+                    return 1
+                fi
             fi
             ;;
         pgsql|psql)
-            # if postgresql-client-common is installed without postgresql-client-8.x,
-            # psql --version will exit with an error
-            if ! which psql >/dev/null 2>&1 || \
-                   ! psql --version >/dev/null 2>&1; then
-                return 1
+            if [ ! -f /usr/share/dbconfig-common/internal/dbc-pgsql ] ; then
+                if ! which psql >/dev/null 2>&1; then
+                    return 1
+                fi
             fi
             ;;
-        "sqlite"|"sqlite3")
-            if ! which $1 >/dev/null 2>&1; then
-                return 1
+        sqlite)
+            if [ ! -f /usr/share/dbconfig-common/internal/dbc-sqlite ] ; then
+                if ! which sqlite >/dev/null 2>&1; then
+                    return 1
+                fi
+            fi
+            ;;
+        sqlite3)
+            if [ ! -f /usr/share/dbconfig-common/internal/dbc-sqlite3 ] ; then
+                if ! which sqlite3 >/dev/null 2>&1; then
+                    return 1
+                fi
             fi
             ;;
         *)
@@ -142,8 +155,8 @@ _dbc_sanity_check(){
                 ;;
             "mysql"|"psql"|"sqlite"|"sqlite3")
                 if ! _dbc_detect_installed_dbtype $1; then
-                    dbc_error="No $1 client to execute.  (have
-                       you installed the ${dbc_dbclientpackage:-$1} package?)"
+                    dbc_error="No $1 client to execute. Did you
+                       install the dbconfig-${dbc_dbtype:-$1} package?)"
                     dbc_logline "sanity check failed for $1"
                     return 1
                 fi

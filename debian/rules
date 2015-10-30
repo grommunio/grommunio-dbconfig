@@ -20,3 +20,6 @@ override_dh_clean:
 
 override_dh_compress:
 	dh_compress -Xusr/share/doc/dbconfig-common/examples
+
+override_dh_installdocs:
+	dh_installdocs --link-doc=dbconfig-common

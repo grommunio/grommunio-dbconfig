@@ -8,6 +8,10 @@ dbc_go(){
 	dbc_config "$@"
 
 	if [ "$dbc_command" = "upgrade" ]; then
+        ## With dbconfig-no-thanks installed we don't need to do anything.
+        if dbc_no_thanks ; then
+            return 0
+        fi
 		dbc_read_package_config
 		dbc_preseed_package_debconf
 	elif [ "$dbc_command" = "purge" ]; then

@@ -2,23 +2,35 @@ Source: dbconfig-common
 Section: admin
 Priority: optional
 Maintainer: Paul Gevers <elbrus@debian.org>
-Build-Depends: debhelper (>= 9), debiandoc-sgml, po-debconf, ghostscript, texlive-latex-recommended, texlive-latex-extra, texlive-fonts-recommended
+Build-Depends:
+ debhelper (>= 9),
+ debiandoc-sgml,
+ dpkg (>= 1.17.11),
+ ghostscript,
+ po-debconf,
+ texlive-fonts-recommended,
+ texlive-latex-extra,
+ texlive-latex-recommended
 Standards-Version: 3.9.6
 Vcs-Git: git://anonscm.debian.org/collab-maint/dbconfig-common.git
 Vcs-Browser: https://anonscm.debian.org/cgit/collab-maint/dbconfig-common.git
 
 Package: dbconfig-common
 Architecture: all
-Depends: ucf (>= 0.28), ${misc:Depends}
-Suggests: virtual-mysql-client | mysql-client | postgresql-client
-Breaks: bandwidthd-pgsql (<< 2.0.1+cvs20090917-9~)
-Description: common framework for packaging database applications
- This package presents a policy and implementation for
- managing various databases used by applications included in
- Debian packages.
+Depends:
+ ucf (>= 0.28),
+ ${misc:Depends}
+Suggests:
+ dbconfig-mysql | dbconfig-pgsql | dbconfig-sqlite | dbconfig-sqlite3 | dbconfig-no-thanks
+Breaks:
+ bandwidthd-pgsql (<< 2.0.1+cvs20090917-9~)
+Description: framework that helps packages to manage databases
+ This package contains the core of the dbconfig-common framework. This
+ framework presents a policy and implementation for managing various databases
+ used by applications included in Debian packages.
  .
  It can:
-  - support MySQL, PostgreSQL, and SQLite based applications;
+  - support MySQL/MariaDB, PostgreSQL, and SQLite based applications;
   - create or remove databases and database users;
   - access local or remote databases;
   - upgrade/modify databases when upstream changes database structure;
@@ -35,3 +47,83 @@ Description: common framework for packaging database applications
     package management (no additional skill is required of the local
     admin).
 
+Package: dbconfig-mysql
+Architecture: all
+Depends:
+ dbconfig-common (>= 2),
+ virtual-mysql-client | mysql-client
+Suggests:
+ mysql-server | mariadb-server
+Conflicts:
+ dbconfig-no-thanks
+Description: dbconfig-common MySQL/MariaDB support
+ This package ensures MySQL/MariaDB support in the dbconfig-common framework,
+ and should be in the depends list of packages that require MySQL support from
+ dbconfig-common.
+ .
+ System administrators that don't want dbconfig-common to handle the database
+ management should install dbconfig-no-thanks instead.
+
+Package: dbconfig-pgsql
+Architecture: all
+Depends:
+ dbconfig-common (>= 2),
+ postgresql-client
+Suggests:
+ postgresql
+Conflicts:
+ dbconfig-no-thanks
+Description: dbconfig-common PostgreSQL support
+ This package ensures PostgreSQL support in the dbconfig-common framework, and
+ should be in the depends list of packages that require PostgreSQL support from
+ dbconfig-common.
+ .
+ System administrators that don't want dbconfig-common to handle the database
+ management should install dbconfig-no-thanks instead.
+
+Package: dbconfig-sqlite
+Architecture: all
+Depends:
+ dbconfig-common (>= 2),
+ sqlite
+Conflicts:
+ dbconfig-no-thanks
+Description: dbconfig-common SQLite support
+ This package ensures SQLite support in the dbconfig-common framework, and
+ should be in the depends list of packages that require SQLite support from
+ dbconfig-common.
+ .
+ System administrators that don't want dbconfig-common to handle the database
+ management should install dbconfig-no-thanks instead.
+
+Package: dbconfig-sqlite3
+Architecture: all
+Depends:
+ dbconfig-common (>= 2),
+ sqlite3
+Conflicts:
+ dbconfig-no-thanks
+Description: dbconfig-common SQLite3 support
+ This package ensures SQLite3 support in the dbconfig-common framework, and
+ should be in the depends list of packages that require SQLite3 support from
+ dbconfig-common.
+ .
+ System administrators that don't want dbconfig-common to handle the database
+ management should install dbconfig-no-thanks instead.
+
+Package: dbconfig-no-thanks
+Architecture: all
+Depends:
+ dbconfig-common (>= 2)
+Conflicts:
+ dbconfig-mysql,
+ dbconfig-pgsql,
+ dbconfig-sqlite,
+ dbconfig-sqlite3
+Description: dbconfig-common bypass
+ If a package relies on the dbconfig-common framework for database setup and
+ maintenance, installing dbconfig-no-thanks instead of one of dbconfig's
+ database-specific packages will block this function. It is intended for cases
+ where the system administrator desires or requires full control of the
+ database or where dbconfig-common makes bad choices, and typically leaves
+ the depending packages non-functional until manually configured.

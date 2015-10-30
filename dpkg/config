@@ -3,10 +3,15 @@
 ###
 
 dbc_go(){
-	local f db happy default_dbtype host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATE iformat ifile install_question migrating userdb_prio supported_dbtypes
+	local f db host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATE iformat ifile install_question migrating userdb_prio
 	. /usr/share/dbconfig-common/dpkg/common
 	_dbc_debug "(config) dbc_go() $@"
 
+    ## With dbconfig-no-thanks installed we don't need to do anything.
+    if dbc_no_thanks ; then
+        return 0
+    fi
+         
 	dbc_config "$@"
 
 	db_capb backup
@@ -160,36 +165,36 @@ dbc_go(){
 
 		##
 		## start multidb section
-		## 
+		##
 		# if the dbtype is hardcoded (using config.mysql, etc), use that
 		if [ "$dbc_hardcoded_dbtype" ]; then
 			dbc_dbtype=$dbc_hardcoded_dbtype
 		# else if the package supports multiple dbtypes, help them pick one
 		elif [ "$dbc_dbtypes" ]; then
-		# loop through the listed dbtypes, fall back to all those available
-			supported_dbtypes=$(echo $dbc_dbtypes | sed 's/,/ /g')
-			for db in $supported_dbtypes $dbc_all_supported_dbtypes; do
-				# if we're already happy, we're already done
-				if [ "$happy" ]; then
-					true
-				# else, if it's supported, installed and unpacked, we're happy
-				elif dbc_detect_supported_dbtype $db; then
-					# if it's installed, we're happy
-					if dbc_detect_installed_dbtype $db; then
-						happy="yes"
-					fi
-					# but in any case it's be the default even if not happy
-					default_dbtype=$db	
-				fi
-				# otherwise, there's no default yet, which is okay
-			done
+            # If $dbc_dbtypes only contains one element, we don't really need
+            # to choose But let's inform the administrator with updated
+            # template text.
 
-			# now that we're done with that, actually do the debconf stuff
-
-			# if dbc_dbtype isn't already set (from conf file) then
-			# use the default as our best guess
+            # If dbc_dbtype isn't already set (from conf file) then use the
+            # default as our first guess.
 			if [ ! "$dbc_dbtype" ]; then
-				dbc_dbtype="$default_dbtype"
+ 				dbc_dbtype="$dbc_default_dbtype"
+            else
+                # If $dbc_dbtype not in $dbc_dbtypes we have a weird
+                # situation. This can happen during dpkg-reconfigure or
+                # upgrades where the original cmd-line $dbc_dbtype package got
+                # removed in the mean time (let's hope it is on purpose). This
+                # could also happen when a package dropped support (it should
+                # handle that itself) for the previously selected dbtype.
+                # Note: if this happens during reconfigure, we warned the user
+                # already. Idea: we check if we are reconfiguring, then just
+                # continue if not, we raise an error. But if we are recovering
+                # from the error in the "retry" mode, we should just
+                # continue. Hmm, there is no other error raised during config.
+                if ! echo "$dbc_dbtypes" | grep -q "$dbc_dbtype"; then
+                    dbc_logline "The originally selected database type is currently not installed, assuming this is on purpose."
+                    dbc_dbtype="$dbc_default_dbtype"
+                fi
 			fi
 			db_set $dbc_package/database-type "$dbc_dbtype"
 			db_input $dbc_prio_high $dbc_package/database-type || true

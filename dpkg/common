@@ -43,9 +43,6 @@ dbc_config(){
 	# templates common to sqlite database types
 	dbc_sqlite_templates="db/dbname db/basepath"
 
-	# all dbtypes supported by dbconfig-common
-	dbc_all_supported_dbtypes="mysql pgsql sqlite sqlite3"
-
 	# database types supporting authenticated access
 	dbc_authenticated_dbtypes="mysql pgsql"
 
@@ -92,12 +89,45 @@ dbc_config(){
 }
 
 dbc_set_dbtype_defaults(){
+    local happy supported_dbtypes comma
 	_dbc_debug "dbc_set_dbtype_defaults() $@"
 
 	# if dbtype isn't set, but dbc_hardcoded_dbtype is set, set dbtype to that
 	if [ "$dbc_hardcoded_dbtype" ]; then
 		dbc_dbtype="$dbc_hardcoded_dbtype"
 	fi
+
+    # If dbc_dbtypes only has one installed client, set dbtype to that. While
+    # we are at it let's also update dbc_dbtypes with only those dbtypes that
+    # are both supported and installed.
+    if [ "$dbc_dbtypes" ] ; then
+        # This code was originally in dpgk/config
+        supported_dbtypes=$(echo $dbc_dbtypes | sed 's/,/ /g')
+        dbc_dbtypes=""
+        comma="" # Prevent comma before first field
+        for db in $supported_dbtypes ; do
+            if dbc_detect_installed_dbtype $db; then
+                if [ ! "$happy" ] ; then
+                    dbc_default_dbtype=$db
+                fi
+                dbc_dbtypes="$dbc_dbtypes$comma$db"
+                comma=", "
+                happy="yes"
+            fi
+        done
+
+        # If we are not happy I am pretty sure there is a bug in the calling
+        # package.
+        if [ ! "$happy" ] ; then
+            dbc_error="Multiple database support detected, but apparently missing Depends on relevant dbconfig-<databasetype> packages. Please report this issue to the package maintainer."
+            dbc_install_error "analyzing supported database types"
+        fi
+
+        # Only one installed supported dbtype found, let's use it.
+        if ! echo "$dbc_dbtypes" | grep -q "," ; then
+            dbc_dbtype=$dbc_default_dbtype
+        fi
+    fi    
 
 	###
 	### dbtype-specific variable section
@@ -108,6 +138,9 @@ dbc_set_dbtype_defaults(){
 	dbc_db_installed_cmd="dbc_${dbc_dbtype}_db_installed"
 	case $dbc_dbtype in
 	mysql)
+        if [ ! -f /usr/share/dbconfig-common/internal/dbc-mysql ] ; then
+            dbc_logline "MySQL database support detected, but apparently missing Depends on dbconfig-mysql packages. Please report this issue to the package maintainer."
+        fi
 		. /usr/share/dbconfig-common/internal/mysql
 		dbc_createuser_cmd='dbc_mysql_createuser'
 		dbc_checkuser_cmd='dbc_mysql_check_user'
@@ -125,6 +158,9 @@ dbc_set_dbtype_defaults(){
 		dbc_dbclientpackage="mysql-client"
 	;;
 	pgsql)
+        if [ ! -f /usr/share/dbconfig-common/internal/dbc-pgsql ] ; then
+            dbc_logline "PostgreSQL database support detected, but apparently missing Depends on dbconfig-pgqsl packages. Please report this issue to the package maintainer."
+        fi
 		. /usr/share/dbconfig-common/internal/pgsql
 		dbc_createuser_cmd='dbc_pgsql_createuser'
 		dbc_checkuser_cmd='dbc_pgsql_check_user'
@@ -143,6 +179,12 @@ dbc_set_dbtype_defaults(){
 		dbc_dbclientpackage="postgresql-client"
 	;;
 	sqlite|sqlite3)
+        if [ "$dbc_dbtype" = sqlite ] && [ ! -f /usr/share/dbconfig-common/internal/dbc-sqlite ] ; then
+            dbc_logline "SQLite database support detected, but apparently missing Depends on dbconfig-sqlite packages. Please report this issue to the package maintainer."
+        fi
+        if [ "$dbc_dbtype" = sqlite3 ] && [ ! -f /usr/share/dbconfig-common/internal/dbc-sqlite3 ] ; then
+            dbc_logline "SQLite3 database support detected, but apparently missing Depends on dbconfig-sqlite3 packages. Please report this issue to the package maintainer."
+        fi
 		. /usr/share/dbconfig-common/internal/sqlite
 		dbc_createuser_cmd=true
 		dbc_checkuser_cmd=true
@@ -988,4 +1030,25 @@ dbc_sq_escape(){
 	sed -e "s,','\\\\'',g" << EOF
 $@
 EOF
+}
+
+###
+### dbc_no_thanks: check if dbconfig-no-thanks is (going to be) installed
+###
+### dbconfig-no-thanks is meant to allow opting out of dbc help. However,
+### according to policy 3.9.1 the maintainer scripts may be called before the
+### package is unpacked, so we can't just check for files.
+###
+dbc_no_thanks(){
+    local no_thanks_status
+
+    # db:Status-Want requires dpkg 1.17.11
+    no_thanks_status=$(dpkg-query -W -f='${db:Status-Want}' dbconfig-no-thanks 2>/dev/null)
+
+    if [ "${no_thanks_status}" = install ] || [ "${no_thanks_status}" = hold ] ; then
+        _dbc_debug "dbconfig-no-thanks is installed. Nothing to do for dbconfig-common."
+        return 0
+    else
+        return 1
+    fi
 }

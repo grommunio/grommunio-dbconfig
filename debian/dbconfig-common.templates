@@ -113,6 +113,15 @@ Choices: ${database_types}
 _Description: Database type to be used by ${pkg}:
  The ${pkg} package can be configured to use one of several database types.
  Below, you will be presented with the available choices.
+ .
+ If other database types are supported by ${pkg} but not shown here, the reason
+ for their omission is that the corresponding dbconfig-<database type> packages
+ are not installed. If you know that you want the package to use another
+ supported database type, your best option is to back out of the
+ dbconfig-common questions and opt out of dbconfig-common assistance for this
+ package for now. Install your preferred dbconfig-<database type> option from
+ the list in the package dependencies, and then "dpkg-reconfigure ${pkg}" to
+ select it.
 
 Template: dbconfig-common/purge
 Type: boolean
