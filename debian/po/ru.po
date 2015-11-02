@@ -6,10 +6,10 @@
 # Yuri Kozlov <yuray@komyakino.ru>, 2009, 2015.
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common 1.8.51\n"
+"Project-Id-Version: dbconfig-common 1.8.55\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2015-10-28 22:11+0100\n"
-"PO-Revision-Date: 2015-05-21 22:29+0300\n"
+"PO-Revision-Date: 2015-10-31 08:58+0300\n"
 "Last-Translator: Yuri Kozlov <yuray@komyakino.ru>\n"
 "Language-Team: Russian <debian-l10n-russian@lists.debian.org>\n"
 "Language: ru\n"
@@ -860,21 +860,14 @@ msgstr "Метод подключения к базе данных PostgreSQL д
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28002
-#, fuzzy
-#| msgid ""
-#| "By default, ${pkg} will be configured to use a PostgreSQL server through "
-#| "a local Unix socket (this provides the best performance). To connect with "
-#| "a different method, or to a different server entirely, select the "
-#| "appropriate option from the choices here."
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
 "IP because that method works in most circumstances. To connect with a "
 "different method, select the appropriate option from the choices here."
 msgstr ""
-"По умолчанию, ${pkg} будет настроен на использование сервера PostgreSQL "
-"через локальный сокет Unix (это обеспечивает наилучшую производительность). "
-"Чтобы подключаться другим методом, или к другому серверу, выберите вариант "
-"из предлагаемых здесь."
+"По умолчанию, ${pkg} будет настроен на использование сервера PostgreSQL по "
+"TCP/IP, так как этот метод работает лучше, в больше случаев. Чтобы "
+"подключаться другим методом выберите вариант из предлагаемых здесь."
 
 #. Type: password
 #. Description
@@ -960,17 +953,14 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "With \"ident\" authentication on the local machine, the server will check "
-#| "that the owner of the Unix socket is allowed to connect."
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the Unix socket is allowed to connect. PostgreSQL itself "
 "calls this peer authentication."
 msgstr ""
 "При аутентификации «ident» на локальной машине, сервер проверит, что "
-"владельцу сокета Unix разрешено подключение."
+"владельцу сокета Unix разрешено подключение. PostgreSQL сам проведёт эту "
+"независимую аутентификацию (peer authentication)."
 
 #. Type: select
 #. Description
@@ -1031,17 +1021,14 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "For a standard PostgreSQL installation running on the same host, \"ident"
-#| "\" is recommended."
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"password"
 "\" is recommended, because typically the system username doesn't match the "
 "database username."
 msgstr ""
 "Для работающего на этой же машине стандартно установленного PostgreSQL "
-"рекомендуется использовать «ident»."
+"рекомендуется использовать «password», так как системное имя пользователя, "
+"не совпадает с именем пользователя базы данных."
 
 #. Type: note
 #. Description

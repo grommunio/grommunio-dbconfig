@@ -1,4 +1,4 @@
-# translation of dbconfig-common 1.8.6 to catalan
+# translation of dbconfig-common 1.8.55 to catalan
 #
 #    Translators, if you are not familiar with the PO format, gettext
 #    documentation is worth reading, especially sections dedicated to
@@ -15,17 +15,17 @@
 # Innocent De Marchi <tangram.peces@gmail.com>, 2011-2015.
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common 1.8.51\n"
+"Project-Id-Version: dbconfig-common 1.8.55\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2015-10-28 22:11+0100\n"
-"PO-Revision-Date: 2015-05-28 19:00+0100\n"
+"PO-Revision-Date: 2015-10-31 19:59+0100\n"
 "Last-Translator: Innocent De Marchi <tangram.peces@gmail.com>\n"
 "Language-Team: catalan <debian-l10n-catalan@lists.debian.org>\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.7.6\n"
+"X-Generator: Poedit 1.8.6\n"
 
 #. Type: boolean
 #. Description
@@ -278,8 +278,8 @@ msgstr ""
 "proporciona guions i ordres de la base de dades per a desfer les operacions "
 "específiques del paquet i executar-les si és necessari. Llavors se us "
 "demanarà si desitjau depurar la base de dades i revocar els permisos "
-"estàndards de l'usuari de ${pkg}. Si no desitjau fer res de tot això oho "
-"voleu fer manualment, no seleccioneu aquesta opció."
+"estàndards de l'usuari de ${pkg}. Si no desitjau fer res de tot això, o "
+"voleu fer-ho manualment, no seleccioneu aquesta opció."
 
 #. Type: select
 #. Description
@@ -476,7 +476,7 @@ msgstr "El següent pas per a la instal·lació de bases de dades:"
 #. Description
 #: ../dbconfig-common.templates:15002
 msgid "An error occurred while installing the database:"
-msgstr "S'ha produït un error durant la instal lació de la base de dades:"
+msgstr "S'ha produït un error durant la instal·lació de la base de dades:"
 
 #. Type: select
 #. Description
@@ -697,7 +697,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:22001
 msgid "${dbvendor} username for ${pkg}:"
-msgstr "Introduïu el nom d 'usuari ${dbvendor} per ${pkg}:"
+msgstr "Introduïu el nom d'usuari ${dbvendor} per ${pkg}:"
 
 #. Type: string
 #. Description
@@ -888,21 +888,15 @@ msgstr "Mètode de connexió per la base de dades PostgreSQL per ${pkg}:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28002
-#, fuzzy
-#| msgid ""
-#| "By default, ${pkg} will be configured to use a PostgreSQL server through "
-#| "a local Unix socket (this provides the best performance). To connect with "
-#| "a different method, or to a different server entirely, select the "
-#| "appropriate option from the choices here."
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
 "IP because that method works in most circumstances. To connect with a "
 "different method, select the appropriate option from the choices here."
 msgstr ""
 "Per defecte, ${pkg} es configurarà per fer servir un servidor PostgreSQL "
-"fent ús d'un sòcol local d'Unix (aquest proporciona el millor rendiment). En "
-"canvi, si voleu connectar-vos amb un mètode diferent, o a un servidor "
-"completament diferent, trieu una de les opcions següents."
+"mitjançant TCP/IP degut a què aquest mètode funciona en un ventall més ample "
+"de configuracions. Per connectar-vos amb un mètode diferent, trieu l'opció "
+"adequada d'entre les següents."
 
 #. Type: password
 #. Description
@@ -989,17 +983,14 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "With \"ident\" authentication on the local machine, the server will check "
-#| "that the owner of the Unix socket is allowed to connect."
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the Unix socket is allowed to connect. PostgreSQL itself "
 "calls this peer authentication."
 msgstr ""
 "Amb l'autenticació «ident» a la màquina local, el servidor comprovarà si el "
-"propietari del sòcol Unix té permisos suficients per connectar-se."
+"propietari del sòcol Unix té permisos suficients per connectar-se. "
+"PostgreSQL fa servir aquesta autentificació entre iguals."
 
 #. Type: select
 #. Description
@@ -1061,17 +1052,14 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "For a standard PostgreSQL installation running on the same host, \"ident"
-#| "\" is recommended."
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"password"
 "\" is recommended, because typically the system username doesn't match the "
 "database username."
 msgstr ""
-"En una instal·lació local estàndar de PostgreSQL executant-se al mateix "
-"ordinador, es recomana «ident»."
+"En una instal·lació local estàndard de PostgreSQL executant-se al mateix "
+"ordinador, es recomana «password» atès que el nom d'usuari del sistema no "
+"coincideix amb el nom d'usuari de la base de dades."
 
 #. Type: note
 #. Description

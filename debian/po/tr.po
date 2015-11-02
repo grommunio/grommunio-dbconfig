@@ -8,13 +8,14 @@ msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2015-10-28 22:11+0100\n"
-"PO-Revision-Date: 2015-06-01 10:35+0200\n"
+"PO-Revision-Date: 2015-10-29 23:35+0200\n"
 "Last-Translator: Atila KOÇ <koc@artielektronik.com.tr>\n"
 "Language-Team: Turkish <debian-l10n-turkish@lists.debian.org>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 1.5.4\n"
 
 #. Type: boolean
 #. Description
@@ -46,7 +47,7 @@ msgid ""
 "packages."
 msgstr ""
 "Eğer bu seçeneği seçerseniz, yeni paketlerinizi kurarken, uzak "
-"veritabanlarına ilişkin yapılandırmalarla ilgili soruların size sorulması, "
+"veritabanlarına ilişkin yapılandırmalarla ilgili soruların size sorulması "
 "öntanımlı davranış olacaktır."
 
 #. Type: boolean
@@ -150,7 +151,7 @@ msgid ""
 "database which it uses."
 msgstr ""
 "${pkg} paketini yeniden yapılandırdığınızdan, bu paketin kullanmakta olduğu "
-"veritabanını da yeniden kurmak isteyeceksinizdir."
+"veritabanını da yeniden kurmak isteyebilirsiniz."
 
 #. Type: boolean
 #. Description
@@ -174,9 +175,8 @@ msgid ""
 "tmp/."
 msgstr ""
 "Uyarı: Eğer veritabanını yeniden kurmayı seçer ve daha önce verilmiş bir ad "
-"ile kurarsanız, eski veritabanı başka bir uyarı verilmeksizin "
-"kaldırılacaktır. Bu durumda eski veritabanının bir yedeği /var/tmp/ dizinine "
-"alınacaktır."
+"ile kurarsanız, eski veritabanı başka bir uyarı verilmeksizin kaldırılacak "
+"ve bir yedeği /var/tmp/ dizinine alınacaktır."
 
 #. Type: boolean
 #. Description
@@ -206,7 +206,7 @@ msgid ""
 msgstr ""
 "Bakımcısının önerisi üzerine, ${pkg} paketi üzerinde veritabanı yükseltme "
 "işlemleri gerçekleştirilmelidir. Bu yükseltme genellikle paketin yeni bir "
-"sürümünün veri saklama biçimindeki değişiklikler nedeni ile gereklidir."
+"sürümünün veri saklama biçiminde yapılan değişiklikler nedeni ile gereklidir."
 
 #. Type: boolean
 #. Description
@@ -217,10 +217,10 @@ msgid ""
 "the database will be made in /var/cache/dbconfig-common/backups, from which "
 "the database can be restored in the case of problems."
 msgstr ""
-"Bu süreci elle yürütmek istiyorsanız, bu seçeneği geri çevirmelisiniz. Aksi "
-"durumda, bu seçeneği seçmelisiniz. Olası sorunlarda yeniden kurulabilmesi "
-"için veritabanının bir kopyası yükseltme sırasında /var/cache/dbconfig-"
-"common/backups dizinine yedeklenecektir."
+"Bu süreci elle yürütmek istiyorsanız, bu seçeneği geri çevirmeli; "
+"istemiyorsanız, seçmelisiniz. Olası sorunlarda yeniden kurulabilmesi için "
+"veritabanının bir kopyası yükseltme sırasında /var/cache/dbconfig-common/"
+"backups dizinine yedeklenecektir."
 
 #. Type: boolean
 #. Description
@@ -870,21 +870,15 @@ msgstr "${pkg} paketinin PostgreSQL veritabanına bağlanma yöntemi:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28002
-#, fuzzy
-#| msgid ""
-#| "By default, ${pkg} will be configured to use a PostgreSQL server through "
-#| "a local Unix socket (this provides the best performance). To connect with "
-#| "a different method, or to a different server entirely, select the "
-#| "appropriate option from the choices here."
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
 "IP because that method works in most circumstances. To connect with a "
 "different method, select the appropriate option from the choices here."
 msgstr ""
-"Öntanımlı olarak ${pkg} paketi PostgreSQL sunucusuna yerel bir unix soketi "
-"üzerinden bağlanacak şekilde yapılandırılacaktır (bu en iyi başarımı "
-"sağlayacaktır). Başka bir yöntemle bağlanmak ya da hepten başka bir sunucuya "
-"bağlanmak isterseniz, aşağıdaki seçeneklerden birini seçiniz."
+"Öntanımlı olarak, çoğu durumda çalışacak bir yöntem olduğundan, ${pkg} "
+"paketi bir PostgreSQL sunucusunu TCP/IP üzerinden kullanacak şekilde "
+"yapılandırılacaktır. Başka bir yöntemle bağlanmak isterseniz, aşağıdaki "
+"seçeneklerden birini seçiniz."
 
 #. Type: password
 #. Description
@@ -969,17 +963,14 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "With \"ident\" authentication on the local machine, the server will check "
-#| "that the owner of the Unix socket is allowed to connect."
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the Unix socket is allowed to connect. PostgreSQL itself "
 "calls this peer authentication."
 msgstr ""
 "Yerel makinede \"ident\" ile doğrulamada, sunucu Unix soketinin sahibinin "
-"bağlanma izni olup olmadığını denetler."
+"bağlanma izni olup olmadığını denetleyecektir. PostgreSQL bu doğrulamayı "
+"kendisi yapar."
 
 #. Type: select
 #. Description
@@ -1040,17 +1031,14 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "For a standard PostgreSQL installation running on the same host, \"ident"
-#| "\" is recommended."
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"password"
 "\" is recommended, because typically the system username doesn't match the "
 "database username."
 msgstr ""
-"PostgreSQL sunucusu ile aynı makineye yapılacak olağan kurulumlarda, \"ident"
-"\" türü doğrulama önerilir."
+"PostgreSQL sunucusu ile aynı makineye yapılacak olağan kurulumlarda, sistem "
+"kullanıcı adı genellikle veritabanı kullanıcı adı ile aynı olmayacağından, "
+"\"password\" türü doğrulama önerilir."
 
 #. Type: note
 #. Description
