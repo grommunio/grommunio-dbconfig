@@ -1,3 +1,34 @@
+dbconfig-common (1.8.55) unstable; urgency=medium
+
+  * Convert nearly all leading chars to Caps in
+    doc/dbconfig-common.sgml
+  * Remove alioth project link from documentation as that isn't the
+    place to find accurate info
+  * Drop _dbc_asuser from list of local variables in _dbc_generate_mycnf
+    (Closes: #801427)
+  * Improve pgsql peer/ident/password situation for dbadmin and dbuser
+    (Closes: #703277, #509627, #703374)
+  * Fix ordering of thanks for reproducible builds
+  * Check for existence of sql input file in dbc_pgsql_exec_file
+  * Multiple $x -> ${x:-} replacements to ensure the regression test
+    can run with empty variables
+  * Tests:
+    - Use shunit testcases with real databases (mysql only for now)
+    - Enhance and extend mysql/postgresql testsuite
+    - TMPDIR wasn't really required, just appeared to be
+    - check that providing dbadmin password changes correctly from
+      peer to passwd based login
+  * Update translations for changes in templates; Thanks to
+    - Giuseppe Sacco
+    - Helge Kreutzmann (Closes: #803627)
+    - Innocent De Marchi (Closes: #803785)
+    - Joe Dalton (Closes: #803561)
+    - Julien Patriarca (Closes: #803931)
+    - Miroslav Kure (Closes: #803775)
+    - Yuri Kozlov (Closes: #803539)
+
+ -- Paul Gevers <elbrus@debian.org>  Tue, 03 Nov 2015 13:51:48 +0100
+
 dbconfig-common (1.8.54) unstable; urgency=medium
 
   * Fix missing dependencies in install-examples autopkgtest
