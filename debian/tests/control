@@ -1,7 +1,7 @@
-Test-Command: test/runtests.sh
+Test-Command: TMPDIR=${ADTTMP} test/runtests.sh
 Depends: @, shunit2, zsh
 
-Test-Command: dbc_test_with_client=true test/runtests.sh
+Test-Command: TMPDIR=${ADTTMP} dbc_test_with_client=true test/runtests.sh
 Depends: @, shunit2, mysql-server, postgresql, zsh
 Restrictions: breaks-testbed
 
