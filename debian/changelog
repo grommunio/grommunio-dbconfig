@@ -1,3 +1,11 @@
+dbconfig-common (1.8.56) unstable; urgency=medium
+
+  * Fix auto-pkg-test failure as TMPDIR wasn't hardcoded since last
+    upload, but ADT doesn't set it, causing the mockup script to try and
+    write in /share which isn't allowed.
+
+ -- Paul Gevers <elbrus@debian.org>  Fri, 06 Nov 2015 15:58:58 +0100
+
 dbconfig-common (1.8.55) unstable; urgency=medium
 
   * Convert nearly all leading chars to Caps in
