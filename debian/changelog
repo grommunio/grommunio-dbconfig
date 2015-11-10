@@ -1,3 +1,12 @@
+dbconfig-common (1.8.57) unstable; urgency=medium
+ 
+  * Update Brazilian Portuguese translation, thanks Adriano Rafael Gomes
+    (Closes: #803992)
+  * Fix auto-pkg-test failure as the second test case was missing
+    needs-root requirement
+
+ -- Paul Gevers <elbrus@debian.org>  Tue, 10 Nov 2015 21:45:25 +0100
+
 dbconfig-common (1.8.56) unstable; urgency=medium
 
   * Fix auto-pkg-test failure as TMPDIR wasn't hardcoded since last
