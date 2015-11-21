@@ -33,9 +33,6 @@
   allowed to be used (as it only works on local systems). Maybe try first and
   only ask upon failure. Probably just works if /etc/mysql/debian.cnf exists.
 
-- Biggest bug: should check if mysql is actually running during upgrade
-  706512, but probably also 579319 and maybe more
-
 - FIX no-admin patch to use new VAR instead of debconf item (to prevent
    regression test from failing)
 
@@ -44,8 +41,6 @@
 *  Fix postinst to use _dbc_asuser when appropriate   
    
 *  Add testcase that tests admin remove scripts (#705222)
-
-*  Switch to shorthand dh
 
 *  Update examples to debhelper 9 (shorthand)
 
@@ -75,4 +70,5 @@
    - Unix socket doesn't work for typical package where user != system user
    - ident for admin only works with socket (or needs password which is probably not what we want)
 
-
+*  Investigate if ENCODING is done properly, maybe needs more care:
+   http://www.postgresql.org/docs/current/static/multibyte.html
