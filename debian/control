@@ -18,7 +18,7 @@ Vcs-Browser: https://anonscm.debian.org/cgit/collab-maint/dbconfig-common.git
 Package: dbconfig-common
 Architecture: all
 Depends:
- ucf (>= 0.28),
+ ucf,
  ${misc:Depends}
 Suggests:
  dbconfig-mysql | dbconfig-pgsql | dbconfig-sqlite | dbconfig-sqlite3 | dbconfig-no-thanks
