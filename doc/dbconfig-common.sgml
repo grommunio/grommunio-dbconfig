@@ -79,13 +79,22 @@
         the local admin <em>and</em> the package maintainer :)
         <sect1 id="depends">Update package dependencies
             <p>
-            Your package needs to depend on <package>dbconfig-common</package>.
-            Also you should at least add Recommends for the command line client packages
-            of the database types you support, e.g. <package>mysql-client</package> or
-            <package>postgresql-client</package>. However, because of the way
-            the Debian dependency system works, it is recommended to actually
-            Depends on the command line client (for more rational, see Debian
-            <url id="https://bugs.debian.org/793599" name="bug 793599">).
+            If you package just supports a database types supported by
+            dbconfig-common, your package needs to depend on the matching
+            <package>dbconfig-&lt;database-type&gt;</package> package as well
+            as have the <package>dbconfig-no-thanks</package> as an alternative
+            to that. E.g. packages that need a PostgreSQL database, they must
+            have the following in their Depends field: <example>
+Depends: dbconfig-pgsql | dbconfig-no-thanks
+            </example> Packages that support multiple database types (see more
+            about that in the <ref id="multidbtype">) must alternatively depend on all the
+            matching <package>dbconfig-&lt;database-type&gt;</package> packages
+            as well as have <package>dbconfig-no-thanks</package> as an
+            alternative to that. E.g. packages that need a PostgreSQL or
+            SQLite3 database, they must have the following in their Depends
+            field: <example>
+Depends: dbconfig-pgsql | dbconfig-sqlite3 | dbconfig-no-thanks
+            </example>
         <sect1 id="hooks">Putting hooks into the maintainer scripts
             <p>
             In the <var>config</var>, <var>postinst</var>,
@@ -297,7 +306,7 @@ fi
             version will be applied, in order. There is also an automatically
             included set of safeguards and behavior provided by
             <package>dbconfig-common</package>, so as the packager you
-            shouldn't need to worry aboutmost of the error-handling.
+            shouldn't need to worry about most of the error-handling.
 
             <p>
             As with installation, scripts will be passed the same cmdline
@@ -338,9 +347,13 @@ dbc_go foo-mysql "$@"
             </example>
 
             <p>
-            The <var>config</var> script would contain an additional variable
-            called "dbc_dbtypes", which is a comma-separated list of supported
-            database types:
+            Unfortunately, specifying the proper dependencies on the
+            right <package>dbconfig-&lt;database-type&gt;</package> packages,
+            as discussed earlier, is not enough for dbconfig-common to figure
+            out which database types your package supports. Therefore you need
+            to let dbconfig-common know via the <var>config</var> script. It
+            needs to contain an additional variable called "dbc_dbtypes", which
+            is a comma-separated list of supported database types:
 
             <p>
             <example>
