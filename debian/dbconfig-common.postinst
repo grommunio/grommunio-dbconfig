@@ -15,4 +15,18 @@ dbc_remote_questions_default="$RET"
 
 dbc_write_global_config
 
+# Previously dumped databases in /var/cache/dbconfig-common/backups may
+# (depending on the local umask) be readable by everybody (bts: #805638). Limit
+# the permissions here on all files in that folder, but only if we are for the
+# first time upgrading to a fixed version:
+# jessie: 1.8.47+nmu3+deb8u1
+# wheezy: 1.8.47+nmu1+deb7u1
+# squeeze: 1.8.46+squeeze.1
+if dpkg --compare-versions "$2" lt "1.8.47+nmu1+deb7u1" && \
+        dpkg --compare-versions "$2" gt "1.8.46+squeezf~" ; then
+    if [ -d /var/cache/dbconfig-common/backups/ ] ; then
+        find /var/cache/dbconfig-common/backups/ -type f -exec chmod 600 {} \;
+    fi
+fi
+
 #DEBHELPER#
