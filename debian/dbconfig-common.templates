@@ -101,11 +101,11 @@ _Description: Deconfigure database for ${pkg} with dbconfig-common?
  handled with dbconfig-common.
  .
  If you choose this option, dbconfig-common will check if ${pkg} provided
- scripts and database commands to undo package specific operations and run
- them if they exist. Then it will ask if you want to purge the database and
- revoke the standard privileges for the user of ${pkg}. If you don't want
- any of this, or if you want to handle this manually, you should refuse
- this option.
+ scripts and database commands to undo package specific operations and run them
+ if they exist. Then it will ask if you want to delete the ${pkg} database and
+ revoke the standard privileges for the user of ${pkg}. If you don't want any
+ of this, or if you want to handle this manually, you should refuse this
+ option.
 
 Template: dbconfig-common/database-type
 Type: select
@@ -126,15 +126,15 @@ _Description: Database type to be used by ${pkg}:
 Template: dbconfig-common/purge
 Type: boolean
 Default: false
-_Description: Purge the database for ${pkg}?
+_Description: Delete the database for ${pkg}?
  If you no longer need the database for ${pkg} and the privileges of
- the database user of ${pkg}, you can choose to remove the database and
+ the database user of ${pkg}, you can choose to delete the database and
  revoke the privileges now.
  .
  If you no longer have need of the data being stored by ${pkg}, you
  should choose this option. If you want to keep this data,
  or if you would rather handle this process manually, you should
- refuse this option.
+ refuse this option. Either way, it won't affect your other databases.
 
 Template: dbconfig-common/upgrade-backup
 Type: boolean
