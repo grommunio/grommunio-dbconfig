@@ -236,3 +236,23 @@ dbc_mktemp(){
         echo $tfile
     fi
 }
+
+# Function that returns true if dbc_dbserver is the localhost, i.e. it is empty
+# or the string localhost or the loopback IP address: 127.0.0.0/8 (IPv4) or ::1
+# (IPv6)
+_dbc_islocalhost(){
+        if [ ! "${dbc_dbserver:-}" ]; then
+            return 0
+        elif [ "${dbc_dbserver:-}" = "localhost" ]; then
+            return 0
+            # We need to check if dbserver is an IP number instead of an
+            # address and we need to see if it starts with 127. We could check
+            # for validity, but why would we do that here?
+        elif echo "${dbc_dbserver:-}" | \
+                grep -qE "^127\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$" ; then
+            return 0
+        elif [ "${dbc_dbserver:-}" = "::1" ]; then
+            return 0
+        fi
+        return 1
+}

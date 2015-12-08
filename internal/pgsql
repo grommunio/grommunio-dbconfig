@@ -15,7 +15,7 @@ _dbc_psql_local_username(){
     #	- else ident/localhost: $dbc_dbadmin
     #	- all others: no change (root)
     if [ "${_dbc_asuser:-}" ]; then
-        if [ "${dbc_authmethod_user:-}" = "ident" ] && [ ! "${dbc_dbserver:-}" ]; then
+        if [ "${dbc_authmethod_user:-}" = "ident" ] && _dbc_islocalhost ; then
             if [ "${dbc_dbuser:-}" ] && id $dbc_dbuser >/dev/null 2>&1; then
                 echo $dbc_dbuser
                 return 0
@@ -23,10 +23,7 @@ _dbc_psql_local_username(){
                 dbc_logline "warning: ident method specified but local account doesn't exist"
             fi
         fi
-    elif [ "${dbc_authmethod_admin:-}" = "ident" ] && [ ! "${dbc_dbserver:-}" ]; then
-        echo $dbc_dbadmin
-        return 0
-    elif [ "${dbc_authmethod_admin:-}" = "ident" ] && [ "${dbc_dbserver:-}" = "localhost" ]; then
+    elif [ "${dbc_authmethod_admin:-}" = "ident" ] && _dbc_islocalhost ; then
         echo $dbc_dbadmin
         return 0
     fi
@@ -66,25 +63,22 @@ EOF
 }
 
 _dbc_psql_cmd_args(){
-    local extra remoteuser
+    local extra
 
-    # if a dbserver is specified, use it, except for admin peer connections
-    if [ "${_dbc_asuser:-}" ] && [ "${dbc_dbserver:-}" ]; then
-        extra="-h '$dbc_dbserver'";
-        # but if they specify a password, we should add the host explictly too
-    elif [ "${_dbc_asuser:-}" ] && [ "$dbc_dbpass" ]; then
-        extra="-h localhost";
-        # exclude admin peer connections
-    elif [ "${dbc_dbserver:-}" ] && [ "${dbc_dbserver:-}" != "localhost" ]; then
-        extra="-h '$dbc_dbserver'";
-        # so if we have a password, we should add the host explictly too
-    elif [ "${dbc_dbadmpass:-}" ]; then
-        extra="-h localhost";
+    # all connections require a host, except local peer connections
+    extra="-h '${dbc_dbserver:-localhost}'"; # initialize default
+    if _dbc_islocalhost ; then
+        if [ "${_dbc_asuser:-}" ] && [ ! "$dbc_dbpass" ]; then
+            extra="";
+        elif [ ! "${_dbc_asuser:-}" ] && [ ! "${dbc_dbadmpass:-}" ]; then
+            extra="";
+        fi
     fi
+
     # add port settings if nonempty
     if [ "${dbc_dbport:-}" ]; then extra="$extra -p '$dbc_dbport'"; fi
     # determine the database user name
-    extra="${extra:-} -U '`_dbc_psql_remote_username`'"
+    extra="$extra -U '`_dbc_psql_remote_username`'"
 
     echo $extra
 }
