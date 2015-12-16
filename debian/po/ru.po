@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.8.55\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-10-28 22:11+0100\n"
+"POT-Creation-Date: 2015-12-16 21:24+0100\n"
 "PO-Revision-Date: 2015-10-31 08:58+0300\n"
 "Last-Translator: Yuri Kozlov <yuray@komyakino.ru>\n"
 "Language-Team: Russian <debian-l10n-russian@lists.debian.org>\n"
@@ -253,13 +253,21 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
+#, fuzzy
+#| msgid ""
+#| "If you choose this option, dbconfig-common will check if ${pkg} provided "
+#| "scripts and database commands to undo package specific operations and run "
+#| "them if they exist. Then it will ask if you want to purge the database "
+#| "and revoke the standard privileges for the user of ${pkg}. If you don't "
+#| "want any of this, or if you want to handle this manually, you should "
+#| "refuse this option."
 msgid ""
 "If you choose this option, dbconfig-common will check if ${pkg} provided "
 "scripts and database commands to undo package specific operations and run "
-"them if they exist. Then it will ask if you want to purge the database and "
-"revoke the standard privileges for the user of ${pkg}. If you don't want any "
-"of this, or if you want to handle this manually, you should refuse this "
-"option."
+"them if they exist. Then it will ask if you want to delete the ${pkg} "
+"database and revoke the standard privileges for the user of ${pkg}. If you "
+"don't want any of this, or if you want to handle this manually, you should "
+"refuse this option."
 msgstr ""
 "Если вы ответите утвердительно, то dbconfig-common проверит, есть ли в "
 "${pkg} сценарии и команды базы данных, чтобы отменить определённые операции "
@@ -284,18 +292,39 @@ msgstr ""
 "Пакет ${pkg} можно настроить на использование одного из нескольких типов баз "
 "данных. Ниже показаны доступные варианты."
 
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:8001
+msgid ""
+"If other database types are supported by ${pkg} but not shown here, the "
+"reason for their omission is that the corresponding dbconfig-<database type> "
+"packages are not installed. If you know that you want the package to use "
+"another supported database type, your best option is to back out of the "
+"dbconfig-common questions and opt out of dbconfig-common assistance for this "
+"package for now. Install your preferred dbconfig-<database type> option from "
+"the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
+"to select it."
+msgstr ""
+
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-msgid "Purge the database for ${pkg}?"
+#, fuzzy
+#| msgid "Purge the database for ${pkg}?"
+msgid "Delete the database for ${pkg}?"
 msgstr "Вычистить базу данных для ${pkg}?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
+#, fuzzy
+#| msgid ""
+#| "If you no longer need the database for ${pkg} and the privileges of the "
+#| "database user of ${pkg}, you can choose to remove the database and revoke "
+#| "the privileges now."
 msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
-"database user of ${pkg}, you can choose to remove the database and revoke "
+"database user of ${pkg}, you can choose to delete the database and revoke "
 "the privileges now."
 msgstr ""
 "Если вам больше ненужна база данных для ${pkg} и полномочия пользователя "
@@ -305,10 +334,16 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
+#, fuzzy
+#| msgid ""
+#| "If you no longer have need of the data being stored by ${pkg}, you should "
+#| "choose this option. If you want to keep this data, or if you would rather "
+#| "handle this process manually, you should refuse this option."
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
 "choose this option. If you want to keep this data, or if you would rather "
-"handle this process manually, you should refuse this option."
+"handle this process manually, you should refuse this option. Either way, it "
+"won't affect your other databases."
 msgstr ""
 "Если вам больше ненужны данные пакета ${pkg}, ответьте утвердительно. Если "
 "вы хотите сохранить данные на будущее, или если хотите управлять процессом "

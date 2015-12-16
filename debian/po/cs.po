@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-10-28 22:11+0100\n"
+"POT-Creation-Date: 2015-12-16 21:24+0100\n"
 "PO-Revision-Date: 2015-11-02 18:28+0100\n"
 "Last-Translator: Miroslav Kure <kurem@debian.cz>\n"
 "Language-Team: Czech <debian-l10n-czech@lists.debian.org>\n"
@@ -39,10 +39,10 @@ msgid ""
 "database via dbconfig-common, the questions related to remote configuration "
 "are asked with a priority such that they are skipped for most systems."
 msgstr ""
-"Pro typy databází, které to podporují, umí dbconfig-common nastavit "
-"databázi na vzdáleném počítači. Při instalaci databáze nějakého balíku "
-"pomocí dbconfig-common jsou otázky ohledně vzdáleného nastavení dotazovány "
-"s nízkou prioritou, takže se na většině systémů nezobrazí."
+"Pro typy databází, které to podporují, umí dbconfig-common nastavit databázi "
+"na vzdáleném počítači. Při instalaci databáze nějakého balíku pomocí "
+"dbconfig-common jsou otázky ohledně vzdáleného nastavení dotazovány s nízkou "
+"prioritou, takže se na většině systémů nezobrazí."
 
 #. Type: boolean
 #. Description
@@ -190,9 +190,9 @@ msgid ""
 "be removed. If you change the name of the user that connects to the "
 "database, the privileges of the original user will not be revoked."
 msgstr ""
-"Varování: změníte-li jméno databáze, původní databáze se nesmaže."
-"Změníte-li jméno uživatele, kterým se k databázi připojujete, oprávnění "
-"původního uživatele v databázi zůstanou."
+"Varování: změníte-li jméno databáze, původní databáze se nesmaže.Změníte-li "
+"jméno uživatele, kterým se k databázi připojujete, oprávnění původního "
+"uživatele v databázi zůstanou."
 
 #. Type: boolean
 #. Description
@@ -254,20 +254,28 @@ msgstr "Zvolte, zda má dbconfig-common odstranit databázi a odebrat práva."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
+#, fuzzy
+#| msgid ""
+#| "If you choose this option, dbconfig-common will check if ${pkg} provided "
+#| "scripts and database commands to undo package specific operations and run "
+#| "them if they exist. Then it will ask if you want to purge the database "
+#| "and revoke the standard privileges for the user of ${pkg}. If you don't "
+#| "want any of this, or if you want to handle this manually, you should "
+#| "refuse this option."
 msgid ""
 "If you choose this option, dbconfig-common will check if ${pkg} provided "
 "scripts and database commands to undo package specific operations and run "
-"them if they exist. Then it will ask if you want to purge the database and "
-"revoke the standard privileges for the user of ${pkg}. If you don't want any "
-"of this, or if you want to handle this manually, you should refuse this "
-"option."
+"them if they exist. Then it will ask if you want to delete the ${pkg} "
+"database and revoke the standard privileges for the user of ${pkg}. If you "
+"don't want any of this, or if you want to handle this manually, you should "
+"refuse this option."
 msgstr ""
 "Vyberete-li tuto možnost, dbconfig-common zkontroluje, zda balík ${pkg} "
-"poskytl skripty a databázové příkazy pro navrácení do stavu před instalací "
-"a pokud ano, spustí je. Následně se zeptá, zda chcete smazat databázi a "
-"odebrat oprávnění uživatele, který ${pkg} využíval. Jestliže cokoliv "
-"z tohoto nechcete, nebo pokud si přejete odinstalaci zvládnout ručně, "
-"tuto možnost zamítněte."
+"poskytl skripty a databázové příkazy pro navrácení do stavu před instalací a "
+"pokud ano, spustí je. Následně se zeptá, zda chcete smazat databázi a "
+"odebrat oprávnění uživatele, který ${pkg} využíval. Jestliže cokoliv z "
+"tohoto nechcete, nebo pokud si přejete odinstalaci zvládnout ručně, tuto "
+"možnost zamítněte."
 
 #. Type: select
 #. Description
@@ -285,18 +293,39 @@ msgstr ""
 "Balík ${pkg} může být nastaven, aby používal jeden z mnoha typů databází. "
 "Níže vám budou nabídnuty dostupné možnosti."
 
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:8001
+msgid ""
+"If other database types are supported by ${pkg} but not shown here, the "
+"reason for their omission is that the corresponding dbconfig-<database type> "
+"packages are not installed. If you know that you want the package to use "
+"another supported database type, your best option is to back out of the "
+"dbconfig-common questions and opt out of dbconfig-common assistance for this "
+"package for now. Install your preferred dbconfig-<database type> option from "
+"the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
+"to select it."
+msgstr ""
+
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-msgid "Purge the database for ${pkg}?"
+#, fuzzy
+#| msgid "Purge the database for ${pkg}?"
+msgid "Delete the database for ${pkg}?"
 msgstr "Smazat databázi balíku ${pkg}?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
+#, fuzzy
+#| msgid ""
+#| "If you no longer need the database for ${pkg} and the privileges of the "
+#| "database user of ${pkg}, you can choose to remove the database and revoke "
+#| "the privileges now."
 msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
-"database user of ${pkg}, you can choose to remove the database and revoke "
+"database user of ${pkg}, you can choose to delete the database and revoke "
 "the privileges now."
 msgstr ""
 "Pokud již nepotřebujete databázi pro ${pkg} a oprávnění databázového "
@@ -305,10 +334,16 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
+#, fuzzy
+#| msgid ""
+#| "If you no longer have need of the data being stored by ${pkg}, you should "
+#| "choose this option. If you want to keep this data, or if you would rather "
+#| "handle this process manually, you should refuse this option."
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
 "choose this option. If you want to keep this data, or if you would rather "
-"handle this process manually, you should refuse this option."
+"handle this process manually, you should refuse this option. Either way, it "
+"won't affect your other databases."
 msgstr ""
 "Jestliže již nepotřebujete data uložená balíkem ${pkg}, můžete tuto možnost "
 "vybrat. Chcete-li data uchovat pro příště, nebo pokud byste se raději o "
@@ -434,9 +469,9 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
-"Naštěstí by se měla v souboru ${dbfile} nacházet záloha databáze "
-"vytvořená těsně před pokusem o aktualizaci (pokud ovšem během vytváření "
-"zálohy nenastala chyba). Vaše možnosti:\n"
+"Naštěstí by se měla v souboru ${dbfile} nacházet záloha databáze vytvořená "
+"těsně před pokusem o aktualizaci (pokud ovšem během vytváření zálohy "
+"nenastala chyba). Vaše možnosti:\n"
 " * přerušit - Operace selže. Než budete moci balík používat, budete\n"
 "   jej muset degradovat, přeinstalovat, překonfigurovat, nebo\n"
 "   zasáhnout jiným způsobem. Do vyřešení chyby to také obvykle\n"
@@ -533,8 +568,8 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave the database and user privileges in place."
 msgstr ""
-"Důsledkem čehož se nepodařilo odstranit databázi balíku ${pkg}. "
-"Vaše možnosti:\n"
+"Důsledkem čehož se nepodařilo odstranit databázi balíku ${pkg}. Vaše "
+"možnosti:\n"
 " * přerušit - Operace selže. Než budete moci balík používat, budete\n"
 "   jej muset degradovat, přeinstalovat, překonfigurovat, nebo\n"
 "   zasáhnout jiným způsobem. Do vyřešení chyby to také obvykle\n"
@@ -966,8 +1001,8 @@ msgid ""
 "With \"ident\" authentication to remote hosts, RFC-1413-based ident is used "
 "(which can be considered a security risk)."
 msgstr ""
-"S autentizací „ident“ na vzdálený počítač se použije ident založený na "
-"RFC 1413 (což může být považováno za bezpečnostní riziko)."
+"S autentizací „ident“ na vzdálený počítač se použije ident založený na RFC "
+"1413 (což může být považováno za bezpečnostní riziko)."
 
 #. Type: select
 #. Description
@@ -1064,8 +1099,8 @@ msgstr ""
 "Zdá se, že instalace databáze balíku ${pkg} nemůže být dokončena "
 "automaticky, protože vyžaduje změnu přístupových oprávnění k serveru "
 "PostgreSQL. Navrhujeme ponechat změnu na nástroji dbconfig-common. Pokud "
-"byste si přáli změnu provést ručně, přidejte do svého souboru "
-"pg_hba.conf následující řádek:"
+"byste si přáli změnu provést ručně, přidejte do svého souboru pg_hba.conf "
+"následující řádek:"
 
 #. Type: boolean
 #. Description

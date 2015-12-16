@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.8.55\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-10-28 22:11+0100\n"
+"POT-Creation-Date: 2015-12-16 21:24+0100\n"
 "PO-Revision-Date: 2015-10-31 19:59+0100\n"
 "Last-Translator: Innocent De Marchi <tangram.peces@gmail.com>\n"
 "Language-Team: catalan <debian-l10n-catalan@lists.debian.org>\n"
@@ -266,13 +266,21 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
+#, fuzzy
+#| msgid ""
+#| "If you choose this option, dbconfig-common will check if ${pkg} provided "
+#| "scripts and database commands to undo package specific operations and run "
+#| "them if they exist. Then it will ask if you want to purge the database "
+#| "and revoke the standard privileges for the user of ${pkg}. If you don't "
+#| "want any of this, or if you want to handle this manually, you should "
+#| "refuse this option."
 msgid ""
 "If you choose this option, dbconfig-common will check if ${pkg} provided "
 "scripts and database commands to undo package specific operations and run "
-"them if they exist. Then it will ask if you want to purge the database and "
-"revoke the standard privileges for the user of ${pkg}. If you don't want any "
-"of this, or if you want to handle this manually, you should refuse this "
-"option."
+"them if they exist. Then it will ask if you want to delete the ${pkg} "
+"database and revoke the standard privileges for the user of ${pkg}. If you "
+"don't want any of this, or if you want to handle this manually, you should "
+"refuse this option."
 msgstr ""
 "Si seleccionau aquesta opció, dbconfig-common comprovarà si ${pkg} "
 "proporciona guions i ordres de la base de dades per a desfer les operacions "
@@ -297,18 +305,39 @@ msgstr ""
 "El paquet ${pkg} es pot configurar per utilitzar diferents tipus de base de "
 "dades. Tot seguit, teniu les opcions disponibles."
 
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:8001
+msgid ""
+"If other database types are supported by ${pkg} but not shown here, the "
+"reason for their omission is that the corresponding dbconfig-<database type> "
+"packages are not installed. If you know that you want the package to use "
+"another supported database type, your best option is to back out of the "
+"dbconfig-common questions and opt out of dbconfig-common assistance for this "
+"package for now. Install your preferred dbconfig-<database type> option from "
+"the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
+"to select it."
+msgstr ""
+
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-msgid "Purge the database for ${pkg}?"
+#, fuzzy
+#| msgid "Purge the database for ${pkg}?"
+msgid "Delete the database for ${pkg}?"
 msgstr "Voleu purgar la base de dades de ${pkg}?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
+#, fuzzy
+#| msgid ""
+#| "If you no longer need the database for ${pkg} and the privileges of the "
+#| "database user of ${pkg}, you can choose to remove the database and revoke "
+#| "the privileges now."
 msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
-"database user of ${pkg}, you can choose to remove the database and revoke "
+"database user of ${pkg}, you can choose to delete the database and revoke "
 "the privileges now."
 msgstr ""
 "Si no necessiteu la base de dades del ${pkg} i els permisos de l'usuari de "
@@ -318,10 +347,16 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
+#, fuzzy
+#| msgid ""
+#| "If you no longer have need of the data being stored by ${pkg}, you should "
+#| "choose this option. If you want to keep this data, or if you would rather "
+#| "handle this process manually, you should refuse this option."
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
 "choose this option. If you want to keep this data, or if you would rather "
-"handle this process manually, you should refuse this option."
+"handle this process manually, you should refuse this option. Either way, it "
+"won't affect your other databases."
 msgstr ""
 "Si no necessitareu les dades emmagatzemades per ${pkg}, hauríeu d'escollir "
 "aquesta opció.  Si voleu mantenir aquesta informació per un altra vegada, o "

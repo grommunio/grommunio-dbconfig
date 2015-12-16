@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.8.41\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-10-28 22:11+0100\n"
+"POT-Creation-Date: 2015-12-16 21:24+0100\n"
 "PO-Revision-Date: 2015-11-02 21:44+0100\n"
 "Last-Translator: Giuseppe Sacco <eppesuig@debian.org>\n"
 "Language-Team: italian <tp@lists.linux.it>\n"
@@ -252,13 +252,21 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
+#, fuzzy
+#| msgid ""
+#| "If you choose this option, dbconfig-common will check if ${pkg} provided "
+#| "scripts and database commands to undo package specific operations and run "
+#| "them if they exist. Then it will ask if you want to purge the database "
+#| "and revoke the standard privileges for the user of ${pkg}. If you don't "
+#| "want any of this, or if you want to handle this manually, you should "
+#| "refuse this option."
 msgid ""
 "If you choose this option, dbconfig-common will check if ${pkg} provided "
 "scripts and database commands to undo package specific operations and run "
-"them if they exist. Then it will ask if you want to purge the database and "
-"revoke the standard privileges for the user of ${pkg}. If you don't want any "
-"of this, or if you want to handle this manually, you should refuse this "
-"option."
+"them if they exist. Then it will ask if you want to delete the ${pkg} "
+"database and revoke the standard privileges for the user of ${pkg}. If you "
+"don't want any of this, or if you want to handle this manually, you should "
+"refuse this option."
 msgstr ""
 "Scegliendo questa opzione, dbconfig-common controllerà se ${pkg} ha fornito "
 "script e comandi del database per disfare operazioni specifiche al "
@@ -283,18 +291,39 @@ msgstr ""
 "${pkg} può essere configurato per usare uno qualsiasi di vari tipi di "
 "database. Sotto viene mostrato l'elenco di quelli disponibili."
 
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:8001
+msgid ""
+"If other database types are supported by ${pkg} but not shown here, the "
+"reason for their omission is that the corresponding dbconfig-<database type> "
+"packages are not installed. If you know that you want the package to use "
+"another supported database type, your best option is to back out of the "
+"dbconfig-common questions and opt out of dbconfig-common assistance for this "
+"package for now. Install your preferred dbconfig-<database type> option from "
+"the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
+"to select it."
+msgstr ""
+
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-msgid "Purge the database for ${pkg}?"
+#, fuzzy
+#| msgid "Purge the database for ${pkg}?"
+msgid "Delete the database for ${pkg}?"
 msgstr "Eliminare il database di ${pkg}?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
+#, fuzzy
+#| msgid ""
+#| "If you no longer need the database for ${pkg} and the privileges of the "
+#| "database user of ${pkg}, you can choose to remove the database and revoke "
+#| "the privileges now."
 msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
-"database user of ${pkg}, you can choose to remove the database and revoke "
+"database user of ${pkg}, you can choose to delete the database and revoke "
 "the privileges now."
 msgstr ""
 "Se non si ha più la necessità del database di ${pkg} e dei diritti assegnati "
@@ -304,10 +333,16 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
+#, fuzzy
+#| msgid ""
+#| "If you no longer have need of the data being stored by ${pkg}, you should "
+#| "choose this option. If you want to keep this data, or if you would rather "
+#| "handle this process manually, you should refuse this option."
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
 "choose this option. If you want to keep this data, or if you would rather "
-"handle this process manually, you should refuse this option."
+"handle this process manually, you should refuse this option. Either way, it "
+"won't affect your other databases."
 msgstr ""
 "Se non si ha più la necessità dei dati memorizzati da ${pkg} si può "
 "accettare questa opzione. Se si vogliono mantenere i dati per un uso futuro "
@@ -871,7 +906,11 @@ msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
 "IP because that method works in most circumstances. To connect with a "
 "different method, select the appropriate option from the choices here."
-msgstr "Normalmente ${pkg} verrà configurato per accedere al server PostgreSQL tramite TCP/IP perché funziona nella maggior parte dei casi. Per utilizzare un diverso metodo di connessione, selezionare la corretta opzione tra le seguenti."
+msgstr ""
+"Normalmente ${pkg} verrà configurato per accedere al server PostgreSQL "
+"tramite TCP/IP perché funziona nella maggior parte dei casi. Per utilizzare "
+"un diverso metodo di connessione, selezionare la corretta opzione tra le "
+"seguenti."
 
 #. Type: password
 #. Description
@@ -961,7 +1000,10 @@ msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the Unix socket is allowed to connect. PostgreSQL itself "
 "calls this peer authentication."
-msgstr "Con l'autenticazione «ident» sulla macchina locale, il server controlla che il proprietario del socket Unix abbia i diritti per collegarsi. Nella nomenclatura di PostgreSQL questa si chiama autenticazione «peer»."
+msgstr ""
+"Con l'autenticazione «ident» sulla macchina locale, il server controlla che "
+"il proprietario del socket Unix abbia i diritti per collegarsi. Nella "
+"nomenclatura di PostgreSQL questa si chiama autenticazione «peer»."
 
 #. Type: select
 #. Description
@@ -1027,7 +1069,10 @@ msgid ""
 "For a standard PostgreSQL installation running on the same host, \"password"
 "\" is recommended, because typically the system username doesn't match the "
 "database username."
-msgstr "Con l'installazione standard di PostgreSQL sulla stessa macchina, la scelta consigliata è «password» perché normalmente il nome utente di sistema non coincide con il nome utente del database."
+msgstr ""
+"Con l'installazione standard di PostgreSQL sulla stessa macchina, la scelta "
+"consigliata è «password» perché normalmente il nome utente di sistema non "
+"coincide con il nome utente del database."
 
 #. Type: note
 #. Description
