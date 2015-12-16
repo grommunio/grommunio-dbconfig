@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: dbconfig-common 1.8.51\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2015-12-16 21:24+0100\n"
-"PO-Revision-Date: 2015-11-02 22:06+0100\n"
+"PO-Revision-Date: 2015-12-19 20:13+0100\n"
 "Last-Translator: Paul Gevers <elbrus@debian.org>\n"
 "Language-Team: Debian l10n Dutch <debian-l10n-dutch@lists.debian.org>\n"
 "Language: nl\n"
@@ -259,14 +259,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
-#| msgid ""
-#| "If you choose this option, dbconfig-common will check if ${pkg} provided "
-#| "scripts and database commands to undo package specific operations and run "
-#| "them if they exist. Then it will ask if you want to purge the database "
-#| "and revoke the standard privileges for the user of ${pkg}. If you don't "
-#| "want any of this, or if you want to handle this manually, you should "
-#| "refuse this option."
 msgid ""
 "If you choose this option, dbconfig-common will check if ${pkg} provided "
 "scripts and database commands to undo package specific operations and run "
@@ -312,23 +304,24 @@ msgid ""
 "the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
 "to select it."
 msgstr ""
+"Indien ${pkg} andere databasetypes ondersteunt, maar deze hier niet toont, "
+"dan komt dat doordat de bijbehorende dbconfig-<databasetype> pakketten niet "
+"geïnstalleerd zijn. Als u wilt dat het pakket gebruikt maakt van een ander "
+"ondersteund databasetype, dan is uw beste optie om terug te gaan door de "
+"vragen van dbconfig-common en om ditmaal af te zien van databaseconfiguratie "
+"door dbconfig-common. Installeer de door u gewenste dbconfig-<databasetype> "
+"optie uit de lijst van pakketafhankelijkheden en draai \"dpkg-reconfigure "
+"${pkg}\" om het vervolgens te selecteren."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid "Purge the database for ${pkg}?"
 msgid "Delete the database for ${pkg}?"
 msgstr "${pkg}-database wissen?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer need the database for ${pkg} and the privileges of the "
-#| "database user of ${pkg}, you can choose to remove the database and revoke "
-#| "the privileges now."
 msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
 "database user of ${pkg}, you can choose to delete the database and revoke "
@@ -341,11 +334,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer have need of the data being stored by ${pkg}, you should "
-#| "choose this option. If you want to keep this data, or if you would rather "
-#| "handle this process manually, you should refuse this option."
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
 "choose this option. If you want to keep this data, or if you would rather "
@@ -354,7 +342,8 @@ msgid ""
 msgstr ""
 "Als u de door ${pkg} opgeslagen gegevens niet langer nodig heeft kunt u hier "
 "best aanvaarden. Als u de opgeslagen gegevens wilt bewaren, of als u deze "
-"procedure liefst handmatig afhandelt dient u hier te weigeren."
+"procedure liefst handmatig afhandelt dient u hier te weigeren. Wat u ook "
+"kiest, dit heeft geen effect op uw andere databases."
 
 #. Type: boolean
 #. Description

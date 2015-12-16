@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common 1.8.51\n"
+"Project-Id-Version: dbconfig-common 1.8.58\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2015-12-16 21:24+0100\n"
-"PO-Revision-Date: 2015-10-31 04:59+0100\n"
+"PO-Revision-Date: 2015-12-20 21:14+0100\n"
 "Last-Translator: Helge Kreutzmann <debian@helgefjell.de>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
 "Language: de\n"
@@ -261,14 +261,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
-#| msgid ""
-#| "If you choose this option, dbconfig-common will check if ${pkg} provided "
-#| "scripts and database commands to undo package specific operations and run "
-#| "them if they exist. Then it will ask if you want to purge the database "
-#| "and revoke the standard privileges for the user of ${pkg}. If you don't "
-#| "want any of this, or if you want to handle this manually, you should "
-#| "refuse this option."
 msgid ""
 "If you choose this option, dbconfig-common will check if ${pkg} provided "
 "scripts and database commands to undo package specific operations and run "
@@ -279,11 +271,11 @@ msgid ""
 msgstr ""
 "Falls Sie diese Option auswählen, wird dbconfig-common prüfen, ob ${pkg} "
 "Skripte und Datenbankbefehle bereitstellt, um die paketspezifischen "
-"Operationen rückgängig zu machen. Falls dies der Fall ist, werden dann diese "
-"ausgeführt. Danach wird es Sie fragen, ob Sie die Datenbank vollständig "
+"Operationen rückgängig zu machen und diese ggf. auszuführen. Danach werden "
+"Sie gefragt, ob Sie die Datenbank ${pkg} "
 "löschen möchten und die Standardprivilegien für den Benutzer von ${pkg} "
 "zurücksetzen. Falls Sie dies alles nicht möchten oder falls Sie dies selbst "
-"durchführen möchten, sollten Sie diese Option ablehnen."
+"durchführen wollen, sollten Sie diese Option ablehnen."
 
 #. Type: select
 #. Description
@@ -314,23 +306,25 @@ msgid ""
 "the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
 "to select it."
 msgstr ""
+"Falls andere Datenbanktypen durch ${pkg} unterstützt aber nicht hier "
+"angezeigt werden, liegt dies daran, dass das entsprechende Paket dbconfig-"
+"<Datenbanktyp> nicht installiert ist. Falls Sie sich sicher sind, "
+"dass das Paket einen anderen unterstützen Datenbanktyp verwenden soll, ist es "
+"am besten, aus der Dbconfig-common-Frage zurückzugehen und derzeit die "
+"Unterstützung durch Dbconfig-common nicht zu verwenden. Installieren Sie die "
+"bevorzugte dbconfig-<Datenbanktyp>-Variante aus der Liste der "
+"Paketabhängigkeiten und wählen Sie dann diese mittels »dpkg-reconfigure "
+"${pkg}« aus."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid "Purge the database for ${pkg}?"
 msgid "Delete the database for ${pkg}?"
-msgstr "Die Datenbank für ${pkg} vollständig löschen?"
+msgstr "Die Datenbank für ${pkg} löschen?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer need the database for ${pkg} and the privileges of the "
-#| "database user of ${pkg}, you can choose to remove the database and revoke "
-#| "the privileges now."
 msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
 "database user of ${pkg}, you can choose to delete the database and revoke "
@@ -343,11 +337,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer have need of the data being stored by ${pkg}, you should "
-#| "choose this option. If you want to keep this data, or if you would rather "
-#| "handle this process manually, you should refuse this option."
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
 "choose this option. If you want to keep this data, or if you would rather "
@@ -357,7 +346,8 @@ msgstr ""
 "Falls es keine Verwendung mehr für die durch ${pkg} gespeicherten Daten "
 "geben sollte, wählen Sie diese Option. Falls Sie die Daten aufbewahren "
 "möchten oder dieser Prozess manuell durchgeführt werden soll, lehnen Sie "
-"diese Option ab."
+"diese Option ab. Unabhängig von der Auswahl wird Ihre Datenbank davon nicht "
+"betroffen sein."
 
 #. Type: boolean
 #. Description
