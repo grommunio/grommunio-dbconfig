@@ -2,253 +2,253 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-	local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dbc_dumpfile _dbc_asuser reinstall nowtime need_adminpw
+    local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dbc_dumpfile _dbc_asuser reinstall nowtime need_adminpw
 
-	. /usr/share/dbconfig-common/dpkg/common
-	_dbc_debug "(postinst) dbc_go() $@"
+    . /usr/share/dbconfig-common/dpkg/common
+    _dbc_debug "(postinst) dbc_go() $@"
 
     ## With dbconfig-no-thanks installed we don't need to do anything.
     if dbc_no_thanks ; then
         return 0
     fi
 
-	dbc_config "$@"
-  # the maintainer has the option of telling us to not generate include files
-  # for manual installs in case it changes the apps behavior to have the file
-  dbc_dgi_on_manual=${dbc_dgi_on_manual:-true}
+    dbc_config "$@"
+    # the maintainer has the option of telling us to not generate include files
+    # for manual installs in case it changes the apps behavior to have the file
+    dbc_dgi_on_manual=${dbc_dgi_on_manual:-true}
 
-	###
-	### begin main code execution
-	###
-	if [ "$dbc_command" = "configure" ] || [ "$dbc_command" = "reconfigure" ]; 
-	then
-		# read in debconf responses (which are seeded from the config)
-		dbc_read_package_debconf
-		# and write them to file.
-		dbc_write_package_config
-		# finally, re-read in the configuration from this file
-		dbc_read_package_config
+    ###
+    ### begin main code execution
+    ###
+    if [ "$dbc_command" = "configure" ] || [ "$dbc_command" = "reconfigure" ];
+    then
+        # read in debconf responses (which are seeded from the config)
+        dbc_read_package_debconf
+        # and write them to file.
+        dbc_write_package_config
+        # finally, re-read in the configuration from this file
+        dbc_read_package_config
 
-		###
-		### if they don't want our help, quit
-		###
-		if [ "$dbc_install" != "true" ]; then
-			# Probably a little too much in most cases, but it is possible
-			# that the app password is loaded or that the user backed up after
-			# providing the admin password and decided not too install in the end
-			dbc_postinst_cleanup
-			return 0
-		fi
+        ###
+        ### if they don't want our help, quit
+        ###
+        if [ "$dbc_install" != "true" ]; then
+            # Probably a little too much in most cases, but it is possible
+            # that the app password is loaded or that the user backed up after
+            # providing the admin password and decided not too install in the end
+            dbc_postinst_cleanup
+            return 0
+        fi
 
-		# export the config file if it exists, for the scripts
-		if [ "$dbc_generate_include" ]; then
-			# strip the leading format string for convenience
-			dbc_config_include=`echo "$dbc_generate_include" | sed -e 's/^[^:]*://'`
-			export dbc_generate_include
-			export dbc_config_include
-		fi
+        # export the config file if it exists, for the scripts
+        if [ "$dbc_generate_include" ]; then
+            # strip the leading format string for convenience
+            dbc_config_include=`echo "$dbc_generate_include" | sed -e 's/^[^:]*://'`
+            export dbc_generate_include
+            export dbc_config_include
+        fi
 
-		# find out if we're upgrading/reinstalling
-		if [ "$dbc_oldversion" ]; then
-			# read that little crumb left in config if we're reconfiguring
-			db_get $dbc_package/internal/reconfiguring && reconfiguring="$RET"
-			# if not, we're definitely upgrading
-			if [ "$reconfiguring" = "false" ]; then
-				upgrading="yes"
-			else
-				db_get $dbc_package/dbconfig-reinstall && reinstall=$RET
-				# if they've said they don't want to reinstall stuff...
-				if [ "$reinstall" = "false" ]; then
-				    dbc_postinst_cleanup
-				    return 0
-				fi
-			fi
-		fi
+        # find out if we're upgrading/reinstalling
+        if [ "$dbc_oldversion" ]; then
+            # read that little crumb left in config if we're reconfiguring
+            db_get $dbc_package/internal/reconfiguring && reconfiguring="$RET"
+            # if not, we're definitely upgrading
+            if [ "$reconfiguring" = "false" ]; then
+                upgrading="yes"
+            else
+                db_get $dbc_package/dbconfig-reinstall && reinstall=$RET
+                # if they've said they don't want to reinstall stuff...
+                if [ "$reinstall" = "false" ]; then
+                    dbc_postinst_cleanup
+                    return 0
+                fi
+            fi
+        fi
 
-		# now, determine if we're upgrading from a non-dbc version.  if so,
-		# there's a bunch of stuff that we do NOT want to do
-		if [ "$upgrading" ] && [ "$dbc_first_version" ]; then
-			if dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
-				dbc_logline "detected upgrade from previous non-dbconfig version"
-				importing_from_non_dbc="true"
-			fi
-		fi
+        # now, determine if we're upgrading from a non-dbc version.  if so,
+        # there's a bunch of stuff that we do NOT want to do
+        if [ "$upgrading" ] && [ "$dbc_first_version" ]; then
+            if dpkg --compare-versions "$dbc_first_version" gt "$dbc_oldversion"; then
+                dbc_logline "detected upgrade from previous non-dbconfig version"
+                importing_from_non_dbc="true"
+            fi
+        fi
 
-		# don't perform the following block of code during upgrades
-		if [ ! "$upgrading" ]; then
-			###
-			### first things first, see if the database client package is installed,
-			### and in case of failure provide a more sensible error message.
-			###
-			dbc_detect_installed_dbtype $dbc_dbtype || dbc_missing_db_package_error $dbc_dbclientpackage
-			[ "$dbc_tried_again" ] && return 0
+        # don't perform the following block of code during upgrades
+        if [ ! "$upgrading" ]; then
+            ###
+            ### first things first, see if the database client package is installed,
+            ### and in case of failure provide a more sensible error message.
+            ###
+            dbc_detect_installed_dbtype $dbc_dbtype || dbc_missing_db_package_error $dbc_dbclientpackage
+            [ "$dbc_tried_again" ] && return 0
 
-			###
-			### next, if we're connecting to a local database,
-			### see if the database server package is installed,
-			### and in case of failure provide a more sensible error message.
-			###
-			if [ "$dbc_method" = "unix socket" ]; then
-				$dbc_db_installed_cmd || dbc_missing_db_package_error $dbc_dbpackage
-				[ "$dbc_tried_again" ] && return 0
-			fi
+            ###
+            ### next, if we're connecting to a local database,
+            ### see if the database server package is installed,
+            ### and in case of failure provide a more sensible error message.
+            ###
+            if [ "$dbc_method" = "unix socket" ]; then
+                $dbc_db_installed_cmd || dbc_missing_db_package_error $dbc_dbpackage
+                [ "$dbc_tried_again" ] && return 0
+            fi
 
-			###
-			### now, create the app user account
-			###
-			$dbc_createuser_cmd || dbc_install_error "creating user"
-			[ "$dbc_tried_again" ] && return 0
+            ###
+            ### now, create the app user account
+            ###
+            $dbc_createuser_cmd || dbc_install_error "creating user"
+            [ "$dbc_tried_again" ] && return 0
 
-			###
-			### If we are reconfiguring, we should empty the old database
-			### to prevent errors like "table exists". Dropping it is the
-			### easiest way to do that.
-			###
-			if [ "$reconfiguring" = "true" ]; then
-			    # dump the database into a temporary file
-			    # Note: nearly equal logic exists in prerm; probably
-			    # should stay in sync
-			    nowtime=`date +%Y-%m-%d-%H.%M`
-			    if [ ! `dirname /var/tmp/$dbc_package` = /var/tmp ]; then
-				mkdir -p `dirname /var/tmp/$dbc_package`
-			    fi
-			    dbc_dumpfile=`mktemp /var/tmp/$dbc_package.$dbc_dbname.$nowtime.$dbc_dbtype.XXXXXX`
-			    if [ ! -f $dbc_dumpfile ]; then
-				dbc_install_error "creating temporary file for database dump"
-				[ "$dbc_tried_again" ] && return 0
-			    fi
-			    dbc_logline "dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $dbc_dumpfile"
-			    $dbc_dump_cmd $dbc_dumpfile || dbc_install_error "dumping old database"
-			    [ "$dbc_tried_again" ] && return 0
-			    dbc_logline "dbconfig-common: dropping old $dbc_dbtype database $dbc_dbname"
-			    $dbc_dropdb_cmd || dbc_install_error "dropping old database"
-			    [ "$dbc_tried_again" ] && return 0
-			fi
-			
-			###
-			### create the database
-			###
-			$dbc_createdb_cmd || dbc_install_error "creating database"
-			[ "$dbc_tried_again" ] && return 0
-	
-			###
-			### populate the database
-			###
-			# sqlfile is the file to use for installing the database
-			dbc_sqlfile=$dbc_share/data/$dbc_basepackage/install/$dbc_dbtype
-			dbc_sqlfile_adm=$dbc_share/data/$dbc_basepackage/install-dbadmin/$dbc_dbtype
-			dbc_scriptfile=$dbc_share/scripts/$dbc_basepackage/install/$dbc_dbtype
-			if [ -f "$dbc_scriptfile" ]; then
-				dbc_logpart "populating database via scriptfile... "
-				if ! sh -c "$dbc_scriptfile $*"; then
-					dbc_error="$dbc_scriptfile exited with non-zero status\nIf the script logged anything about what went wrong,\n it can be found in /var/log/apt/term.log."
-					dbc_install_error "populating database"
-					[ "$dbc_tried_again" ] && return 0
-				fi
-				dbc_logline "done"
-			fi
-			
-			if [ -f "$dbc_sqlfile_adm" ]; then
-				dbc_logpart "populating database via administrative sql... "
-				if [ ! "$dbc_sql_substitutions" ]; then
-					$dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
-				else
-					tsubstfile=`dbc_mktemp`
-					/usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile_adm $dbc_packageconfig > $tsubstfile
-					$dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database with administrative sql"
-					rm -f $tsubstfile
-				fi
-				[ "$dbc_tried_again" ] && return 0
-				dbc_logline "done"
-			fi
-			
-			if [ -f "$dbc_sqlfile" ]; then
-				dbc_logpart "populating database via sql... "
-				_dbc_asuser="yes"
-				if [ ! "$dbc_sql_substitutions" ]; then
-					$dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
-				else
-					tsubstfile=`dbc_mktemp`
-					/usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile $dbc_packageconfig > $tsubstfile
-					$dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database"
-					rm -f $tsubstfile
-				fi
-				_dbc_asuser=""
-				[ "$dbc_tried_again" ] && return 0
-				dbc_logline "done"
-			fi
+            ###
+            ### If we are reconfiguring, we should empty the old database
+            ### to prevent errors like "table exists". Dropping it is the
+            ### easiest way to do that.
+            ###
+            if [ "$reconfiguring" = "true" ]; then
+                # dump the database into a temporary file
+                # Note: nearly equal logic exists in prerm; probably
+                # should stay in sync
+                nowtime=`date +%Y-%m-%d-%H.%M`
+                if [ ! `dirname /var/tmp/$dbc_package` = /var/tmp ]; then
+                    mkdir -p `dirname /var/tmp/$dbc_package`
+                fi
+                dbc_dumpfile=`mktemp /var/tmp/$dbc_package.$dbc_dbname.$nowtime.$dbc_dbtype.XXXXXX`
+                if [ ! -f $dbc_dumpfile ]; then
+                    dbc_install_error "creating temporary file for database dump"
+                    [ "$dbc_tried_again" ] && return 0
+                fi
+                dbc_logline "dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $dbc_dumpfile"
+                $dbc_dump_cmd $dbc_dumpfile || dbc_install_error "dumping old database"
+                [ "$dbc_tried_again" ] && return 0
+                dbc_logline "dbconfig-common: dropping old $dbc_dbtype database $dbc_dbname"
+                $dbc_dropdb_cmd || dbc_install_error "dropping old database"
+                [ "$dbc_tried_again" ] && return 0
+            fi
 
-			# now that we are sure that the database has been
-			# (re-)installed, we can reset the purge flag.
-			db_set $dbc_package/purge false
-			db_fset $dbc_package/purge seen false
-		fi	
+            ###
+            ### create the database
+            ###
+            $dbc_createdb_cmd || dbc_install_error "creating database"
+            [ "$dbc_tried_again" ] && return 0
 
-		# end install/reconfigure section
+            ###
+            ### populate the database
+            ###
+            # sqlfile is the file to use for installing the database
+            dbc_sqlfile=$dbc_share/data/$dbc_basepackage/install/$dbc_dbtype
+            dbc_sqlfile_adm=$dbc_share/data/$dbc_basepackage/install-dbadmin/$dbc_dbtype
+            dbc_scriptfile=$dbc_share/scripts/$dbc_basepackage/install/$dbc_dbtype
+            if [ -f "$dbc_scriptfile" ]; then
+                dbc_logpart "populating database via scriptfile... "
+                if ! sh -c "$dbc_scriptfile $*"; then
+                    dbc_error="$dbc_scriptfile exited with non-zero status\nIf the script logged anything about what went wrong,\n it can be found in /var/log/apt/term.log."
+                    dbc_install_error "populating database"
+                    [ "$dbc_tried_again" ] && return 0
+                fi
+                dbc_logline "done"
+            fi
 
-		if [ "$importing_from_non_dbc" ]; then
-			if ! $dbc_checkuser_command; then
-				upgrade_error "importing dbconfig-settings"
-				[ "$dbc_tried_again" ] && return 0
-			fi
-		fi
+            if [ -f "$dbc_sqlfile_adm" ]; then
+                dbc_logpart "populating database via administrative sql... "
+                if [ ! "$dbc_sql_substitutions" ]; then
+                    $dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
+                else
+                    tsubstfile=`dbc_mktemp`
+                    /usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile_adm $dbc_packageconfig > $tsubstfile
+                    $dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database with administrative sql"
+                    rm -f $tsubstfile
+                fi
+                [ "$dbc_tried_again" ] && return 0
+                dbc_logline "done"
+            fi
 
-		# begin upgrade section
+            if [ -f "$dbc_sqlfile" ]; then
+                dbc_logpart "populating database via sql... "
+                _dbc_asuser="yes"
+                if [ ! "$dbc_sql_substitutions" ]; then
+                    $dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
+                else
+                    tsubstfile=`dbc_mktemp`
+                    /usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile $dbc_packageconfig > $tsubstfile
+                    $dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database"
+                    rm -f $tsubstfile
+                fi
+                _dbc_asuser=""
+                [ "$dbc_tried_again" ] && return 0
+                dbc_logline "done"
+            fi
 
-		if [ "$upgrading" ]; then
+            # now that we are sure that the database has been
+            # (re-)installed, we can reset the purge flag.
+            db_set $dbc_package/purge false
+            db_fset $dbc_package/purge seen false
+        fi
 
-			# Initialize need_adminpw to false, only set to true when we find
-			# upgrade queries that require admin rights to avoid needless
-			# querying the sysadmin
-			need_adminpw="false"
-			upgrades_pending=`_dbc_find_upgrades`
+        # end install/reconfigure section
 
-			# if there are any upgrades to be applied
-			if [ "$upgrades_pending" ]; then
-				# ask if they want our help in the process at all
-				# but only if they didn't see the question before
-				# or if we are here after an error
-				db_set $dbc_package/dbconfig-upgrade $dbc_upgrade
-				db_input $dbc_prio_high $dbc_package/dbconfig-upgrade || true
-				db_go || true
-				db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
+        if [ "$importing_from_non_dbc" ]; then
+            if ! $dbc_checkuser_command; then
+                upgrade_error "importing dbconfig-settings"
+                [ "$dbc_tried_again" ] && return 0
+            fi
+        fi
 
-				# and if they don't want our help, we'll go away
-				if [ "$dbc_upgrade" != "true" ]; then return 0; fi
+        # begin upgrade section
 
-				# get the admin password if it's needed
-				if [ "$need_adminpw" != "false" ] ; then
-				    if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
-					if [ ! "$dbc_frontend" ]; then
-						if [ ! "$dbc_dbtype" = "pgsql" ] || [ ! "$dbc_authmethod_admin" = "ident" ]; then
-							dbc_get_admin_pass
-						fi
-					fi
-				    fi
-				fi
+        if [ "$upgrading" ]; then
 
-				# this is the file into which upgrade backups go
-				nowtime=`date +%Y-%m-%d-%H.%M.%S`
-				dbc_dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype_$nowtime
-				dbc_logline "creating database backup in $dbc_dumpfile"
-				# backup before we upgrade
-				_dbc_asuser="yes" # This used to be empty, but isn't needed, is it?
-				$dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database"
-				_dbc_asuser=""
-				[ "$dbc_tried_again" ] && return 0
-			fi
+            # Initialize need_adminpw to false, only set to true when we find
+            # upgrade queries that require admin rights to avoid needless
+            # querying the sysadmin
+            need_adminpw="false"
+            upgrades_pending=`_dbc_find_upgrades`
 
-			# now perform the updates
-			for f in $upgrades_pending; do
-				_dbc_apply_upgrades $f
-			done
+            # if there are any upgrades to be applied
+            if [ "$upgrades_pending" ]; then
+                # ask if they want our help in the process at all
+                # but only if they didn't see the question before
+                # or if we are here after an error
+                db_set $dbc_package/dbconfig-upgrade $dbc_upgrade
+                db_input $dbc_prio_high $dbc_package/dbconfig-upgrade || true
+                db_go || true
+                db_get $dbc_package/dbconfig-upgrade && dbc_upgrade="$RET"
 
-		fi
-	# end upgrade section
-	fi
+                # and if they don't want our help, we'll go away
+                if [ "$dbc_upgrade" != "true" ]; then return 0; fi
 
-	# don't forget to clean up after ourselves
-	dbc_postinst_cleanup
+                # get the admin password if it's needed
+                if [ "$need_adminpw" != "false" ] ; then
+                    if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
+                        if [ ! "$dbc_frontend" ]; then
+                            if [ ! "$dbc_dbtype" = "pgsql" ] || [ ! "$dbc_authmethod_admin" = "ident" ]; then
+                                dbc_get_admin_pass
+                            fi
+                        fi
+                    fi
+                fi
+
+                # this is the file into which upgrade backups go
+                nowtime=`date +%Y-%m-%d-%H.%M.%S`
+                dbc_dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype_$nowtime
+                dbc_logline "creating database backup in $dbc_dumpfile"
+                # backup before we upgrade
+                _dbc_asuser="yes" # This used to be empty, but isn't needed, is it?
+                $dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database"
+                _dbc_asuser=""
+                [ "$dbc_tried_again" ] && return 0
+            fi
+
+            # now perform the updates
+            for f in $upgrades_pending; do
+                _dbc_apply_upgrades $f
+            done
+
+        fi
+        # end upgrade section
+    fi
+
+    # don't forget to clean up after ourselves
+    dbc_postinst_cleanup
 }
 
 
@@ -261,64 +261,64 @@ dbc_go(){
 ## upgrades are provided in-order regardless of which methods are used.
 ##
 _dbc_find_upgrades(){
-	local f s sqldir admsqldir scriptdir upgradedirs pending sorted placed tlist
-	# check for new upgrades in these three locations
-	sqldir=$dbc_share/data/$dbc_basepackage/upgrade/$dbc_dbtype
-	admsqldir=$dbc_share/data/$dbc_basepackage/upgrade-dbadmin/$dbc_dbtype
-	scriptdir=$dbc_share/scripts/$dbc_basepackage/upgrade/$dbc_dbtype
+    local f s sqldir admsqldir scriptdir upgradedirs pending sorted placed tlist
+    # check for new upgrades in these three locations
+    sqldir=$dbc_share/data/$dbc_basepackage/upgrade/$dbc_dbtype
+    admsqldir=$dbc_share/data/$dbc_basepackage/upgrade-dbadmin/$dbc_dbtype
+    scriptdir=$dbc_share/scripts/$dbc_basepackage/upgrade/$dbc_dbtype
 
-	for f in $sqldir $admsqldir $scriptdir; do
-		if [ -d "$f" ]; then
-			upgradedirs="${upgradedirs:+$upgradedirs }$f"
-		fi
-	done
+    for f in $sqldir $admsqldir $scriptdir; do
+        if [ -d "$f" ]; then
+            upgradedirs="${upgradedirs:+$upgradedirs }$f"
+        fi
+    done
 
-	if [ ! "${upgradedirs:-}" ]; then return 0; fi
+    if [ ! "${upgradedirs:-}" ]; then return 0; fi
 
-	for f in `find $upgradedirs -xtype f -print0 | \
+    for f in `find $upgradedirs -xtype f -print0 | \
               xargs --no-run-if-empty -0 -n1 basename | sort -n | uniq`; do
-		if dpkg --compare-versions $dbc_oldversion lt $f; then
-			pending="${pending:+$pending }$f"
-		fi
-	done
+        if dpkg --compare-versions $dbc_oldversion lt $f; then
+            pending="${pending:+$pending }$f"
+        fi
+    done
 
-	# for each pending update
-	for f in ${pending:-}; do
-	    if [ -f "$admsqldir/$f" ] ; then
-		# If the pending update was in the dbadmin dir we
-		# need the adminpw
-		need_adminpw="true"
-	    fi
-		# if the sorted list is empty
-		if [ ! "${sorted:-}" ]; then
-			sorted="$f"
-		else
-			# a scratch list for a sorted insert of the next version
-			tlist=""
-			# for each already sorted version
-			for s in ${sorted:-}; do
-				# if we haven't already placed it
-				if [ ! "${placed:-}" ]; then
-					# if the this version is less than the next sorted one
-					if dpkg --compare-versions $f lt $s; then
-						# insert it here
-						tlist="$tlist $f"
-						placed="yes"
-					fi
-				fi
-				tlist="$tlist $s"
-			done
-			# if we still haven't placed it, tack it on to the end of the list
-			if [ ! "${placed:-}" ]; then
-				tlist="$tlist $f"
-			fi
-			# and now reset the placed variable, and update the sorted list
-			placed=""
-			sorted="$tlist"
-		fi
-	done
+    # for each pending update
+    for f in ${pending:-}; do
+        if [ -f "$admsqldir/$f" ] ; then
+            # If the pending update was in the dbadmin dir we
+            # need the adminpw
+            need_adminpw="true"
+        fi
+        # if the sorted list is empty
+        if [ ! "${sorted:-}" ]; then
+            sorted="$f"
+        else
+            # a scratch list for a sorted insert of the next version
+            tlist=""
+            # for each already sorted version
+            for s in ${sorted:-}; do
+                # if we haven't already placed it
+                if [ ! "${placed:-}" ]; then
+                    # if the this version is less than the next sorted one
+                    if dpkg --compare-versions $f lt $s; then
+                        # insert it here
+                        tlist="$tlist $f"
+                        placed="yes"
+                    fi
+                fi
+                tlist="$tlist $s"
+            done
+            # if we still haven't placed it, tack it on to the end of the list
+            if [ ! "${placed:-}" ]; then
+                tlist="$tlist $f"
+            fi
+            # and now reset the placed variable, and update the sorted list
+            placed=""
+            sorted="$tlist"
+        fi
+    done
 
-	echo $sorted
+    echo $sorted
 }
 
 ##
@@ -327,38 +327,38 @@ _dbc_find_upgrades(){
 ## be applied, that is assumed to have been done by _dbc_find_upgrades().
 ##
 _dbc_apply_upgrades(){
-	local f vers sqlfile admsqlfile scriptfile
-	_dbc_debug "_dbc_apply_upgrades() $@"
-	# check for new upgrades in these three locations
-	vers="$1"
-	sqlfile="$dbc_share/data/$dbc_basepackage/upgrade/$dbc_dbtype/$vers"
-	admsqlfile="$dbc_share/data/$dbc_basepackage/upgrade-dbadmin/$dbc_dbtype/$vers"
-	scriptfile="$dbc_share/scripts/$dbc_basepackage/upgrade/$dbc_dbtype/$vers"
+    local f vers sqlfile admsqlfile scriptfile
+    _dbc_debug "_dbc_apply_upgrades() $@"
+    # check for new upgrades in these three locations
+    vers="$1"
+    sqlfile="$dbc_share/data/$dbc_basepackage/upgrade/$dbc_dbtype/$vers"
+    admsqlfile="$dbc_share/data/$dbc_basepackage/upgrade-dbadmin/$dbc_dbtype/$vers"
+    scriptfile="$dbc_share/scripts/$dbc_basepackage/upgrade/$dbc_dbtype/$vers"
 
 
-	# now go through script updates
-	if [ -f "$scriptfile" ]; then
-		dbc_logline "applying upgrade script for $dbc_oldversion -> $vers"
-		# XXX $*
-		if ! sh -c "$scriptfile $*"; then
-			dbc_error="$scriptfile exited with non-zero status"
-			dbc_upgrade_error "processing $scriptfile"
-			[ "$dbc_tried_again" ] && return 0
-		fi
-	fi
-			
-	_dbc_asuser=""
-	if [ -f "$admsqlfile" ]; then
-		dbc_logline "applying upgrade admin sql for $dbc_oldversion -> $vers"
-		$dbc_sqlfile_cmd $admsqlfile || dbc_upgrade_error "processing $admsqlfile"
-		[ "$dbc_tried_again" ] && return 0
-	fi
-			
-	if [ -f "$sqlfile" ]; then
-		_dbc_asuser="yes"
-		dbc_logline "applying upgrade sql for $dbc_oldversion -> $vers"
-		$dbc_sqlfile_cmd $sqlfile || dbc_upgrade_error "processing $sqlfile"
-		[ "$dbc_tried_again" ] && return 0
-		_dbc_asuser=""
-	fi
+    # now go through script updates
+    if [ -f "$scriptfile" ]; then
+        dbc_logline "applying upgrade script for $dbc_oldversion -> $vers"
+        # XXX $*
+        if ! sh -c "$scriptfile $*"; then
+            dbc_error="$scriptfile exited with non-zero status"
+            dbc_upgrade_error "processing $scriptfile"
+            [ "$dbc_tried_again" ] && return 0
+        fi
+    fi
+
+    _dbc_asuser=""
+    if [ -f "$admsqlfile" ]; then
+        dbc_logline "applying upgrade admin sql for $dbc_oldversion -> $vers"
+        $dbc_sqlfile_cmd $admsqlfile || dbc_upgrade_error "processing $admsqlfile"
+        [ "$dbc_tried_again" ] && return 0
+    fi
+
+    if [ -f "$sqlfile" ]; then
+        _dbc_asuser="yes"
+        dbc_logline "applying upgrade sql for $dbc_oldversion -> $vers"
+        $dbc_sqlfile_cmd $sqlfile || dbc_upgrade_error "processing $sqlfile"
+        [ "$dbc_tried_again" ] && return 0
+        _dbc_asuser=""
+    fi
 }
