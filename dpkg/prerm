@@ -84,13 +84,14 @@ dbc_go(){
             dbc_logpart "running maintainer removal sql hook... "
             if [ ! "$dbc_sql_substitutions" ]; then
                 $dbc_sqlfile_cmd $rmsql || dbc_remove_error "running maintainer removal sql hook"
+                [ "$dbc_tried_again" ] && return 0
             else
                 tsubstfile=`dbc_mktemp`
                 /usr/sbin/dbconfig-generate-include -f template -o template_infile=$rmsql $dbc_packageconfig > $tsubstfile
                 $dbc_sqlfile_cmd $tsubstfile || dbc_remove_error "running maintainer removal sql hook"
                 rm -f $tsubstfile
+                [ "$dbc_tried_again" ] && return 0
             fi
-            [ "$dbc_tried_again" ] && return 0
             dbc_logline "done"
         fi
 

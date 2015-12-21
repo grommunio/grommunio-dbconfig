@@ -152,13 +152,14 @@ dbc_go(){
                 dbc_logpart "populating database via administrative sql... "
                 if [ ! "$dbc_sql_substitutions" ]; then
                     $dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
+                    [ "$dbc_tried_again" ] && return 0
                 else
                     tsubstfile=`dbc_mktemp`
                     /usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile_adm $dbc_packageconfig > $tsubstfile
                     $dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database with administrative sql"
                     rm -f $tsubstfile
+                    [ "$dbc_tried_again" ] && return 0
                 fi
-                [ "$dbc_tried_again" ] && return 0
                 dbc_logline "done"
             fi
 
@@ -167,14 +168,15 @@ dbc_go(){
                 _dbc_asuser="yes"
                 if [ ! "$dbc_sql_substitutions" ]; then
                     $dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
+                    [ "$dbc_tried_again" ] && return 0
                 else
                     tsubstfile=`dbc_mktemp`
                     /usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile $dbc_packageconfig > $tsubstfile
                     $dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database"
                     rm -f $tsubstfile
+                    [ "$dbc_tried_again" ] && return 0
                 fi
                 _dbc_asuser=""
-                [ "$dbc_tried_again" ] && return 0
                 dbc_logline "done"
             fi
 

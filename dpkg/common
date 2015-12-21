@@ -22,6 +22,7 @@ dbc_config(){
 
     if ! _dbc_sanity_check package command; then
         dbc_install_error "determining package or command";
+        [ "$dbc_tried_again" ] && return 0
     fi
 
     dbc_confdir="/etc/dbconfig-common"
@@ -121,6 +122,7 @@ dbc_set_dbtype_defaults(){
         if [ ! "$happy" ] ; then
             dbc_error="Multiple database support detected, but apparently missing Depends on relevant dbconfig-<databasetype> packages. Please report this issue to the package maintainer."
             dbc_install_error "analyzing supported database types"
+            [ "$dbc_tried_again" ] && return 0
         fi
 
         # Only one installed supported dbtype found, let's use it.
@@ -257,6 +259,7 @@ dbc_read_package_config(){
     local _tmp_dbuser _tmp_basepath _tmp_dbname
     _dbc_debug "dbc_read_package_config() $@"
     _dbc_sanity_check package packageconfig || dbc_install_error
+    [ "$dbc_tried_again" ] && return 0
 
     # first we set some defaults, which will be overridden by the config
     # This is the crucial place where things can go wrong when preseeding
@@ -309,6 +312,7 @@ dbc_preseed_package_debconf(){
     local skip_preseed tmp_dbtypes
     _dbc_debug "dbc_preseed_package_debconf() $@"
     _dbc_sanity_check package || dbc_install_error
+    [ "$dbc_tried_again" ] && return 0
 
     # if we've pre-configured the package and are running config
     # for the second time via dpkg, then there is no on-disk
@@ -427,6 +431,7 @@ dbc_read_package_debconf(){
     local tmp_dballow
     _dbc_debug "dbc_read_package_debconf() $@"
     _dbc_sanity_check package || dbc_install_error
+    [ "$dbc_tried_again" ] && return 0
 
     # gracefully fetch this to support multi-dbtype packages
     # During initial installation dbc_dbtype may be empty after
@@ -527,6 +532,7 @@ dbc_write_package_config(){
     local iformat ofile tfile
     _dbc_debug "dbc_write_package_config() $@"
     _dbc_sanity_check packageconfig || dbc_install_error
+    [ "$dbc_tried_again" ] && return 0
     echo "dbconfig-common: writing config to $dbc_packageconfig" >&2
 
     tfile=`dbc_mktemp dbconfig-package-config.XXXXXX`
@@ -666,6 +672,7 @@ EOF
         else
             dbc_error="maintainer did not properly set dbc_generate_include"
             dbc_install_error "writing package config"
+            [ "$dbc_tried_again" ] && return 0
         fi
     fi
 }
