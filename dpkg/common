@@ -21,7 +21,7 @@ dbc_config(){
     dbc_oldversion="$3"
 
     if ! _dbc_sanity_check package command; then
-        dbc_install_error "determining package or command";
+        dbc_install_error "determining package or command" || return $?
         [ "$dbc_tried_again" ] && return 0
     fi
 
@@ -121,7 +121,7 @@ dbc_set_dbtype_defaults(){
         # package.
         if [ ! "$happy" ] ; then
             dbc_error="Multiple database support detected, but apparently missing Depends on relevant dbconfig-<databasetype> packages. Please report this issue to the package maintainer."
-            dbc_install_error "analyzing supported database types"
+            dbc_install_error "analyzing supported database types" || return $?
             [ "$dbc_tried_again" ] && return 0
         fi
 
@@ -258,7 +258,7 @@ EOF
 dbc_read_package_config(){
     local _tmp_dbuser _tmp_basepath _tmp_dbname
     _dbc_debug "dbc_read_package_config() $@"
-    _dbc_sanity_check package packageconfig || dbc_install_error
+    _dbc_sanity_check package packageconfig || dbc_install_error || return $?
     [ "$dbc_tried_again" ] && return 0
 
     # first we set some defaults, which will be overridden by the config
@@ -311,7 +311,7 @@ dbc_read_package_config(){
 dbc_preseed_package_debconf(){
     local skip_preseed tmp_dbtypes
     _dbc_debug "dbc_preseed_package_debconf() $@"
-    _dbc_sanity_check package || dbc_install_error
+    _dbc_sanity_check package || dbc_install_error || return $?
     [ "$dbc_tried_again" ] && return 0
 
     # if we've pre-configured the package and are running config
@@ -430,7 +430,7 @@ dbc_preseed_package_debconf(){
 dbc_read_package_debconf(){
     local tmp_dballow
     _dbc_debug "dbc_read_package_debconf() $@"
-    _dbc_sanity_check package || dbc_install_error
+    _dbc_sanity_check package || dbc_install_error || return $?
     [ "$dbc_tried_again" ] && return 0
 
     # gracefully fetch this to support multi-dbtype packages
@@ -531,7 +531,7 @@ dbc_read_package_debconf(){
 dbc_write_package_config(){
     local iformat ofile tfile
     _dbc_debug "dbc_write_package_config() $@"
-    _dbc_sanity_check packageconfig || dbc_install_error
+    _dbc_sanity_check packageconfig || dbc_install_error || return $?
     [ "$dbc_tried_again" ] && return 0
     echo "dbconfig-common: writing config to $dbc_packageconfig" >&2
 
@@ -671,7 +671,7 @@ EOF
             ucfr "$dbc_package" "$dbc_packageconfig"
         else
             dbc_error="maintainer did not properly set dbc_generate_include"
-            dbc_install_error "writing package config"
+            dbc_install_error "writing package config" || return $?
             [ "$dbc_tried_again" ] && return 0
         fi
     fi
@@ -699,7 +699,7 @@ dbc_missing_db_package_error(){
     question="$dbc_package/missing-db-package-error"
     db_subst $question dbpackage $1
     dbc_retry_after_error=missing_db_package
-    _dbc_recover_error
+    _dbc_recover_error || return $?
 }
 
 ##
@@ -712,7 +712,7 @@ dbc_install_error(){
     question="$dbc_package/install-error"
     db_subst $question error $dbc_error
     dbc_retry_after_error=install
-    _dbc_recover_error
+    _dbc_recover_error || return $?
 }
 
 ##
@@ -726,7 +726,7 @@ dbc_upgrade_error(){
     db_subst $question error $dbc_error
     db_subst $question dbfile $dbc_dumpfile
     dbc_retry_after_error=upgrade
-    _dbc_recover_error
+    _dbc_recover_error || return $?
 }
 
 ##
@@ -739,7 +739,7 @@ dbc_remove_error(){
     question="$dbc_package/remove-error"
     db_subst $question error $dbc_error
     dbc_retry_after_error=remove
-    _dbc_recover_error
+    _dbc_recover_error || return $?
 }
 
 #
@@ -767,7 +767,7 @@ _dbc_recover_error(){
     fi
 
     if [ "$_dbc_on_error_option" = "abort" ]; then
-        dbc_abort
+        dbc_abort || return $?
     fi
 
     if [ "$_dbc_on_error_option" = "retry" ]; then
@@ -777,14 +777,14 @@ _dbc_recover_error(){
         done
         echo "dbconfig-common: $dbc_package $dbc_command: trying again." >&2
         . /usr/share/dbconfig-common/dpkg/config
-        dbc_go $dbc_package $dbc_command $dbc_oldversion
+        dbc_go $dbc_package $dbc_command $dbc_oldversion || return $?
         # remove errors shouldn't call postinst
         if [ "$dbc_retry_after_error" != "remove" ] ; then
             . /usr/share/dbconfig-common/dpkg/postinst
         else
             . /usr/share/dbconfig-common/dpkg/prerm
         fi
-        dbc_go $dbc_package $dbc_command $dbc_oldversion
+        dbc_go $dbc_package $dbc_command $dbc_oldversion || return $?
         dbc_tried_again="yes"
     fi
 
@@ -796,7 +796,7 @@ _dbc_recover_error(){
         else
             . /usr/share/dbconfig-common/dpkg/prerm
         fi
-        dbc_go $dbc_package $dbc_command $dbc_oldversion
+        dbc_go $dbc_package $dbc_command $dbc_oldversion || return $?
         dbc_tried_again="yes"
     fi
 

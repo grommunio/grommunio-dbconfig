@@ -12,7 +12,7 @@ dbc_go(){
         return 0
     fi
 
-    dbc_config "$@"
+    dbc_config "$@" || return $?
     # the maintainer has the option of telling us to not generate include files
     # for manual installs in case it changes the apps behavior to have the file
     dbc_dgi_on_manual=${dbc_dgi_on_manual:-true}
@@ -23,11 +23,11 @@ dbc_go(){
     if [ "$dbc_command" = "configure" ] || [ "$dbc_command" = "reconfigure" ];
     then
         # read in debconf responses (which are seeded from the config)
-        dbc_read_package_debconf
+        dbc_read_package_debconf || return $?
         # and write them to file.
-        dbc_write_package_config
+        dbc_write_package_config || return $?
         # finally, re-read in the configuration from this file
-        dbc_read_package_config
+        dbc_read_package_config || return $?
 
         ###
         ### if they don't want our help, quit
@@ -36,7 +36,7 @@ dbc_go(){
             # Probably a little too much in most cases, but it is possible
             # that the app password is loaded or that the user backed up after
             # providing the admin password and decided not too install in the end
-            dbc_postinst_cleanup
+            dbc_postinst_cleanup || return $?
             return 0
         fi
 
@@ -80,7 +80,8 @@ dbc_go(){
             ### first things first, see if the database client package is installed,
             ### and in case of failure provide a more sensible error message.
             ###
-            dbc_detect_installed_dbtype $dbc_dbtype || dbc_missing_db_package_error $dbc_dbclientpackage
+            dbc_detect_installed_dbtype $dbc_dbtype || \
+                dbc_missing_db_package_error $dbc_dbclientpackage || return $?
             [ "$dbc_tried_again" ] && return 0
 
             ###
@@ -89,14 +90,15 @@ dbc_go(){
             ### and in case of failure provide a more sensible error message.
             ###
             if [ "$dbc_method" = "unix socket" ]; then
-                $dbc_db_installed_cmd || dbc_missing_db_package_error $dbc_dbpackage
+                $dbc_db_installed_cmd || dbc_missing_db_package_error $dbc_dbpackage || \
+                    return $?
                 [ "$dbc_tried_again" ] && return 0
             fi
 
             ###
             ### now, create the app user account
             ###
-            $dbc_createuser_cmd || dbc_install_error "creating user"
+            $dbc_createuser_cmd || dbc_install_error "creating user" || return $?
             [ "$dbc_tried_again" ] && return 0
 
             ###
@@ -114,21 +116,22 @@ dbc_go(){
                 fi
                 dbc_dumpfile=`mktemp /var/tmp/$dbc_package.$dbc_dbname.$nowtime.$dbc_dbtype.XXXXXX`
                 if [ ! -f $dbc_dumpfile ]; then
-                    dbc_install_error "creating temporary file for database dump"
+                    dbc_install_error "creating temporary file for database dump" || return $?
                     [ "$dbc_tried_again" ] && return 0
                 fi
                 dbc_logline "dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $dbc_dumpfile"
-                $dbc_dump_cmd $dbc_dumpfile || dbc_install_error "dumping old database"
+                $dbc_dump_cmd $dbc_dumpfile || dbc_install_error "dumping old database" || \
+                    return $?
                 [ "$dbc_tried_again" ] && return 0
                 dbc_logline "dbconfig-common: dropping old $dbc_dbtype database $dbc_dbname"
-                $dbc_dropdb_cmd || dbc_install_error "dropping old database"
+                $dbc_dropdb_cmd || dbc_install_error "dropping old database" || return $?
                 [ "$dbc_tried_again" ] && return 0
             fi
 
             ###
             ### create the database
             ###
-            $dbc_createdb_cmd || dbc_install_error "creating database"
+            $dbc_createdb_cmd || dbc_install_error "creating database" || return $?
             [ "$dbc_tried_again" ] && return 0
 
             ###
@@ -142,7 +145,7 @@ dbc_go(){
                 dbc_logpart "populating database via scriptfile... "
                 if ! sh -c "$dbc_scriptfile $*"; then
                     dbc_error="$dbc_scriptfile exited with non-zero status\nIf the script logged anything about what went wrong,\n it can be found in /var/log/apt/term.log."
-                    dbc_install_error "populating database"
+                    dbc_install_error "populating database" || return $?
                     [ "$dbc_tried_again" ] && return 0
                 fi
                 dbc_logline "done"
@@ -151,12 +154,16 @@ dbc_go(){
             if [ -f "$dbc_sqlfile_adm" ]; then
                 dbc_logpart "populating database via administrative sql... "
                 if [ ! "$dbc_sql_substitutions" ]; then
-                    $dbc_sqlfile_cmd $dbc_sqlfile_adm || dbc_install_error "populating database with administrative sql"
+                    $dbc_sqlfile_cmd $dbc_sqlfile_adm || \
+                        dbc_install_error "populating database with administrative sql" || \
+                        return $?                    
                     [ "$dbc_tried_again" ] && return 0
                 else
                     tsubstfile=`dbc_mktemp`
                     /usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile_adm $dbc_packageconfig > $tsubstfile
-                    $dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database with administrative sql"
+                    $dbc_sqlfile_cmd $tsubstfile || \
+                        dbc_install_error "populating database with administrative sql" || \
+                        return $?
                     rm -f $tsubstfile
                     [ "$dbc_tried_again" ] && return 0
                 fi
@@ -167,12 +174,14 @@ dbc_go(){
                 dbc_logpart "populating database via sql... "
                 _dbc_asuser="yes"
                 if [ ! "$dbc_sql_substitutions" ]; then
-                    $dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database"
+                    $dbc_sqlfile_cmd $dbc_sqlfile || dbc_install_error "populating database" || \
+                        return $?
                     [ "$dbc_tried_again" ] && return 0
                 else
                     tsubstfile=`dbc_mktemp`
                     /usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile $dbc_packageconfig > $tsubstfile
-                    $dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database"
+                    $dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database" || \
+                        return $?
                     rm -f $tsubstfile
                     [ "$dbc_tried_again" ] && return 0
                 fi
@@ -190,7 +199,7 @@ dbc_go(){
 
         if [ "$importing_from_non_dbc" ]; then
             if ! $dbc_checkuser_command; then
-                upgrade_error "importing dbconfig-settings"
+                upgrade_error "importing dbconfig-settings" || return $?
                 [ "$dbc_tried_again" ] && return 0
             fi
         fi
@@ -223,7 +232,7 @@ dbc_go(){
                     if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
                         if [ ! "$dbc_frontend" ]; then
                             if [ ! "$dbc_dbtype" = "pgsql" ] || [ ! "$dbc_authmethod_admin" = "ident" ]; then
-                                dbc_get_admin_pass
+                                dbc_get_admin_pass || return $?
                             fi
                         fi
                     fi
@@ -235,14 +244,15 @@ dbc_go(){
                 dbc_logline "creating database backup in $dbc_dumpfile"
                 # backup before we upgrade
                 _dbc_asuser="yes" # This used to be empty, but isn't needed, is it?
-                $dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database"
+                $dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database" || \
+                    return $?
                 _dbc_asuser=""
                 [ "$dbc_tried_again" ] && return 0
             fi
 
             # now perform the updates
             for f in $upgrades_pending; do
-                _dbc_apply_upgrades $f
+                _dbc_apply_upgrades $f || return $?
             done
 
         fi
@@ -344,7 +354,7 @@ _dbc_apply_upgrades(){
         # XXX $*
         if ! sh -c "$scriptfile $*"; then
             dbc_error="$scriptfile exited with non-zero status"
-            dbc_upgrade_error "processing $scriptfile"
+            dbc_upgrade_error "processing $scriptfile" || return $?
             [ "$dbc_tried_again" ] && return 0
         fi
     fi
@@ -352,14 +362,14 @@ _dbc_apply_upgrades(){
     _dbc_asuser=""
     if [ -f "$admsqlfile" ]; then
         dbc_logline "applying upgrade admin sql for $dbc_oldversion -> $vers"
-        $dbc_sqlfile_cmd $admsqlfile || dbc_upgrade_error "processing $admsqlfile"
+        $dbc_sqlfile_cmd $admsqlfile || dbc_upgrade_error "processing $admsqlfile" || return $?
         [ "$dbc_tried_again" ] && return 0
     fi
 
     if [ -f "$sqlfile" ]; then
         _dbc_asuser="yes"
         dbc_logline "applying upgrade sql for $dbc_oldversion -> $vers"
-        $dbc_sqlfile_cmd $sqlfile || dbc_upgrade_error "processing $sqlfile"
+        $dbc_sqlfile_cmd $sqlfile || dbc_upgrade_error "processing $sqlfile" || return $?
         [ "$dbc_tried_again" ] && return 0
         _dbc_asuser=""
     fi

@@ -12,14 +12,14 @@ dbc_go(){
         return 0
     fi
 
-    dbc_config "$@"
+    dbc_config "$@" || return $?
 
     ###
     ### get all the settings we need
     ###
-    dbc_read_package_config
+    dbc_read_package_config || return $?
     # and re-run config for db-specific settings
-    dbc_set_dbtype_defaults $dbc_dbtype
+    dbc_set_dbtype_defaults $dbc_dbtype || return $?
 
     if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
         if [ "$dbc_dbtype" = "pgsql" ] && \
@@ -65,12 +65,12 @@ dbc_go(){
         if [ -f "$rmscript" ]; then
             # get the admin user password
             if [ "$need_admin_pw" ]; then
-                dbc_get_admin_pass
+                dbc_get_admin_pass || return $?
             fi
             dbc_logpart "running maintainer removal script hook... "
             if ! sh -c "$rmscript \"$@\""; then
                 dbc_error="$rmscript existed with non-zero status"
-                dbc_remove_error "running maintainer removal hook"
+                dbc_remove_error "running maintainer removal hook" || return $?
                 [ "$dbc_tried_again" ] && return 0
             fi
             dbc_logline "done"
@@ -79,16 +79,20 @@ dbc_go(){
         if [ -f "$rmsql" ]; then
             # get the admin user password
             if [ "$need_admin_pw" ]; then
-                dbc_get_admin_pass
+                dbc_get_admin_pass || return $?
             fi
             dbc_logpart "running maintainer removal sql hook... "
             if [ ! "$dbc_sql_substitutions" ]; then
-                $dbc_sqlfile_cmd $rmsql || dbc_remove_error "running maintainer removal sql hook"
+                $dbc_sqlfile_cmd $rmsql || \
+                    dbc_remove_error "running maintainer removal sql hook" || \
+                    return $?
                 [ "$dbc_tried_again" ] && return 0
             else
                 tsubstfile=`dbc_mktemp`
                 /usr/sbin/dbconfig-generate-include -f template -o template_infile=$rmsql $dbc_packageconfig > $tsubstfile
-                $dbc_sqlfile_cmd $tsubstfile || dbc_remove_error "running maintainer removal sql hook"
+                $dbc_sqlfile_cmd $tsubstfile || \
+                    dbc_remove_error "running maintainer removal sql hook" || \
+                    return $?
                 rm -f $tsubstfile
                 [ "$dbc_tried_again" ] && return 0
             fi
@@ -108,7 +112,7 @@ dbc_go(){
         if [ "$dbc_purge" = "true" ]; then
             # get the admin user password
             if [ "$need_admin_pw" ]; then
-                dbc_get_admin_pass
+                dbc_get_admin_pass || return $?
             fi
 
             # dump the database into a temporary file
@@ -120,14 +124,16 @@ dbc_go(){
             fi
             dumpfile=`mktemp /var/tmp/$dbc_package.$dbc_dbname.$nowtime.$dbc_dbtype.XXXXXX`
             if [ ! -f $dumpfile ]; then
-                dbc_remove_error "creating temporary file for database dump"
+                dbc_remove_error "creating temporary file for database dump" || \
+                    return $?
                 [ "$dbc_tried_again" ] && return 0
             fi
             dbc_logline "dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $dumpfile"
-            $dbc_dump_cmd $dumpfile || dbc_remove_error "dumping database"
+            $dbc_dump_cmd $dumpfile || dbc_remove_error "dumping database" || \
+                return $?
             [ "$dbc_tried_again" ] && return 0
             dbc_logline "dbconfig-common: dropping $dbc_dbtype database $dbc_dbname"
-            $dbc_dropdb_cmd || dbc_remove_error "dropping database"
+            $dbc_dropdb_cmd || dbc_remove_error "dropping database" || return $?
             [ "$dbc_tried_again" ] && return 0
 
             dbc_logline "dbconfig-common: revoking privileges for user $dbc_dbuser on $dbc_dbname"

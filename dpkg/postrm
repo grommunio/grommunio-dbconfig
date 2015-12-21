@@ -5,15 +5,15 @@ dbc_go(){
     . /usr/share/dbconfig-common/dpkg/common
     local cfg
     _dbc_debug "(postrm) dbc_go() $@"
-    dbc_config "$@"
+    dbc_config "$@" || return $?
 
     if [ "$dbc_command" = "upgrade" ]; then
         ## With dbconfig-no-thanks installed we don't need to do anything.
         if dbc_no_thanks ; then
             return 0
         fi
-        dbc_read_package_config
-        dbc_preseed_package_debconf
+        dbc_read_package_config || return $?
+        dbc_preseed_package_debconf || return $?
     elif [ "$dbc_command" = "purge" ]; then
         # remove the dbc configuration file
         rm -f /etc/dbconfig-common/$dbc_package.conf || true
