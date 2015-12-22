@@ -1,3 +1,29 @@
+dbconfig-common (2.0.0) unstable; urgency=medium
+
+  * New major release as there are now 5 additional packages build:
+    dbconfig-<dbtype> and dbconfig-no-thanks that improve and simplify
+    dependency handling (Closes: #353617, #511441)
+  * Update examples to short dh style and use new framework
+  * Improve detection of localhost for PostgreSQL use (Closes: #807246)
+  * Improve wording in remove/purge questions (Closes: #805455)
+  * Minor fix in install-examples test
+  * Drop ancient version of ucf in d/control
+  * Repair permissions of already created backups
+  * Update translations (Closes: #808245, #808553, #808647, #808594, #808650):
+    - Catalan (Thanks Innocent De Marchi)
+    - Dutch (me)
+    - French (Thanks Julien Patriarca)
+    - German (Thanks Helge Kreutzmann)
+    - Italian (Thanks Giuseppe Sacco)
+    - Russian (Thanks Yuri Kozlov)
+    - Turkish (Thanks Atila KOÇ)
+  * Improve error handling in case dbc_go is part of if-statement or left
+    side of ||-statement by adding loads of "|| return $?" (hope I didn't
+    miss any important ones) (Closes: #803090, #807353)
+  * Added some missing checks for the ignore answer in error handling
+
+ -- Paul Gevers <elbrus@debian.org>  Mon, 21 Dec 2015 20:44:50 +0100
+
 dbconfig-common (1.8.58) unstable; urgency=medium
 
   * Fix permission of PostgreSQL backup files, thanks Simon Ruderich
