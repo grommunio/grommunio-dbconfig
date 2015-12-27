@@ -29,22 +29,12 @@
 
 - mysql does not support ssl for the time being (see bug #291945) <- fixed...
 
-- bug 556174 might need additional logic to ask if the debian-sys-maint is
-  allowed to be used (as it only works on local systems). Maybe try first and
-  only ask upon failure. Probably just works if /etc/mysql/debian.cnf exists.
-
 - FIX no-admin patch to use new VAR instead of debconf item (to prevent
    regression test from failing)
-
-- Think about how mariadb needs to be supported
 
 *  Fix postinst to use _dbc_asuser when appropriate   
    
 *  Add testcase that tests admin remove scripts (#705222)
-
-*  Update examples to debhelper 9 (shorthand)
-
-*  Swith package structure to dbconfig-<dbtype>
 
 *  debconf is not a registry should not lead to dbconfig-common has its own
    registry (which is currently the case)
@@ -55,21 +45,9 @@
 
 *  Remove some of the upgrade code if no package depends on it make things easier
 
-*  Improve first dbconfig-common question to:
-   - warn against cornercases -> don't use dbconfig-common then
-   - mention the server side packages (should be easier with splitted dbconfig)
-
 *  More databases (e.g. mongodb)
 
-*  Support DSN: apperently python has multiple ways of making the connection
-
-*  Rumors have it that the default way to connect to mariadb is like "PostgreSQL"
-   peer.
-
-*  Check if the fix for 703277 actually works (see 703374)
-   - Unix socket doesn't work for typical package where user != system user
-   - ident for admin only works with socket (or needs password which is
-     probably not what we want)
+*  Support DSN: apparently python has multiple ways of making the connection
 
 *  Investigate if ENCODING is done properly, maybe needs more care:
    http://www.postgresql.org/docs/current/static/multibyte.html
