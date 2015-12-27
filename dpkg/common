@@ -813,7 +813,7 @@ _dbc_recover_error(){
         dbc_dropdb_cmd=true
         dbc_dropuser_cmd=true
         dbc_dump_cmd=true
-        dbc_register_templates=true
+        dbc_register_templates=""
         dbc_sqlexec_cmd=true
         dbc_sqlfile_cmd=true
         dbc_use_dbuser=true
