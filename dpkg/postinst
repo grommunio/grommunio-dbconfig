@@ -212,6 +212,7 @@ dbc_go(){
             # upgrade queries that require admin rights to avoid needless
             # querying the sysadmin
             need_adminpw="false"
+            # next call may change need_adminpw
             upgrades_pending=$(_dbc_find_upgrades)
 
             # if there are any upgrades to be applied
