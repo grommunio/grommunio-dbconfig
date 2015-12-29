@@ -3,8 +3,6 @@
 
 set -e
 
-ROOT_USER=debian-sys-maint
-ROOT_PASSWD=$(grep -m1 password /etc/mysql/debian.cnf | awk '{print $3}')
 FRONTENDS="noninteractive-defaults noninteractive readline"
 export DEBCONF_DEBUG=developer
 export dbc_debug=true
@@ -20,20 +18,17 @@ preseed(){
         # In pbuilder env, installation fails, so don't try during upgrade
         echo $PACKAGE ${PACKAGE}/dbconfig-upgrade boolean true          | debconf-set-selections
         if [ "$PACKAGE" = db-test-pgsql-migration ] && \
-               [ "$(dpkg-query -W -f'${db:Status-Status}' $PACKAGE)" = installed ] ; then
+               [ "$(dpkg-query -W -f'${db:Status-Status}' $PACKAGE 2>/dev/null)" = installed ] ; then
             # After migration, the host is bogus and thus not reachable
             echo $PACKAGE ${PACKAGE}/dbconfig-remove boolean false      | debconf-set-selections
-        elif [ "$PACKAGE" = db-test-sqlite ] || [ "$PACKAGE" = db-test-sqlite3 ] ; then
-            # sqlite stores the db on file, which can be removed
-            echo $PACKAGE ${PACKAGE}/dbconfig-remove boolean true       | debconf-set-selections
         else
-            # In pbuilder env, installation fails, so don't try during purge
+            # SQLite stores the db on file, which can always be removed
+            # With MySQL/PostgreSQL in a pbuilder env, installation fails, so
+            # you should inverse the next line
             echo $PACKAGE ${PACKAGE}/dbconfig-remove boolean true       | debconf-set-selections
         fi
         # Next line isn't honored of course
         # echo $PACKAGE ${PACKAGE}/install-error select ignore            | debconf-set-selections
-        echo $PACKAGE ${PACKAGE}/mysql/admin-user string $ROOT_USER     | debconf-set-selections
-        echo $PACKAGE ${PACKAGE}/mysql/admin-pass password $ROOT_PASSWD | debconf-set-selections
         echo $PACKAGE ${PACKAGE}/mysql/app-pass password blabla         | debconf-set-selections
         echo $PACKAGE ${PACKAGE}/pgsql/app-pass password blabla         | debconf-set-selections
         if [ "$PACKAGE" = db-test-multidbtype ] ; then
@@ -65,9 +60,7 @@ install_and_purge(){
     echo
     # Preseeding purge does not work during install because dbc will think
     # it is a reinstallation
-    if [ $PRESEED = true ] ; then
-        echo $PACKAGE ${PACKAGE}/purge boolean true | debconf-set-selections
-    fi
+    echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
     preseed
     echo CI: apt-get purge ${PACKAGE}
     apt-get purge -y ${PACKAGE}
@@ -106,28 +99,22 @@ for FRONTEND in $FRONTENDS ; do
 
     PACKAGE=db-test-mysql
     install_and_purge
-    # Updating fails without preseeding as the admin password was not available
-    # during installation, so installation failed. Ergo, nothing to update.
-    if [ $PRESEED = true ] ; then
-        preseed
-        echo CI: dpkg -i ${PACKAGE} \# 2.0
-        dpkg -i ${PACKAGE}_2.0_all.deb
-        preseed
-        echo CI: dpkg -i ${PACKAGE} \# 2.1
-        dpkg -i ${PACKAGE}_2.1_all.deb
-        if [ $PRESEED = true ] ; then
-            echo $PACKAGE ${PACKAGE}/purge boolean true | debconf-set-selections
-        fi
-        preseed
-        echo CI: apt-get purge ${PACKAGE}
-        apt-get purge -y ${PACKAGE}
-    fi
+
+    preseed
+    echo CI: dpkg -i ${PACKAGE} \# 2.0
+    dpkg -i ${PACKAGE}_2.0_all.deb
     preseed
     echo CI: dpkg -i ${PACKAGE} \# 2.1
     dpkg -i ${PACKAGE}_2.1_all.deb
-    if [ $PRESEED = true ] ; then
-        echo $PACKAGE ${PACKAGE}/purge boolean true | debconf-set-selections
-    fi
+    echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
+    preseed
+    echo CI: apt-get purge ${PACKAGE}
+    apt-get purge -y ${PACKAGE}
+
+    preseed
+    echo CI: dpkg -i ${PACKAGE} \# 2.1
+    dpkg -i ${PACKAGE}_2.1_all.deb
+    echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
     preseed
     echo CI: apt-get purge ${PACKAGE}
     apt-get purge -y ${PACKAGE}
@@ -145,9 +132,7 @@ for FRONTEND in $FRONTENDS ; do
     preseed
     echo CI: dpkg -i ${PACKAGE} \# 2.0
     dpkg -i ${PACKAGE}_2.0_all.deb
-    if [ $PRESEED = true ] ; then
-        echo $PACKAGE ${PACKAGE}/purge boolean true | debconf-set-selections
-    fi
+    echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
     preseed
     echo CI: apt-get purge ${PACKAGE}
     apt-get purge -y ${PACKAGE}
