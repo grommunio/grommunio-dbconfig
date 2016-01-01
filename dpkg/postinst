@@ -3,7 +3,7 @@
 ### load up common variables and functions
 ###
 dbc_go(){
-    local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dbc_dumpfile _dbc_asuser reinstall nowtime need_adminpw
+    local importing_from_non_dbc upgrading reconfiguring f tsubstfile upgrades_pending dbc_dumpfile _dbc_asuser reinstall nowtime need_adminpw _tmp_result
 
     . /usr/share/dbconfig-common/dpkg/common
     _dbc_debug "(postinst) dbc_go() $@"
@@ -99,13 +99,31 @@ dbc_go(){
             ###
             ### now, create the app user account
             ###
-            $dbc_createuser_cmd || dbc_install_error "creating user" || return $?
-            [ "$dbc_tried_again" ] && return 0
 
+            # We check in multiple locations if we need the admin password to
+            # either create the user and/or the database and/or run admin
+            # scripts. We do that here in postinst instead of during config
+            # because we want to avoid asking the password as much as possible
+            # to enable setups where the system admin doesn't have database
+            # admin rights (mostly remote db setups) and the installing package
+            # doesn't need it for its scripts.
+
+            _dbc_asuser=true
+            _tmp_result=0
+            $dbc_checkuser_cmd || _tmp_result=$?
+            _dbc_asuser=""
+            if [ $_tmp_result = 0 ] ; then
+                dbc_logline "$dbc_dbuser already exists and has privileges on $dbc_dbname"
+            else
+                dbc_get_admin_pass || dbc_install_error "obtaining administator password" || return $?
+                [ "$dbc_tried_again" ] && return 0
+                $dbc_createuser_cmd || dbc_install_error "creating user" || return $?
+                [ "$dbc_tried_again" ] && return 0
+            fi
+            
             ###
             ### If we are reconfiguring, we should empty the old database
-            ### to prevent errors like "table exists". Dropping it is the
-            ### easiest way to do that.
+            ### to prevent errors like "table exists".
             ###
             if [ "$reconfiguring" = "true" ]; then
                 # dump the database into a temporary file
@@ -120,20 +138,44 @@ dbc_go(){
                     dbc_install_error "creating temporary file for database dump" || return $?
                     [ "$dbc_tried_again" ] && return 0
                 fi
+
                 dbc_logline "dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $dbc_dumpfile"
+                # Dump as user to enable admin password agnostic setups.
+                _dbc_asuser=true
                 $dbc_dump_cmd $dbc_dumpfile || dbc_install_error "dumping old database" || \
                     return $?
                 [ "$dbc_tried_again" ] && return 0
+                _dbc_asuser=""
+
                 dbc_logline "dbconfig-common: dropping old $dbc_dbtype database $dbc_dbname"
+                # Drop as user if possible to enable admin password agnostic
+                # setups. Currently PostgreSQL doesn't support this.
+                if [ "$dbc_dbtype" = pgsql ] ; then
+                    dbc_get_admin_pass || dbc_install_error "obtaining administator password" || return $?
+                    [ "$dbc_tried_again" ] && return 0
+                else
+                    _dbc_asuser=true
+                fi
                 $dbc_dropdb_cmd || dbc_install_error "dropping old database" || return $?
                 [ "$dbc_tried_again" ] && return 0
+                _dbc_asuser=""
             fi
 
             ###
             ### create the database
             ###
+
+            # Create database as user if possible to enable admin password
+            # agnostic setups. Currently PostgreSQL doesn't support this.
+            if [ "$dbc_dbtype" = pgsql ] ; then
+                dbc_get_admin_pass || dbc_install_error "obtaining administator password" || return $?
+                [ "$dbc_tried_again" ] && return 0
+            else
+                _dbc_asuser=true
+            fi
             $dbc_createdb_cmd || dbc_install_error "creating database" || return $?
             [ "$dbc_tried_again" ] && return 0
+            _dbc_asuser=""
 
             ###
             ### populate the database
@@ -250,7 +292,7 @@ dbc_go(){
                     dbc_dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype_$nowtime
                     dbc_logline "creating database backup in $dbc_dumpfile"
                     # backup before we upgrade
-                    _dbc_asuser="yes" # This used to be empty, but isn't needed, is it?
+                    _dbc_asuser="yes"
                     $dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database" || \
                         return $?
                     _dbc_asuser=""

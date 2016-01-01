@@ -4,7 +4,7 @@
 ###
 
 dbc_go(){
-    local f db host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATE iformat ifile install_question migrating userdb_prio _dbc_dbadmin_set_to_default _dbc_dbuser_set_to_default _dbc_basepath_set_to_default
+    local f db host newhost port oldhosts do_config _preconf_list _s _t STATE iformat ifile install_question migrating userdb_prio _dbc_dbadmin_set_to_default _dbc_dbuser_set_to_default _dbc_basepath_set_to_default
     . /usr/share/dbconfig-common/dpkg/common
     _dbc_debug "(config) dbc_go() $@"
 
@@ -100,17 +100,8 @@ dbc_go(){
     # a raised priority
     if [ "$dbc_frontend" ]; then
         userdb_prio="$dbc_prio_medium"
-        need_adminpw="false"
     else
         userdb_prio="$dbc_prio_low"
-    fi
-
-    # and if they're upgrading from any previous version, we *may*
-    # not need to ask for an admin password.  we can't tell at this
-    # point because the upgrade files are likely not unpacked at
-    # this point, so we will instead ask later in the postinst.
-    if [ "$dbc_oldversion" ] && [ "$dbc_command" != "reconfigure" ]; then
-        need_adminpw="false"
     fi
 
     # the first question we ask will differ depending on how we're invoked
@@ -380,10 +371,6 @@ dbc_go(){
             8)
                 if [ "$dbc_dbtype" = "pgsql" ] && [ ! "$dbc_frontend" ]; then
                     db_get $dbc_package/pgsql/authmethod-admin && authmethod_admin="$RET"
-                    # if we are using peer/ident, we don't need passwords
-                    if [ "$authmethod_admin" = "ident" ]; then
-                        need_adminpw="false"
-                    fi
                     db_input $dbc_prio_medium $dbc_package/pgsql/authmethod-user || true
                 fi
                 ;;
@@ -416,19 +403,6 @@ dbc_go(){
                             db_fset $dbc_package/$dbc_dbtype/admin-pass seen true
                         fi
                         db_input $userdb_prio $dbc_package/$dbc_dbtype/admin-user || true
-                    fi
-                fi
-                ;;
-            # state 10 admin password (we need to have the admin-user to fill the
-            # template properly
-            10)
-                if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
-                    if [ "$need_adminpw" != "false" ]; then
-                        if ! dbc_get_admin_pass ; then
-                            # Make sure that we can also backup from password questions
-                            STATE=$(($STATE - 1))
-                            continue
-                        fi
                     fi
                 fi
                 ;;

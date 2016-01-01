@@ -756,6 +756,13 @@ _dbc_recover_error(){
     if [ "$_dbc_no_act" ]; then
         return 0;
     fi
+    # Several actions set _dbc_asuser before calling the functions that can
+    # cause the error to occur, so we need to make sure it is unset to start
+    # with for the retry options.
+    if [ "${_dbc_asuser:-}" ] ; then
+        _dbc_asuser=""
+    fi
+    
     db_fset $question seen false
     db_input $dbc_prio_critical $question || true
     db_go || true
@@ -859,6 +866,22 @@ dbc_get_admin_pass(){
     local have_admin_pass pass1 _tmp_dbadmin
     _dbc_debug "dbc_get_admin_pass() $@"
 
+    # Frontends don't need the admin password as they don't put anything in the
+    # database.
+    if [ "$dbc_frontend" ]; then
+        return 0
+    fi
+
+    # Non-authenticated dbtypes aren't using passwords.
+    if echo "$dbc_authenticated_dbtypes" | grep -qv "$dbc_dbtype"; then
+        return 0
+    fi
+    
+    # (PostgreSQL) peer/ident doesn't need the admin password.
+    if [ "$dbc_authmethod_admin" = "ident" ]; then
+        return 0
+    fi
+    
     db_fget $dbc_package/$dbc_dbtype/admin-pass seen
     if [ "$RET" = "true" ]; then
         have_admin_pass="yes"

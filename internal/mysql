@@ -172,7 +172,7 @@ dbc_mysql_check_user(){
 ###
 ###	included inline are some slightly modified / corrected comments from
 ###	the respective original	functions provided by wwwconfig-common, and
-###	comments of similar style for now functions
+###	comments of similar style for new functions
 ###
 ###	all functions return non-zero on error
 ###
@@ -180,7 +180,11 @@ dbc_mysql_check_user(){
 dbc_mysql_createdb(){
     local ret l_dbname _dbc_nodb
 
-    _dbc_sanity_check dbname dbadmin mysql || return 1
+    if [ "${_dbc_asuser:-}" ] ; then
+        _dbc_sanity_check dbname dbuser mysql || return 1
+    else
+        _dbc_sanity_check dbname dbadmin mysql || return 1
+    fi
     _dbc_mysql_check_connect || return 1
 
     dbc_logpart "creating database $dbc_dbname:"
@@ -211,14 +215,20 @@ dbc_mysql_createdb(){
 }
 
 # File:		mysql-dropdb.sh
-# Needs:	$dbc_dbname    - the database that user should have access to.
-#		$dbc_dbserver  - the server to connect to.
-#		$dbc_dbadmin   - the administrator name.
-#		$dbc_dbadmpass - the administrator password.
+# Needs: $dbc_dbname    - the database that user should have access to.
+#        $dbc_dbserver  - the server to connect to.
+#        $dbc_dbadmin   - the administrator name.
+#     or $dbc_dbuser    - the user name (with _dbc_asuser set)
+#        $dbc_dbadmpass - the administrator password.
+#     or $dbc_dbpass    - the user password (with _dbc_asuser set)
 # Description:	drops a database.
 
 dbc_mysql_dropdb(){
-    _dbc_sanity_check dbname dbadmin mysql || return 1
+    if [ "${_dbc_asuser:-}" ] ; then
+        _dbc_sanity_check dbname dbuser mysql || return 1
+    else
+        _dbc_sanity_check dbname dbadmin mysql || return 1
+    fi
     _dbc_mysql_check_connect || return 1
 
     dbc_logpart "dropping database $dbc_dbname:"
