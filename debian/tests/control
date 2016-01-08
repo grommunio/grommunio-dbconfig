@@ -6,5 +6,5 @@ Depends: dbconfig-common, shunit2, mysql-server, postgresql, zsh
 Restrictions: needs-root, breaks-testbed
 
 Tests: install-examples
-Depends: dbconfig-common, build-essential, debhelper, fakeroot, mysql-client, mysql-server, postgresql, sqlite, sqlite3
+Depends: dbconfig-common, build-essential, debhelper, fakeroot, dh-exec, mysql-client, mysql-server, postgresql, sqlite, sqlite3
 Restrictions: needs-root, breaks-testbed, allow-stderr
