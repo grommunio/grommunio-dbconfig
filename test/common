@@ -20,7 +20,7 @@ common_check_connect(){
 dbc_common_exec_file(){
     local _dbc_nodb sql
 
-    sql=`mktemp -t`
+    sql=$(mktemp -t)
     echo "$withdb_command" > "$sql"
 
     [ "$skip_mock" ] || mockup -i ${mock_command}
@@ -156,7 +156,7 @@ dbc_common_createdb(){
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_database
-    output=`dbc_${test_dbtype}_createdb 2>&1`
+    output=$(dbc_${test_dbtype}_createdb 2>&1)
     assertTrue "dbc_${test_dbtype}_createdb (exists) failed" $?
     assertEquals "creating database testdbname: already exists." "$output"
 
@@ -175,7 +175,7 @@ dbc_common_createdb(){
     else
         [ "$skip_mock" ] ||	mockup -r 1 _dbc_createdb
     fi
-    output=`dbc_${test_dbtype}_createdb 2>&1`
+    output=$(dbc_${test_dbtype}_createdb 2>&1)
     assertFalse "dbc_${test_dbtype}_createdb should have failed" $?
     assertEquals "creating database testdbname: failed." "$output"
 
@@ -218,7 +218,7 @@ dbc_common_dropdb(){
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_exec_command
     [ "$skip_mock" ] || mockup -r 1 _dbc_${test_dbtype}_check_database
 
-    output=`dbc_${test_dbtype}_dropdb 2>&1`
+    output=$(dbc_${test_dbtype}_dropdb 2>&1)
     assertTrue "dbc_${test_dbtype}_dropdb failed" $?
     assertFilesEqual "./data/dbc_${test_dbtype}_dropdb.verifyok.txt" "$_dbc_logfile"
 
@@ -226,7 +226,7 @@ dbc_common_dropdb(){
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup -r 1 _dbc_${test_dbtype}_check_database
-    output=`dbc_${test_dbtype}_dropdb 2>&1`
+    output=$(dbc_${test_dbtype}_dropdb 2>&1)
     assertTrue "dbc_${test_dbtype}_dropdb failed" $?
     assertEquals "dropping database testdbname: database does not exist." "$output"
 
@@ -241,7 +241,7 @@ dbc_common_dropdb(){
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_database
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_exec_command
 
-    output=`dbc_${test_dbtype}_dropdb 2>&1`
+    output=$(dbc_${test_dbtype}_dropdb 2>&1)
     assertFalse "dbc_${test_dbtype}_dropdb should have failed" $?
     assertEquals "dropping database testdbname: failed." "$output"
 
@@ -252,7 +252,7 @@ dbc_common_dropdb(){
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_database
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_exec_command
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_database
-    output=`dbc_${test_dbtype}_dropdb 2>&1`
+    output=$(dbc_${test_dbtype}_dropdb 2>&1)
     assertFalse "dbc_${test_dbtype}_dropdb should have failed" $?
     assertFilesEqual "./data/dbc_${test_dbtype}_dropdb.verifyfailed.txt" "$_dbc_logfile"
 
@@ -297,7 +297,7 @@ dbc_common_createuser(){
     dbc_dbadmin="blablabla"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup -r 1 _dbc_${test_dbtype}_check_connect
-    output=`dbc_${test_dbtype}_createuser 2>&1`
+    output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertFalse "dbc_${test_dbtype}_createuser should have failed to connect" $?
     dbc_dbadmin="$tmp_dbadmin"
 
@@ -309,7 +309,7 @@ dbc_common_createuser(){
     [ "$skip_mock" ] || mockup -i ${mock_command}
     sqllog="${mockup_inputfile}"
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_check_user
-    output=`dbc_${test_dbtype}_createuser 2>&1`
+    output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertTrue "dbc_${test_dbtype}_createuser failed" $?
     [ "$skip_mock" ] && startSkipping
     assertFilesEqual "./data/dbc_${test_dbtype}_createuser.nohost.sql.txt" "${sqllog}"
@@ -326,7 +326,7 @@ dbc_common_createuser(){
     [ "$skip_mock" ] || mockup -i ${mock_command}
     sqllog="${mockup_inputfile}"
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_check_user
-    output=`dbc_${test_dbtype}_createuser 2>&1`
+    output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertTrue "dbc_${test_dbtype}_createuser failed" $?
     assertFilesEqual "./data/dbc_${test_dbtype}_createuser.remote.sql.txt" "${sqllog}"
     assertFilesEqual "data/dbc_${test_dbtype}_createuser.remote.log.verifyok.txt" "$_dbc_logfile"
@@ -337,7 +337,7 @@ dbc_common_createuser(){
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_check_user
-    output=`dbc_${test_dbtype}_createuser 2>&1`
+    output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertTrue "dbc_${test_dbtype}_createuser failed" $?
     if [ "$test_dbtype" = "mysql" ] ; then
         assertEquals "granting access to database testdbname for testdbuser@localhost: already exists." "$output"
@@ -356,7 +356,7 @@ resetting password:  success." "$output"
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
     [ "$skip_mock" ] || mockup -i -o ./data/dbc_${test_dbtype}_check_user.localhost.exists.stdout.txt ${test_dbtype}
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
-    output=`dbc_${test_dbtype}_createuser 2>&1`
+    output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertFalse "dbc_${test_dbtype}_createuser should have failed" $?
     assertFilesEqual "data/dbc_${test_dbtype}_createuser.nohost.log.verifyfail.txt" "$_dbc_logfile"
 
@@ -366,7 +366,7 @@ resetting password:  success." "$output"
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_exec_file
-    output=`dbc_${test_dbtype}_createuser 2>&1`
+    output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertFalse "dbc_${test_dbtype}_createuser should have failed" $?
     assertEquals "granting access to database testdbname for testdbuser@localhost: failed." "$output"
 
@@ -375,7 +375,7 @@ resetting password:  success." "$output"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_check_user
-    output=`dbc_${test_dbtype}_createuser 2>&1`
+    output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertTrue "dbc_${test_dbtype}_createuser failed" $?
     assertEquals "granting access to database testdbname for testdbuser@host2: already exists." "$output"
 
@@ -386,7 +386,7 @@ resetting password:  success." "$output"
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_exec_file
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
-    output=`dbc_${test_dbtype}_createuser 2>&1`
+    output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertFalse "dbc_${test_dbtype}_createuser should have failed" $?
     assertFilesEqual "data/dbc_${test_dbtype}_createuser.remote.log.verifyfail.txt" "$_dbc_logfile"
 
@@ -396,7 +396,7 @@ resetting password:  success." "$output"
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_exec_file
-    output=`dbc_${test_dbtype}_createuser 2>&1`
+    output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertFalse "dbc_${test_dbtype}_createuser should have failed" $?
     assertEquals "granting access to database testdbname for testdbuser@host2: failed." "$output"
 
@@ -541,7 +541,8 @@ dbc_common_db_installed(){
     if [ "$skip_mock" ] ; then
         ( PATH="/bin:/usr/sbin:/usr/bin"; dbc_${test_dbtype}_db_installed )
     else
-        ( PATH="/bin:./tmp"; dbc_${test_dbtype}_db_installed )
+        # we need /usr/bin because else posh can't find printf
+        ( PATH="/bin:/usr/bin:./tmp"; dbc_${test_dbtype}_db_installed )
     fi
     assertTrue "${test_dbtype}d should have been found" $?
     rm -f ./tmp/${test_dbtype}d
@@ -557,10 +558,10 @@ dbc_common_db_installed(){
 dbc_common_escape_str(){
     local str t
 
-    t=`mktemp`
+    t=$(mktemp)
     # normal string
     log_tc "escaping normal string"
-    str=`dbc_${test_dbtype}_escape_str "this is a normal string"`
+    str=$(dbc_${test_dbtype}_escape_str "this is a normal string")
     assertTrue "error escaping string" "[ '$str' = 'this is a normal string' ]"
     # string with \
     log_tc "escaping string w/backslash"

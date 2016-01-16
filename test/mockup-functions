@@ -19,7 +19,7 @@ MOCKUP_WORKDIR=${MOCKUP_WORKDIR:-${TMPDIR:-}/mockup-$$}
 
 # record internal mockup program failure
 mockup_fail(){
-    echo "    MOCKUP ERROR: $@" >> "${errorfile:-/dev/stderr}"
+    echo "    MOCKUP ERROR: ${@:-}" >> "${errorfile:-/dev/stderr}"
     return 127
 }
 
@@ -47,7 +47,7 @@ EOF
 mockup(){
     local args efile input ofile rcode
     local n cmd envfile
-    args=`getopt -o e:hio:r: -n mockup -- "$@"`
+    args=$(getopt -o e:hio:r: -n mockup -- "${@:-}")
     test $? = 0 || mockup_fail invalid options passed to mockup
     eval set -- "$args"
 
@@ -98,7 +98,7 @@ mockup(){
     cmd=$1
 
     # to support multiple invokations, organize filenames in a queue
-    n=`mockup_next_available "$MOCKUP_WORKDIR" "$cmd"`
+    n=$(mockup_next_available "$MOCKUP_WORKDIR" "$cmd")
 
     mockup_print "$cmd" "$n"
 
@@ -121,7 +121,7 @@ mockup_next_available(){
     local cmd="$2"
     local n=0;
     while [ -f "$wd/$n.script.$cmd" ] || [ -f "$wd/done.$n.script.$cmd" ]; do
-        n=`expr $n + 1`
+        n=$(expr $n + 1)
     done
     echo $n
 }
@@ -133,8 +133,8 @@ mockup_next_evaluated(){
     local n=0;
     local next oldnext
 
-    n=`ls "$wd" | grep -E "^[0-9]*.script.$cmd" 2>/dev/null | head -1`
-    n=`basename "$n" ".script.$cmd"`
+    n=$(ls "$wd" | grep -E "^[0-9]*.script.$cmd" 2>/dev/null | head -1)
+    n=$(basename "$n" ".script.$cmd")
     echo ${n:-0}
 }
 
@@ -143,7 +143,7 @@ mockup_next_evaluated(){
 # i.e. s/$TMPDIR/<TMPDIR>/ for easy comparison
 mockup_escape(){
     local esc_tmpdir
-    esc_tmpdir=`echo $TMPDIR | sed -e 's,\\\\,\\\\\\\\,g'`
+    esc_tmpdir=$(echo $TMPDIR | sed -e 's,\\,\\\\,g')
     sed -e "s,$esc_tmpdir,<TMPDIR>,g" 2>"$errorfile" -e "s/'/'\\\\''/g" << EOF
 $1
 EOF
@@ -196,7 +196,7 @@ $cmd(){
   local errorfile
   errorfile="$errorfile"
   unset -f mock_$cmd >/dev/null 2>&1
-  n="\`mockup_next_evaluated \"\$MOCKUP_WORKDIR\" \"$cmd\"\`"
+  n="\$(mockup_next_evaluated "\$MOCKUP_WORKDIR" "$cmd")"
   if [ \$? -ne 0 ] || [ -z "\$n" ]; then
     mockup_fail "no mockup script to execute for $cmd"
     return 127
@@ -208,7 +208,7 @@ $cmd(){
     mockup_fail "sourcing \${next}"
     return 127
   fi
-  mock_$cmd "\$@"
+  mock_$cmd "\${@:-}"
   ret=\$?
   (
   cd \$MOCKUP_WORKDIR
@@ -236,9 +236,9 @@ mock_$cmd(){
   local errorfile="$errorfile"
 
   # record the cmdline
-  set $cmd "\$@"
+  set $cmd "\${@:-}"
   while [ \$# -gt 0 ]; do
-    escaped="\`mockup_escape \"\$1\"\`"
+    escaped=\$(mockup_escape "\$1")
     if [ -n "\${cmdline:-}" ]; then
       cmdline="\$cmdline '\$escaped'"
     else
@@ -247,7 +247,7 @@ mock_$cmd(){
     shift
   done
   set "\$cmdline"
-  echo "\$@" > "$cmdlinefile"
+  echo "\${@:-}" > "$cmdlinefile"
   if [ \$? -ne 0 ]; then
     mockup_fail failed recording cmdlinefile
     return 127

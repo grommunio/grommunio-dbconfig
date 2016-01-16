@@ -1,8 +1,8 @@
 #!/bin/sh
 
 # get some common functions
-. `dirname "$0"`/functions
-. `dirname "$0"`/common
+. $(dirname "$0")/functions
+. $(dirname "$0")/common
 
 setUp(){
     # Overload the setUp function from ./functions, but make sure
@@ -44,13 +44,13 @@ test_generate_mycnf(){
 
     DIFF='diff -b -u -I "^# generated on"'
 
-    cnf=`_dbc_generate_mycnf`
+    cnf=$(_dbc_generate_mycnf)
     assertTrue "_dbc_generate_mycnf returned error" $?
     assertFilesEqual ./data/generate_mycnf.txt "$cnf"
     rm -f "$cnf"
 
     _dbc_asuser="yes"
-    cnf=`_dbc_generate_mycnf`
+    cnf=$(_dbc_generate_mycnf)
     assertTrue "_dbc_generate_mycnf returned error" $?
     assertFilesEqual ./data/generate_mycnf_asuser.txt "$cnf"
     rm -f "$cnf"

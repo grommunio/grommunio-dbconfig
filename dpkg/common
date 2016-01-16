@@ -16,7 +16,7 @@ dbc_config(){
     ###
     dbc_share="/usr/share/dbconfig-common"
     dbc_package="$1"
-    dbc_basepackage=`echo $dbc_package | cut -d_ -f1`
+    dbc_basepackage=$(echo $dbc_package | cut -d_ -f1)
     dbc_command="$2"
     dbc_oldversion="$3"
 
@@ -154,7 +154,7 @@ dbc_set_dbtype_defaults(){
             dbc_dump_cmd='dbc_mysql_dump'
             dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates"
             dbc_default_admin="root"
-            dbc_default_dbuser=`echo $dbc_package | tr -d +. | cut -c -16`;
+            dbc_default_dbuser=$(echo $dbc_package | tr -d +. | cut -c -16);
             dbc_dbvendor="MySQL"
             dbc_dbpackage="mysql-server"
             dbc_dbclientpackage="mysql-client"
@@ -174,7 +174,7 @@ dbc_set_dbtype_defaults(){
             dbc_dump_cmd='dbc_pgsql_dump'
             dbc_register_templates="$dbc_standard_templates $dbc_pgsql_templates"
             dbc_default_admin="postgres"
-            dbc_default_dbuser=`echo $dbc_package | tr -d +-.`;
+            dbc_default_dbuser=$(echo $dbc_package | tr -d +-.);
             dbc_use_dbuser="false"
             dbc_dbvendor="PostgreSQL"
             dbc_dbpackage="postgresql"
@@ -236,7 +236,7 @@ dbc_write_global_config(){
     local tfile
     _dbc_debug "dbc_write_global_config() $@"
 
-    tfile=`dbc_mktemp`
+    tfile=$(dbc_mktemp)
     cat << EOF > "$tfile"
 # dbconfig-common system-wide configuration options
 
@@ -298,7 +298,7 @@ dbc_read_package_config(){
             dbc_dballow="localhost"
         else
             # otherwise, only tell the remote database to allow from us
-            dbc_dballow=`hostname -f`
+            dbc_dballow=$(hostname -f)
         fi
     fi
 }
@@ -457,8 +457,8 @@ dbc_read_package_debconf(){
         # the domain for the grant call. Unfortunately at least MySQL allows
         # the app-user to contain an at, so we need to be careful.
         db_get $dbc_package/db/app-user
-        dbc_dbuser=`echo "$RET" | sed 's/\(.*\)@\([^@]*\)/\1/'`
-        tmp_dballow=`echo "$RET" | sed -e 's/^[^@]*$//' -e 's/.*@\([^@]*\)/\1/'`
+        dbc_dbuser=$(echo "$RET" | sed 's/\(.*\)@\([^@]*\)/\1/')
+        tmp_dballow=$(echo "$RET" | sed -e 's/^[^@]*$//' -e 's/.*@\([^@]*\)/\1/')
         if [ $tmp_dballow ] ; then
             dbc_dballow=$tmp_dballow
         fi
@@ -535,7 +535,7 @@ dbc_write_package_config(){
     [ "$dbc_tried_again" ] && return 0
     echo "dbconfig-common: writing config to $dbc_packageconfig" >&2
 
-    tfile=`dbc_mktemp dbconfig-package-config.XXXXXX`
+    tfile=$(dbc_mktemp dbconfig-package-config.XXXXXX)
 
     # a quick check if this is a multi-dbtype app
     if [ "$dbc_hardcoded_dbtype" ]; then
@@ -554,31 +554,31 @@ dbc_write_package_config(){
 
 # dbc_install: configure database with dbconfig-common?
 #              set to anything but "true" to opt out of assistance
-dbc_install='`dbc_sq_escape $dbc_install`'
+dbc_install='$(dbc_sq_escape $dbc_install)'
 
 # dbc_upgrade: upgrade database with dbconfig-common?
 #              set to anything but "true" to opt out of assistance
-dbc_upgrade='`dbc_sq_escape $dbc_upgrade`'
+dbc_upgrade='$(dbc_sq_escape $dbc_upgrade)'
 
 # dbc_remove: deconfigure database with dbconfig-common?
 #             set to anything but "true" to opt out of assistance
-dbc_remove='`dbc_sq_escape $dbc_remove`'
+dbc_remove='$(dbc_sq_escape $dbc_remove)'
 
 # dbc_dbtype: type of underlying database to use
 #	this exists primarily to let dbconfig-common know what database
 #	type to use when a package supports multiple database types.
 #	don't change this value unless you know for certain that this
 #	package supports multiple database types
-dbc_dbtype='`dbc_sq_escape $dbc_dbtype`'
+dbc_dbtype='$(dbc_sq_escape $dbc_dbtype)'
 
 # dbc_dbuser: database user
 #	the name of the user who we will use to connect to the database.
-dbc_dbuser='`dbc_sq_escape $dbc_dbuser`'
+dbc_dbuser='$(dbc_sq_escape $dbc_dbuser)'
 
 # dbc_dbpass: database user password
 #	the password to use with the above username when connecting
 #	to a database, if one is required
-dbc_dbpass='`dbc_sq_escape $dbc_dbpass`'
+dbc_dbpass='$(dbc_sq_escape $dbc_dbpass)'
 
 # dbc_dballow: allowed host to connect from
 #       only for database types that support specifying the host from
@@ -587,30 +587,30 @@ dbc_dbpass='`dbc_sq_escape $dbc_dbpass`'
 #       to connect
 #       this value is only really used again when you reconfigure the
 #       package
-dbc_dballow='`dbc_sq_escape $dbc_dballow`'
+dbc_dballow='$(dbc_sq_escape $dbc_dballow)'
 
 # dbc_dbserver: database host.
 #	leave unset to use localhost (or a more efficient local method
 #	if it exists).
-dbc_dbserver='`dbc_sq_escape $dbc_dbserver`'
+dbc_dbserver='$(dbc_sq_escape $dbc_dbserver)'
 
 # dbc_dbport: remote database port
 #	leave unset to use the default.  only applicable if you are
 #	using a remote database.
-dbc_dbport='`dbc_sq_escape $dbc_dbport`'
+dbc_dbport='$(dbc_sq_escape $dbc_dbport)'
 
 # dbc_dbname: name of database
 #	this is the name of your application's database.
-dbc_dbname='`dbc_sq_escape $dbc_dbname`'
+dbc_dbname='$(dbc_sq_escape $dbc_dbname)'
 
 # dbc_dbadmin: name of the administrative user
 #	this is the administrative user that is used to create all of the above
-dbc_dbadmin='`dbc_sq_escape $dbc_dbadmin`'
+dbc_dbadmin='$(dbc_sq_escape $dbc_dbadmin)'
 
 # dbc_basepath: base directory to hold database files
 #	leave unset to use the default.  only applicable if you are
 #	using a local (filesystem based) database.
-dbc_basepath='`dbc_sq_escape $dbc_basepath`'
+dbc_basepath='$(dbc_sq_escape $dbc_basepath)'
 
 ##
 ## postgresql specific settings.  if you don't use postgresql,
@@ -619,14 +619,14 @@ dbc_basepath='`dbc_sq_escape $dbc_basepath`'
 
 # dbc_ssl: should we require ssl?
 #	set to "true" to require that connections use ssl
-dbc_ssl='`dbc_sq_escape $dbc_ssl`'
+dbc_ssl='$(dbc_sq_escape $dbc_ssl)'
 
 # dbc_authmethod_admin: authentication method for admin
 # dbc_authmethod_user: authentication method for dbuser
 #	see the section titled "AUTHENTICATION METHODS" in
 #	/usr/share/doc/dbconfig-common/README.pgsql for more info
-dbc_authmethod_admin='`dbc_sq_escape $dbc_authmethod_admin`'
-dbc_authmethod_user='`dbc_sq_escape $dbc_authmethod_user`'
+dbc_authmethod_admin='$(dbc_sq_escape $dbc_authmethod_admin)'
+dbc_authmethod_user='$(dbc_sq_escape $dbc_authmethod_user)'
 
 ##
 ## end postgresql specific settings
@@ -635,7 +635,7 @@ dbc_authmethod_user='`dbc_sq_escape $dbc_authmethod_user`'
 EOF
     # apps registered via webapps-common might use nested directories, so
     # we should make sure the directories exist
-    mkdir -p "`dirname \"$dbc_packageconfig\"`"
+    mkdir -p "$(dirname "$dbc_packageconfig")"
     ucf --debconf-ok "$tfile" "$dbc_packageconfig"
     ucfr "$dbc_package" "$dbc_packageconfig"
     rm -f "$tfile"
@@ -645,8 +645,8 @@ EOF
         return 0
     elif [ "$dbc_generate_include" ]; then
         if echo $dbc_generate_include | grep -q -E "^[^:]*:"; then
-            iformat=`echo $dbc_generate_include | cut -d: -f1`
-            ofile=`echo $dbc_generate_include | cut -d: -f2`
+            iformat=$(echo $dbc_generate_include | cut -d: -f1)
+            ofile=$(echo $dbc_generate_include | cut -d: -f2)
 
             # Changing the owner and perms should only be done during installation,
             # as administrator changes to configuration files must be respected.
@@ -759,7 +759,7 @@ _dbc_recover_error(){
     if [ "$dbc_retry_after_error" != "upgrade" ] ; then
         # It seems $DEBIAN_FRONTEND is sometimes spelled Noninteractive
         # see LP: #1406700
-        _debian_frontend="`echo ${DEBIAN_FRONTEND:-} | tr '[:upper:]' '[:lower:]'`"
+        _debian_frontend="$(echo ${DEBIAN_FRONTEND:-} | tr '[:upper:]' '[:lower:]')"
         if [ "$_debian_frontend" = "noninteractive" ]; then
             echo "dbconfig-common: $dbc_package $dbc_command: noninteractive fail." >&2
             _dbc_on_error_option="ignore"
@@ -954,7 +954,7 @@ dbc_get_app_pass(){
     done
 
     if [ ! "$dbc_dbpass" ]; then
-        dbc_dbpass=`env LANG=C LC_ALL=C tr -dc "[:alnum:]" < /dev/urandom | dd bs=1 count=12 2>/dev/null`
+        dbc_dbpass=$(env LANG=C LC_ALL=C tr -dc "[:alnum:]" < /dev/urandom | dd bs=1 count=12 2>/dev/null)
         db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
         db_set $dbc_package/app-password-confirm "$dbc_dbpass"
     fi

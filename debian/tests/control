@@ -1,10 +1,11 @@
 Test-Command: TMPDIR=${ADTTMP} test/runtests.sh
-Depends: dbconfig-common, shunit2, zsh
+Depends: dbconfig-common, mksh, posh, shunit2, zsh
+Restrictions: needs-root, breaks-testbed
 
 Test-Command: TMPDIR=${ADTTMP} dbc_test_with_client=true test/runtests.sh
-Depends: dbconfig-common, shunit2, mysql-server, postgresql, zsh
+Depends: dbconfig-common, mksh, mysql-server, posh, postgresql, shunit2, zsh
 Restrictions: needs-root, breaks-testbed
 
 Tests: install-examples
-Depends: dbconfig-common, build-essential, debhelper, fakeroot, dh-exec, mysql-client, mysql-server, postgresql, sqlite, sqlite3
+Depends: build-essential, dbconfig-common, debhelper, dh-exec, fakeroot, mysql-client, mysql-server, postgresql, sqlite, sqlite3
 Restrictions: needs-root, breaks-testbed, allow-stderr

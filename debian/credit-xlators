@@ -10,7 +10,7 @@
 #	credit-xlators [podir]
 # where [podir] defaults to debian/po
 
-TEMP=`getopt -o ct -n $0 -- "$@"`
+TEMP=$(getopt -o ct -n $0 -- "$@")
 if [ $? != 0 ] ; then echo "only option i know if is -t" >&2 ; exit 1 ; fi
 eval set -- "$TEMP"
 
@@ -51,9 +51,9 @@ Translators who have most recently contributed, sorted by language:
 ================================================================================
 EOF
 
-	for f in `ls "$podir"/*.po | sort`; do
-		l=`basename $f .po`
-		xl=`grep '^"Last-Translator' $f | sed -e 's,^[^:]*: \([^\\]*\).*,\1,'`
+	for f in $(ls "$podir"/*.po | sort); do
+		l=$(basename $f .po)
+		xl=$(grep '^"Last-Translator' $f | sed -e 's,^[^:]*: \([^\\]*\).*,\1,')
 		if [ ! "$xl" ]; then
 			xl="(unknown or not specified in the po file)"
 		fi
@@ -61,8 +61,8 @@ EOF
 	done
 else
 	(
-	for f in `ls "$podir"/*.po | sort`; do
-		xl=`grep '^"Last-Translator' $f | sed -e 's,^[^:]*: \([^\\]*\).*,\1,'`
+	for f in $(ls "$podir"/*.po | sort); do
+		xl=$(grep '^"Last-Translator' $f | sed -e 's,^[^:]*: \([^\\]*\).*,\1,')
 		if [ "$xl" ]; then
 			if [ "$do_commas" ]; then
 				xl="$xl, "

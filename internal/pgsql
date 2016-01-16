@@ -43,9 +43,9 @@ _dbc_psql_remote_username(){
 
 _dbc_psql_cmd_setup(){
     local localuser remoteuser remotepass
-    localuser=`_dbc_psql_local_username`
-    remoteuser=`_dbc_psql_remote_username`
-    _dbc_pgsql_tmpdir=`mktemp -dt dbconfig-common.psql_home.XXXXXX`
+    localuser=$(_dbc_psql_local_username)
+    remoteuser=$(_dbc_psql_remote_username)
+    _dbc_pgsql_tmpdir=$(mktemp -dt dbconfig-common.psql_home.XXXXXX)
     if [ $? -ne 0 ]; then return 1; fi
     if [ "$remoteuser" = "$dbc_dbadmin" ]; then
         remotepass="$dbc_dbadmpass"
@@ -78,7 +78,7 @@ _dbc_psql_cmd_args(){
     # add port settings if nonempty
     if [ "${dbc_dbport:-}" ]; then extra="$extra -p '$dbc_dbport'"; fi
     # determine the database user name
-    extra="$extra -U '`_dbc_psql_remote_username`'"
+    extra="$extra -U '$(_dbc_psql_remote_username)'"
 
     echo $extra
 }
@@ -92,14 +92,14 @@ _dbc_psql_cmd_cleanup(){
 
 _dbc_psql(){
     local extra retval PGSSLMODE localuser
-    localuser=`_dbc_psql_local_username`
+    localuser=$(_dbc_psql_local_username)
     PGSSLMODE="prefer"
     retval=0
     _dbc_psql_cmd_setup
     if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
-    extra=`_dbc_psql_cmd_args`
-    _dbc_debug "su -s /bin/sh $localuser -c \"env HOME='${_dbc_pgsql_tmpdir}' PGPASSFILE='${_dbc_pgsql_tmpdir}/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set \\\"ON_ERROR_STOP=1\\\" -q $extra $*\" 2>&1"
-    dbc_error=`su -s /bin/sh $localuser -c "env HOME='${_dbc_pgsql_tmpdir}' PGPASSFILE='${_dbc_pgsql_tmpdir}/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set \"ON_ERROR_STOP=1\" -q $extra $*" 2>&1` || retval=$?
+    extra=$(_dbc_psql_cmd_args)
+    _dbc_debug "su -s /bin/sh $localuser -c \"env HOME='${_dbc_pgsql_tmpdir}' PGPASSFILE='${_dbc_pgsql_tmpdir}/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set \\\"ON_ERROR_STOP=1\\\" -q $extra ${*:-}\" 2>&1"
+    dbc_error=$(su -s /bin/sh $localuser -c "env HOME='${_dbc_pgsql_tmpdir}' PGPASSFILE='${_dbc_pgsql_tmpdir}/.pgpass' PGSSLMODE='$PGSSLMODE' psql --set \"ON_ERROR_STOP=1\" -q $extra ${*:-}" 2>&1) || retval=$?
     _dbc_psql_cmd_cleanup
     return $retval
 }
@@ -107,12 +107,11 @@ _dbc_psql(){
 _dbc_createdb(){
     local extra extrasql retval PGSSLMODE localuser _dbc_asuser template
     local _dbc_nodb
-    localuser=`_dbc_psql_local_username`
+    localuser=$(_dbc_psql_local_username)
     PGSSLMODE="prefer"
     retval=0
-    _dbc_psql_cmd_setup
     if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
-    extra=`_dbc_psql_cmd_args`
+    extra=$(_dbc_psql_cmd_args)
     if [ "${dbc_pgsql_createdb_encoding:-}" ]; then
         extrasql=" WITH TEMPLATE = \"template0\"";
         extrasql="$extrasql ENCODING = '$dbc_pgsql_createdb_encoding'";
@@ -121,20 +120,19 @@ _dbc_createdb(){
     _dbc_pgsql_exec_command "CREATE DATABASE \"$dbc_dbname\"${extrasql:-}"
     retval=$?
     _dbc_nodb=""
-    _dbc_psql_cmd_cleanup
     return $retval
 }
 
 _dbc_dropdb(){
     local extra retval PGSSLMODE localuser _dbc_asuser
-    localuser=`_dbc_psql_local_username`
+    localuser=$(_dbc_psql_local_username)
     PGSSLMODE="prefer"
     retval=0
     _dbc_psql_cmd_setup
     if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
-    extra=`_dbc_psql_cmd_args`
+    extra=$(_dbc_psql_cmd_args)
     _dbc_debug "su -s /bin/sh $localuser -c \"env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropdb $extra $*\" 2>&1"
-    dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropdb $extra $*" 2>&1` || retval=$?
+    dbc_error=$(su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropdb $extra $*" 2>&1) || retval=$?
     _dbc_psql_cmd_cleanup
     return $retval
 }
@@ -145,28 +143,26 @@ _dbc_createuser_majorversion(){
 
 _dbc_createuser(){
     local extra dbc_dbname retval PGSSLMODE localuser _dbc_asuser
-    localuser=`_dbc_psql_local_username`
+    localuser=$(_dbc_psql_local_username)
     PGSSLMODE="prefer"
     retval=0
-    _dbc_psql_cmd_setup
     if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
-    extra=`_dbc_psql_cmd_args`
+    extra=$(_dbc_psql_cmd_args)
     dbc_dbname="template1"
-    _dbc_pgsql_exec_command "CREATE USER \"$dbc_dbuser\" WITH PASSWORD '`dbc_pgsql_escape_str $dbc_dbpass`'" || retval=$?
-    _dbc_psql_cmd_cleanup
+    _dbc_pgsql_exec_command "CREATE USER \"$dbc_dbuser\" WITH PASSWORD '$(dbc_pgsql_escape_str $dbc_dbpass)'" || retval=$?
     return $retval
 }
 
 _dbc_dropuser(){
     local extra retval PGSSLMODE localuser _dbc_asuser
-    localuser=`_dbc_psql_local_username`
+    localuser=$(_dbc_psql_local_username)
     PGSSLMODE="prefer"
     retval=0
     _dbc_psql_cmd_setup
     if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
-    extra=`_dbc_psql_cmd_args`
+    extra=$(_dbc_psql_cmd_args)
     _dbc_debug "su -s /bin/sh $localuser -c \"env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropuser $extra $*\" 2>&1"
-    dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropuser $extra $*" 2>&1` || retval=$?
+    dbc_error=$(su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' dropuser $extra $*" 2>&1) || retval=$?
     _dbc_psql_cmd_cleanup
     return $retval
 }
@@ -174,19 +170,19 @@ _dbc_dropuser(){
 _dbc_pg_dump(){
     local extra retval PGSSLMODE localuser _dbc_asuser dumpfile old_umask
     dumpfile=$1
-    localuser=`_dbc_psql_local_username`
+    localuser=$(_dbc_psql_local_username)
     PGSSLMODE="prefer"
     retval=0
     _dbc_psql_cmd_setup
     if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
-    old_umask=`umask`
+    old_umask=$(umask)
     umask 0066
     touch $dumpfile
     chown $localuser $dumpfile
-    extra=`_dbc_psql_cmd_args`
+    extra=$(_dbc_psql_cmd_args)
     extra="-f \"$dumpfile\" $extra"
     _dbc_debug "su -s /bin/sh $localuser -c \"env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' pg_dump $extra $dbc_dbname\" 2>&1"
-    dbc_error=`su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' pg_dump $extra $dbc_dbname" 2>&1` || retval=$?
+    dbc_error=$(su -s /bin/sh $localuser -c "env HOME='$_dbc_pgsql_tmpdir' PGPASSFILE='$_dbc_pgsql_tmpdir/.pgpass' PGSSLMODE='$PGSSLMODE' pg_dump $extra $dbc_dbname" 2>&1) || retval=$?
     umask $old_umask
     _dbc_psql_cmd_cleanup
     return $retval
@@ -243,7 +239,7 @@ _dbc_pgsql_exec_command(){
     local statement l_sqlfile l_dbname retval
     retval=0
     statement="$@"
-    l_sqlfile=`dbc_mktemp dbconfig-common_sqlfile.XXXXXX`
+    l_sqlfile=$(dbc_mktemp dbconfig-common_sqlfile.XXXXXX)
     if [ -z "${_dbc_nodb:-}" ]; then
         l_dbname="$dbc_dbname"
     fi
@@ -376,7 +372,7 @@ dbc_pgsql_createuser(){
         if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
             l_dballow=localhost
         else
-            l_dballow=`hostname -f`
+            l_dballow=$(hostname -f)
         fi
     else
         l_dballow="$dbc_dballow"
@@ -430,7 +426,7 @@ dbc_pgsql_dropuser(){
         if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
             l_dballow=localhost
         else
-            l_dballow=`hostname -f`
+            l_dballow=$(hostname -f)
         fi
     else
         l_dballow="$dbc_dballow"
@@ -467,7 +463,7 @@ dbc_pgsql_dump(){
 ## basic installation check
 ##
 dbc_pgsql_db_installed(){
-    test -n "`find /etc/init.d -name 'postgresql*'`"
+    test -n "$(find /etc/init.d -name 'postgresql*')"
 }
 
 ##

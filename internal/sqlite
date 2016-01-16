@@ -13,9 +13,9 @@
 check_basepath_permissions(){
     local line
     if dpkg-statoverride --list "$dbc_basepath" >/dev/null; then
-        line=`dpkg-statoverride --list "$dbc_basepath"`
-        c_owner=`echo $line | cut -d' ' -f1,2 | tr ' ' ':'`
-        c_perms=`echo $line | cut -d' ' -f3`
+        line=$(dpkg-statoverride --list "$dbc_basepath")
+        c_owner=$(echo $line | cut -d' ' -f1,2 | tr ' ' ':')
+        c_perms=$(echo $line | cut -d' ' -f3)
     fi
 }
 
@@ -47,7 +47,7 @@ dbc_sqlite_exec_command(){
     local statement l_sqlfile l_retval
     statement="$@"
     l_retval=0
-    l_sqlfile=`dbc_mktemp dbconfig-common_sqlfile.XXXXXX`
+    l_sqlfile=$(dbc_mktemp dbconfig-common_sqlfile.XXXXXX)
     cat << EOF > $l_sqlfile
 $statement
 EOF
@@ -182,7 +182,7 @@ dbc_sqlite3_db_installed(){
 dbc_sqlite_dump(){
     local dumpfile ret old_umask
     dumpfile=$1
-    old_umask=`umask`
+    old_umask=$(umask)
     _dbc_sanity_check dbname $dbc_dbtype || return 1
     if _dbc_sqlite_check_database "$dbc_dbname"; then
         umask 0066

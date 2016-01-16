@@ -1,9 +1,9 @@
 # override the installation root
-_dbc_root="`dirname \"$0\"`/.."
+_dbc_root="$(dirname "$0")/.."
 
 # print out a tab-indented line informing of what's happening in a test
 log_tc(){
-    tc_case_no=`expr $tc_case_no + 1`
+    tc_case_no=$(expr $tc_case_no + 1)
     printf "\\tcase $tc_case_no: $1\\n"
 }
 
@@ -27,7 +27,7 @@ subst_tmpfile(){
     local template match logfile
     template="$1"
     logfile="$2"
-    match="`echo \"$template\" | sed -e 's/XXXXXX/....../'`"
+    match="$(echo "$template" | sed -e 's/XXXXXX/....../')"
     # Don't do the substitution when we're skipping in case the file doesn't exist
     (isSkipping && [ ! -f "$logfile" ]) || sed -i -e "s,$match,$template,g" "$logfile"
 }
@@ -68,7 +68,7 @@ assertDirectoryEmpty(){
     d="$1"
     msg="${msg:-Directory $d is not empty}"
 
-    [ -d "$d" ] && [ -z "`ls \"$d\"`" ]
+    [ -d "$d" ] && [ -z "$(ls "$d")" ]
     ret=$?
     assertTrue "$msg" $ret
     [ $ret -eq 0 ] || isSkipping || ls "$d" >&2
@@ -99,19 +99,26 @@ assertFilesEqual(){
 
 oneTimeSetUp(){
     local curdir basedir
-    curdir="`pwd`"
+    curdir="$(pwd)"
     basedir=$(readlink -f $(dirname "$0"))
 
     # make sure we're called from the test dir, even if we weren't
     if [ "$curdir" != "$basedir" ]; then
         cd "$basedir"
-        exec "./`basename $0`"
+        exec "./$(basename $0)"
     fi
 
     . ${curdir}/mockup-functions
 
-    # set a really strange TMPDIR to see if it causes problems
-    export TMPDIR="${curdir}/tmp/\`\`it's a '\$funny\\' path!\""
+    # Originily set a really strange TMPDIR to see if it causes problems.
+    # However, passing pgsql commands via here files fails because one can't
+    # properly escape the command.
+    # export TMPDIR="${curdir}/tmp/\`\`it's a '\$funny\\' path!\""
+    if [ "${TMPDIR:-}" ] ; then
+        export TMPDIR="${TMPDIR}/dbcdummy"
+    else
+        export TMPDIR="/tmp/dbcdummy"
+    fi
 
     # override the dbc logfile location
     _dbc_logfile="${curdir}/tmp/dbc.log"
@@ -137,7 +144,7 @@ setUp(){
 
 tearDown(){
     if ls "$MOCKUP_WORKDIR" | grep -qE '^(done)?[0-9]*\.errors\.'; then
-        for f in `ls $MOCKUP_WORKDIR/*.errors.*`; do
+        for f in $(ls $MOCKUP_WORKDIR/*.errors.*); do
             test -s "$f"
             ret=$?
             assertFalse "mockup errors found" $ret
@@ -147,7 +154,7 @@ tearDown(){
     # To ensure that all mocked up functions are removed again
     # so that any next test can call the real thing again
     if [ -f "$MOCKUP_WORKDIR"/mockup.control ] ; then
-        unset -f `grep "(){$" "$MOCKUP_WORKDIR"/mockup.control | sed 's/(){//'`
+        unset -f $(grep "(){$" "$MOCKUP_WORKDIR"/mockup.control | sed 's/(){//')
     fi
     assertDirectoryEmpty "cruft files left behind" "$TMPDIR"
 }

@@ -230,7 +230,7 @@ dbc_go(){
                 fi
 
                 if [ ! "$dbc_dbname" ]; then
-                    dbc_dbname=`echo $dbc_package | tr -d +-.`;
+                    dbc_dbname=$(echo $dbc_package | tr -d +-.);
                 fi
 
                 # pre-seed any already defined values into debconf as defaults
@@ -284,17 +284,17 @@ dbc_go(){
                     if [ "$dbc_method" != "Unix socket" ]; then
                         # look at the hosts used in any other dbconfig-using
                         # package, and create a list of hosts.
-                        _preconf_list=` (
-                for f in /etc/dbconfig-common/*.conf; do
-                    test -f $f || continue
-                    eval \`dbconfig-generate-include --dbserver=_s $f | grep -v '^#'\`
-                    [ "$_s" ] && echo $_s
-                done
-                echo localhost
-                ) | sort | uniq`
+                        _preconf_list=$( (
+                                           for f in /etc/dbconfig-common/*.conf; do
+                                               test -f $f || continue
+                                               eval $(dbconfig-generate-include --dbserver=_s $f | grep -v '^#')
+                                               [ "$_s" ] && echo $_s
+                                           done
+                                           echo localhost
+                                       ) | sort | uniq)
                         # turn the list into a comma separated list if it exists
                         # and then substitute it into the list of available hosts
-                        _preconf_list=`echo $_preconf_list | sed -e 's/ /, /g'`
+                        _preconf_list=$(echo $_preconf_list | sed -e 's/ /, /g')
                         _preconf_list="new host, $_preconf_list"
                         db_subst $dbc_package/remote/host hosts "$_preconf_list"
                         # and then ask them for one
@@ -435,8 +435,8 @@ dbc_migrate() {
     # if dbc_load_include is set, determine the format
     # and location of the old config file
     if [ "$dbc_load_include" ]; then
-        iformat=`echo $dbc_load_include | cut -d: -f1`
-        ifile=`echo $dbc_load_include | cut -d: -f2-`
+        iformat=$(echo $dbc_load_include | cut -d: -f1)
+        ifile=$(echo $dbc_load_include | cut -d: -f2-)
     fi
 
     ##
@@ -453,7 +453,7 @@ dbc_migrate() {
         _dbc_debug "dbconfig-load-include $dbc_load_include_args -f $iformat $ifile"
         dbconfig-load-include $dbc_load_include_args -f $iformat $ifile
     fi
-    eval `dbconfig-load-include $dbc_load_include_args -f $iformat $ifile`
+    eval $(dbconfig-load-include $dbc_load_include_args -f $iformat $ifile)
     if [ "$?" != "0" ]; then
         dbc_logline "failed"
         return

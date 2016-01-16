@@ -1,8 +1,8 @@
 #!/bin/sh
 
 # get some common functions
-. `dirname "$0"`/functions
-. `dirname "$0"`/common
+. $(dirname "$0")/functions
+. $(dirname "$0")/common
 
 setUp(){
     # Overload the setUp function from ./functions, but make sure
@@ -153,7 +153,7 @@ test_dbc_psql_admin_passwd_real(){
         # First we have to make sure that the postgresql user actually
         # has a password with which it can log in
         dbc_dbadmpass_real="$(date | md5sum)"
-        sqlcmd=`mktemp -t`
+        sqlcmd=$(mktemp -t)
         echo "alter user postgres with password '$dbc_dbadmpass_real';" > "$sqlcmd"
         _dbc_nodb=true
         dbc_pgsql_exec_file "$sqlcmd"
@@ -171,6 +171,8 @@ test_dbc_psql_admin_passwd_real(){
         dbc_dbadmpass="wrongPassWord"
         _dbc_pgsql_check_connect 2>/dev/null
         assertFalse "Connecting with wrong password should have failed" $?
+        # Don't know exactly, but somewhere with lksh
+        rm -rf ${TMPDIR}/dbcdummy/dbconfig-common.psql_home.*
     fi
 }
 
@@ -203,6 +205,8 @@ test_dbc_pgsql_createdb_real(){
         TMPDIR='/tmp/'
     fi
     _run_for_real && dbc_common_createdb
+    # Don't know exactly, but somewhere with lksh
+    rm -rf ${TMPDIR}/dbcdummy/dbconfig-common.psql_home.*
 }
 
 test_dbc_pgsql_createdb__with_encoding(){
@@ -266,6 +270,8 @@ test_dbc_psql_createuser_real(){
         TMPDIR='/tmp/'
     fi
     _run_for_real && dbc_common_createuser
+    # Don't know exactly, but somewhere with lksh
+    rm -rf ${TMPDIR}/dbcdummy/dbconfig-common.psql_home.*
 }
 
 #test_dbc_psql_dropuser_mock(){
@@ -282,6 +288,8 @@ test_dbc_psql_dropuser_real(){
         TMPDIR='/tmp/'
     fi
     _run_for_real && dbc_common_dropuser
+    # Don't know exactly, but somewhere with lksh
+    rm -rf ${TMPDIR}/dbcdummy/dbconfig-common.psql_home.*
 }
 
 #test_dbc_psql_dump_mock(){
@@ -298,6 +306,8 @@ test_dbc_psql_dump_real(){
         TMPDIR='/tmp/'
     fi
     _run_for_real && dbc_common_dump
+    # Don't know exactly, but somewhere with lksh
+    rm -rf ${TMPDIR}/dbcdummy/dbconfig-common.psql_home.*
 }
 
 # The common test for this doesn't work for postgresql as it fails

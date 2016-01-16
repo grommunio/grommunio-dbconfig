@@ -13,8 +13,8 @@
 ##
 _dbc_generate_mycnf(){
     local mycnf l_date
-    mycnf=`dbc_mktemp dbconfig-common_my.cnf.XXXXXX` || return 1
-    l_date=`date`
+    mycnf=$(dbc_mktemp dbconfig-common_my.cnf.XXXXXX) || return 1
+    l_date=$(date)
     if [ "${_dbc_asuser:-}" ]; then
         cat << EOF > "$mycnf"
 # temporary my.cnf generated for usage by dbconfig-common
@@ -74,8 +74,8 @@ EOF
 _dbc_mysql_check_connect(){
     local constat mycnf
     constat="bad"
-    mycnf=`_dbc_generate_mycnf`
-    dbc_error=`mysql --defaults-file="$mycnf" </dev/null 2>&1` && constat=good
+    mycnf=$(_dbc_generate_mycnf)
+    dbc_error=$(mysql --defaults-file="$mycnf" </dev/null 2>&1) && constat=good
     rm -f "$mycnf"
     if [ "$constat" = "bad" ]; then
         dbc_logline "$dbc_error"
@@ -92,7 +92,7 @@ _dbc_mysql_check_connect(){
 dbc_mysql_exec_file(){
     local l_sqlfile l_retval l_error l_dbname l_errfile
     l_sqlfile=$1
-    l_errfile="`dbc_mktemp dbconfig-common_sql_exec_error.XXXXXX`"
+    l_errfile="$(dbc_mktemp dbconfig-common_sql_exec_error.XXXXXX)"
     l_retval=0
 
     if [ ! "$l_sqlfile" ]; then
@@ -112,10 +112,10 @@ dbc_mysql_exec_file(){
         l_dbname="$dbc_dbname"
     fi
 
-    mycnf=`_dbc_generate_mycnf`
+    mycnf=$(_dbc_generate_mycnf)
     if ! mysql --defaults-file="$mycnf" $l_dbname 2>"$l_errfile" <"$l_sqlfile"; then
         l_retval=1
-        dbc_error="mysql said: `cat \"$l_errfile\"`"
+        dbc_error="mysql said: $(cat "$l_errfile")"
     fi
     rm -f "$mycnf" "$l_errfile"
     return $l_retval
@@ -131,7 +131,7 @@ dbc_mysql_exec_command(){
     local statement l_sqlfile l_retval
     statement="$@"
     l_retval=0
-    l_sqlfile=`dbc_mktemp dbconfig-common_sqlfile.XXXXXX`
+    l_sqlfile=$(dbc_mktemp dbconfig-common_sqlfile.XXXXXX)
     cat << EOF > "$l_sqlfile"
 $statement
 EOF
@@ -164,7 +164,7 @@ dbc_mysql_check_user(){
         if [ ! "${dbc_dbserver:-}" ] || [ "$dbc_dbserver" = "localhost" ]; then
             l_dballow=localhost
         else
-            l_dballow=`hostname`
+            l_dballow=$(hostname)
         fi
     else
         l_dballow="$dbc_dballow"
@@ -272,7 +272,7 @@ dbc_mysql_createuser(){
         if [ ! "${dbc_dbserver:-}" ] || [ "$dbc_dbserver" = "localhost" ]; then
             l_dballow=localhost
         else
-            l_dballow=`hostname`
+            l_dballow=$(hostname)
         fi
     else
         l_dballow="$dbc_dballow"
@@ -280,11 +280,11 @@ dbc_mysql_createuser(){
 
     dbc_logpart "granting access to database $dbc_dbname for $dbc_dbuser@$l_dballow:"
 
-    l_sqlfile=`dbc_mktemp dbconfig-common.sql.XXXXXX`
+    l_sqlfile=$(dbc_mktemp dbconfig-common.sql.XXXXXX)
     l_ret=0
 
     cat << EOF > "$l_sqlfile"
-GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTIFIED BY '`dbc_mysql_escape_str "$dbc_dbpass"`';
+GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTIFIED BY '$(dbc_mysql_escape_str "$dbc_dbpass")';
 FLUSH PRIVILEGES;
 EOF
     if dbc_mysql_check_user; then
@@ -331,7 +331,7 @@ dbc_mysql_dropuser(){
         if [ ! "${dbc_dbserver:-}" ] || [ "$dbc_dbserver" = "localhost" ]; then
             l_dballow=localhost
         else
-            l_dballow=`hostname`
+            l_dballow=$(hostname)
         fi
     else
         l_dballow="$dbc_dballow"
@@ -341,7 +341,7 @@ dbc_mysql_dropuser(){
     if ! dbc_mysql_check_user; then
         dbc_logline "access does not exist"
     else
-        l_sqlfile=`dbc_mktemp dbconfig-common.sql.XXXXXX`
+        l_sqlfile=$(dbc_mktemp dbconfig-common.sql.XXXXXX)
 
         cat << EOF > "$l_sqlfile"
 REVOKE ALL PRIVILEGES ON \`$dbc_dbname\`.* FROM '$dbc_dbuser'@'$l_dballow';
@@ -374,11 +374,11 @@ dbc_mysql_dump(){
     _dbc_mysql_check_connect || return 1
     dumpfile=$1
     dumperr=0
-    old_umask=`umask`
+    old_umask=$(umask)
     if _dbc_mysql_check_database "$dbc_dbname"; then
         umask 0066
-        mycnf=`_dbc_generate_mycnf`
-        dbc_error=`mysqldump --defaults-file="$mycnf" $dbc_dbname 2>&1 >"$dumpfile"` || dumperr=1
+        mycnf=$(_dbc_generate_mycnf)
+        dbc_error=$(mysqldump --defaults-file="$mycnf" $dbc_dbname 2>&1 >"$dumpfile") || dumperr=1
         umask $old_umask
         rm -f "$mycnf"
     else

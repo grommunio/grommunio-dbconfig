@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # get some common functions
-. `dirname "$0"`/functions
+. $(dirname "$0")/functions
 
 test_mockup_retval(){
     local ret errone errtwo

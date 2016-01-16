@@ -88,7 +88,7 @@ dbc_go(){
                     return $?
                 [ "$dbc_tried_again" ] && return 0
             else
-                tsubstfile=`dbc_mktemp`
+                tsubstfile=$(dbc_mktemp)
                 /usr/sbin/dbconfig-generate-include -f template -o template_infile=$rmsql $dbc_packageconfig > $tsubstfile
                 $dbc_sqlfile_cmd $tsubstfile || \
                     dbc_remove_error "running maintainer removal sql hook" || \
@@ -118,11 +118,11 @@ dbc_go(){
             # dump the database into a temporary file
             # Note: nearly equal logic exists in postinst; probably
             # should stay in sync
-            nowtime=`date +%Y-%m-%d-%H.%M`
-            if [ ! `dirname /var/tmp/$dbc_package` = /var/tmp ]; then
-                mkdir -p `dirname /var/tmp/$dbc_package`
+            nowtime=$(date +%Y-%m-%d-%H.%M)
+            if [ ! $(dirname /var/tmp/$dbc_package) = /var/tmp ]; then
+                mkdir -p $(dirname /var/tmp/$dbc_package)
             fi
-            dumpfile=`mktemp /var/tmp/$dbc_package.$dbc_dbname.$nowtime.$dbc_dbtype.XXXXXX`
+            dumpfile=$(mktemp /var/tmp/$dbc_package.$dbc_dbname.$nowtime.$dbc_dbtype.XXXXXX)
             if [ ! -f $dumpfile ]; then
                 dbc_remove_error "creating temporary file for database dump" || \
                     return $?

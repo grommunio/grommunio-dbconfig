@@ -43,7 +43,7 @@ dbc_go(){
         # export the config file if it exists, for the scripts
         if [ "$dbc_generate_include" ]; then
             # strip the leading format string for convenience
-            dbc_config_include=`echo "$dbc_generate_include" | sed -e 's/^[^:]*://'`
+            dbc_config_include=$(echo "$dbc_generate_include" | sed -e 's/^[^:]*://')
             export dbc_generate_include
             export dbc_config_include
         fi
@@ -110,11 +110,11 @@ dbc_go(){
                 # dump the database into a temporary file
                 # Note: nearly equal logic exists in prerm; probably
                 # should stay in sync
-                nowtime=`date +%Y-%m-%d-%H.%M`
-                if [ ! `dirname /var/tmp/$dbc_package` = /var/tmp ]; then
-                    mkdir -p `dirname /var/tmp/$dbc_package`
+                nowtime=$(date +%Y-%m-%d-%H.%M)
+                if [ ! $(dirname /var/tmp/$dbc_package) = /var/tmp ]; then
+                    mkdir -p $(dirname /var/tmp/$dbc_package)
                 fi
-                dbc_dumpfile=`mktemp /var/tmp/$dbc_package.$dbc_dbname.$nowtime.$dbc_dbtype.XXXXXX`
+                dbc_dumpfile=$(mktemp /var/tmp/$dbc_package.$dbc_dbname.$nowtime.$dbc_dbtype.XXXXXX)
                 if [ ! -f $dbc_dumpfile ]; then
                     dbc_install_error "creating temporary file for database dump" || return $?
                     [ "$dbc_tried_again" ] && return 0
@@ -159,7 +159,7 @@ dbc_go(){
                         return $?                    
                     [ "$dbc_tried_again" ] && return 0
                 else
-                    tsubstfile=`dbc_mktemp`
+                    tsubstfile=$(dbc_mktemp)
                     /usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile_adm $dbc_packageconfig > $tsubstfile
                     $dbc_sqlfile_cmd $tsubstfile || \
                         dbc_install_error "populating database with administrative sql" || \
@@ -178,7 +178,7 @@ dbc_go(){
                         return $?
                     [ "$dbc_tried_again" ] && return 0
                 else
-                    tsubstfile=`dbc_mktemp`
+                    tsubstfile=$(dbc_mktemp)
                     /usr/sbin/dbconfig-generate-include -f template -o template_infile=$dbc_sqlfile $dbc_packageconfig > $tsubstfile
                     $dbc_sqlfile_cmd $tsubstfile || dbc_install_error "populating database" || \
                         return $?
@@ -212,7 +212,7 @@ dbc_go(){
             # upgrade queries that require admin rights to avoid needless
             # querying the sysadmin
             need_adminpw="false"
-            upgrades_pending=`_dbc_find_upgrades`
+            upgrades_pending=$(_dbc_find_upgrades)
 
             # if there are any upgrades to be applied
             if [ "$upgrades_pending" ]; then
@@ -239,7 +239,7 @@ dbc_go(){
                 fi
 
                 # this is the file into which upgrade backups go
-                nowtime=`date +%Y-%m-%d-%H.%M.%S`
+                nowtime=$(date +%Y-%m-%d-%H.%M.%S)
                 dbc_dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype_$nowtime
                 dbc_logline "creating database backup in $dbc_dumpfile"
                 # backup before we upgrade
@@ -287,8 +287,8 @@ _dbc_find_upgrades(){
 
     if [ ! "${upgradedirs:-}" ]; then return 0; fi
 
-    for f in `find $upgradedirs -xtype f -print0 | \
-              xargs --no-run-if-empty -0 -n1 basename | sort -n | uniq`; do
+    for f in $(find $upgradedirs -xtype f -print0 | \
+              xargs --no-run-if-empty -0 -n1 basename | sort -n | uniq); do
         if dpkg --compare-versions $dbc_oldversion lt $f; then
             pending="${pending:+$pending }$f"
         fi
