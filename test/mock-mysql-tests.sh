@@ -123,26 +123,10 @@ test_dbc_mysql_dropuser_real(){
 }
 
 test_dbc_mysql_dump_mock(){
-    local TMPDIR
-    # The TMPDIR of functions doesn't work... should be fixed of course
-    # but until that time...
-    if [ "${ADTTMP:-}" ] ; then
-        TMPDIR="$ADTTMP"
-    else
-        TMPDIR='/tmp/'
-    fi
     dbc_common_dump
 }
 
 test_dbc_mysql_dump_real(){
-    local TMPDIR
-    # The TMPDIR of functions doesn't work... should be fixed of course
-    # but until that time...
-    if [ "${ADTTMP:-}" ] ; then
-        TMPDIR="$ADTTMP"
-    else
-        TMPDIR='/tmp/'
-    fi
     _run_for_real && dbc_common_dump
 }
 

@@ -112,14 +112,6 @@ test__dbc_psql_remote_username(){
 #}
 
 test_psql_check_connect_real(){
-    local TMPDIR
-    # The TMPDIR of functions doesn't work... should be fixed of course
-    # but until that time...
-    if [ "${ADTTMP:-}" ] ; then
-        TMPDIR="$ADTTMP"
-    else
-        TMPDIR='/tmp/'
-    fi
     _run_for_real && common_check_connect
 }
 
@@ -128,27 +120,12 @@ test_psql_check_connect_real(){
 #}
 
 test_dbc_psql_exec_file_real(){
-    local TMPDIR
-    # The TMPDIR of functions doesn't work... should be fixed of course
-    # but until that time...
-    if [ "${ADTTMP:-}" ] ; then
-        TMPDIR="$ADTTMP"
-    else
-        TMPDIR='/tmp/'
-    fi
     # second testcase failing until createdb fixed
     _run_for_real && dbc_common_exec_file
 }
 
 test_dbc_psql_admin_passwd_real(){
-    local TMPDIR sqlcmd dbc_dbadmpass_real
-    # The TMPDIR of functions doesn't work... should be fixed of course
-    # but until that time...
-    if [ "${ADTTMP:-}" ] ; then
-        TMPDIR="$ADTTMP"
-    else
-        TMPDIR='/tmp/'
-    fi
+    local sqlcmd dbc_dbadmpass_real
     if _run_for_real ; then
         # First we have to make sure that the postgresql user actually
         # has a password with which it can log in
@@ -171,8 +148,6 @@ test_dbc_psql_admin_passwd_real(){
         dbc_dbadmpass="wrongPassWord"
         _dbc_pgsql_check_connect 2>/dev/null
         assertFalse "Connecting with wrong password should have failed" $?
-        # Don't know exactly, but somewhere with lksh
-        rm -rf ${TMPDIR}/dbcdummy/dbconfig-common.psql_home.*
     fi
 }
 
@@ -196,17 +171,7 @@ test_dbc_psql_admin_passwd_real(){
 #}
 
 test_dbc_pgsql_createdb_real(){
-    local TMPDIR
-    # The TMPDIR of functions doesn't work... should be fixed of course
-    # but until that time...
-    if [ "${ADTTMP:-}" ] ; then
-        TMPDIR="$ADTTMP"
-    else
-        TMPDIR='/tmp/'
-    fi
     _run_for_real && dbc_common_createdb
-    # Don't know exactly, but somewhere with lksh
-    rm -rf ${TMPDIR}/dbcdummy/dbconfig-common.psql_home.*
 }
 
 test_dbc_pgsql_createdb__with_encoding(){
@@ -245,14 +210,6 @@ test_dbc_pgsql_createdb__with_encoding(){
 #}
 
 test_dbc_psql_dropdb_real(){
-    local TMPDIR
-    # The TMPDIR of functions doesn't work... should be fixed of course
-    # but until that time...
-    if [ "${ADTTMP:-}" ] ; then
-        TMPDIR="$ADTTMP"
-    else
-        TMPDIR='/tmp/'
-    fi
     _run_for_real && dbc_common_dropdb
 }
 
@@ -261,17 +218,7 @@ test_dbc_psql_dropdb_real(){
 #}
 
 test_dbc_psql_createuser_real(){
-    local TMPDIR
-    # The TMPDIR of functions doesn't work... should be fixed of course
-    # but until that time...
-    if [ "${ADTTMP:-}" ] ; then
-        TMPDIR="$ADTTMP"
-    else
-        TMPDIR='/tmp/'
-    fi
     _run_for_real && dbc_common_createuser
-    # Don't know exactly, but somewhere with lksh
-    rm -rf ${TMPDIR}/dbcdummy/dbconfig-common.psql_home.*
 }
 
 #test_dbc_psql_dropuser_mock(){
@@ -279,17 +226,7 @@ test_dbc_psql_createuser_real(){
 #}
 
 test_dbc_psql_dropuser_real(){
-    local TMPDIR
-    # The TMPDIR of functions doesn't work... should be fixed of course
-    # but until that time...
-    if [ "${ADTTMP:-}" ] ; then
-        TMPDIR="$ADTTMP"
-    else
-        TMPDIR='/tmp/'
-    fi
     _run_for_real && dbc_common_dropuser
-    # Don't know exactly, but somewhere with lksh
-    rm -rf ${TMPDIR}/dbcdummy/dbconfig-common.psql_home.*
 }
 
 #test_dbc_psql_dump_mock(){
@@ -297,17 +234,7 @@ test_dbc_psql_dropuser_real(){
 #}
 
 test_dbc_psql_dump_real(){
-    local TMPDIR
-    # The TMPDIR of functions doesn't work... should be fixed of course
-    # but until that time...
-    if [ "${ADTTMP:-}" ] ; then
-        TMPDIR="$ADTTMP"
-    else
-        TMPDIR='/tmp/'
-    fi
     _run_for_real && dbc_common_dump
-    # Don't know exactly, but somewhere with lksh
-    rm -rf ${TMPDIR}/dbcdummy/dbconfig-common.psql_home.*
 }
 
 # The common test for this doesn't work for postgresql as it fails
@@ -317,14 +244,6 @@ test_dbc_psql_dump_real(){
 #}
 
 test_dbc_psql_db_installed_real(){
-    local TMPDIR
-    # The TMPDIR of functions doesn't work... should be fixed of course
-    # but until that time...
-    if [ "${ADTTMP:-}" ] ; then
-        TMPDIR="$ADTTMP"
-    else
-        TMPDIR='/tmp/'
-    fi
     _run_for_real && dbc_common_db_installed
 }
 
