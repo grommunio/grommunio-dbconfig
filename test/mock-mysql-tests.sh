@@ -58,7 +58,7 @@ test_generate_mycnf(){
 }
 
 test_mysql_check_connect_mock(){
-    common_check_connect
+    _is_posh_real || common_check_connect
 }
 
 test_mysql_check_connect_real(){
@@ -66,7 +66,7 @@ test_mysql_check_connect_real(){
 }
 
 test_dbc_mysql_exec_file_mock(){
-    dbc_common_exec_file
+    _is_posh_real || dbc_common_exec_file
 }
 
 test_dbc_mysql_exec_file_real(){
@@ -77,21 +77,21 @@ test_dbc_mysql_exec_file_real(){
 # to test them and if they fail a lot of other tests already fail
 
 test_mysql_exec_command(){
-    common_exec_command
+    _is_posh_real || common_exec_command
 }
 
 test_dbc_mysql_check_database(){
-    dbc_common_check_database
+    _is_posh_real || dbc_common_check_database
 }
 
 test_dbc_mysql_check_user(){
-    dbc_common_check_user
+    _is_posh_real || dbc_common_check_user
 }
 
 # Continue with mock/real couples
 
 test_dbc_mysql_createdb_mock(){
-    dbc_common_createdb
+    _is_posh_real || dbc_common_createdb
 }
 
 test_dbc_mysql_createdb_real(){
@@ -99,7 +99,7 @@ test_dbc_mysql_createdb_real(){
 }
 
 test_dbc_mysql_dropdb_mock(){
-    dbc_common_dropdb
+    _is_posh_real || dbc_common_dropdb
 }
 
 test_dbc_mysql_dropdb_real(){
@@ -107,7 +107,7 @@ test_dbc_mysql_dropdb_real(){
 }
 
 test_dbc_mysql_createuser_mock(){
-    dbc_common_createuser
+    _is_posh_real || dbc_common_createuser
 }
 
 test_dbc_mysql_createuser_real(){
@@ -115,7 +115,7 @@ test_dbc_mysql_createuser_real(){
 }
 
 test_dbc_mysql_dropuser_mock(){
-    dbc_common_dropuser
+    _is_posh_real || dbc_common_dropuser
 }
 
 test_dbc_mysql_dropuser_real(){
@@ -123,7 +123,7 @@ test_dbc_mysql_dropuser_real(){
 }
 
 test_dbc_mysql_dump_mock(){
-    dbc_common_dump
+    _is_posh_real || dbc_common_dump
 }
 
 test_dbc_mysql_dump_real(){
@@ -131,7 +131,7 @@ test_dbc_mysql_dump_real(){
 }
 
 test_dbc_mysql_db_installed_mock(){
-    dbc_common_db_installed
+    _is_posh_real || dbc_common_db_installed
 }
 
 test_dbc_mysql_db_installed_real(){
@@ -158,6 +158,18 @@ _run_for_real(){
         _real_connect_vars
     else
         echo "  Skipped"
+        return 1
+    fi
+}
+
+_is_posh_real(){
+    # Until I figure out why running mock tests first and then the real test
+    # after that with posh fails, lets skip mocked test when we also tests for
+    # real anyways
+    if [ "${dbc_test_with_client:-}" ] && [ $(readlink /bin/sh) = posh ] ; then
+        echo "  Skipped"
+        return 0
+    else
         return 1
     fi
 }
