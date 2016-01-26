@@ -403,3 +403,90 @@ $1
 EOF
 }
 
+##
+## _dbc_mysql_get_debian_maint_sys: obtain the password of debian-sys-maint
+## when appropriate
+##
+_dbc_mysql_get_debian_sys_maint(){
+    # Make sure we only return zero in case everything was really alright
+
+    # If the db admin is not called debain-sys-maint, we have nothing to do
+    # here
+    if [ "$dbc_dbadmin" != "debian-sys-maint" ] ; then
+	_dbc_debug "_dbc_mysql_get_debian_sys_maint: dbc_dbadmin is not debian-sys-maint"
+        return 1
+    fi
+    # We only support the special debian-sys-maint case on the local host
+    if ! _dbc_islocalhost ; then	
+	_dbc_debug "_dbc_mysql_get_debian_sys_maint: not localhost"
+        return 1
+    fi
+    # Of course we can only do our thing if the proper file exists
+    if [ ! -f /etc/mysql/debian.cnf ] ; then
+	_dbc_debug "_dbc_mysql_get_debian_sys_maint: no /etc/mysql/debian.cnf"
+        return 1
+    fi
+    # Maybe also check if we are in an error loop? Or is that going to be
+    # causing worse issues, like asking for the debian-sys-maint password while
+    # the sys-admin doesn't know how to know?
+
+    dbc_logpart "Determining debian-sys-maint password from /etc/mysql/debian.cnf:"
+
+    # Now we have something to process. Although the file says, "DO NOT
+    # TOUCH", we do some sanity checks here
+    # host = localhost
+    # user = debian-sys-maint
+    # password is plain
+    # everything above twice
+    if ! $(grep -q "^\[client\]$" /etc/mysql/debian.cnf) ; then
+        dbc_logline failed
+        return 1
+    fi
+    if ! $(grep -q "^\[mysql_upgrade\]$" /etc/mysql/debian.cnf) ; then
+        dbc_logline failed
+        return 1
+    fi
+    if [ "$(grep -m1 "^host" /etc/mysql/debian.cnf)" != \
+         "$(grep -m2 "^host" /etc/mysql/debian.cnf | tail -n1)" ] ; then
+        dbc_logline failed
+        return 1
+    fi
+    if [ "$(grep -m1 "^user" /etc/mysql/debian.cnf)" != \
+         "$(grep -m2 "^user" /etc/mysql/debian.cnf | tail -n1)" ] ; then
+        dbc_logline failed
+        return 1
+    fi
+    if [ "$(grep -m1 "^password" /etc/mysql/debian.cnf)" != \
+         "$(grep -m2 "^password" /etc/mysql/debian.cnf | tail -n1)" ] ; then
+        dbc_logline failed
+        return 1
+    fi
+    if [ "$(grep -m1 "^host" /etc/mysql/debian.cnf | awk '{print $3}')" != \
+         "localhost" ] ; then
+        dbc_logline failed
+        return 1
+    fi
+    if [ "$(grep -m1 "^user" /etc/mysql/debian.cnf | awk '{print $3}')" != \
+         "debian-sys-maint" ] ; then
+        dbc_logline failed
+        return 1
+    fi
+    # Check that the password line that we are going to use is indeed a line
+    # that we can split
+    if [ "$(grep -m1 "^password" /etc/mysql/debian.cnf | awk '{print $1}')" != \
+         "password" ] ; then
+        dbc_logline failed
+        return 1
+    fi
+    if [ "$(grep -m1 "^password" /etc/mysql/debian.cnf | awk '{print $2}')" != \
+         "=" ] ; then
+        dbc_logline failed
+        return 1
+    fi
+
+    # Now we are pretty sure we can use the password
+    # Command taken from mysql-server-5.5.postinst script
+    dbc_dbadmpass="$(sed -n 's/^[     ]*password *= *// p' /etc/mysql/debian.cnf | head -n 1)"
+    dbc_logline succeeded
+    return 0
+}

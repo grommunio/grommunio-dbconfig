@@ -153,7 +153,11 @@ dbc_set_dbtype_defaults(){
             dbc_sqlfile_cmd='dbc_mysql_exec_file'
             dbc_dump_cmd='dbc_mysql_dump'
             dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates"
-            dbc_default_admin="root"
+            if [ "$dbc_remote_questions_default" = "true" ]; then
+                dbc_default_admin="root"
+            else
+                dbc_default_admin="debian-sys-maint"
+            fi
             dbc_default_dbuser=$(echo $dbc_package | tr -d +. | cut -c -16);
             dbc_dbvendor="MySQL"
             dbc_dbpackage="mysql-server"
@@ -852,6 +856,11 @@ dbc_forget_app_password(){
 dbc_get_admin_pass(){
     local have_admin_pass pass1 _tmp_dbadmin
     _dbc_debug "dbc_get_admin_pass() $@"
+
+    if [ $dbc_dbtype = mysql ] && _dbc_mysql_get_debian_sys_maint ; then
+        db_set $dbc_package/$dbc_dbtype/admin-pass "$dbc_dbadmpass"
+        db_fset $dbc_package/$dbc_dbtype/admin-pass seen true
+    fi
 
     db_fget $dbc_package/$dbc_dbtype/admin-pass seen
     if [ "$RET" = "true" ]; then

@@ -347,7 +347,6 @@ _Description: MySQL application password for ${pkg}:
 
 Template: dbconfig-common/mysql/admin-user
 Type: string
-Default: root
 _Description: Name of the database's administrative user:
  Please provide the name of the account with which this package should perform
  administrative actions. This user is the one with the power to create new
