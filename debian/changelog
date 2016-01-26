@@ -1,3 +1,18 @@
+dbconfig-common (2.0.1) unstable; urgency=medium
+
+  * Use debian-sys-maint as default admin for MySQL when on localhost and
+    try to retrieve password from /etc/mysql/debian.cnf (Closes: #556174)
+  * Convert of `` to $() (Closes: #810846)
+  * Tests now include posh and lksh as /bin/sh (not yash as that doesn't
+    respect local variables)
+  * Fix internal/pgsql for leaving cruft behind
+  * Add dh-exec to requirements for autopkg-testing to fix current
+    failures
+  * Fix typo in warning message (original report in #812156)
+  * Update Basque translation (Closes: #809486) (Thanks Dooteo)
+
+ -- Paul Gevers <elbrus@debian.org>  Tue, 26 Jan 2016 21:08:24 +0100
+
 dbconfig-common (2.0.0) unstable; urgency=medium
 
   * New major release as there are now 5 additional packages build:
