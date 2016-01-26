@@ -15,7 +15,7 @@ preseed(){
 
     if [ $PRESEED = true ] ; then
         echo
-        echo PRESEEDING now $PACKAGE
+        echo CI: preseeding $PACKAGE
         echo $PACKAGE ${PACKAGE}/dbconfig-install boolean true          | debconf-set-selections
         # In pbuilder env, installation fails, so don't try during upgrade
         echo $PACKAGE ${PACKAGE}/dbconfig-upgrade boolean true          | debconf-set-selections
@@ -42,7 +42,7 @@ preseed(){
         echo $PACKAGE ${PACKAGE}/remote/host string localhost           | debconf-set-selections
 
         echo
-        echo debconf state:
+        echo CI: debconf state:
         debconf-show $PACKAGE
     fi
 }
@@ -50,10 +50,12 @@ preseed(){
 install_and_purge(){
     CONF=/etc/dbconfig-common/${PACKAGE}.conf
     echo
+    echo CI: install_and_purge ${PACKAGE}
     if [ ! -f ${PACKAGE}_2.0_all.deb ] ; then
         ./buildpackages.sh
     fi
     preseed
+    echo CI: dpkg -i ${PACKAGE} \# 2.0
     dpkg -i ${PACKAGE}_2.0_all.deb
     if [ -f $CONF ] ; then
         echo
@@ -67,6 +69,7 @@ install_and_purge(){
         echo $PACKAGE ${PACKAGE}/purge boolean true | debconf-set-selections
     fi
     preseed
+    echo CI: apt-get purge ${PACKAGE}
     apt-get purge -y ${PACKAGE}
 
     if [ -f $CONF ] ; then
@@ -107,36 +110,46 @@ for FRONTEND in $FRONTENDS ; do
     # during installation, so installation failed. Ergo, nothing to update.
     if [ $PRESEED = true ] ; then
         preseed
+        echo CI: dpkg -i ${PACKAGE} \# 2.0
         dpkg -i ${PACKAGE}_2.0_all.deb
         preseed
+        echo CI: dpkg -i ${PACKAGE} \# 2.1
         dpkg -i ${PACKAGE}_2.1_all.deb
         if [ $PRESEED = true ] ; then
             echo $PACKAGE ${PACKAGE}/purge boolean true | debconf-set-selections
         fi
         preseed
+        echo CI: apt-get purge ${PACKAGE}
         apt-get purge -y ${PACKAGE}
     fi
     preseed
+    echo CI: dpkg -i ${PACKAGE} \# 2.1
     dpkg -i ${PACKAGE}_2.1_all.deb
     if [ $PRESEED = true ] ; then
         echo $PACKAGE ${PACKAGE}/purge boolean true | debconf-set-selections
     fi
     preseed
+    echo CI: apt-get purge ${PACKAGE}
     apt-get purge -y ${PACKAGE}
 
     PACKAGE=db-test-pgsql-migration
     preseed
+    echo CI: dpkg -i ${PACKAGE} \# 1.9
     dpkg -i ${PACKAGE}_1.9_all.deb
     preseed
+    echo CI: apt-get purge ${PACKAGE}
     apt-get purge -y ${PACKAGE}
     preseed
+    echo CI: dpkg -i ${PACKAGE} \# 1.9
     dpkg -i ${PACKAGE}_1.9_all.deb
     preseed
+    echo CI: dpkg -i ${PACKAGE} \# 2.0
     dpkg -i ${PACKAGE}_2.0_all.deb
     if [ $PRESEED = true ] ; then
         echo $PACKAGE ${PACKAGE}/purge boolean true | debconf-set-selections
     fi
     preseed
+    echo CI: apt-get purge ${PACKAGE}
     apt-get purge -y ${PACKAGE}
     install_and_purge
 
