@@ -68,7 +68,13 @@
 
 *  Check if the fix for 703277 actually works (see 703374)
    - Unix socket doesn't work for typical package where user != system user
-   - ident for admin only works with socket (or needs password which is probably not what we want)
+   - ident for admin only works with socket (or needs password which is
+     probably not what we want)
 
 *  Investigate if ENCODING is done properly, maybe needs more care:
    http://www.postgresql.org/docs/current/static/multibyte.html
+
+*  Fix unittest framework for posh, now a "mock" version breaks the "real"
+   version with:
+   "mock-mysql-tests.sh: mysql: can't find function definition file."
+   No idea why pgsql works though.
