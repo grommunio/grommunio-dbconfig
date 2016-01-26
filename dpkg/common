@@ -165,7 +165,7 @@ dbc_set_dbtype_defaults(){
             ;;
         pgsql)
             if [ ! -f /usr/share/dbconfig-common/internal/dbc-pgsql ] ; then
-                dbc_logline "PostgreSQL database support detected, but apparently missing Depends on dbconfig-pgqsl packages. Please report this issue to the package maintainer."
+                dbc_logline "PostgreSQL database support detected, but apparently missing Depends on dbconfig-pgsql packages. Please report this issue to the package maintainer."
             fi
             . /usr/share/dbconfig-common/internal/pgsql
             dbc_createuser_cmd='dbc_pgsql_createuser'
