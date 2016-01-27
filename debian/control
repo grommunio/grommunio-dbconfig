@@ -51,7 +51,7 @@ Package: dbconfig-mysql
 Architecture: all
 Depends:
  dbconfig-common (>= 2),
- virtual-mysql-client | mysql-client
+ mysql-client | virtual-mysql-client
 Suggests:
  mysql-server | mariadb-server
 Conflicts:
