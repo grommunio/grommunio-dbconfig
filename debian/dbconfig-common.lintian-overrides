@@ -88,3 +88,8 @@ dbconfig-common: unused-debconf-template dbconfig-common/internal/skip-preseed
 # Override as suggested by the lintian information text.
 #
 dbconfig-common: package-contains-empty-directory usr/share/dbconfig-common/data/
+
+#
+# Our examples packages share the same changelog file, so this is harmless
+#
+dbconfig-common: duplicate-changelog-files
