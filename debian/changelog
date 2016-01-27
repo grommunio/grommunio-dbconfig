@@ -1,3 +1,18 @@
+dbconfig-common (2.0.2) unstable; urgency=medium
+
+  * Fix CI dependencies
+  * Update logic of already created backups: only change permissions and
+    ownership when upgrading from versions before 2.0.0 (but not from
+    versions after jessies update).
+  * Reverse order of mysql-client/virtual-mysql-client for dbconfig-mysql
+    (thanks lintian)
+  * Update git URL for debian packaging (thanks lintian)
+  * Add ${misc:Depend} to Depends of dbconfig-<dbtype> packages (thanks
+    lintian)
+  * Add one lintian override for the changelog of our example packages 
+
+ -- Paul Gevers <elbrus@debian.org>  Wed, 27 Jan 2016 20:53:13 +0100
+
 dbconfig-common (2.0.1) unstable; urgency=medium
 
   * Use debian-sys-maint as default admin for MySQL when on localhost and
