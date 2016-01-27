@@ -12,7 +12,7 @@ Build-Depends:
  texlive-latex-extra,
  texlive-latex-recommended
 Standards-Version: 3.9.6
-Vcs-Git: git://anonscm.debian.org/collab-maint/dbconfig-common.git
+Vcs-Git: https://anonscm.debian.org/collab-maint/dbconfig-common.git
 Vcs-Browser: https://anonscm.debian.org/cgit/collab-maint/dbconfig-common.git
 
 Package: dbconfig-common
@@ -51,7 +51,8 @@ Package: dbconfig-mysql
 Architecture: all
 Depends:
  dbconfig-common (>= 2),
- mysql-client | virtual-mysql-client
+ mysql-client | virtual-mysql-client,
+ ${misc:Depends}
 Suggests:
  mysql-server | mariadb-server
 Conflicts:
@@ -68,7 +69,8 @@ Package: dbconfig-pgsql
 Architecture: all
 Depends:
  dbconfig-common (>= 2),
- postgresql-client
+ postgresql-client,
+ ${misc:Depends}
 Suggests:
  postgresql
 Conflicts:
@@ -85,7 +87,8 @@ Package: dbconfig-sqlite
 Architecture: all
 Depends:
  dbconfig-common (>= 2),
- sqlite
+ sqlite,
+ ${misc:Depends}
 Conflicts:
  dbconfig-no-thanks
 Description: dbconfig-common SQLite support
@@ -100,7 +103,8 @@ Package: dbconfig-sqlite3
 Architecture: all
 Depends:
  dbconfig-common (>= 2),
- sqlite3
+ sqlite3,
+ ${misc:Depend}
 Conflicts:
  dbconfig-no-thanks
 Description: dbconfig-common SQLite3 support
@@ -114,7 +118,8 @@ Description: dbconfig-common SQLite3 support
 Package: dbconfig-no-thanks
 Architecture: all
 Depends:
- dbconfig-common (>= 2)
+ dbconfig-common (>= 2),
+ ${misc:Depends}
 Conflicts:
  dbconfig-mysql,
  dbconfig-pgsql,
