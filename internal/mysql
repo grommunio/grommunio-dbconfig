@@ -28,14 +28,8 @@ user		= '${dbc_dbuser:-}'
 password	= '${dbc_dbpass:-}'
 host		= '${dbc_dbserver:-}'
 port		= '${dbc_dbport:-}'
-socket    = '/var/run/mysqld/mysqld.sock'
 
 [mysqldump]
-user		= '${dbc_dbuser:-}'
-password	= '${dbc_dbpass:-}'
-host		= '${dbc_dbserver:-}'
-port		= '${dbc_dbport:-}'
-socket    = '/var/run/mysqld/mysqld.sock'
 routines
 
 EOF
@@ -52,14 +46,8 @@ user		= '${dbc_dbadmin:-}'
 password	= '${dbc_dbadmpass:-}'
 host		= '${dbc_dbserver:-}'
 port		= '${dbc_dbport:-}'
-socket    = '/var/run/mysqld/mysqld.sock'
 
 [mysqldump]
-user		= '${dbc_dbadmin:-}'
-password	= '${dbc_dbadmpass:-}'
-host		= '${dbc_dbserver:-}'
-port		= '${dbc_dbport:-}'
-socket    = '/var/run/mysqld/mysqld.sock'
 routines
 
 EOF

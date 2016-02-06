@@ -9,13 +9,7 @@ user            = 'testdbuser'
 password        = 'testdbpass'
 host            = 'testserver'
 port            = 'testport'
-socket    = '/var/run/mysqld/mysqld.sock'
 
 [mysqldump]
-user            = 'testdbuser'
-password        = 'testdbpass'
-host            = 'testserver'
-port            = 'testport'
-socket    = '/var/run/mysqld/mysqld.sock'
 routines
 
