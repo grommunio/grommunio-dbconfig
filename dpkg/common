@@ -150,11 +150,7 @@ dbc_set_dbtype_defaults(){
             dbc_sqlfile_cmd='dbc_mysql_exec_file'
             dbc_dump_cmd='dbc_mysql_dump'
             dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates"
-            if [ "$dbc_remote_questions_default" = "true" ]; then
-                dbc_default_admin="root"
-            else
-                dbc_default_admin="debian-sys-maint"
-            fi
+            dbc_default_admin="root"
             dbc_default_dbuser=$(echo $dbc_package | tr -d +. | cut -c -16);
             dbc_dbvendor="MySQL"
             dbc_dbpackage="mysql-server"
