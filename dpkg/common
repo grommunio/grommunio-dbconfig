@@ -140,9 +140,6 @@ dbc_set_dbtype_defaults(){
     dbc_db_installed_cmd="dbc_${dbc_dbtype}_db_installed"
     case $dbc_dbtype in
         mysql)
-            if [ ! -f /usr/share/dbconfig-common/internal/dbc-mysql ] ; then
-                dbc_logline "MySQL database support detected, but apparently missing Depends on dbconfig-mysql packages. Please report this issue to the package maintainer."
-            fi
             . /usr/share/dbconfig-common/internal/mysql
             dbc_createuser_cmd='dbc_mysql_createuser'
             dbc_checkuser_cmd='dbc_mysql_check_user'
@@ -164,9 +161,6 @@ dbc_set_dbtype_defaults(){
             dbc_dbclientpackage="mysql-client"
             ;;
         pgsql)
-            if [ ! -f /usr/share/dbconfig-common/internal/dbc-pgsql ] ; then
-                dbc_logline "PostgreSQL database support detected, but apparently missing Depends on dbconfig-pgsql packages. Please report this issue to the package maintainer."
-            fi
             . /usr/share/dbconfig-common/internal/pgsql
             dbc_createuser_cmd='dbc_pgsql_createuser'
             dbc_checkuser_cmd='dbc_pgsql_check_user'
@@ -185,12 +179,6 @@ dbc_set_dbtype_defaults(){
             dbc_dbclientpackage="postgresql-client"
             ;;
         sqlite|sqlite3)
-            if [ "$dbc_dbtype" = sqlite ] && [ ! -f /usr/share/dbconfig-common/internal/dbc-sqlite ] ; then
-                dbc_logline "SQLite database support detected, but apparently missing Depends on dbconfig-sqlite packages. Please report this issue to the package maintainer."
-            fi
-            if [ "$dbc_dbtype" = sqlite3 ] && [ ! -f /usr/share/dbconfig-common/internal/dbc-sqlite3 ] ; then
-                dbc_logline "SQLite3 database support detected, but apparently missing Depends on dbconfig-sqlite3 packages. Please report this issue to the package maintainer."
-            fi
             . /usr/share/dbconfig-common/internal/sqlite
             dbc_createuser_cmd=true
             dbc_checkuser_cmd=true
