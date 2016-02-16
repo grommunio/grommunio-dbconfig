@@ -593,6 +593,8 @@ dbc_dbname='$(dbc_sq_escape $dbc_dbname)'
 
 # dbc_dbadmin: name of the administrative user
 #	this is the administrative user that is used to create all of the above
+#	The exception is the MySQL/MariaDB localhost case, where this value is
+#	ignored and instead is determined from /etc/mysql/debian.cnf.
 dbc_dbadmin='$(dbc_sq_escape $dbc_dbadmin)'
 
 # dbc_basepath: base directory to hold database files
@@ -840,11 +842,6 @@ dbc_forget_app_password(){
 dbc_get_admin_pass(){
     local have_admin_pass pass1 _tmp_dbadmin
     _dbc_debug "dbc_get_admin_pass() $@"
-
-    if [ $dbc_dbtype = mysql ] && _dbc_mysql_get_debian_sys_maint ; then
-        db_set $dbc_package/$dbc_dbtype/admin-pass "$dbc_dbadmpass"
-        db_fset $dbc_package/$dbc_dbtype/admin-pass seen true
-    fi
 
     db_fget $dbc_package/$dbc_dbtype/admin-pass seen
     if [ "$RET" = "true" ]; then
