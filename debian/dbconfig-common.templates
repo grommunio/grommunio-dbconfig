@@ -278,6 +278,7 @@ _Description: Next step:
 Template: dbconfig-common/remote/host
 Type: select
 Choices: ${hosts}
+Default: localhost
 _Description: Host name of the ${dbvendor} database server for ${pkg}:
  Please select the remote hostname to use, or select "new host" to
  enter a new host.
