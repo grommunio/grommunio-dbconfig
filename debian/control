@@ -11,7 +11,7 @@ Build-Depends:
  texlive-fonts-recommended,
  texlive-latex-extra,
  texlive-latex-recommended
-Standards-Version: 3.9.6
+Standards-Version: 3.9.7
 Vcs-Git: https://anonscm.debian.org/git/collab-maint/dbconfig-common.git
 Vcs-Browser: https://anonscm.debian.org/cgit/collab-maint/dbconfig-common.git
 
@@ -104,7 +104,7 @@ Architecture: all
 Depends:
  dbconfig-common (>= 2),
  sqlite3,
- ${misc:Depend}
+ ${misc:Depends}
 Conflicts:
  dbconfig-no-thanks
 Description: dbconfig-common SQLite3 support
