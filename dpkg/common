@@ -905,6 +905,8 @@ dbc_get_app_pass(){
         db_fset $dbc_package/app-password-confirm seen false
 
         # get the appistrative password
+        # do we really want/need prio high (maybe prio_remote_question)
+        # same prio as below
         db_input $dbc_prio_high $dbc_package/$dbc_dbtype/app-pass || true
         if [ $dbc_statefull ] ; then
             db_go || return $?
@@ -916,6 +918,8 @@ dbc_get_app_pass(){
 
         # get the password again, if it is not empty
         if [ "$pass1" ]; then
+            # do we really want/need prio high (maybe prio_remote_question)
+            # same prio as above
             db_input $dbc_prio_high $dbc_package/app-password-confirm || true
             if [ $dbc_statefull ] ; then
                 db_go || return $?
