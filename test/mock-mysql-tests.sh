@@ -25,12 +25,13 @@ setUp(){
     skip_mock=""
 
     # For testing with a real database
-    dbc_dbadmin_real="debian-sys-maint"
+    dbc_dbadmin_real="Could not determine admin"
     dbc_dbadmpass_real="Could not determine admin password"
     dbc_dbserver_real=""
     dbc_dbport_real=""
     if [ "${dbc_test_with_client:-}" ] && [ -f /etc/mysql/debian.cnf ] ; then
-        dbc_dbadmpass_real="$(grep -m1 password /etc/mysql/debian.cnf | awk '{print $3}')"
+        dbc_dbadmin_real="$(sed -n 's/^[     ]*user *= *// p' /etc/mysql/debian.cnf | head -n 1)"
+        dbc_dbadmpass_real="$(sed -n 's/^[     ]*password *= *// p' /etc/mysql/debian.cnf | head -n 1)"
         if [ ! ${dbc_dbadmpass_real} ] ; then
             dbc_dbadmpass_real="Could not determine admin password (permissions?)"
         fi

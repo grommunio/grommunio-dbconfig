@@ -11,6 +11,7 @@ common_check_connect(){
     [ "$skip_mock" ] && endSkipping
 
     log_tc "fail to connect with error code"
+    dbc_dbadmin="invalidadmin"
     dbc_dbadmpass="blablablabla"
     [ "$skip_mock" ] || mockup -r 1 ${test_dbtype}
     _dbc_${test_dbtype}_check_connect </dev/null 2>/dev/null
