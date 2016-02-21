@@ -56,3 +56,7 @@
    version with:
    "mock-mysql-tests.sh: mysql: can't find function definition file."
    No idea why pgsql works though.
+
+*  Add pgsql upgrade example package to test that as well
+
+*  fix bug 808370 by resetting properly when dbc_command = reconfigure
