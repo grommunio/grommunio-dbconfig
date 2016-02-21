@@ -1,3 +1,19 @@
+dbconfig-common (2.0.3) unstable; urgency=medium
+
+  * Drop socket def and other duplication from mysql connection definition
+  * Add mariadb-client to alternatives for dbconfig-mysql
+  * Remove warnings for dbconfig-<dbtype> not being installed (Closes:
+    #813923, #813040)
+  * Revert MySQL default dbadmin for localhost as this isn't valid for
+    MariaDB (Closes: #813421)
+  * Obtain dbc_dbadmin from /etc/mysql/debian.cnf (only) on localhost
+    setups
+  * Update templates with default localhost (missed that in 1.8.55)
+  * Fix Vcs-git URL
+  * Bump standards to 3.9.7 (no changes)
+
+ -- Paul Gevers <elbrus@debian.org>  Sun, 21 Feb 2016 19:39:33 +0100
+
 dbconfig-common (2.0.2) unstable; urgency=medium
 
   * Fix CI dependencies
