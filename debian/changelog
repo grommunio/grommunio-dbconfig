@@ -1,3 +1,9 @@
+dbconfig-common (2.0.3~bpo8+1) jessie-backports; urgency=medium
+
+  * Rebuild for jessie-backports.
+
+ -- Paul Gevers <elbrus@debian.org>  Sun, 28 Feb 2016 21:04:34 +0100
+
 dbconfig-common (2.0.3) unstable; urgency=medium
 
   * Drop socket def and other duplication from mysql connection definition
