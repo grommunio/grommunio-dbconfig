@@ -83,6 +83,10 @@ dbc_go(){
         dbc_prio_low="$dbc_prio_high"
         dbc_prio_medium="$dbc_prio_high"
         dbc_prio_high="$dbc_prio_critical"
+        # And make sure that whatever the package that calls us sets it to,
+        # after one iteration we should be high enough for something to happen,
+        # else we may be caught in a loop.
+        dbc_prio_critical="critical"
     fi
 
     # check out if they're migrating from a non-dbc version
