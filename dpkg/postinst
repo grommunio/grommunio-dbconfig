@@ -239,16 +239,22 @@ dbc_go(){
                     fi
                 fi
 
-                # this is the file into which upgrade backups go
-                nowtime=$(date +%Y-%m-%d-%H.%M.%S)
-                dbc_dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype_$nowtime
-                dbc_logline "creating database backup in $dbc_dumpfile"
-                # backup before we upgrade
-                _dbc_asuser="yes" # This used to be empty, but isn't needed, is it?
-                $dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database" || \
-                    return $?
-                _dbc_asuser=""
-                [ "$dbc_tried_again" ] && return 0
+                db_input $dbc_prio_low $dbc_package/upgrade-backup || true
+                db_go || true
+                db_get $dbc_package/upgrade-backup && dbc_backup="$RET"
+
+                if [ "$dbc_backup" = "true" ] ; then
+                    # this is the file into which upgrade backups go
+                    nowtime=$(date +%Y-%m-%d-%H.%M.%S)
+                    dbc_dumpfile=/var/cache/dbconfig-common/backups/${dbc_package}_${dbc_oldversion}.$dbc_dbtype_$nowtime
+                    dbc_logline "creating database backup in $dbc_dumpfile"
+                    # backup before we upgrade
+                    _dbc_asuser="yes" # This used to be empty, but isn't needed, is it?
+                    $dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database" || \
+                        return $?
+                    _dbc_asuser=""
+                    [ "$dbc_tried_again" ] && return 0
+                fi
             fi
 
             # now perform the updates
