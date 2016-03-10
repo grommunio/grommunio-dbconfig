@@ -137,10 +137,6 @@ _dbc_dropdb(){
     return $retval
 }
 
-_dbc_createuser_majorversion(){
-    createuser --version | sed -e 's,.* ,,g' | sed -e 's,\..*,,g'
-}
-
 _dbc_createuser(){
     local extra dbc_dbname retval PGSSLMODE localuser _dbc_asuser
     localuser=$(_dbc_psql_local_username)
