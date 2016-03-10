@@ -201,6 +201,35 @@ _dbc_pgsql_check_connect(){
 }
 
 ##
+## Revoke connect rights on the database
+##
+_dbc_revoke_connect(){
+    local retval
+    retval=0
+    _dbc_pgsql_exec_command "REVOKE CONNECT ON DATABASE \"$dbc_dbname\" FROM PUBLIC, \"$dbc_dbuser\"" || retval=$?
+    return $retval
+}
+
+##
+## Terminate all active connections to the database
+##
+_dbc_terminate_connections(){
+    local retval server_ver
+    retval=0
+    # First we need to determine which version of PostgreSQL is running on the
+    # server because the column name changed in 9.2.
+    # We are asking for server_version_num to do the comparison, but that was
+    # introduced in 8.2, so if that fails, let's assume the version is older.
+    server_ver="$(_dbc_pgsql_exec_command "SHOW server_version_num")" || true
+    if [ $((${server_ver:-80199} < 90200)) = 0 ] ; then
+        _dbc_pgsql_exec_command "SELECT pg_terminate_backend(procpid) FROM pg_stat_activity WHERE procpid <> pg_backend_pid() AND datname = '$dbc_dbname'" || retval=$?
+    else
+        _dbc_pgsql_exec_command "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE pid <> pg_backend_pid() AND datname = '$dbc_dbname'" || retval=$?
+    fi
+    return $retval
+}
+
+##
 ## execute a file with pgsql commands
 ##
 ##	note this is done without passing any sensitive info on the cmdline
@@ -327,22 +356,32 @@ dbc_pgsql_createdb(){
 # Sets:		$dbc_error = error message
 
 dbc_pgsql_dropdb(){
-    _dbc_sanity_check dbname dbadmin dropdb || return 1
+    _dbc_sanity_check dbname dbadmin dropdb dbuser || return 1
     _dbc_pgsql_check_connect || return 1
 
     dbc_logpart "dropping database $dbc_dbname:"
 
     if _dbc_pgsql_check_database "$dbc_dbname"; then
-        if _dbc_dropdb "$dbc_dbname"; then
-            dbc_logline "success"
-            dbc_logpart "verifying database $dbc_dbname was dropped:"
-            if _dbc_pgsql_check_database "$dbc_dbname"; then
-                dbc_logline "failed"
-            else
+        if ! _dbc_revoke_connect "$dbc_dbname" "$dbc_dbuser"; then
+            # Let's not fail on revoking connection rights as we may be lucky
+            # and no connections are made in the mean time, while revoking
+            # fails if the database user doesn't exist (anymore).
+            dbc_logpart "(revoking connect rights failed, but try to drop anyways)"
+        fi
+        if _dbc_terminate_connections "$dbc_dbname"; then
+            if _dbc_dropdb "$dbc_dbname"; then
                 dbc_logline "success"
+                dbc_logpart "verifying database $dbc_dbname was dropped:"
+                if _dbc_pgsql_check_database "$dbc_dbname"; then
+                    dbc_logline "failed"
+                else
+                    dbc_logline "success"
+                fi
+            else
+                dbc_logline "does not exist"
             fi
         else
-            dbc_logline "does not exist"
+            dbc_logline "terminating active connections failed"
         fi
     else
         dbc_logline "database does not exist"
