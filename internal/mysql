@@ -374,7 +374,7 @@ _dbc_mysql_get_debian_sys_maint(){
     # Technically, I would like to use _dbc_islocalhost, but it turns out that
     # both MySQLs debian-sys-maint and MariaDBs root really only works with
     # "localhost" and not IP based localhosts like 127.0.0.1
-    if [ "$dbc_dbserver" != "" ] && "$dbc_dbserver" != localhost ; then
+    if [ "$dbc_dbserver" != "" ] && [ "$dbc_dbserver" != localhost ] ; then
         _dbc_debug "_dbc_mysql_get_debian_sys_maint: not localhost"
         return 1
     fi
