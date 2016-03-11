@@ -139,6 +139,13 @@ _dbc_sanity_check(){
                     return 1
                 fi
                 ;;
+            "dballow")
+                if [ -z "$dbc_dballow" ]; then
+                    dbc_error="No allowed login server specified."
+                    dbc_logline "sanity check failed for dbc_dballow"
+                    return 1
+                fi
+                ;;
             "dbuser")
                 if [ -z "$dbc_dbuser" ]; then
                     dbc_error="No database user specified."

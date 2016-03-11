@@ -396,22 +396,12 @@ dbc_pgsql_dropdb(){
 # Sets:		$dbc_error = error message
 
 dbc_pgsql_createuser(){
-    local l_dballow dbc_dbname
+    local dbc_dbname
 
     dbc_dbname=template1
 
-    _dbc_sanity_check dbuser dbadmin createuser || return 1
+    _dbc_sanity_check dbuser dbadmin dballow createuser || return 1
     _dbc_pgsql_check_connect || return 1
-
-    if [ ! "$dbc_dballow" ]; then
-        if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
-            l_dballow=localhost
-        else
-            l_dballow=$(hostname -f)
-        fi
-    else
-        l_dballow="$dbc_dballow"
-    fi
 
     dbc_logpart "creating postgres user $dbc_dbuser: "
 
@@ -452,22 +442,10 @@ dbc_pgsql_createuser(){
 # Sets:		$dbc_error = error message
 
 dbc_pgsql_dropuser(){
-    local l_dballow
-
-    _dbc_sanity_check dbuser dbname dbadmin dropuser || return 1
+    _dbc_sanity_check dbuser dbname dbadmin dballow dropuser || return 1
     _dbc_pgsql_check_connect || return 1
 
-    if [ ! "$dbc_dballow" ]; then
-        if [ ! "$dbc_dbserver" ] || [ "$dbc_dbserver" = "localhost" ]; then
-            l_dballow=localhost
-        else
-            l_dballow=$(hostname -f)
-        fi
-    else
-        l_dballow="$dbc_dballow"
-    fi
-
-    dbc_logpart "revoking access to database $dbc_dbname from $dbc_dbuser@$l_dballow:"
+    dbc_logpart "revoking access to database $dbc_dbname from $dbc_dbuser@$dbc_dballow:"
     if ! dbc_pgsql_check_user; then
         dbc_logline "access does not exist"
     else

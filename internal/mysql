@@ -147,18 +147,11 @@ _dbc_mysql_check_database(){
 ##	not only does the user exist, but that it should be able to connect
 ##
 dbc_mysql_check_user(){
-    local l_dballow l_retval _dbc_nodb
-    if [ ! "${dbc_dballow:-}" ]; then
-        if [ ! "${dbc_dbserver:-}" ] || [ "$dbc_dbserver" = "localhost" ]; then
-            l_dballow=localhost
-        else
-            l_dballow=$(hostname)
-        fi
-    else
-        l_dballow="$dbc_dballow"
-    fi
+    local l_retval _dbc_nodb
 
-    if ! _dbc_nodb="yes" dbc_mysql_exec_command "SHOW GRANTS FOR '$dbc_dbuser'@'$l_dballow'" | grep -qi "GRANT .* ON \`$dbc_dbname\`"; then
+    _dbc_sanity_check dbuser dballow || return 1
+
+    if ! _dbc_nodb="yes" dbc_mysql_exec_command "SHOW GRANTS FOR '$dbc_dbuser'@'$dbc_dballow'" | grep -qi "GRANT .* ON \`$dbc_dbname\`"; then
         return 1
     else
         return 0
@@ -251,28 +244,18 @@ dbc_mysql_dropdb(){
 #		$dbc_dbadmpass - the administrator password.
 
 dbc_mysql_createuser(){
-    local l_dballow l_sqlfile l_dbname l_ret
+    local l_sqlfile l_dbname l_ret
 
-    _dbc_sanity_check dbuser dbname dbadmin mysql || return 1
+    _dbc_sanity_check dbuser dbname dbadmin dballow mysql || return 1
     _dbc_mysql_check_connect || return 1
 
-    if [ ! "${dbc_dballow:-}" ]; then
-        if [ ! "${dbc_dbserver:-}" ] || [ "$dbc_dbserver" = "localhost" ]; then
-            l_dballow=localhost
-        else
-            l_dballow=$(hostname)
-        fi
-    else
-        l_dballow="$dbc_dballow"
-    fi
-
-    dbc_logpart "granting access to database $dbc_dbname for $dbc_dbuser@$l_dballow:"
+    dbc_logpart "granting access to database $dbc_dbname for $dbc_dbuser@$dbc_dballow:"
 
     l_sqlfile=$(dbc_mktemp dbconfig-common.sql.XXXXXX)
     l_ret=0
 
     cat << EOF > "$l_sqlfile"
-GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$l_dballow' IDENTIFIED BY '$(dbc_mysql_escape_str "$dbc_dbpass")';
+GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$dbc_dballow' IDENTIFIED BY '$(dbc_mysql_escape_str "$dbc_dbpass")';
 FLUSH PRIVILEGES;
 EOF
     if dbc_mysql_check_user; then
@@ -285,7 +268,7 @@ EOF
 
         if [ "$l_ret" = "0" ]; then
             dbc_logline "success"
-            dbc_logpart "verifying access for $dbc_dbuser@$l_dballow:"
+            dbc_logpart "verifying access for $dbc_dbuser@$dbc_dballow:"
             if ! dbc_mysql_check_user ; then
                 l_ret=1
                 dbc_logline "failed"
@@ -310,29 +293,19 @@ EOF
 # Description:	drops a database user.
 
 dbc_mysql_dropuser(){
-    local l_sqlfile l_dballow l_ret _dbc_nodb
+    local l_sqlfile l_ret _dbc_nodb
 
-    _dbc_sanity_check dbuser dbname dbadmin mysql || return 1
+    _dbc_sanity_check dbuser dbname dbadmin dballow mysql || return 1
     _dbc_mysql_check_connect || return 1
 
-    if [ ! "${dbc_dballow:-}" ]; then
-        if [ ! "${dbc_dbserver:-}" ] || [ "$dbc_dbserver" = "localhost" ]; then
-            l_dballow=localhost
-        else
-            l_dballow=$(hostname)
-        fi
-    else
-        l_dballow="$dbc_dballow"
-    fi
-
-    dbc_logpart "revoking access to database $dbc_dbname from $dbc_dbuser@$l_dballow:"
+    dbc_logpart "revoking access to database $dbc_dbname from $dbc_dbuser@$dbc_dballow:"
     if ! dbc_mysql_check_user; then
         dbc_logline "access does not exist"
     else
         l_sqlfile=$(dbc_mktemp dbconfig-common.sql.XXXXXX)
 
         cat << EOF > "$l_sqlfile"
-REVOKE ALL PRIVILEGES ON \`$dbc_dbname\`.* FROM '$dbc_dbuser'@'$l_dballow';
+REVOKE ALL PRIVILEGES ON \`$dbc_dbname\`.* FROM '$dbc_dbuser'@'$dbc_dballow';
 FLUSH PRIVILEGES;
 EOF
         _dbc_nodb="yes"

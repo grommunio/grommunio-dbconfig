@@ -18,6 +18,7 @@ setUp(){
     dbc_dbadmpass="testadmpass"
     dbc_dbserver="testserver"
     dbc_dbport="testport"
+    dbc_dballow="testserver2"
     test_dbtype="mysql"
     mock_command="mysql"
     nodb_command="show databases;"
@@ -29,6 +30,7 @@ setUp(){
     dbc_dbadmpass_real="Could not determine admin password"
     dbc_dbserver_real=""
     dbc_dbport_real=""
+    dbc_dballow_real="localhost"
     if [ "${dbc_test_with_client:-}" ] && [ -f /etc/mysql/debian.cnf ] ; then
         dbc_dbadmin_real="$(sed -n 's/^[     ]*user *= *// p' /etc/mysql/debian.cnf | head -n 1)"
         dbc_dbadmpass_real="$(sed -n 's/^[     ]*password *= *// p' /etc/mysql/debian.cnf | head -n 1)"
@@ -147,6 +149,7 @@ test_dbc_mysql_escape_str(){
 _real_connect_vars(){
     dbc_dbadmin=$dbc_dbadmin_real
     dbc_dbadmpass=$dbc_dbadmpass_real
+    dbc_dballow=$dbc_dballow_real
     dbc_dbserver=$dbc_dbserver_real
     dbc_dbport=$dbc_dbport_real
     mockup_cmdline=x

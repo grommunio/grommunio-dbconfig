@@ -94,8 +94,6 @@ dbc_common_check_database(){
 }
 
 dbc_common_check_user(){
-    local dbc_dballow
-
     log_tc "existing user, with grant, localhost"
     mockup -i -o ./data/dbc_${test_dbtype}_check_user.localhost.exists.stdout.txt ${test_dbtype}
     dbc_${test_dbtype}_check_user
