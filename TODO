@@ -60,3 +60,37 @@
 *  Add pgsql upgrade example package to test that as well
 
 *  fix bug 808370 by resetting properly when dbc_command = reconfigure
+
+*  Check if postgresql users are limited to dbc_dballow (doesn't look like it)
+
+*  Check if PostgreSQL users are limited to their own database (doesn't look
+   like it)
+
+*  Add documentation for packages on changing the default for backups
+
+*  Investigate which databases could/should be supported (list from adodb site):
+    Access
+    ADO
+    CSV
+    Firebird
+    Frontbase
+    IBM DB2
+    Informix
+    Interbase
+    LDAP
+    Microsoft SQL Server
+    MySQL
+    Netezza
+    ODBC
+    ODBTP
+    Oracle
+    PDO
+    Postgresql
+    SAP ADS
+    SAP ASE
+    SAP Maxdb
+    SAP Sqlanywhere
+    Sqlite
+    Sybase
+    Plain Text
+    Visual Foxpro
