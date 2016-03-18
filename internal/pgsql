@@ -1,3 +1,4 @@
+# -*- mode: sh -*-
 ###
 ### postgresql bindings for dbconfig-common
 ###

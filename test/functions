@@ -1,3 +1,4 @@
+# -*- mode: sh -*-
 # override the installation root
 _dbc_root="$(dirname "$0")/.."
 

@@ -1,3 +1,4 @@
+# -*- mode: sh -*-
 # mockup: a function to mockup other commands/functions
 #
 # this can be used to simulate a program that records calling arguments,

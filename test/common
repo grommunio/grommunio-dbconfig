@@ -1,3 +1,4 @@
+# -*- mode: sh -*-
 common_check_connect(){
     log_tc "successful connect"
     [ "$skip_mock" ] || mockup -i ${mock_command}

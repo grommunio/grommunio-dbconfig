@@ -1,3 +1,4 @@
+# -*- mode: sh -*-
 ###
 ### common shell include for dbconfig-common aware packages.
 ###
