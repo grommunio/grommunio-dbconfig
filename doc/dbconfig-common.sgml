@@ -73,17 +73,17 @@
         database code/scripts to setup the data base, source the maintainer
         script libraries and launch <package>dbconfig-common</package>.
         <package>dbconfig-common</package> will take care of everything else,
-        include all debconf related questions, database/database-user creation,
+        including all debconf related questions, database/database-user creation,
         upgrade/remove/purge logic, etc. After all, the goal
         of <package>dbconfig-common</package> is to make life easier for both
         the local admin <em>and</em> the package maintainer :)
         <sect1 id="depends">Update package dependencies
             <p>
-            If you package just supports a database types supported by
+            If your package just supports a single database type supported by
             dbconfig-common, your package needs to depend on the matching
             <package>dbconfig-&lt;database-type&gt;</package> package as well
             as have the <package>dbconfig-no-thanks</package> as an alternative
-            to that. E.g. packages that need a PostgreSQL database, they must
+            to that. E.g. packages that need a PostgreSQL database must
             have the following in their Depends field: <example>
 Depends: dbconfig-pgsql | dbconfig-no-thanks
             </example> Packages that support multiple database types (see more
@@ -91,7 +91,7 @@ Depends: dbconfig-pgsql | dbconfig-no-thanks
             matching <package>dbconfig-&lt;database-type&gt;</package> packages
             as well as have <package>dbconfig-no-thanks</package> as an
             alternative to that. E.g. packages that need a PostgreSQL or
-            SQLite3 database, they must have the following in their Depends
+            SQLite3 database must have the following in their Depends
             field: <example>
 Depends: dbconfig-pgsql | dbconfig-sqlite3 | dbconfig-no-thanks
             </example>
@@ -105,7 +105,7 @@ Depends: dbconfig-pgsql | dbconfig-sqlite3 | dbconfig-no-thanks
             in your package, you will be now, and the debconf libraries need to
             be sourced first. You will need to use dh_installdebconf or
             otherwise install your <var>config</var> script into your deb file
-            if you're not already doing so. For example, here's an what it
+            if you're not already doing so. For example, here's what it
             might look like in a <var>config</var> script for an imaginary
             <package>foo-mysql</package> package:
             <example>
