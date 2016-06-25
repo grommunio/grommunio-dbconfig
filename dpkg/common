@@ -478,6 +478,11 @@ dbc_read_package_debconf(){
 
     # get the name of the database to be created
     db_get $dbc_package/db/dbname && dbc_dbname="$RET"
+    # DEBIAN_FRONTEND=readline doesn't use our "preseeded" default
+    # same code in dpkg/config (LP #689327)
+    if [ -z "$dbc_dbname" ]; then
+        dbc_dbname=$(echo $dbc_package | tr -d +-.);
+    fi
 
     # a few db-specific things
     case $dbc_dbtype in

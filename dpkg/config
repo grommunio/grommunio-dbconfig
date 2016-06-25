@@ -234,6 +234,7 @@ dbc_go(){
                     fi
                 fi
 
+                # same code in dpkg/common
                 if [ ! "$dbc_dbname" ]; then
                     dbc_dbname=$(echo $dbc_package | tr -d +-.);
                 fi
@@ -398,7 +399,7 @@ dbc_go(){
 
                     # who's the admin user
                     if [ ! "$dbc_frontend" ]; then
-                        # Note: dpkg/config has the same code
+                        # Note: dpkg/prerm has the same code
                         if [ $dbc_dbtype = mysql ] && _dbc_mysql_get_debian_sys_maint ; then
                             db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
                             db_fset $dbc_package/$dbc_dbtype/admin-user seen true
