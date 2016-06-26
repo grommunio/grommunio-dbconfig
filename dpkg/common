@@ -279,6 +279,7 @@ dbc_read_package_config(){
         #db_set $dbc_package/internal/skip-preseed true
     fi
 
+    # This probably should go into dbc_read_package_debconf.
     if [ ! "$dbc_dballow" ] ; then
         # Fallback in case the dbc_dballow isn't determined yet
         # if dbserver is unset, that means localhost.

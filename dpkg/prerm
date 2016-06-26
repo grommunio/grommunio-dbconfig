@@ -71,7 +71,7 @@ dbc_go(){
         rmsql=/usr/share/dbconfig-common/data/$dbc_package/remove/$dbc_dbtype
         # run the script if it exists
         if [ -f "$rmscript" ]; then
-            # get the admin user password
+            # get the admin user password; required by documentation
             if [ "$need_admin_pw" ]; then
                 dbc_get_admin_pass || return $?
             fi
@@ -85,7 +85,7 @@ dbc_go(){
         fi
         # run the sql if it exists
         if [ -f "$rmsql" ]; then
-            # get the admin user password
+            # get the admin user password; required by documentation
             if [ "$need_admin_pw" ]; then
                 dbc_get_admin_pass || return $?
             fi

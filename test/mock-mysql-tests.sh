@@ -76,7 +76,7 @@ test_dbc_mysql_exec_file_real(){
     _run_for_real && dbc_common_exec_file
 }
 
-# The following tests would need themselfs to pass to be able
+# The following tests would need themselves to pass to be able
 # to test them and if they fail a lot of other tests already fail
 
 test_mysql_exec_command(){
