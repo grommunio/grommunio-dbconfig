@@ -153,6 +153,7 @@ dbc_set_dbtype_defaults(){
             dbc_register_templates="$dbc_standard_templates $dbc_mysql_templates"
             dbc_default_admin="root"
             dbc_default_dbuser=$(echo $dbc_package | tr -d +. | cut -c -16);
+            dbc_default_port="3306"
             dbc_dbvendor="MySQL"
             dbc_dbpackage="mysql-server"
             dbc_dbclientpackage="mysql-client"
@@ -470,6 +471,13 @@ dbc_read_package_debconf(){
         # get the db server/port
         db_get $dbc_package/remote/host && dbc_dbserver="$RET"
         db_get $dbc_package/remote/port && dbc_dbport="$RET"
+
+        # MySQL 5.7 doesn't support empty port anymore. Instead fill in the
+        # default if no port was given or found. For other dbs, this may be
+        # empty, effectively doing nothing here.
+        if [ ! "$dbc_dbport" ] ; then
+            dbc_dbport="$dbc_default_port"
+        fi
     fi
 
     if echo "$dbc_fs_dbtypes" | grep -qa "$dbc_dbtype"; then
@@ -479,6 +487,7 @@ dbc_read_package_debconf(){
 
     # get the name of the database to be created
     db_get $dbc_package/db/dbname && dbc_dbname="$RET"
+
     # DEBIAN_FRONTEND=readline doesn't use our "preseeded" default
     # same code in dpkg/config (LP #689327)
     if [ -z "$dbc_dbname" ]; then
