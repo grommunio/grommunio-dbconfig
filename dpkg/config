@@ -4,7 +4,7 @@
 ###
 
 dbc_go(){
-    local f db host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATE iformat ifile install_question migrating userdb_prio
+    local f db host newhost port oldhosts authmethod_admin do_config _preconf_list _s _t STATE iformat ifile install_question migrating userdb_prio _dbc_dbadmin_set_to_default _dbc_dbuser_set_to_default _dbc_basepath_set_to_default
     . /usr/share/dbconfig-common/dpkg/common
     _dbc_debug "(config) dbc_go() $@"
 
@@ -213,18 +213,24 @@ dbc_go(){
 
                 # there's a bit more to do with rdbms that support authentication
                 if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
-                    # if these haven't been specified, use defaults
-                    if [ ! "$dbc_dbadmin" ]; then
-                        dbc_dbadmin="$dbc_default_admin";
+                    # If these haven't been specified, use defaults. Track that
+                    # we did that, so we can do it again when the admin backed
+                    # up the debconf questions and choose an other dbtype.
+                    # See bts #663234
+                    if [ ! "$dbc_dbadmin" ] || [ "$_dbc_dbadmin_set_to_default" = true ]; then
+                        _dbc_dbadmin_set_to_default=true
+                        dbc_dbadmin="$dbc_default_admin"
                     fi
-                    if [ ! "$dbc_dbuser" ]; then
+                    if [ ! "$dbc_dbuser" ] || [ "$_dbc_dbuser_set_to_default" = true ]; then
+                        _dbc_dbuser_set_to_default=true
                         dbc_dbuser="$dbc_default_dbuser"
                     fi
                 fi
 
                 if echo "$dbc_fs_dbtypes" | grep -q "$dbc_dbtype"; then
                     # if these haven't been specified, use defaults
-                    if [ ! "$dbc_basepath" ]; then
+                    if [ ! "$dbc_basepath" ] || [ "$_dbc_basepath_set_to_default" = true ]; then
+                        _dbc_basepath_set_to_default=true
                         dbc_basepath="$dbc_default_basepath";
                     fi
                 fi
@@ -243,6 +249,7 @@ dbc_go(){
                     db_set $dbc_package/dbconfig-remove "$dbc_remove"
                 fi
                 if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
+                    # This "if" itself should be redundant, as it is filled above.
                     if [ "$dbc_dbuser" ]; then
                         db_set $dbc_package/db/app-user "$dbc_dbuser"
                     fi
@@ -258,6 +265,7 @@ dbc_go(){
                             db_fset $dbc_package/app-password-confirm seen true
                         fi
                     fi
+                    # This "if" itself should be redundant, as it is filled above.
                     if [ "$dbc_dbadmin" ]; then
                         # This may be overruled by MySQL/MariaDB localhost settings
                         db_set $dbc_package/$dbc_dbtype/admin-user "$dbc_dbadmin"
