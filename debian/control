@@ -11,7 +11,7 @@ Build-Depends:
  texlive-fonts-recommended,
  texlive-latex-extra,
  texlive-latex-recommended
-Standards-Version: 3.9.7
+Standards-Version: 3.9.8
 Vcs-Git: https://anonscm.debian.org/git/collab-maint/dbconfig-common.git
 Vcs-Browser: https://anonscm.debian.org/cgit/collab-maint/dbconfig-common.git
 
