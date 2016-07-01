@@ -141,6 +141,17 @@ for FRONTEND in $FRONTENDS ; do
     PACKAGE=db-test-pgsql
     install_and_purge
 
+    preseed
+    echo CI: dpkg -i ${PACKAGE} \# 2.0
+    dpkg -i ${PACKAGE}_2.0_all.deb
+    preseed
+    echo CI: dpkg -i ${PACKAGE} \# 2.1
+    dpkg -i ${PACKAGE}_2.1_all.deb
+    echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
+    preseed
+    echo CI: apt-get purge ${PACKAGE}
+    apt-get purge -y ${PACKAGE}
+
     PACKAGE=db-test-sqlite
     install_and_purge
 
