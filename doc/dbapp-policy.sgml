@@ -154,16 +154,17 @@
 
 	<sect id="tools">Build-time and run-time tools
 	<p>
-	while not essential, a set of common tools for packaging and
+	While not essential, a set of common tools for packaging and
 	configuring these applications can make the life of the maintainer
 	as well as the administrator much easier.
 
 		<sect1 id="dbc"><package>dbconfig-common</package>
 		<p>
 		<package>dbconfig-common</package> is a common framework
-		for packaging database applications.  more information
-		can be found at the 
-		<url id="http://people.debian.org/~seanius/policy/dbconfig-common.html" name="dbconfig-common homepage">, or in various formats under 
+		for packaging database applications. More information can
+		be found in the
+		<url id="https://www.debian.org/doc/manuals/dbconfig-common/" name="dbconfig-common section">
+		of the Debian documention for maintainers, or under 
 		<file>/usr/share/doc/dbconfig-common</file>.
 
 	<sect id="related">Related threads/discussions
