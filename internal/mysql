@@ -79,7 +79,7 @@ _dbc_mysql_check_connect(){
 ##	note this is done without passing any sensitive info on the cmdline
 ##
 dbc_mysql_exec_file(){
-    local l_sqlfile l_retval l_error l_dbname l_errfile
+    local l_sqlfile l_retval l_error l_dbname l_errfile mycnf
     l_sqlfile=$1
     l_errfile="$(dbc_mktemp dbconfig-common_sql_exec_error.XXXXXX)"
     l_retval=0
@@ -102,8 +102,8 @@ dbc_mysql_exec_file(){
     fi
 
     mycnf=$(_dbc_generate_mycnf)
-    if ! mysql --defaults-file="$mycnf" $l_dbname 2>"$l_errfile" <"$l_sqlfile"; then
-        l_retval=1
+    _dbc_mysql_result=$(mysql --defaults-file="$mycnf" $l_dbname 2>"$l_errfile" <"$l_sqlfile") || l_retval=$?
+    if [ $l_retval != 0 ]; then
         dbc_error="mysql said: $(cat "$l_errfile")"
     fi
     rm -f "$mycnf" "$l_errfile"
@@ -134,11 +134,15 @@ EOF
 ## check for the existance of a specified database
 ##
 _dbc_mysql_check_database(){
-    local dbc_dbname local _dbc_nodb
+    local dbc_dbname l_retval _dbc_nodb
     dbc_dbname=$1
+    l_retval=0
     _dbc_nodb="yes"
-    dbc_mysql_exec_command "SHOW DATABASES" 2>/dev/null | grep -q "^$dbc_dbname\$"
-    return $?
+    dbc_mysql_exec_command "SHOW DATABASES" 2>/dev/null || l_retval=$?
+    if [ $l_retval = 0 ] ; then
+	echo "$_dbc_mysql_result" | grep -q "^$dbc_dbname\$" || l_retval=$?
+    fi
+    return $l_retval
 }
 
 ##
@@ -149,14 +153,18 @@ _dbc_mysql_check_database(){
 ##
 dbc_mysql_check_user(){
     local l_retval _dbc_nodb
+    l_retval=0
+    _dbc_nodb="yes"
 
     _dbc_sanity_check dbuser dballow || return 1
 
-    if ! _dbc_nodb="yes" dbc_mysql_exec_command "SHOW GRANTS FOR '$dbc_dbuser'@'$dbc_dballow'" | grep -qi "GRANT .* ON \`$dbc_dbname\`"; then
-        return 1
-    else
-        return 0
+    dbc_mysql_exec_command "SHOW GRANTS FOR '$dbc_dbuser'@'$dbc_dballow'" || \
+	l_retval=$?
+    if [ $l_retval = 0 ] ; then
+	echo "$_dbc_mysql_result" | grep -qi "GRANT .* ON \`$dbc_dbname\`" || \
+	    l_retval=$?
     fi
+    return $l_retval
 }
 
 ###
@@ -245,23 +253,56 @@ dbc_mysql_dropdb(){
 #		$dbc_dbadmpass - the administrator password.
 
 dbc_mysql_createuser(){
-    local l_sqlfile l_dbname l_ret
+    local l_sqlfile l_dbname l_ret l_user_can_login l_do_grant
 
     _dbc_sanity_check dbuser dbname dbadmin dballow mysql || return 1
     _dbc_mysql_check_connect || return 1
 
-    dbc_logpart "granting access to database $dbc_dbname for $dbc_dbuser@$dbc_dballow:"
-
-    l_sqlfile=$(dbc_mktemp dbconfig-common.sql.XXXXXX)
+    l_do_grant=0
     l_ret=0
+    dbc_logpart "checking privileges on database $dbc_dbname for $dbc_dbuser@$dbc_dballow:"
 
-    cat << EOF > "$l_sqlfile"
+    # First check if the user can already log in, then we don't have anything
+    # todo.
+    _dbc_asuser=true
+    l_user_can_login=0
+    dbc_mysql_check_user || l_user_can_login=$?
+    _dbc_asuser=""
+
+    if [ "$l_user_can_login" = 0 ] ; then
+        dbc_logline "ok"
+        l_do_grant=1
+    elif dbc_mysql_check_user ; then
+        # The user now exists, but not with the right credentials, so now we
+        # need to check if the password can be changed safely, i.e. the user
+        # only has grants on the $dbc_dbname.
+        # The answer to the query should be 0 if we can update the password.
+        dbc_mysql_exec_command "select count(*) from mysql.db where user='$dbc_dbuser' and host='$dbc_dballow' and db not like '$dbc_dbname';" || l_ret=$?
+        if [ "$l_ret" != 0 ] ; then
+            dbc_logline "failed"
+            return $l_ret
+        fi
+        if [ "$_dbc_mysql_result" = \
+"count(*)
+0" ] ; then
+            dbc_logline "password update needed"
+	    l_do_grant=0
+        else
+            dbc_error="Password mismatch for $dbc_dbuser@$dbc_dballow and not allowed to update because user has privileges on multiple databases"
+            return 1
+        fi
+    else
+        dbc_logline "user creation needed"
+    fi
+
+    if [ "$l_do_grant" = 0 ] ; then
+        dbc_logpart "granting access to database $dbc_dbname for $dbc_dbuser@$dbc_dballow:"
+        l_sqlfile=$(dbc_mktemp dbconfig-common.sql.XXXXXX)
+
+        cat << EOF > "$l_sqlfile"
 GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$dbc_dballow' IDENTIFIED BY '$(dbc_mysql_escape_str "$dbc_dbpass")';
 FLUSH PRIVILEGES;
 EOF
-    if dbc_mysql_check_user; then
-        dbc_logline "already exists"
-    else
         l_dbname=$dbc_dbname
         _dbc_nodb="yes" dbc_mysql_exec_file "$l_sqlfile"
         l_ret=$?
@@ -279,8 +320,8 @@ EOF
         else
             dbc_logline "failed"
         fi
+        rm -f "$l_sqlfile"
     fi
-    rm -f "$l_sqlfile"
     return $l_ret
 }
 
