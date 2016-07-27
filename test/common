@@ -306,6 +306,9 @@ dbc_common_createuser(){
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    if [ "$test_dbtype" = "mysql" ] ; then
+        [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    fi
     [ "$skip_mock" ] || mockup -i ${mock_command}
     sqllog="${mockup_inputfile}"
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_check_user
@@ -323,6 +326,9 @@ dbc_common_createuser(){
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    if [ "$test_dbtype" = "mysql" ] ; then
+        [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    fi
     [ "$skip_mock" ] || mockup -i ${mock_command}
     sqllog="${mockup_inputfile}"
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_check_user
@@ -333,19 +339,14 @@ dbc_common_createuser(){
     [ "$skip_mock" ] && endSkipping
 
     log_tc "local host, user exists"
+    cat </dev/null > "$_dbc_logfile"
     dbc_dballow="localhost"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_check_user
     output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertTrue "dbc_${test_dbtype}_createuser failed" $?
-    if [ "$test_dbtype" = "mysql" ] ; then
-        assertEquals "granting access to database testdbname for testdbuser@localhost: already exists." "$output"
-    else
-        # pgresql
-        assertEquals "creating postgres user testdbuser:  already exists.
-resetting password:  success." "$output"
-    fi
+    assertFilesEqual "data/dbc_${test_dbtype}_createuser.localhost.log.exists.txt" "$_dbc_logfile"
 
     [ "$skip_mock" ] && startSkipping # Let's not try to check this for real
 
@@ -354,6 +355,9 @@ resetting password:  success." "$output"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    if [ "$test_dbtype" = "mysql" ] ; then
+        [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    fi
     [ "$skip_mock" ] || mockup -i -o ./data/dbc_${test_dbtype}_check_user.localhost.exists.stdout.txt ${test_dbtype}
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
     output=$(dbc_${test_dbtype}_createuser 2>&1)
@@ -365,25 +369,32 @@ resetting password:  success." "$output"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    if [ "$test_dbtype" = "mysql" ] ; then
+        [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    fi
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_exec_file
     output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertFalse "dbc_${test_dbtype}_createuser should have failed" $?
-    assertEquals "granting access to database testdbname for testdbuser@localhost: failed." "$output"
+    assertFilesEqual "data/dbc_${test_dbtype}_createuser.localhost.log.createfail.txt" "$_dbc_logfile"
 
     log_tc "remote host, user exists"
+    cat </dev/null > "$_dbc_logfile"
     export dbc_dballow="host2"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_check_user
     output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertTrue "dbc_${test_dbtype}_createuser failed" $?
-    assertEquals "granting access to database testdbname for testdbuser@host2: already exists." "$output"
+    assertFilesEqual "data/dbc_${test_dbtype}_createuser.remote.log.exists.txt" "$_dbc_logfile"
 
     log_tc "remote host, user does not exist, creation success, verify fails"
     cat </dev/null > "$_dbc_logfile"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    if [ "$test_dbtype" = "mysql" ] ; then
+        [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    fi
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_exec_file
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
     output=$(dbc_${test_dbtype}_createuser 2>&1)
@@ -395,10 +406,13 @@ resetting password:  success." "$output"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    if [ "$test_dbtype" = "mysql" ] ; then
+        [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_check_user
+    fi
     [ "$skip_mock" ] || mockup -r 1 dbc_${test_dbtype}_exec_file
     output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertFalse "dbc_${test_dbtype}_createuser should have failed" $?
-    assertEquals "granting access to database testdbname for testdbuser@host2: failed." "$output"
+    assertFilesEqual "data/dbc_${test_dbtype}_createuser.remote.log.createfail.txt" "$_dbc_logfile"
 
     [ "$skip_mock" ] && endSkipping
 }
