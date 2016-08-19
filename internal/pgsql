@@ -238,11 +238,9 @@ dbc_pgsql_exec_file(){
 
     if [ ! "$l_sqlfile" ]; then
         dbc_error="no file supplied to execute"
-        dbc_log="no file supplied to execute"
         return 1
     elif [ ! -f "$l_sqlfile" ]; then
         dbc_error="file $l_sqlfile missing"
-        dbc_log="file $l_sqlfile missing"
         return 1
     fi
 

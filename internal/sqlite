@@ -30,7 +30,6 @@ dbc_sqlite_exec_file(){
 
     if [ ! "$l_sqlfile" ]; then
         dbc_error="no file supplied to execute"
-        dbc_log="no file supplied to execute"
         return 1
     fi
     l_retval=0
