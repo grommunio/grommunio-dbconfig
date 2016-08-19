@@ -69,7 +69,7 @@ _dbc_psql_cmd_args(){
     # all connections require a host, except local peer connections
     extra="-h '${dbc_dbserver:-localhost}'"; # initialize default
     if _dbc_islocalhost ; then
-        if [ "${_dbc_asuser:-}" ] && [ ! "$dbc_dbpass" ]; then
+        if [ "${_dbc_asuser:-}" ] && [ "$dbc_authmethod_user" = "ident" ]; then
             extra="";
         elif [ ! "${_dbc_asuser:-}" ] && [ ! "${dbc_dbadmpass:-}" ]; then
             extra="";
