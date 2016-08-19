@@ -68,10 +68,8 @@ test__dbc_psql_local_username(){
     dbc_authmethod_user="ident"
     dbc_dbserver=""
     output=$(_dbc_psql_local_username 2>/dev/null)
-    stderr=$(_dbc_psql_local_username 2>&1 >/dev/null)
-    assertTrue "_dbc_psql_local_username failed" $?
-    assertEquals "root" "$output"
-    assertEquals "warning: ident method specified but local account doesn't exist." "$stderr"
+    assertFalse "_dbc_psql_local_username should have failed" $?
+    assertEquals "" "$output"
 
     dbc_dbuser=$(id -un)
     log_tc "_dbc_asuser='yes' dbc_dbuser='$dbc_dbuser' dbc_authmethod_user='ident' dbc_dbserver=''"
@@ -105,6 +103,7 @@ test__dbc_psql_remote_username(){
     output=$(_dbc_psql_remote_username)
     assertTrue "_dbc_psql_remote_username failed" $?
     assertEquals "$dbc_dbuser" "$output"
+    _dbc_asuser=""
 }
 
 #test_psql_check_connect_mock(){

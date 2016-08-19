@@ -21,7 +21,8 @@ _dbc_psql_local_username(){
                 echo $dbc_dbuser
                 return 0
             else
-                dbc_logline "warning: ident method specified but local account doesn't exist"
+                dbc_error="ident method specified but local account doesn't exist. mapping isn't supported"
+                return 1
             fi
         fi
     elif [ "${dbc_authmethod_admin:-}" = "ident" ] && _dbc_islocalhost ; then
