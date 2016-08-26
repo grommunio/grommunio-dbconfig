@@ -21,9 +21,9 @@ for t in $tests; do
     printf "# #\n# # Shell: lksh\n# #\n"
     rm /bin/sh && ln -s lksh /bin/sh
     lksh $t
-    printf "# #\n# # Shell: posh\n# #\n"
-    rm /bin/sh && ln -s posh /bin/sh
-    posh $t
+#    printf "# #\n# # Shell: posh\n# #\n"
+#    rm /bin/sh && ln -s posh /bin/sh
+#    posh $t
     rm /bin/sh && ln -s zsh /bin/sh
     printf "\n# #\n# # Shell: zsh\n# #\n"
     env SHUNIT_PARENT=$t zsh -y +o function_argzero $t
