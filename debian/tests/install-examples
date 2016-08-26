@@ -113,6 +113,17 @@ for FRONTEND in $FRONTENDS ; do
     install_and_purge
 
 
+    PACKAGE=db-test-multidbtype
+    preseed
+    echo $PACKAGE ${PACKAGE}/database-type string pgsql         | debconf-set-selections
+    echo CI: dpkg -i ${PACKAGE} \# 2.0 pgsql
+    dpkg -i ${PACKAGE}_2.0_all.deb
+    echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
+    preseed
+    echo CI: apt-get purge ${PACKAGE}
+    apt-get purge -y ${PACKAGE}
+
+
     PACKAGE=db-test-mysql
     preseed
     echo CI: dpkg -i ${PACKAGE} \# 2.0
@@ -132,6 +143,25 @@ for FRONTEND in $FRONTENDS ; do
     preseed
     echo CI: apt-get purge ${PACKAGE}
     apt-get purge -y ${PACKAGE}
+
+    # Use a different password, to distinquish from the default.
+    echo CI: dpkg -i ${PACKAGE} \# 2.0 127.0.0.1
+    preseed
+    echo 'GRANT ALL PRIVILEGES ON `dbtestmysql`.* TO `db-test-mysql`@127.0.0.1 IDENTIFIED BY "blibli";  FLUSH PRIVILEGES;' | mysql --defaults-file=/etc/mysql/debian.cnf mysql
+    echo 'CREATE DATABASE IF NOT EXISTS `dbtestmysql`;' | mysql --defaults-file=/etc/mysql/debian.cnf mysql
+    echo $PACKAGE ${PACKAGE}/mysql/app-pass password blibli         | debconf-set-selections
+    echo $PACKAGE ${PACKAGE}/remote/host string "new host"          | debconf-set-selections
+    echo $PACKAGE ${PACKAGE}/remote/newhost string 127.0.0.1        | debconf-set-selections
+    echo $PACKAGE ${PACKAGE}/mysql/method string TCP/IP             | debconf-set-selections
+    echo $PACKAGE ${PACKAGE}/db/app-user string "db-test-mysql@127.0.0.1" | debconf-set-selections
+    echo $PACKAGE ${PACKAGE}/dbconfig-remove boolean false          | debconf-set-selections
+    dpkg -i ${PACKAGE}_2.0_all.deb
+    echo CI: apt-get purge ${PACKAGE}
+    preseed
+    apt-get purge -y ${PACKAGE}
+    # Drop to be sure (purge fails without valid admin credentials)
+    echo 'DROP DATABASE IF EXISTS `dbtestmysql`;' | mysql --defaults-file=/etc/mysql/debian.cnf mysql
+
 
     PACKAGE=db-test-pgsql-migration
     preseed
