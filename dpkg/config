@@ -240,10 +240,7 @@ dbc_go(){
                     db_set $dbc_package/dbconfig-remove "$dbc_remove"
                 fi
                 if echo "$dbc_authenticated_dbtypes" | grep -q "$dbc_dbtype"; then
-                    # This "if" itself should be redundant, as it is filled above.
-                    if [ "$dbc_dbuser" ]; then
-                        db_set $dbc_package/db/app-user "$dbc_dbuser"
-                    fi
+                    db_set $dbc_package/db/app-user "$dbc_dbuser""@""$dbc_dballow"
                     if [ "$dbc_dbpass" ]; then
                         db_set $dbc_package/$dbc_dbtype/app-pass "$dbc_dbpass"
                         db_set $dbc_package/app-password-confirm "$dbc_dbpass"
