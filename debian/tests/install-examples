@@ -100,6 +100,20 @@ for FRONTEND in $FRONTENDS ; do
     PACKAGE=db-test-mysql
     install_and_purge
 
+    PACKAGE=db-test-pgsql-migration
+    install_and_purge
+
+    PACKAGE=db-test-pgsql
+    install_and_purge
+
+    PACKAGE=db-test-sqlite
+    install_and_purge
+
+    PACKAGE=db-test-sqlite3
+    install_and_purge
+
+
+    PACKAGE=db-test-mysql
     preseed
     echo CI: dpkg -i ${PACKAGE} \# 2.0
     dpkg -i ${PACKAGE}_2.0_all.deb
@@ -136,11 +150,9 @@ for FRONTEND in $FRONTENDS ; do
     preseed
     echo CI: apt-get purge ${PACKAGE}
     apt-get purge -y ${PACKAGE}
-    install_and_purge
+
 
     PACKAGE=db-test-pgsql
-    install_and_purge
-
     preseed
     echo CI: dpkg -i ${PACKAGE} \# 2.0
     dpkg -i ${PACKAGE}_2.0_all.deb
@@ -151,10 +163,4 @@ for FRONTEND in $FRONTENDS ; do
     preseed
     echo CI: apt-get purge ${PACKAGE}
     apt-get purge -y ${PACKAGE}
-
-    PACKAGE=db-test-sqlite
-    install_and_purge
-
-    PACKAGE=db-test-sqlite3
-    install_and_purge
 done
