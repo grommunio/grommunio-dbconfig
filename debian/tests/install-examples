@@ -3,7 +3,7 @@
 
 set -e
 
-FRONTENDS="noninteractive-defaults noninteractive readline"
+FRONTENDS="noninteractive-defaults noninteractive teletype"
 export DEBCONF_DEBUG=developer
 export dbc_debug=true
 
@@ -144,23 +144,26 @@ for FRONTEND in $FRONTENDS ; do
     echo CI: apt-get purge ${PACKAGE}
     apt-get purge -y ${PACKAGE}
 
-    # Use a different password, to distinquish from the default.
+    # Use a different password, to distinquish from the default. However, it
+    # seems that localhost and 127.0.0.1 are treated as the same host in
+    # mysql.user, and by default localhost sorts before 127.0.0.1, so we need
+    # to delete the user@localhost when we start or use a different user.
     echo CI: dpkg -i ${PACKAGE} \# 2.0 127.0.0.1
     preseed
-    echo 'GRANT ALL PRIVILEGES ON `dbtestmysql`.* TO `db-test-mysql`@127.0.0.1 IDENTIFIED BY "blibli";  FLUSH PRIVILEGES;' | mysql --defaults-file=/etc/mysql/debian.cnf mysql
-    echo 'CREATE DATABASE IF NOT EXISTS `dbtestmysql`;' | mysql --defaults-file=/etc/mysql/debian.cnf mysql
+    echo 'GRANT ALL PRIVILEGES ON `dbtestmysql`.* TO `dbtestmysql`@127.0.0.1 IDENTIFIED BY "blibli";  FLUSH PRIVILEGES;' | mysql --defaults-file=/etc/mysql/debian.cnf -vvv mysql
+    echo 'CREATE DATABASE IF NOT EXISTS `dbtestmysql`;' | mysql --defaults-file=/etc/mysql/debian.cnf -vvv mysql
     echo $PACKAGE ${PACKAGE}/mysql/app-pass password blibli         | debconf-set-selections
     echo $PACKAGE ${PACKAGE}/remote/host string "new host"          | debconf-set-selections
     echo $PACKAGE ${PACKAGE}/remote/newhost string 127.0.0.1        | debconf-set-selections
     echo $PACKAGE ${PACKAGE}/mysql/method string TCP/IP             | debconf-set-selections
-    echo $PACKAGE ${PACKAGE}/db/app-user string "db-test-mysql@127.0.0.1" | debconf-set-selections
+    echo $PACKAGE ${PACKAGE}/db/app-user string "dbtestmysql@127.0.0.1" | debconf-set-selections
     echo $PACKAGE ${PACKAGE}/dbconfig-remove boolean false          | debconf-set-selections
     dpkg -i ${PACKAGE}_2.0_all.deb
     echo CI: apt-get purge ${PACKAGE}
     preseed
     apt-get purge -y ${PACKAGE}
     # Drop to be sure (purge fails without valid admin credentials)
-    echo 'DROP DATABASE IF EXISTS `dbtestmysql`;' | mysql --defaults-file=/etc/mysql/debian.cnf mysql
+    echo 'DROP DATABASE IF EXISTS `dbtestmysql`;' | mysql --defaults-file=/etc/mysql/debian.cnf -vvv mysql
 
 
     PACKAGE=db-test-pgsql-migration
