@@ -1,3 +1,12 @@
+dbconfig-common (2.0.6) unstable; urgency=medium
+
+  * Fix dbc_dbname preseeding regression caused by the fix for LP#689327
+    (Closes: #835987)
+  * [tests] Fixed failure on CI.d.n and autopkgtest.u.c (Closes: #835981)
+  * Update lintian overrides for recent PostgreSQL upgrade example package
+
+ -- Paul Gevers <elbrus@debian.org>  Thu, 01 Sep 2016 22:33:34 +0200
+
 dbconfig-common (2.0.5) unstable; urgency=medium
 
   * Minor fixes to the documentation, thanks to Carsten Leonhardt
