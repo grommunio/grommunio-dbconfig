@@ -179,7 +179,7 @@ dbc_set_dbtype_defaults(){
         sqlite|sqlite3)
             . /usr/share/dbconfig-common/internal/sqlite
             dbc_createuser_cmd=true
-            dbc_checkuser_cmd=true
+            dbc_checkuser_cmd=false
             dbc_createdb_cmd='dbc_sqlite_createdb'
             dbc_dropdb_cmd='dbc_sqlite_dropdb'
             dbc_dropuser_cmd=true
@@ -204,7 +204,7 @@ dbc_set_dbtype_defaults(){
     # but if this is a frontend-only app, reset some of the above to noops
     if [ "$dbc_frontend" ]; then
         dbc_createuser_cmd=true
-        dbc_checkuser_cmd=true
+        dbc_checkuser_cmd=false
         dbc_createdb_cmd=true
         dbc_dropdb_cmd=true
         dbc_dropuser_cmd=true
@@ -488,9 +488,10 @@ dbc_read_package_debconf(){
     # get the name of the database to be created
     db_get $dbc_package/db/dbname && dbc_dbname="$RET"
 
-    # DEBIAN_FRONTEND=readline doesn't use our "preseeded" default
-    # same code in dpkg/config (LP #689327)
-    if [ -z "$dbc_dbname" ]; then
+    # DEBIAN_FRONTEND=readline doesn't use our "preseeded" default (LP #689327)
+    # similar code in dpkg/config but also checking for _tmp_dbname here to
+    # prevent overwriting potential preseeded values of dbc_dbname
+    if [ -z "$dbc_dbname" ] && [ -z "$_tmp_dbname" ]; then
         dbc_dbname=$(echo $dbc_package | tr -d +-.);
     fi
 
