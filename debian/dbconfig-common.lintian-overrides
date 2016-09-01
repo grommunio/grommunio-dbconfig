@@ -26,6 +26,10 @@ dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/example
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-2.0/debian/postinst
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-2.0/debian/postrm
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-2.0/debian/prerm
+dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-2.1/debian/config
+dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-2.1/debian/postinst
+dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-2.1/debian/postrm
+dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-2.1/debian/prerm
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-migration-2.0/debian/config
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-migration-2.0/debian/postinst
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-migration-2.0/debian/postrm
@@ -93,3 +97,9 @@ dbconfig-common: package-contains-empty-directory usr/share/dbconfig-common/data
 # Our examples packages share the same changelog file, so this is harmless
 #
 dbconfig-common: duplicate-changelog-files
+
+#
+# Our examples contain duplicate files, but they need to be consistent within
+# one package, so this is needed, while not worth the effort to e.g. hardlink.
+#
+dbconfig-common: duplicate-files
