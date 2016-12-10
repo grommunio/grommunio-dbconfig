@@ -234,7 +234,7 @@ dbc_mysql_dropdb(){
     dbc_logpart "dropping database $dbc_dbname:"
 
     if _dbc_mysql_check_database "$dbc_dbname"; then
-        if dbc_mysql_exec_command "DROP DATABASE $dbc_dbname"; then
+        if dbc_mysql_exec_command "DROP DATABASE \`$dbc_dbname\`"; then
             dbc_logline "success"
             dbc_logpart "verifying database $dbc_dbname was dropped:"
             if _dbc_mysql_check_database "$dbc_dbname"; then
