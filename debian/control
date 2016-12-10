@@ -51,10 +51,10 @@ Package: dbconfig-mysql
 Architecture: all
 Depends:
  dbconfig-common (>= 2),
- mysql-client | mariadb-client | virtual-mysql-client,
+ default-mysql-client | virtual-mysql-client,
  ${misc:Depends}
 Suggests:
- mysql-server | mariadb-server
+ default-mysql-server | virtual-mysql-server
 Conflicts:
  dbconfig-no-thanks
 Description: dbconfig-common MySQL/MariaDB support
