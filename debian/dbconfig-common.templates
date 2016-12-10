@@ -26,15 +26,14 @@ _Description: Will this server be used to access remote databases?
 Template: dbconfig-common/remember-admin-pass
 Type: boolean
 Default: false
-_Description: Keep "administrative" database passwords?
- By default, you will be prompted for all administrator-level database
- passwords when you configure, upgrade, or remove applications with
- dbconfig-common. These passwords will be stored in debconf's configuration
- database only for as long as they are needed.
+_Description: Remember database passwords permanently in debconf?
+ When you configure, upgrade, or remove applications with dbconfig-common,
+ administrator-level database passwords are needed. By default, these
+ passwords are not stored, so you will be prompted for them each time.
  .
- This behavior can be disabled, in which case the passwords will
- remain in the debconf database. This database is protected by Unix file
- permissions, though this is less secure and thus not the default setting.
+ Alternatively the passwords can be permanently remembered in the debconf
+ database (which is protected by Unix file permissions), though this is
+ less secure and thus not the default setting.
  .
  If you would rather not be bothered for an administrative password
  every time you upgrade a database application with dbconfig-common,
