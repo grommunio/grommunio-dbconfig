@@ -1,3 +1,9 @@
+dbconfig-common (2.0.6~bpo8+1) jessie-backports; urgency=medium
+
+  * Rebuild for jessie-backports.
+
+ -- Paul Gevers <elbrus@debian.org>  Sat, 10 Dec 2016 21:34:30 +0100
+
 dbconfig-common (2.0.6) unstable; urgency=medium
 
   * Fix dbc_dbname preseeding regression caused by the fix for LP#689327
