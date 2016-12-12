@@ -5,8 +5,6 @@
 </title>
 <author>
 	Sean Finney
-<version>
-	$Revision$
 <abstract>
 	This draft describes a set of guidelines and best practices to be
 	implemented by the maintainers of database application packages.
@@ -17,7 +15,7 @@
 	Copyright &copy; 2005 sean finney <email>seanius@debian.org</email>
 	<p>
 	This document is licensed under the 
-	<url id="http://www.opensource.org/licenses/afl-2.1.php" name="Academic Free License, Version 2.1">
+	<url id="https://spdx.org/licenses/AFL-2.1.html" name="Academic Free License, Version 2.1">
 
 <toc sect>
 

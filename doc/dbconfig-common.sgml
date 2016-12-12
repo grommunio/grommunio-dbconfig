@@ -4,18 +4,16 @@
     <package>dbconfig-common</package> documentation
 <author>
     Sean Finney
-<version>
-    $Revision$
 <abstract>
     <package>dbconfig-common</package> is an implementation of the "best
     practices for database applications" draft, which provides debian packagers
     with an easy, reliable, and consistent method for managing databases used
     by debian packages.
 <copyright>
-    Copyright © 2005 sean finney <email>seanius@debian.org</email>.
-    Copyright © 2015 Paul Gevers <email>elbrus@debian.org</email>.
+    Copyright &copy; 2005 sean finney <email>seanius@debian.org</email> and
+    2015 Paul Gevers <email>elbrus@debian.org</email>.
     <p>This document is licensed under the
-    <url id="http://www.opensource.org/licenses/afl-2.1.php" name="Academic Free License, Version 2.1">
+    <url id="https://spdx.org/licenses/AFL-2.1.html" name="Academic Free License, Version 2.1">
 
 <toc sect1>
 
