@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-12-16 21:24+0100\n"
+"POT-Creation-Date: 2016-12-14 22:03+0100\n"
 "PO-Revision-Date: 2015-12-21 19:14+0200\n"
 "Last-Translator: Atila KOÇ <koc@artielektronik.com.tr>\n"
 "Language-Team: Turkish <debian-l10n-turkish@lists.debian.org>\n"
@@ -59,30 +59,30 @@ msgstr "Emin değilseniz, bu seçeneği seçmemelisiniz."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-msgid "Keep \"administrative\" database passwords?"
-msgstr "Veritabanı yönetimsel parolaları saklansın mı?"
-
-#. Type: boolean
-#. Description
-#: ../dbconfig-common.templates:3001
-msgid ""
-"By default, you will be prompted for all administrator-level database "
-"passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common. These passwords will be stored in debconf's configuration database "
-"only for as long as they are needed."
+msgid "Remember database passwords permanently in debconf?"
 msgstr ""
-"Öntanımlı olarak, dbconfig-common ile uygulamaları yapılandırır, yükseltir "
-"ya da kaldırırken yönetici-seviyesi veritabanı parolalarını girmeniz "
-"istenecektir. Bu parolalar debconf'un yapılandırma veritabanında yalnızca "
-"gerektiği sürece saklanacaktır."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid ""
-"This behavior can be disabled, in which case the passwords will remain in "
-"the debconf database. This database is protected by Unix file permissions, "
-"though this is less secure and thus not the default setting."
+"When you configure, upgrade, or remove applications with dbconfig-common, "
+"administrator-level database passwords are needed. By default, these "
+"passwords are not stored, so you will be prompted for them each time."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:3001
+#, fuzzy
+#| msgid ""
+#| "This behavior can be disabled, in which case the passwords will remain in "
+#| "the debconf database. This database is protected by Unix file "
+#| "permissions, though this is less secure and thus not the default setting."
+msgid ""
+"Alternatively the passwords can be permanently remembered in the debconf "
+"database (which is protected by Unix file permissions), though this is less "
+"secure and thus not the default setting."
 msgstr ""
 "Bu davranışı devre dışı bırakabilirsiniz, ki bu durumda parolalar "
 "veritabanının içerisinde kalacaktır. Bu veritabanı Unix dosya erişim hakları "
@@ -1164,6 +1164,20 @@ msgstr ""
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "PostgreSQL boş parolaları desteklemez"
+
+#~ msgid "Keep \"administrative\" database passwords?"
+#~ msgstr "Veritabanı yönetimsel parolaları saklansın mı?"
+
+#~ msgid ""
+#~ "By default, you will be prompted for all administrator-level database "
+#~ "passwords when you configure, upgrade, or remove applications with "
+#~ "dbconfig-common. These passwords will be stored in debconf's "
+#~ "configuration database only for as long as they are needed."
+#~ msgstr ""
+#~ "Öntanımlı olarak, dbconfig-common ile uygulamaları yapılandırır, "
+#~ "yükseltir ya da kaldırırken yönetici-seviyesi veritabanı parolalarını "
+#~ "girmeniz istenecektir. Bu parolalar debconf'un yapılandırma veritabanında "
+#~ "yalnızca gerektiği sürece saklanacaktır."
 
 #~ msgid ""
 #~ "If you know that you do want to keep this database, or if you want to "

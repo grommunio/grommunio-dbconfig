@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.8.58\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-12-16 21:24+0100\n"
+"POT-Creation-Date: 2016-12-14 22:03+0100\n"
 "PO-Revision-Date: 2015-12-20 21:14+0100\n"
 "Last-Translator: Helge Kreutzmann <debian@helgefjell.de>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -61,30 +61,30 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-msgid "Keep \"administrative\" database passwords?"
-msgstr "»Administrative« Datenbank-Passwörter speichern?"
-
-#. Type: boolean
-#. Description
-#: ../dbconfig-common.templates:3001
-msgid ""
-"By default, you will be prompted for all administrator-level database "
-"passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common. These passwords will be stored in debconf's configuration database "
-"only for as long as they are needed."
+msgid "Remember database passwords permanently in debconf?"
 msgstr ""
-"Standardmäßig werden alle administrativen Datenbank-Passwörter während der "
-"Konfiguration, dem Upgrade oder dem Löschen von Anwendungen mit dbconfig-"
-"common abgefragt. Diese Passwörter werden in der Debconfs-"
-"Konfigurationsdatenbank nur so lange wie notwendig gespeichert."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid ""
-"This behavior can be disabled, in which case the passwords will remain in "
-"the debconf database. This database is protected by Unix file permissions, "
-"though this is less secure and thus not the default setting."
+"When you configure, upgrade, or remove applications with dbconfig-common, "
+"administrator-level database passwords are needed. By default, these "
+"passwords are not stored, so you will be prompted for them each time."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:3001
+#, fuzzy
+#| msgid ""
+#| "This behavior can be disabled, in which case the passwords will remain in "
+#| "the debconf database. This database is protected by Unix file "
+#| "permissions, though this is less secure and thus not the default setting."
+msgid ""
+"Alternatively the passwords can be permanently remembered in the debconf "
+"database (which is protected by Unix file permissions), though this is less "
+"secure and thus not the default setting."
 msgstr ""
 "Dieses Verhalten kann abgeschaltet werden, wobei die Passwörter dann in der "
 "Debconf-Datenbank gespeichert bleiben. Diese Datenbank ist durch UNIX-"
@@ -272,10 +272,10 @@ msgstr ""
 "Falls Sie diese Option auswählen, wird dbconfig-common prüfen, ob ${pkg} "
 "Skripte und Datenbankbefehle bereitstellt, um die paketspezifischen "
 "Operationen rückgängig zu machen und diese ggf. auszuführen. Danach werden "
-"Sie gefragt, ob Sie die Datenbank ${pkg} "
-"löschen möchten und die Standardprivilegien für den Benutzer von ${pkg} "
-"zurücksetzen. Falls Sie dies alles nicht möchten oder falls Sie dies selbst "
-"durchführen wollen, sollten Sie diese Option ablehnen."
+"Sie gefragt, ob Sie die Datenbank ${pkg} löschen möchten und die "
+"Standardprivilegien für den Benutzer von ${pkg} zurücksetzen. Falls Sie dies "
+"alles nicht möchten oder falls Sie dies selbst durchführen wollen, sollten "
+"Sie diese Option ablehnen."
 
 #. Type: select
 #. Description
@@ -308,9 +308,9 @@ msgid ""
 msgstr ""
 "Falls andere Datenbanktypen durch ${pkg} unterstützt aber nicht hier "
 "angezeigt werden, liegt dies daran, dass das entsprechende Paket dbconfig-"
-"<Datenbanktyp> nicht installiert ist. Falls Sie sich sicher sind, "
-"dass das Paket einen anderen unterstützen Datenbanktyp verwenden soll, ist es "
-"am besten, aus der Dbconfig-common-Frage zurückzugehen und derzeit die "
+"<Datenbanktyp> nicht installiert ist. Falls Sie sich sicher sind, dass das "
+"Paket einen anderen unterstützen Datenbanktyp verwenden soll, ist es am "
+"besten, aus der Dbconfig-common-Frage zurückzugehen und derzeit die "
 "Unterstützung durch Dbconfig-common nicht zu verwenden. Installieren Sie die "
 "bevorzugte dbconfig-<Datenbanktyp>-Variante aus der Liste der "
 "Paketabhängigkeiten und wählen Sie dann diese mittels »dpkg-reconfigure "
@@ -1190,6 +1190,20 @@ msgstr ""
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "PostgreSQL unterstützt keine leeren Passwörter"
+
+#~ msgid "Keep \"administrative\" database passwords?"
+#~ msgstr "»Administrative« Datenbank-Passwörter speichern?"
+
+#~ msgid ""
+#~ "By default, you will be prompted for all administrator-level database "
+#~ "passwords when you configure, upgrade, or remove applications with "
+#~ "dbconfig-common. These passwords will be stored in debconf's "
+#~ "configuration database only for as long as they are needed."
+#~ msgstr ""
+#~ "Standardmäßig werden alle administrativen Datenbank-Passwörter während "
+#~ "der Konfiguration, dem Upgrade oder dem Löschen von Anwendungen mit "
+#~ "dbconfig-common abgefragt. Diese Passwörter werden in der Debconfs-"
+#~ "Konfigurationsdatenbank nur so lange wie notwendig gespeichert."
 
 #~ msgid ""
 #~ "If you know that you do want to keep this database, or if you want to "

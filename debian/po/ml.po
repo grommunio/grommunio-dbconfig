@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig 1.0\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-12-16 21:24+0100\n"
+"POT-Creation-Date: 2016-12-14 22:03+0100\n"
 "PO-Revision-Date: 2007-05-26 15:24+0530\n"
 "Last-Translator: Swathanthra malayalam computing\n"
 "Language-Team: \n"
@@ -71,29 +71,17 @@ msgstr "നിങ്ങള്‍ക്കുറപ്പില്ലെങ്ക
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid "Keep \"administrative\" database passwords in debconf?"
-msgid "Keep \"administrative\" database passwords?"
-msgstr "\"ഭരണ\" ഡാറ്റാബേസ് അടയാളവാക്കുകള്‍ ഡെബ്കോണ്‍ഫില്‍ സൂക്ഷിയ്ക്കണോ?"
+msgid "Remember database passwords permanently in debconf?"
+msgstr ""
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "By default, you will be prompted for all administrator-level database "
-#| "passwords when you configure, upgrade, or remove applications with "
-#| "dbconfig-common.  These passwords will not be stored in debconf for any "
-#| "longer than they are needed."
 msgid ""
-"By default, you will be prompted for all administrator-level database "
-"passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common. These passwords will be stored in debconf's configuration database "
-"only for as long as they are needed."
+"When you configure, upgrade, or remove applications with dbconfig-common, "
+"administrator-level database passwords are needed. By default, these "
+"passwords are not stored, so you will be prompted for them each time."
 msgstr ""
-"dbconfig-common ഉപയോഗിച്ച് നിങ്ങള്‍ പ്രയോഗങ്ങള്‍ ക്രമീകരിയ്ക്കുകയോ പുതുക്കുകയോ അല്ലെങ്കില്‍ നീക്കം "
-"ചെയ്യുകയോ ആണെങ്കില്‍ ഭരണ-തലത്തിലുള്ള ഡാറ്റാബേസ് അടയാളവാക്കുകള്‍ക്കായി സൂചന നല്‍കുന്നതായിരിയ്ക്കും. "
-"ഈ അടയാളവാക്കുകള്‍ ആവശ്യമുള്ളതില്‍ കൂടുതല്‍ സമയത്തേയ്ക്ക് ഡെബ്കോണ്‍ഫില്‍ സൂക്ഷിയ്ക്കുന്നതല്ല, ഇതാണ് ഡിഫാള്‍ട്ട്."
 
 #. Type: boolean
 #. Description
@@ -105,9 +93,9 @@ msgstr ""
 #| "protected by unix file permissions, though this is less secure and thus "
 #| "not the default setting."
 msgid ""
-"This behavior can be disabled, in which case the passwords will remain in "
-"the debconf database. This database is protected by Unix file permissions, "
-"though this is less secure and thus not the default setting."
+"Alternatively the passwords can be permanently remembered in the debconf "
+"database (which is protected by Unix file permissions), though this is less "
+"secure and thus not the default setting."
 msgstr ""
 "ഈ പെരുമാറ്റം പ്രാവര്‍ത്തികമല്ലാതാക്കാം, അങ്ങനെയുള്ള സന്ദര്‍ഭങ്ങളില്‍ അടയാളവാക്കുകള്‍ ഡെബ്കോണ്‍ഫ് "
 "അടയാളവാക്ക് ഡാറ്റാബേസില്‍ തന്നെയിരിയ്ക്കും. ഡെബ്കോണ്‍ഫ് അടയാളവാക്ക് ഡാറ്റാവേസ് യുണിക്സ് ഫയല്‍ "
@@ -1284,6 +1272,28 @@ msgstr ""
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr ""
+
+#, fuzzy
+#~| msgid "Keep \"administrative\" database passwords in debconf?"
+#~ msgid "Keep \"administrative\" database passwords?"
+#~ msgstr "\"ഭരണ\" ഡാറ്റാബേസ് അടയാളവാക്കുകള്‍ ഡെബ്കോണ്‍ഫില്‍ സൂക്ഷിയ്ക്കണോ?"
+
+#, fuzzy
+#~| msgid ""
+#~| "By default, you will be prompted for all administrator-level database "
+#~| "passwords when you configure, upgrade, or remove applications with "
+#~| "dbconfig-common.  These passwords will not be stored in debconf for any "
+#~| "longer than they are needed."
+#~ msgid ""
+#~ "By default, you will be prompted for all administrator-level database "
+#~ "passwords when you configure, upgrade, or remove applications with "
+#~ "dbconfig-common. These passwords will be stored in debconf's "
+#~ "configuration database only for as long as they are needed."
+#~ msgstr ""
+#~ "dbconfig-common ഉപയോഗിച്ച് നിങ്ങള്‍ പ്രയോഗങ്ങള്‍ ക്രമീകരിയ്ക്കുകയോ പുതുക്കുകയോ അല്ലെങ്കില്‍ "
+#~ "നീക്കം ചെയ്യുകയോ ആണെങ്കില്‍ ഭരണ-തലത്തിലുള്ള ഡാറ്റാബേസ് അടയാളവാക്കുകള്‍ക്കായി സൂചന "
+#~ "നല്‍കുന്നതായിരിയ്ക്കും. ഈ അടയാളവാക്കുകള്‍ ആവശ്യമുള്ളതില്‍ കൂടുതല്‍ സമയത്തേയ്ക്ക് ഡെബ്കോണ്‍ഫില്‍ "
+#~ "സൂക്ഷിയ്ക്കുന്നതല്ല, ഇതാണ് ഡിഫാള്‍ട്ട്."
 
 #~ msgid ""
 #~ "If you know that you do want to keep this database, or if you want to "

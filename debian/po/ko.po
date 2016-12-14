@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-12-16 21:24+0100\n"
+"POT-Creation-Date: 2016-12-14 22:03+0100\n"
 "PO-Revision-Date: 2015-05-20 09:42+0900\n"
 "Last-Translator: Changwoo Ryu <cwryu@debian.org>\n"
 "Language-Team: Korean <debian-l10n-korean@lists.debian.org>\n"
@@ -59,29 +59,30 @@ msgstr "잘 모르겠으면 이 옵션을 선택하지 마십시오."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-msgid "Keep \"administrative\" database passwords?"
-msgstr "\"관리자용\" 데이터베이스 암호를 debconf에 저장해 두시겠습니까?"
-
-#. Type: boolean
-#. Description
-#: ../dbconfig-common.templates:3001
-msgid ""
-"By default, you will be prompted for all administrator-level database "
-"passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common. These passwords will be stored in debconf's configuration database "
-"only for as long as they are needed."
+msgid "Remember database passwords permanently in debconf?"
 msgstr ""
-"기본값을 사용하는 경우에는 dbconfig-common을 통해 응용프로그램을 설정하거나, "
-"업그레이드하거나, 제거할 때마다 관리자용 데이터베이스의 암호를 물어봅니다. 암"
-"호는 debconf의 설정 데이터베이스에 저장하지 않습니다."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid ""
-"This behavior can be disabled, in which case the passwords will remain in "
-"the debconf database. This database is protected by Unix file permissions, "
-"though this is less secure and thus not the default setting."
+"When you configure, upgrade, or remove applications with dbconfig-common, "
+"administrator-level database passwords are needed. By default, these "
+"passwords are not stored, so you will be prompted for them each time."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:3001
+#, fuzzy
+#| msgid ""
+#| "This behavior can be disabled, in which case the passwords will remain in "
+#| "the debconf database. This database is protected by Unix file "
+#| "permissions, though this is less secure and thus not the default setting."
+msgid ""
+"Alternatively the passwords can be permanently remembered in the debconf "
+"database (which is protected by Unix file permissions), though this is less "
+"secure and thus not the default setting."
 msgstr ""
 "이 기본 방식과 다르게 하면, 이 암호를 debconf 설정 데이터베이스에 저장합니"
 "다. 이 설정 데이터베이스는 유닉스 파일 권한을 통해 보호되지만, 보안상 덜 안전"
@@ -1148,3 +1149,16 @@ msgstr ""
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "PostgreSQL에서 빈 문자열 암호는 지원하지 않습니다"
+
+#~ msgid "Keep \"administrative\" database passwords?"
+#~ msgstr "\"관리자용\" 데이터베이스 암호를 debconf에 저장해 두시겠습니까?"
+
+#~ msgid ""
+#~ "By default, you will be prompted for all administrator-level database "
+#~ "passwords when you configure, upgrade, or remove applications with "
+#~ "dbconfig-common. These passwords will be stored in debconf's "
+#~ "configuration database only for as long as they are needed."
+#~ msgstr ""
+#~ "기본값을 사용하는 경우에는 dbconfig-common을 통해 응용프로그램을 설정하거"
+#~ "나, 업그레이드하거나, 제거할 때마다 관리자용 데이터베이스의 암호를 물어봅"
+#~ "니다. 암호는 debconf의 설정 데이터베이스에 저장하지 않습니다."

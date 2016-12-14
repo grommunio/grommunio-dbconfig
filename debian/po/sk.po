@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-12-16 21:24+0100\n"
+"POT-Creation-Date: 2016-12-14 22:03+0100\n"
 "PO-Revision-Date: 2009-02-06 17:11+0100\n"
 "Last-Translator: Ivan Masár <helix84@centrum.sk>\n"
 "Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
@@ -63,28 +63,17 @@ msgstr "Ak si nie ste istý, nemali by ste voliť túto možnosť."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-msgid "Keep \"administrative\" database passwords?"
-msgstr "Udržiavať „správcovské“ heslá k databáze?"
+msgid "Remember database passwords permanently in debconf?"
+msgstr ""
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "By default, you will be prompted for all administrator-level database "
-#| "passwords when you configure, upgrade, or remove applications with "
-#| "dbconfig-common.  These passwords will not be stored in the configuration "
-#| "database (debconf) for any longer than they are needed."
 msgid ""
-"By default, you will be prompted for all administrator-level database "
-"passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common. These passwords will be stored in debconf's configuration database "
-"only for as long as they are needed."
+"When you configure, upgrade, or remove applications with dbconfig-common, "
+"administrator-level database passwords are needed. By default, these "
+"passwords are not stored, so you will be prompted for them each time."
 msgstr ""
-"Štandardne sa bude dbconfig-common pýtať na všetky heslá k databáze úrovne "
-"správca pri konfigurácii, aktualizácii alebo odoberaní aplikácií pomocou "
-"dbconfig-common. Tieto heslá sa nebudú ukladať v konfiguračnej databáze "
-"(debconf) dlhšie, než bude potrebné."
 
 #. Type: boolean
 #. Description
@@ -95,9 +84,9 @@ msgstr ""
 #| "the database.  That database is protected by Unix file permissions, "
 #| "though this is less secure and thus not the default setting."
 msgid ""
-"This behavior can be disabled, in which case the passwords will remain in "
-"the debconf database. This database is protected by Unix file permissions, "
-"though this is less secure and thus not the default setting."
+"Alternatively the passwords can be permanently remembered in the debconf "
+"database (which is protected by Unix file permissions), though this is less "
+"secure and thus not the default setting."
 msgstr ""
 "Toto správanie je možné vypnúť. V tom prípade heslá zostanú v databáze. "
 "Databázu hesiel chránia unixové povolenia prístupu k súborom, hoci je to "
@@ -1240,6 +1229,26 @@ msgstr ""
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "PostgreSQL nepodporuje prázdne heslá."
+
+#~ msgid "Keep \"administrative\" database passwords?"
+#~ msgstr "Udržiavať „správcovské“ heslá k databáze?"
+
+#, fuzzy
+#~| msgid ""
+#~| "By default, you will be prompted for all administrator-level database "
+#~| "passwords when you configure, upgrade, or remove applications with "
+#~| "dbconfig-common.  These passwords will not be stored in the "
+#~| "configuration database (debconf) for any longer than they are needed."
+#~ msgid ""
+#~ "By default, you will be prompted for all administrator-level database "
+#~ "passwords when you configure, upgrade, or remove applications with "
+#~ "dbconfig-common. These passwords will be stored in debconf's "
+#~ "configuration database only for as long as they are needed."
+#~ msgstr ""
+#~ "Štandardne sa bude dbconfig-common pýtať na všetky heslá k databáze "
+#~ "úrovne správca pri konfigurácii, aktualizácii alebo odoberaní aplikácií "
+#~ "pomocou dbconfig-common. Tieto heslá sa nebudú ukladať v konfiguračnej "
+#~ "databáze (debconf) dlhšie, než bude potrebné."
 
 #~ msgid ""
 #~ "If you know that you do want to keep this database, or if you want to "

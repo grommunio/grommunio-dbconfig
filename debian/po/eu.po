@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common-eu-1.8.58\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-12-16 21:24+0100\n"
+"POT-Creation-Date: 2016-12-14 22:03+0100\n"
 "PO-Revision-Date: 2015-12-30 22:41+0100\n"
 "Last-Translator: Iñaki Larrañaga Murgoitio <dooteo@zundan.com>\n"
 "Language-Team: Basque <debian-l10n-basque@lists.debian.org>\n"
@@ -71,30 +71,30 @@ msgstr "Ziur ez bazaude, ez zenuke aukera hau hautatu beharko."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-msgid "Keep \"administrative\" database passwords?"
-msgstr "Mantendu datu-basearen 'administratzaile'-en pasahitzak?"
-
-#. Type: boolean
-#. Description
-#: ../dbconfig-common.templates:3001
-msgid ""
-"By default, you will be prompted for all administrator-level database "
-"passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common. These passwords will be stored in debconf's configuration database "
-"only for as long as they are needed."
+msgid "Remember database passwords permanently in debconf?"
 msgstr ""
-"Lehenetsi gisa, 'dbconfig-common' tresnarekin aplikazioak konfiguratzean, "
-"bertsio-berritzean edo kentzean administratzaile-mailako datu-basearen "
-"pasahitzak eskatuko zaizkizu. Pasahitz hauek debconf-en konfigurazioaren "
-"datu-basean gordetzen dira behar diren heinean."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid ""
-"This behavior can be disabled, in which case the passwords will remain in "
-"the debconf database. This database is protected by Unix file permissions, "
-"though this is less secure and thus not the default setting."
+"When you configure, upgrade, or remove applications with dbconfig-common, "
+"administrator-level database passwords are needed. By default, these "
+"passwords are not stored, so you will be prompted for them each time."
+msgstr ""
+
+#. Type: boolean
+#. Description
+#: ../dbconfig-common.templates:3001
+#, fuzzy
+#| msgid ""
+#| "This behavior can be disabled, in which case the passwords will remain in "
+#| "the debconf database. This database is protected by Unix file "
+#| "permissions, though this is less secure and thus not the default setting."
+msgid ""
+"Alternatively the passwords can be permanently remembered in the debconf "
+"database (which is protected by Unix file permissions), though this is less "
+"secure and thus not the default setting."
 msgstr ""
 "Portaera hau desgai daiteke, kasu horretan pasahitzak debconf-en datu-basean "
 "gordeko dira. Datu-base hori Unix-eko fitxategien baimenekin babestuta "
@@ -1163,6 +1163,20 @@ msgstr ""
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "Ez dira pasahitz hutsak onartzen PostgreSQL-rekin"
+
+#~ msgid "Keep \"administrative\" database passwords?"
+#~ msgstr "Mantendu datu-basearen 'administratzaile'-en pasahitzak?"
+
+#~ msgid ""
+#~ "By default, you will be prompted for all administrator-level database "
+#~ "passwords when you configure, upgrade, or remove applications with "
+#~ "dbconfig-common. These passwords will be stored in debconf's "
+#~ "configuration database only for as long as they are needed."
+#~ msgstr ""
+#~ "Lehenetsi gisa, 'dbconfig-common' tresnarekin aplikazioak konfiguratzean, "
+#~ "bertsio-berritzean edo kentzean administratzaile-mailako datu-basearen "
+#~ "pasahitzak eskatuko zaizkizu. Pasahitz hauek debconf-en konfigurazioaren "
+#~ "datu-basean gordetzen dira behar diren heinean."
 
 #~ msgid ""
 #~ "If you know that you do want to keep this database, or if you want to "

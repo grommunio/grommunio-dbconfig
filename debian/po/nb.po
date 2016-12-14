@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common_nb\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-12-16 21:24+0100\n"
+"POT-Creation-Date: 2016-12-14 22:03+0100\n"
 "PO-Revision-Date: 2009-02-06 20:30+0100\n"
 "Last-Translator: Bjørn Steensrud <bsteensr@skogkatt.homelinux.org>\n"
 "Language-Team: Norwegian Bokmål <i18n-nb@lister.ping.uio.no>\n"
@@ -67,27 +67,17 @@ msgstr "Hvis du er usikker bør du ikke slå på dette."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-msgid "Keep \"administrative\" database passwords?"
-msgstr "Skal «administrative» database-passord beholdes?"
+msgid "Remember database passwords permanently in debconf?"
+msgstr ""
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "By default, you will be prompted for all administrator-level database "
-#| "passwords when you configure, upgrade, or remove applications with "
-#| "dbconfig-common.  These passwords will not be stored in the configuration "
-#| "database (debconf) for any longer than they are needed."
 msgid ""
-"By default, you will be prompted for all administrator-level database "
-"passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common. These passwords will be stored in debconf's configuration database "
-"only for as long as they are needed."
+"When you configure, upgrade, or remove applications with dbconfig-common, "
+"administrator-level database passwords are needed. By default, these "
+"passwords are not stored, so you will be prompted for them each time."
 msgstr ""
-"Når du setter opp, oppgraderer eller fjerner programmer med dbconfig-common, "
-"får du som standard spørsmål om alle databasepassord for administrasjon. "
-"Disse passordene blir ikke lagret i debconf lenger enn de trengs."
 
 #. Type: boolean
 #. Description
@@ -98,9 +88,9 @@ msgstr ""
 #| "the database.  That database is protected by Unix file permissions, "
 #| "though this is less secure and thus not the default setting."
 msgid ""
-"This behavior can be disabled, in which case the passwords will remain in "
-"the debconf database. This database is protected by Unix file permissions, "
-"though this is less secure and thus not the default setting."
+"Alternatively the passwords can be permanently remembered in the debconf "
+"database (which is protected by Unix file permissions), though this is less "
+"secure and thus not the default setting."
 msgstr ""
 "Dette kan slås av, slik at passordene blir værende i databasen. Denne "
 "databasen er beskyttet med unix tilgangsrettigheter, selv om dette er mindre "
@@ -1240,6 +1230,26 @@ msgstr ""
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "Tomme passord støttes ikke med PostgreSQL"
+
+#~ msgid "Keep \"administrative\" database passwords?"
+#~ msgstr "Skal «administrative» database-passord beholdes?"
+
+#, fuzzy
+#~| msgid ""
+#~| "By default, you will be prompted for all administrator-level database "
+#~| "passwords when you configure, upgrade, or remove applications with "
+#~| "dbconfig-common.  These passwords will not be stored in the "
+#~| "configuration database (debconf) for any longer than they are needed."
+#~ msgid ""
+#~ "By default, you will be prompted for all administrator-level database "
+#~ "passwords when you configure, upgrade, or remove applications with "
+#~ "dbconfig-common. These passwords will be stored in debconf's "
+#~ "configuration database only for as long as they are needed."
+#~ msgstr ""
+#~ "Når du setter opp, oppgraderer eller fjerner programmer med dbconfig-"
+#~ "common, får du som standard spørsmål om alle databasepassord for "
+#~ "administrasjon. Disse passordene blir ikke lagret i debconf lenger enn de "
+#~ "trengs."
 
 #~ msgid ""
 #~ "If you know that you do want to keep this database, or if you want to "

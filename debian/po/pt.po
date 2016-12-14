@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.6\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-12-16 21:24+0100\n"
+"POT-Creation-Date: 2016-12-14 22:03+0100\n"
 "PO-Revision-Date: 2009-02-22 21:12+0000\n"
 "Last-Translator: Miguel Figueiredo <elmig@debianpt.org>\n"
 "Language-Team: Portuguese <traduz@debianpt.org>\n"
@@ -63,29 +63,19 @@ msgstr "Se não tiver a certeza, você não deve escolher esta opção."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-msgid "Keep \"administrative\" database passwords?"
-msgstr "Manter as palavras-passe da bases de dados \"administrative\"?"
+#, fuzzy
+#| msgid "Keep \"application\" database passwords in debconf?"
+msgid "Remember database passwords permanently in debconf?"
+msgstr "Manter as passwords da bases de dados da \"aplicação\" no debconf?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "By default, you will be prompted for all administrator-level database "
-#| "passwords when you configure, upgrade, or remove applications with "
-#| "dbconfig-common.  These passwords will not be stored in the configuration "
-#| "database (debconf) for any longer than they are needed."
 msgid ""
-"By default, you will be prompted for all administrator-level database "
-"passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common. These passwords will be stored in debconf's configuration database "
-"only for as long as they are needed."
+"When you configure, upgrade, or remove applications with dbconfig-common, "
+"administrator-level database passwords are needed. By default, these "
+"passwords are not stored, so you will be prompted for them each time."
 msgstr ""
-"Por omissão, ser-lhe-ão perguntadas todas as palavras-passe da base de dados "
-"do nível de administrador quando você configurar, actualizar, ou remover "
-"aplicações com o dbconfig-common.  Estas palavras-passe não irão ser "
-"guardadas na base de dados de configuração (debconf) mais tempo do que o "
-"necessário."
 
 #. Type: boolean
 #. Description
@@ -96,9 +86,9 @@ msgstr ""
 #| "the database.  That database is protected by Unix file permissions, "
 #| "though this is less secure and thus not the default setting."
 msgid ""
-"This behavior can be disabled, in which case the passwords will remain in "
-"the debconf database. This database is protected by Unix file permissions, "
-"though this is less secure and thus not the default setting."
+"Alternatively the passwords can be permanently remembered in the debconf "
+"database (which is protected by Unix file permissions), though this is less "
+"secure and thus not the default setting."
 msgstr ""
 "Este comportamento pode ser desligado, e nesse caso as palavras-passe irão "
 "ficar na base de dados.  A base de dados está protegida por permissões de "
@@ -1258,6 +1248,27 @@ msgstr ""
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "O PostgreSQL não suporta palavras-passe vazias"
 
+#~ msgid "Keep \"administrative\" database passwords?"
+#~ msgstr "Manter as palavras-passe da bases de dados \"administrative\"?"
+
+#, fuzzy
+#~| msgid ""
+#~| "By default, you will be prompted for all administrator-level database "
+#~| "passwords when you configure, upgrade, or remove applications with "
+#~| "dbconfig-common.  These passwords will not be stored in the "
+#~| "configuration database (debconf) for any longer than they are needed."
+#~ msgid ""
+#~ "By default, you will be prompted for all administrator-level database "
+#~ "passwords when you configure, upgrade, or remove applications with "
+#~ "dbconfig-common. These passwords will be stored in debconf's "
+#~ "configuration database only for as long as they are needed."
+#~ msgstr ""
+#~ "Por omissão, ser-lhe-ão perguntadas todas as palavras-passe da base de "
+#~ "dados do nível de administrador quando você configurar, actualizar, ou "
+#~ "remover aplicações com o dbconfig-common.  Estas palavras-passe não irão "
+#~ "ser guardadas na base de dados de configuração (debconf) mais tempo do "
+#~ "que o necessário."
+
 #~ msgid ""
 #~ "If you know that you do want to keep this database, or if you want to "
 #~ "handle the removal of this database manually, you should refuse this "
@@ -1436,9 +1447,6 @@ msgstr "O PostgreSQL não suporta palavras-passe vazias"
 
 #~ msgid "If it's of any help, this was the error encountered:"
 #~ msgstr "Se servir de ajuda, este foi o erro encontrado:"
-
-#~ msgid "Keep \"application\" database passwords in debconf?"
-#~ msgstr "Manter as passwords da bases de dados da \"aplicação\" no debconf?"
 
 #~ msgid ""
 #~ "By default, you will be prompted for all application-level database "

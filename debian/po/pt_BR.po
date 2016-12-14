@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.8.51\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-12-16 21:24+0100\n"
+"POT-Creation-Date: 2016-12-14 22:03+0100\n"
 "PO-Revision-Date: 2015-12-19 13:54-0200\n"
 "Last-Translator: Adriano Rafael Gomes <adrianorg@arg.eti.br>\n"
 "Language-Team: Brazilian Portuguese <debian-l10n-portuguese@lists.debian."
@@ -61,30 +61,32 @@ msgstr "Se você está indeciso, você não deveria selecionar esta opção."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-msgid "Keep \"administrative\" database passwords?"
-msgstr "Manter as senhas de administração dos bancos de dados?"
+#, fuzzy
+#| msgid "Keep \"application\" database passwords in debconf?"
+msgid "Remember database passwords permanently in debconf?"
+msgstr "Manter senhas de acesso a banco das aplicações no debconf?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid ""
-"By default, you will be prompted for all administrator-level database "
-"passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common. These passwords will be stored in debconf's configuration database "
-"only for as long as they are needed."
+"When you configure, upgrade, or remove applications with dbconfig-common, "
+"administrator-level database passwords are needed. By default, these "
+"passwords are not stored, so you will be prompted for them each time."
 msgstr ""
-"Por padrão, você será questionado sobre todas as senhas de nível "
-"administrativo dos bancos de dados quando você configura, atualiza ou remove "
-"aplicativos com o dbconfig-common. Essas senhas serão armazenadas no banco "
-"de dados de configuração do debconf somente pelo tempo necessário."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
+#, fuzzy
+#| msgid ""
+#| "This behavior can be disabled, in which case the passwords will remain in "
+#| "the debconf database. This database is protected by Unix file "
+#| "permissions, though this is less secure and thus not the default setting."
 msgid ""
-"This behavior can be disabled, in which case the passwords will remain in "
-"the debconf database. This database is protected by Unix file permissions, "
-"though this is less secure and thus not the default setting."
+"Alternatively the passwords can be permanently remembered in the debconf "
+"database (which is protected by Unix file permissions), though this is less "
+"secure and thus not the default setting."
 msgstr ""
 "Esse comportamento pode ser desabilitado, neste caso as senhas permanecerão "
 "no banco de dados do debconf. Este banco de dados é protegido por permissões "
@@ -1176,6 +1178,21 @@ msgstr ""
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "Senhas em branco não são suportadas pelo PostgreSQL"
 
+#~ msgid "Keep \"administrative\" database passwords?"
+#~ msgstr "Manter as senhas de administração dos bancos de dados?"
+
+#~ msgid ""
+#~ "By default, you will be prompted for all administrator-level database "
+#~ "passwords when you configure, upgrade, or remove applications with "
+#~ "dbconfig-common. These passwords will be stored in debconf's "
+#~ "configuration database only for as long as they are needed."
+#~ msgstr ""
+#~ "Por padrão, você será questionado sobre todas as senhas de nível "
+#~ "administrativo dos bancos de dados quando você configura, atualiza ou "
+#~ "remove aplicativos com o dbconfig-common. Essas senhas serão armazenadas "
+#~ "no banco de dados de configuração do debconf somente pelo tempo "
+#~ "necessário."
+
 #~ msgid ""
 #~ "If you know that you do want to keep this database, or if you want to "
 #~ "handle the removal of this database manually, you should refuse this "
@@ -1330,9 +1347,6 @@ msgstr "Senhas em branco não são suportadas pelo PostgreSQL"
 
 #~ msgid "If it's of any help, this was the error encountered:"
 #~ msgstr "Pode ser útil ver o erro que foi encontrado:"
-
-#~ msgid "Keep \"application\" database passwords in debconf?"
-#~ msgstr "Manter senhas de acesso a banco das aplicações no debconf?"
 
 #~ msgid ""
 #~ "By default, you will be prompted for all application-level database "

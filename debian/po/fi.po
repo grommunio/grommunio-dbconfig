@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2015-12-16 21:24+0100\n"
+"POT-Creation-Date: 2016-12-14 22:03+0100\n"
 "PO-Revision-Date: 2008-03-27 15:12+0200\n"
 "Last-Translator: Esko Arajärvi <edu@iki.fi>\n"
 "Language-Team: Finnish <debian-l10n-finnish@lists.debian.org>\n"
@@ -65,29 +65,17 @@ msgstr "Jos olet epävarma, älä valitse tätä vaihtoehtoa."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid "Keep \"administrative\" database passwords in debconf?"
-msgid "Keep \"administrative\" database passwords?"
-msgstr "Säilytetäänkö tietokantojen ”ylläpitosalasanat” debconfissa?"
+msgid "Remember database passwords permanently in debconf?"
+msgstr ""
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "By default, you will be prompted for all administrator-level database "
-#| "passwords when you configure, upgrade, or remove applications with "
-#| "dbconfig-common.  These passwords will not be stored in debconf for any "
-#| "longer than they are needed."
 msgid ""
-"By default, you will be prompted for all administrator-level database "
-"passwords when you configure, upgrade, or remove applications with dbconfig-"
-"common. These passwords will be stored in debconf's configuration database "
-"only for as long as they are needed."
+"When you configure, upgrade, or remove applications with dbconfig-common, "
+"administrator-level database passwords are needed. By default, these "
+"passwords are not stored, so you will be prompted for them each time."
 msgstr ""
-"Oletuksena ylläpitotason tietokantasalasanoja kysytään asetettaessa, "
-"päivitettäessä ja poistettaessa paketteja dbconfig-commonin avulla. Näitä "
-"salasanoja ei tallenneta debconfiin yhtään pidemmäksi ajaksi kuin tarpeen."
 
 #. Type: boolean
 #. Description
@@ -99,9 +87,9 @@ msgstr ""
 #| "protected by unix file permissions, though this is less secure and thus "
 #| "not the default setting."
 msgid ""
-"This behavior can be disabled, in which case the passwords will remain in "
-"the debconf database. This database is protected by Unix file permissions, "
-"though this is less secure and thus not the default setting."
+"Alternatively the passwords can be permanently remembered in the debconf "
+"database (which is protected by Unix file permissions), though this is less "
+"secure and thus not the default setting."
 msgstr ""
 "Tämä toimintatapa voidaan poistaa käytöstä. Tällöin salasanat säilytetään "
 "debconfin salasanatietokannassa. Salasanatietokanta on suojattu unixin "
@@ -1290,6 +1278,27 @@ msgstr ""
 #: ../dbconfig-common.templates:38001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr ""
+
+#, fuzzy
+#~| msgid "Keep \"administrative\" database passwords in debconf?"
+#~ msgid "Keep \"administrative\" database passwords?"
+#~ msgstr "Säilytetäänkö tietokantojen ”ylläpitosalasanat” debconfissa?"
+
+#, fuzzy
+#~| msgid ""
+#~| "By default, you will be prompted for all administrator-level database "
+#~| "passwords when you configure, upgrade, or remove applications with "
+#~| "dbconfig-common.  These passwords will not be stored in debconf for any "
+#~| "longer than they are needed."
+#~ msgid ""
+#~ "By default, you will be prompted for all administrator-level database "
+#~ "passwords when you configure, upgrade, or remove applications with "
+#~ "dbconfig-common. These passwords will be stored in debconf's "
+#~ "configuration database only for as long as they are needed."
+#~ msgstr ""
+#~ "Oletuksena ylläpitotason tietokantasalasanoja kysytään asetettaessa, "
+#~ "päivitettäessä ja poistettaessa paketteja dbconfig-commonin avulla. Näitä "
+#~ "salasanoja ei tallenneta debconfiin yhtään pidemmäksi ajaksi kuin tarpeen."
 
 #~ msgid ""
 #~ "If you know that you do want to keep this database, or if you want to "
