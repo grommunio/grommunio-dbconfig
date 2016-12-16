@@ -2,15 +2,15 @@
 # Copyright (C) 2010 THE dbconfig-common'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the dbconfig-common package.
 # Eder L. Marques <eder@edermarques.net>, 2011.
-# Adriano Rafael Gomes <adrianorg@arg.eti.br>, 2014-2015.
+# Adriano Rafael Gomes <adrianorg@debian.org>, 2014-2016.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common 1.8.51\n"
+"Project-Id-Version: dbconfig-common 2.0.6\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2016-12-14 22:03+0100\n"
-"PO-Revision-Date: 2015-12-19 13:54-0200\n"
-"Last-Translator: Adriano Rafael Gomes <adrianorg@arg.eti.br>\n"
+"PO-Revision-Date: 2016-12-15 22:36-0200\n"
+"Last-Translator: Adriano Rafael Gomes <adrianorg@debian.org>\n"
 "Language-Team: Brazilian Portuguese <debian-l10n-portuguese@lists.debian."
 "org>\n"
 "Language: pt_BR\n"
@@ -61,10 +61,9 @@ msgstr "Se você está indeciso, você não deveria selecionar esta opção."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
 #| msgid "Keep \"application\" database passwords in debconf?"
 msgid "Remember database passwords permanently in debconf?"
-msgstr "Manter senhas de acesso a banco das aplicações no debconf?"
+msgstr "Memorizar senhas de bancos de dados permanentemente no debconf?"
 
 #. Type: boolean
 #. Description
@@ -74,11 +73,14 @@ msgid ""
 "administrator-level database passwords are needed. By default, these "
 "passwords are not stored, so you will be prompted for them each time."
 msgstr ""
+"Quando você configura, atualiza, ou remove aplicações com dbconfig-common, "
+"são necessárias senhas de bancos de dados com nível de administrador. Por "
+"padrão, essas senhas não são armazenadas, por isso, elas lhe serão "
+"perguntadas a cada vez."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
 #| msgid ""
 #| "This behavior can be disabled, in which case the passwords will remain in "
 #| "the debconf database. This database is protected by Unix file "
@@ -88,10 +90,9 @@ msgid ""
 "database (which is protected by Unix file permissions), though this is less "
 "secure and thus not the default setting."
 msgstr ""
-"Esse comportamento pode ser desabilitado, neste caso as senhas permanecerão "
-"no banco de dados do debconf. Este banco de dados é protegido por permissões "
-"de arquivo Unix, porém isso é menos seguro e portanto não é a configuração "
-"padrão."
+"Alternativamente, as senhas podem ser memorizadas permanentemente no banco "
+"de dados do debconf (o qual é protegido por permissões de arquivo Unix), "
+"porém isso é menos seguro e portanto não é a configuração padrão."
 
 #. Type: boolean
 #. Description

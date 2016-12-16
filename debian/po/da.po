@@ -2,14 +2,14 @@
 # Copyright (C) 2015 dbconfig-common og nedenstående oversættere.
 # This file is distributed under the same license as the  dbconfig-common package.
 # Claus Hindsgaul <claus.hindsgaul@gmail.com>, 2005, 2006.
-# Joe Hansen (joedalton2@yahoo.dk), 2011, 2015.
+# Joe Hansen (joedalton2@yahoo.dk), 2011, 2015, 2016.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2016-12-14 22:03+0100\n"
-"PO-Revision-Date: 2015-10-31 19:25+0200\n"
+"PO-Revision-Date: 2016-12-16 19:25+0200\n"
 "Last-Translator: Joe Hansen <joedalton2@yahoo.dk>\n"
 "Language-Team: Danish <debian-l10n-danish@lists.debian.org>\n"
 "Language: da\n"
@@ -59,7 +59,7 @@ msgstr "Hvis du er usikker, bør du ikke vælge denne indstilling."
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid "Remember database passwords permanently in debconf?"
-msgstr ""
+msgstr "Husk adgangskoder for databasen permanent i debconf?"
 
 #. Type: boolean
 #. Description
@@ -69,24 +69,22 @@ msgid ""
 "administrator-level database passwords are needed. By default, these "
 "passwords are not stored, so you will be prompted for them each time."
 msgstr ""
+"Når du konfigurerer, opgraderer eller fjerner programmer med dbconfig-"
+"common, så er adgangskoder for databasen på administratorniveau krævet. "
+"Som standard lagres disse adgangskoder ikke, så du vil blive spurgt "
+"hver gang."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "This behavior can be disabled, in which case the passwords will remain in "
-#| "the debconf database. This database is protected by Unix file "
-#| "permissions, though this is less secure and thus not the default setting."
 msgid ""
 "Alternatively the passwords can be permanently remembered in the debconf "
 "database (which is protected by Unix file permissions), though this is less "
 "secure and thus not the default setting."
 msgstr ""
-"Denne fremgangsmåde kan deaktiveres, således at adgangskoderne bliver "
-"opbevaret i debconf-databasen. Denne database er beskyttet med unix-"
-"filrettigheder, hvilket er mindre sikkert og er derfor ikke "
-"standardindstillingen."
+"Alternativt kan adgangskoderne huskes permanent i debconf-databasen (som "
+"er beskyttet med Unix-filrettigheder), selvom dette er mindre sikkert og "
+"derfor ikke er standardindstillingen."
 
 #. Type: boolean
 #. Description
@@ -254,14 +252,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
-#| msgid ""
-#| "If you choose this option, dbconfig-common will check if ${pkg} provided "
-#| "scripts and database commands to undo package specific operations and run "
-#| "them if they exist. Then it will ask if you want to purge the database "
-#| "and revoke the standard privileges for the user of ${pkg}. If you don't "
-#| "want any of this, or if you want to handle this manually, you should "
-#| "refuse this option."
 msgid ""
 "If you choose this option, dbconfig-common will check if ${pkg} provided "
 "scripts and database commands to undo package specific operations and run "
@@ -270,12 +260,13 @@ msgid ""
 "don't want any of this, or if you want to handle this manually, you should "
 "refuse this option."
 msgstr ""
-"Hvis du vælger denne indstilling, så vil dbconfig-common kontroller om "
-"${pkg} tilbydte skripter og databasekommandoer til at genskabe specifikke "
-"operationer og køre dem, hvis de findes. Så vil du blive spurgt om du ønsker "
-"at fjerne databasen og tilbagekalde standardprivilegierne for brugeren af "
-"${pkg}. Hvis du ikke ønsker noget af dette, eller hvis du ønkser at håndtere "
-"det manuelt, så skal du afvise denne indstilling."
+"Hvis du vælger denne indstilling, så vil dbconfig-common kontrollere for "
+"skripter og databasekommandoer til at genskabe specifikke operationer "
+"tilbudt af ${pkg} og køre dem, hvis de findes. Så vil du blive spurgt, "
+"om du ønsker at slette ${pkg}-databasen og tilbagekalde "
+"standardprivilegierne for brugeren af ${pkg}. Hvis du ikke ønsker noget "
+"af dette, eller hvis du ønsker at håndtere det manuelt, så skal du afvise "
+"denne indstilling."
 
 #. Type: select
 #. Description
@@ -306,40 +297,36 @@ msgid ""
 "the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
 "to select it."
 msgstr ""
+"Hvis andre databasetyper er understøttet af ${pkg}, men ikke vist her, "
+"så er årsagen til udeladelsen at de tilsvarende pakker for "
+"dbconfig-<database type> ikke er installeret. Hvis du ved, at du ønsker "
+"at pakken skal bruge en anden understøttet databasetype, så er din bedste "
+"mulighed at gå tilbage ud af spørgsmålene for dbconfig-common og udelade "
+"assistance for dbconfig-common for denne pakke for nu. Installer din "
+"foretrukne indstilling  dbconfig-<database type> fra listen i "
+"pakkeafhængighederne og så »dpkg-reconfigure ${pkg}« for at vælge den."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid "Purge the database for ${pkg}?"
 msgid "Delete the database for ${pkg}?"
-msgstr "Ønsker du at slette databasen for ${pkg} helt?"
+msgstr "Slet databasen for ${pkg}?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer need the database for ${pkg} and the privileges of the "
-#| "database user of ${pkg}, you can choose to remove the database and revoke "
-#| "the privileges now."
 msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
 "database user of ${pkg}, you can choose to delete the database and revoke "
 "the privileges now."
 msgstr ""
 "Hvis du ikke længere får brug for databasen til ${pkg} og privilegierne for "
-"databasebrugeren for ${pkg}, så kan du vælge at fjerne databasen og "
+"databasebrugeren for ${pkg}, så kan du vælge at slette databasen og "
 "tilbagekalde privilegierne nu."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer have need of the data being stored by ${pkg}, you should "
-#| "choose this option. If you want to keep this data, or if you would rather "
-#| "handle this process manually, you should refuse this option."
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
 "choose this option. If you want to keep this data, or if you would rather "
@@ -349,7 +336,7 @@ msgstr ""
 "Hvis du ikke længere har brug for de data, der opbevares af ${pkg}, bør du "
 "vælge denne valgmulighed. Hvis du vil beholde disse data til en anden gang, "
 "eller hvis du hellere vil håndtere denne proces selv, skal du afvise denne "
-"valgmulighed."
+"valgmulighed. Uanset valget vil det ikke påvirke dine andre databaser."
 
 #. Type: boolean
 #. Description
@@ -1177,17 +1164,3 @@ msgstr ""
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "Tomme adgangskoder er ikke understøttet af PostgreSQL"
 
-#~ msgid "Keep \"administrative\" database passwords?"
-#~ msgstr "Opbevar adgangskoder for databaseadministration?"
-
-#~ msgid ""
-#~ "By default, you will be prompted for all administrator-level database "
-#~ "passwords when you configure, upgrade, or remove applications with "
-#~ "dbconfig-common. These passwords will be stored in debconf's "
-#~ "configuration database only for as long as they are needed."
-#~ msgstr ""
-#~ "Du vil som udgangspunkt blive spurgt om alle databaseadgangskoder på "
-#~ "administratorniveau, når du konfigurerer, opgraderer eller fjerner "
-#~ "programmer med dbconfig-common. Disse adgangskoder vil ikke blive "
-#~ "opbevaret i konfigurationsdatabasen (debconf) længere end højst "
-#~ "nødvendigt."

@@ -1,37 +1,32 @@
 # Slovak translation for dbconfig-common debconf template.
-# Copyright (C) YEAR PACKAGE.
+# Copyright (C) 2016 dbconfig-common.
 # This file is distributed under the same license as the dbconfig-common package.
-# Ivan Masár <helix84@centrum.sk>, 2007, 2009.
-#
+# Ivan Masár <helix84@centrum.sk>, 2007, 2009, 2016.
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
+"Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2016-12-14 22:03+0100\n"
-"PO-Revision-Date: 2009-02-06 17:11+0100\n"
+"PO-Revision-Date: 2016-12-15 12:00+0200\n"
 "Last-Translator: Ivan Masár <helix84@centrum.sk>\n"
-"Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
+"Language-Team: x\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Virtaal 0.7.1\n"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:2001
 msgid "Will this server be used to access remote databases?"
-msgstr "Bude sa z tohto systému pristupovať k vzdialeným databázam?"
+msgstr ""
+"Bude sa z tohto systému pristupovať k vzdialeným databázam?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:2001
-#, fuzzy
-#| msgid ""
-#| "For the database types that support it, dbconfig-common includes support "
-#| "for configuring databases on remote systems.  When installing a package's "
-#| "database via dbconfig-common, the questions related to remote "
-#| "configuration are asked with a priority such that they are skipped for "
-#| "most systems."
 msgid ""
 "For the database types that support it, dbconfig-common includes support for "
 "configuring databases on remote systems. When installing a package's "
@@ -51,8 +46,8 @@ msgid ""
 "questions related to remote database configuration when you install new "
 "packages."
 msgstr ""
-"Ak vyberiete túto možnosť, štandardné chovanie bude pýtať sa otázky týkajúce "
-"sa konfigurácie vzdialenej databázy počas inštalácie nových balíkov."
+"Ak vyberiete túto možnosť, štandardné správanie bude pýtať sa otázky "
+"týkajúce sa konfigurácie vzdialenej databázy počas inštalácie nových balíkov."
 
 #. Type: boolean
 #. Description
@@ -64,7 +59,7 @@ msgstr "Ak si nie ste istý, nemali by ste voliť túto možnosť."
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid "Remember database passwords permanently in debconf?"
-msgstr ""
+msgstr "Pamätať si heslá k databázam trvale v debconf?"
 
 #. Type: boolean
 #. Description
@@ -74,32 +69,26 @@ msgid ""
 "administrator-level database passwords are needed. By default, these "
 "passwords are not stored, so you will be prompted for them each time."
 msgstr ""
+"Pri konfigurácii, aktualizácii alebo odstraňovaní aplikácie pomocou dbconfig-"
+"common sú potrebné heslá k databáze na úrovni správcu. V predvolenom "
+"nastavení sa tieto heslá neukladajú, takže budete vždy vyzvaní, aby ste ich "
+"zadali."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "This behavior can be disabled, in which case the passwords will remain in "
-#| "the database.  That database is protected by Unix file permissions, "
-#| "though this is less secure and thus not the default setting."
 msgid ""
 "Alternatively the passwords can be permanently remembered in the debconf "
 "database (which is protected by Unix file permissions), though this is less "
 "secure and thus not the default setting."
 msgstr ""
-"Toto správanie je možné vypnúť. V tom prípade heslá zostanú v databáze. "
-"Databázu hesiel chránia unixové povolenia prístupu k súborom, hoci je to "
-"menej bezpečné a preto to nie je štandardné nastavenie."
+"Namiesto toho je možné si heslá trvale zapamätať v databáze debconf (ktorú "
+"chránia unixové povolenia prístupu k súborom), aj keď to je menej bezpečné a "
+"preto to nie je štandardné nastavenie."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "If you would rather not be bothered for an administrative password every "
-#| "time you upgrade a database application with dbconfig-common, you should "
-#| "choose this option.  Otherwise, you should refuse this option."
 msgid ""
 "If you would rather not be bothered for an administrative password every "
 "time you upgrade a database application with dbconfig-common, you should "
@@ -118,10 +107,6 @@ msgstr "Konfigurovať databázu balíka ${pkg} pomocou dbconfig-common?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
-#| msgid ""
-#| "The ${pkg} package must have a database installed and configured before "
-#| "it can be used.  This can be optionally handled with dbconfig-common."
 msgid ""
 "The ${pkg} package must have a database installed and configured before it "
 "can be used. This can be optionally handled with dbconfig-common."
@@ -132,12 +117,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
-#, fuzzy
-#| msgid ""
-#| "If you are an advanced database administrator and know that you want to "
-#| "perform this configuration manually, or if your database has already been "
-#| "installed and configured, you should refuse this option.  Details on what "
-#| "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
 msgid ""
 "If you are an advanced database administrator and know that you want to "
 "perform this configuration manually, or if your database has already been "
@@ -174,11 +153,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:5001
-#, fuzzy
-#| msgid ""
-#| "If you wish to reinstall the database for ${pkg}, you should select this "
-#| "option.  If you do not wish to do so (if you are reconfiguring the "
-#| "package for unrelated reasons), you should not select this option."
 msgid ""
 "If you wish to reinstall the database for ${pkg}, you should select this "
 "option. If you do not wish to do so (if you are reconfiguring the package "
@@ -197,6 +171,9 @@ msgid ""
 "questions. In that case a backup of the original database is made in /var/"
 "tmp/."
 msgstr ""
+"Upozornenie: Ak ste sa rozhodli databázu reinštalovať a nainštalujte ju pod "
+"názvom, ktorý už existuje, stará databáza bude bez ďalších otázok zrušená. V "
+"takom prípade sa vykoná záloha pôvodnej databázy do /var/tmp/."
 
 #. Type: boolean
 #. Description
@@ -206,6 +183,9 @@ msgid ""
 "be removed. If you change the name of the user that connects to the "
 "database, the privileges of the original user will not be revoked."
 msgstr ""
+"Upozornenie: Ak zmeníte názov databázy, stará databáza nebudú odstránená. Ak "
+"zmeníte meno používateľa, ktorý sa pripája k databáze, nebude oprávnenia "
+"pôvodného používateľa nebudú odvolané."
 
 #. Type: boolean
 #. Description
@@ -216,11 +196,6 @@ msgstr "Vykonať aktualizáciu databázy balíka ${pkg} pomocou dbconfig-common?
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
-#, fuzzy
-#| msgid ""
-#| "According to the maintainer for this package, database upgrade operations "
-#| "need to be performed on ${pkg}.  Typically, this is due to changes in how "
-#| "a new upstream version of the package needs to store its data."
 msgid ""
 "According to the maintainer for this package, database upgrade operations "
 "need to be performed on ${pkg}. Typically, this is due to changes in how a "
@@ -233,12 +208,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:6001
-#, fuzzy
-#| msgid ""
-#| "If you want to handle this process manually, you should refuse this "
-#| "option.  Otherwise, you should choose this option. During the upgrade, a "
-#| "backup of the database will be made in /var/cache/dbconfig-common/"
-#| "backups, from which the database can be restored in the case of problems."
 msgid ""
 "If you want to handle this process manually, you should refuse this option. "
 "Otherwise, you should choose this option. During the upgrade, a backup of "
@@ -259,27 +228,24 @@ msgstr "Dekonfigurovať databázu balíka ${pkg} pomocou dbconfig-common?"
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
-#| msgid ""
-#| "Since you are removing ${pkg}, it's possible that you no longer want the "
-#| "underlying database."
 msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database and the privileges for the user associated with this "
 "package."
 msgstr ""
 "Keďže odstraňujete balík ${pkg}, je možné, že už nebudete potrebovať "
-"databázu, ktorú používal."
+"databázu, ktorú používal a oprávnenia používateľa súvisiaceho s týmto "
+"balíkom."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
-#| msgid "If you like, database removal can be handled with dbconfig-common."
 msgid ""
 "Please choose whether database removal and privilege revocation should be "
 "handled with dbconfig-common."
-msgstr "Ak si želáte, o odstránenie databázy sa môže postarať dbconfig-common."
+msgstr ""
+"Prosím, zvoľte, čo sa o odstránenie databázy a odvolanie oprávnená "
+"používateľa má postarať dbconfig-common."
 
 #. Type: boolean
 #. Description
@@ -292,6 +258,12 @@ msgid ""
 "don't want any of this, or if you want to handle this manually, you should "
 "refuse this option."
 msgstr ""
+"Ak zvolíte túto možnosť, dbconfig-common skontroluje, či ${pkg} obsahoval "
+"skripty skripty a príkazy databázy na vrátenie operácií balíka a ak "
+"existujú, spustí ich. Potom sa spýta, či chcete odstrániť databázu  balíka "
+"${pkg} a odvolať štandardné oprávnenia používateľa balíka ${pkg}. Ak nič z "
+"toho nechcete alebo ak to chcete urobiť ručne, mali by ste túto možnosť "
+"odmietnuť."
 
 #. Type: select
 #. Description
@@ -322,37 +294,35 @@ msgid ""
 "the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
 "to select it."
 msgstr ""
+"Ak ${pkg} podporuje ďalšie typy databáz, ktoré tu nie sú zobrazené, dôvodom "
+"ich vynechania je, že zodpovedajúce balíky dbconfig-<typ databázy> nie sú "
+"nainštalované. Ak viete, že chcete, aby balík použil iný podporovaný typ "
+"databázy, najlepšou možnosťou je vycúvať z otázok dbconfig-common a nateraz "
+"nepoužiť ponúkanú pomoc dbconfig-common pomoc s týmto balíkom. Zo zoznamu "
+"závislostí balíka nainštalujte preferovanú možnosť dbconfig-<typ databázy> a "
+"potom ju vyberte spustením „dpkg-reconfigure ${pkg}“."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid "Do you want to purge the database for ${pkg}?"
 msgid "Delete the database for ${pkg}?"
-msgstr "Chcete odstrániť obsah databázy balíka ${pkg}?"
+msgstr "Odstrániť databázu balíka ${pkg}?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer need the database for ${pkg}, you can choose to remove "
-#| "it now."
 msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
 "database user of ${pkg}, you can choose to delete the database and revoke "
 "the privileges now."
 msgstr ""
-"Ak už nebudete potrebovať databázu ${pkg}, teraz máte možnosť ju odstrániť."
+"Ak už nebudete potrebovať databázu ${pkg} a oprávnenia databázového "
+"používateľa balíka ${pkg}, teraz máte možnosť databázu odstrániť a "
+"oprávnenia odvolať."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer have need of the data being stored by ${pkg}, you should "
-#| "choose this option.  If you want to keep this data, or if you would "
-#| "rather handle this process manually, you should refuse this option."
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
 "choose this option. If you want to keep this data, or if you would rather "
@@ -361,25 +331,18 @@ msgid ""
 msgstr ""
 "Ak už nebudete potrebovať dáta, ktoré používal balík ${pkg}, mali by ste "
 "zvoliť túto možnosť. Ak chcete tieto dáta zachovať na inokedy alebo sa o to "
-"chcete postarať manuálne, mali by ste túto možnosť odmietnuť."
+"chcete postarať manuálne, mali by ste túto možnosť odmietnuť. V každom "
+"prípade to nebude mať vplyv na vaše ďalšie databázy."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:10001
-#, fuzzy
-#| msgid "Do you want to back up the database for ${pkg} before upgrading?"
 msgid "Back up the database for ${pkg} before upgrading?"
-msgstr "Chcete zálohovať databázu balíka ${pkg} predtým, než ho aktualizujete?"
+msgstr "Zálohovať databázu balíka ${pkg} predtým, než ho aktualizujete?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:10001
-#, fuzzy
-#| msgid ""
-#| "The underlying database for ${pkg} needs to be upgraded as part of the "
-#| "installation process.  Just in case, the database can be backed up before "
-#| "this is done, so that if something goes wrong, you can revert to the "
-#| "previous package version and repopulate the database."
 msgid ""
 "The underlying database for ${pkg} needs to be upgraded as part of the "
 "installation process. Just in case, the database can be backed up before "
@@ -491,6 +454,23 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
+"Našťastie ${dbfile} by mal obsahovať zálohu databázy vytvorenú tesne pred "
+"aktualizáciou (ak sa chyba nevyskytla priamo počas vytvárania zálohy - v tom "
+"prípade by sa neaplikovali žiadne zmeny databázy). Máte nasledovné "
+"možnosti:\n"
+" * abort (zrušiť) - Spôsobí zlyhanie operácie. Budete musieť prejsť\n"
+"   na nižšiu verziu, reinštalovať a znovu nakonfigurovať tento balík\n"
+"   alebo inak manuálne zasiahnuť, aby ste mohli pokračovať v jeho\n"
+"   používaní. To zvyčajne ovplyvní aj vašu schopnosť inštalovať\n"
+"   iné balíky do vyriešenia zlyhanej inštalácie.\n"
+" * retry (skúsiť znova) - Znova sa vás spýta všetky konfiguračné\n"
+"   otázky (vrátane tých, ktoré sa pôvodne nezobrazili kvôli priorite\n"
+"   debconf) a znova sa pokúsi vykonať operáciu.\n"
+" * retry (skúsiť znova a preskočiť otázky) - Okamžite sa pokúsi\n"
+"   zopakovať s preskočením všetkých otázok. To zvyčajne pomôže iba\n"
+"   v prípade, že ste od výskytu chyby vyriešili jej príčinu.\n"
+" * ignore (ignorovať) - Pokračuje v operácii a ignoruje chyby\n"
+"   dbconfig-common. To zvyčajne ponechá balík bez funkčnej databázy."
 
 #. Type: select
 #. Description
@@ -526,6 +506,20 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
+"Máte nasledovné možnosti:\n"
+" * abort (zrušiť) - Spôsobí zlyhanie operácie. Budete musieť prejsť\n"
+"   na nižšiu verziu, reinštalovať a znovu nakonfigurovať tento balík\n"
+"   alebo inak manuálne zasiahnuť, aby ste mohli pokračovať v jeho\n"
+"   používaní. To zvyčajne ovplyvní aj vašu schopnosť inštalovať\n"
+"   iné balíky do vyriešenia zlyhanej inštalácie.\n"
+" * retry (skúsiť znova) - Znova sa vás spýta všetky konfiguračné\n"
+"   otázky (vrátane tých, ktoré sa pôvodne nezobrazili kvôli priorite\n"
+"   debconf) a znova sa pokúsi vykonať operáciu.\n"
+" * retry (skúsiť znova a preskočiť otázky) - Okamžite sa pokúsi\n"
+"   zopakovať s preskočením všetkých otázok. To zvyčajne pomôže iba\n"
+"   v prípade, že ste od výskytu chyby vyriešili jej príčinu.\n"
+" * ignore (ignorovať) - Pokračuje v operácii a ignoruje chyby\n"
+"   dbconfig-common. To zvyčajne ponechá balík bez funkčnej databázy."
 
 #. Type: select
 #. Description
@@ -562,6 +556,22 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave the database and user privileges in place."
 msgstr ""
+"Výsledkom je, že nebolo možné odstrániť databázu balíka ${pkg}. Máte "
+"nasledovné možnosti:\n"
+" * abort (zrušiť) - Spôsobí zlyhanie operácie. Budete musieť prejsť\n"
+"   na nižšiu verziu, reinštalovať a znovu nakonfigurovať tento balík\n"
+"   alebo inak manuálne zasiahnuť, aby ste mohli pokračovať v jeho\n"
+"   používaní. To zvyčajne ovplyvní aj vašu schopnosť inštalovať\n"
+"   iné balíky do vyriešenia zlyhanej inštalácie.\n"
+" * retry (skúsiť znova) - Znova sa vás spýta všetky konfiguračné\n"
+"   otázky (vrátane tých, ktoré sa pôvodne nezobrazili kvôli priorite\n"
+"   debconf) a znova sa pokúsi vykonať operáciu.\n"
+" * retry (skúsiť znova a preskočiť otázky) - Okamžite sa pokúsi\n"
+"   zopakovať s preskočením všetkých otázok. To zvyčajne pomôže iba\n"
+"   v prípade, že ste od výskytu chyby vyriešili jej príčinu.\n"
+" * ignore (ignorovať) - Pokračuje v operácii a ignoruje chyby\n"
+"   dbconfig-common. To zvyčajne ponechá databázu a oprávnenia\n"
+"   používateľa bez zmeny."
 
 #. Type: select
 #. Description
@@ -601,12 +611,21 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
+"Máte nasledovné možnosti:\n"
+" * abort (zrušiť) - Zvoľte, keď máte pochybnosti a nainštalujte balík\n"
+"   ${dbpackage} predtým, než budete pokračovať v konfigurácii tohto\n"
+"   balíka. So spôsobí, že inštalácia balíka ${pkg} nateraz zlyhá.\n"
+" * retry (skúsiť znova) - Znova sa vás spýta všetky konfiguračné\n"
+"   otázky (vrátane tých, ktoré sa pôvodne nezobrazili kvôli priorite\n"
+"   debconf) a znova sa pokúsi vykonať operáciu.\n"
+" * ignore (ignorovať) - Pokračuje v operácii a ignoruje chyby\n"
+"   dbconfig-common. To zvyčajne ponechá balík bez funkčnej databázy."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:18001
 msgid "Host name of the ${dbvendor} database server for ${pkg}:"
-msgstr "Názov stroja databázového servera ${dbvendor} pre balík ${pkg}:"
+msgstr "Názov počítača databázového servera ${dbvendor} pre balík ${pkg}:"
 
 #. Type: select
 #. Description
@@ -615,8 +634,8 @@ msgid ""
 "Please select the remote hostname to use, or select \"new host\" to enter a "
 "new host."
 msgstr ""
-"Prosím, vyberte názov stroja, ktorý sa má použiť alebo zvoľte „nový stroj“ a "
-"zadajte nový stroj."
+"Prosím, vyberte názov počítača, ktorý sa má použiť alebo zvoľte „nový "
+"počítač“ a zadajte nový počítač."
 
 #. Type: string
 #. Description
@@ -627,28 +646,24 @@ msgstr "Číslo portu služby ${dbvendor}:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:19001
-#, fuzzy
-#| msgid ""
-#| "Please specify the port the ${dbvendor} database on the remote host is "
-#| "running on.  To use the default port, leave this field blank."
 msgid ""
 "Please specify the port the ${dbvendor} database on the remote host is "
 "running on. To use the default port, leave this field blank."
 msgstr ""
-"Prosím, zadajte port na vzdialenom stroji, na ktorom beží databáza "
+"Prosím, zadajte port na vzdialenom počítači, na ktorom beží databáza "
 "${dbvendor}. Ak chcete použiť štandardný port, nechajte toto pole prázdne."
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:20001
 msgid "Host running the ${dbvendor} server for ${pkg}:"
-msgstr "Stroj, na ktorom beží server ${dbvendor} balíka ${pkg}:"
+msgstr "Počítač, na ktorom beží server ${dbvendor} balíka ${pkg}:"
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:20001
 msgid "Please provide the hostname of a remote ${dbvendor} server."
-msgstr "Prosím, zadajte názov stroja vzdialeného servera ${dbvendor}."
+msgstr "Prosím, zadajte názov počítača vzdialeného servera ${dbvendor}."
 
 #. Type: string
 #. Description
@@ -683,11 +698,6 @@ msgstr "Používateľské meno ${dbvendor} balíka ${pkg}:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:22001
-#, fuzzy
-#| msgid ""
-#| "Please provide a ${dbvendor} username for ${pkg} to register with the "
-#| "database server.  A ${dbvendor} user is not necessarily the same as a "
-#| "system login, especially if the database is on a remote server."
 msgid ""
 "Please provide a ${dbvendor} username for ${pkg} to register with the "
 "database server. A ${dbvendor} user is not necessarily the same as a system "
@@ -700,11 +710,6 @@ msgstr ""
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:22001
-#, fuzzy
-#| msgid ""
-#| "This is the user which will own the database, tables and other objects to "
-#| "be created by this installation.  This user will have complete freedom to "
-#| "insert, change or delete data in the database."
 msgid ""
 "This is the user which will own the database, tables, and other objects to "
 "be created by this installation. This user will have complete freedom to "
@@ -721,6 +726,7 @@ msgid ""
 "If your username contains an @, you need to specify the domain as well (see "
 "below)."
 msgstr ""
+"Ak vaše používateľské meno obsahuje @, musíte zadať aj doménu (pozri nižšie)."
 
 #. Type: string
 #. Description
@@ -729,6 +735,8 @@ msgid ""
 "Advanced usage: if you need to define the domain that the user will log in "
 "from, you can write \"username@domain\"."
 msgstr ""
+"Rozšírené použitie: Ak musíte zadať doménu, z ktorej sa bude používateľ "
+"prihlasovať, môžete napísať „meno@doména“."
 
 #. Type: string
 #. Description
@@ -761,10 +769,8 @@ msgstr ""
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
-#, fuzzy
-#| msgid "unix socket"
 msgid "Unix socket"
-msgstr "unix socket"
+msgstr "unixový socket"
 
 #. Type: select
 #. Choices
@@ -772,7 +778,7 @@ msgstr "unix socket"
 #. Choices
 #: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
 msgid "TCP/IP"
-msgstr ""
+msgstr "TCP/IP"
 
 #. Type: select
 #. Description
@@ -783,12 +789,6 @@ msgstr "Spôsob pripojenia k k MySQL databáze balíka ${pkg}:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:24002
-#, fuzzy
-#| msgid ""
-#| "By default, ${pkg} will be configured to use a MySQL server through a "
-#| "local unix socket (this provides the best performance). However, if you "
-#| "would like to connect with a different method, or to a different server "
-#| "entirely, select an option from the choices below."
 msgid ""
 "By default, ${pkg} will be configured to use a MySQL server through a local "
 "Unix socket (this provides the best performance). To connect with a "
@@ -796,9 +796,9 @@ msgid ""
 "option from the choices here."
 msgstr ""
 "Štandardne bude balík ${pkg} nakonfigurovaný, aby používal MySQL server "
-"pomocou lokálnych unix socketov (čo poskytuje najlepší výkon). Avšak ak "
-"budete chcieť použiť pre pripojenie inú metódu alebo sa pripájať k úplne "
-"inému serveru, zvoľte si z nižšie uvedených možností."
+"pomocou lokálnych unix socketov (čo poskytuje najlepší výkon). Avšak sa "
+"chcete pripojiť inou metódou alebo sa pripájať k úplne inému serveru, zvoľte "
+"si z tu uvedených možností."
 
 #. Type: password
 #. Description
@@ -811,10 +811,6 @@ msgstr "Heslo MySQL aplikácie balíka ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:29001
-#, fuzzy
-#| msgid ""
-#| "Please provide a password for ${pkg} to register with the database "
-#| "server.  If left blank, a random password will be generated."
 msgid ""
 "Please provide a password for ${pkg} to register with the database server. "
 "If left blank, a random password will be generated."
@@ -835,27 +831,18 @@ msgstr "Používateľské meno účtu správcu databázy:"
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
-#, fuzzy
-#| msgid ""
-#| "Please provide the name of the account with which this package should "
-#| "perform administrative actions.  This user is the one which is able to "
-#| "create new database users."
 msgid ""
 "Please provide the name of the account with which this package should "
 "perform administrative actions. This user is the one with the power to "
 "create new database users."
 msgstr ""
 "Aké je používateľské meno účtu, z ktorého má balík vykonávať činnosti "
-"správy? Tento používateľ musí byť jeden z tých, ktorí sú schopní vytvárať "
-"nové účty používateľov databázy."
+"správy? Tento používateľ musí byť schopný vytvárať nové účty používateľov "
+"databázy."
 
 #. Type: string
 #. Description
 #: ../dbconfig-common.templates:26001
-#, fuzzy
-#| msgid ""
-#| "For MySQL, this is almost always \"root\".  Note that this is NOT the "
-#| "same as the UNIX login \"root\"."
 msgid ""
 "For MySQL, this is almost always \"root\". Note that this is not the same as "
 "the Unix login \"root\"."
@@ -872,22 +859,18 @@ msgstr "Heslo správcovského účtu vašej databázy:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:27001
-#, fuzzy
-#| msgid ""
-#| "Please provide the password for the administrative account with which "
-#| "this package should create its MySQL database and user."
 msgid ""
 "Please provide the password for the administrative account \"${dbadmin}\" "
 "with which this package should create its MySQL database and user."
 msgstr ""
-"Aké je heslo správcovského účtu, pomocou ktorého môže tento balík vytvárať "
-"svoju MySQL databázu a používateľov?"
+"Aké je heslo správcovského účtu „${dbadmin}“, pomocou ktorého môže tento "
+"balík vytvoriť svoju databázu a používateľov MySQL?"
 
 #. Type: select
 #. Choices
 #: ../dbconfig-common.templates:28001
 msgid "TCP/IP + SSL"
-msgstr ""
+msgstr "TCP/IP + SSL"
 
 #. Type: select
 #. Description
@@ -898,21 +881,15 @@ msgstr "Spôsob pripojenia databázy PostgreSQL balíka ${pkg}:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28002
-#, fuzzy
-#| msgid ""
-#| "By default, ${pkg} will be configured to use a PostgreSQL server through "
-#| "a local unix socket (this provides the best performance). However, if you "
-#| "would like to connect with a different method, or to a different server "
-#| "entirely, select an option from the choices below."
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
 "IP because that method works in most circumstances. To connect with a "
 "different method, select the appropriate option from the choices here."
 msgstr ""
-"Štandardne bude balík ${pkg} nakonfigurovaný, aby používal PostgreSQL server "
-"pomocou lokálnych unix socketov (čo poskytuje najlepší výkon). Avšak ak "
-"budete chcieť použiť pre pripojenie inú metódu alebo sa pripájať k úplne "
-"inému serveru, zvoľte si z nižšie uvedených možností."
+"Štandardne bude balík ${pkg} nakonfigurovaný, aby používal server PostgreSQL "
+"pomocou TCP/IP, pretože to je spôsob, ktorý funguje vo väčšine prípadov. "
+"Avšak ak budete chcieť použiť inú metódu pripojenia, zvoľte si z tu "
+"uvedených možností."
 
 #. Type: password
 #. Description
@@ -923,17 +900,12 @@ msgstr "Heslo PostgreSQL aplikácie balíka ${pkg}:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:29001
-#, fuzzy
-#| msgid ""
-#| "If you are using \"ident\" based authentication, the supplied password "
-#| "will not be used and can be left blank.  Otherwise, PostgreSQL access may "
-#| "need to be reconfigured to allow password-authenticated access."
 msgid ""
 "If you are using \"ident\" authentication, the supplied password will not be "
 "used and can be left blank. Otherwise, PostgreSQL access may need to be "
 "reconfigured to allow password-authenticated access."
 msgstr ""
-"Ak používate overovanie založenú na „ident“, poskytnuté heslo nebude použité "
+"Ak používate overovanie založené na „ident“, poskytnuté heslo nebude použité "
 "a môžete ho nechať nevyplnené. Inak môže byť potrebné prekonfigurovať "
 "PostgreSQL prístup, aby umožnil prístup pomocou overenia heslom."
 
@@ -946,30 +918,22 @@ msgstr "Heslo správcovského účtu vašej databázy:"
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:31001
-#, fuzzy
-#| msgid ""
-#| "Please provide the password for the account with which this package "
-#| "should perform administrative actions."
 msgid ""
 "Please provide the password for the ${dbadmin} account with which this "
 "package should perform administrative actions."
 msgstr ""
-"Aké je heslo účtu, pomocou ktorého môže tento balík vytvárať správcovské "
-"operácie?"
+"Aké je heslo účtu „${dbadmin}“, pomocou ktorého môže tento balík vytvárať "
+"správcovské operácie?"
 
 #. Type: password
 #. Description
 #: ../dbconfig-common.templates:31001
-#, fuzzy
-#| msgid ""
-#| "For a standard PostgreSQL package installation, a database password is "
-#| "not required, since authentication is done at the system level."
 msgid ""
 "For a standard PostgreSQL installation, a database password is not required, "
 "since authentication is done at the system level."
 msgstr ""
-"Bežná inštalácia balíka PostgreSQL nevyžaduje databázové heslo, keďže "
-"overovanie prebieha na úrovni systému."
+"Bežná inštalácia PostgreSQL nevyžaduje databázové heslo, keďže overovanie "
+"prebieha na úrovni systému."
 
 #. Type: select
 #. Choices
@@ -996,11 +960,6 @@ msgstr "Metóda overenia správcu PostgreSQL:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002
-#, fuzzy
-#| msgid ""
-#| "PostgreSQL servers provide several different mechanisms for "
-#| "authenticating connections.  Please select what method the administrative "
-#| "user should use when connecting to the server."
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections. Please select what method the administrative user should use "
@@ -1015,45 +974,32 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "With \"ident\" authentication on the local machine, the server will check "
-#| "that the owner of the unix socket is allowed to connect."
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the Unix socket is allowed to connect. PostgreSQL itself "
 "calls this peer authentication."
 msgstr ""
-"Pri overovaní „ident“ na lokálnom stroji server skontroluje, či má vlastník "
-"unix socketu povolenie pripojiť sa."
+"Pri overovaní „ident“ na lokálnom počítači server skontroluje, či má "
+"vlastník unix socketu povolenie pripojiť sa. Samotný PostgreSQL to nazýva "
+"„peer authentication“."
 
 #. Type: select
 #. Description
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "With \"ident\" authentication to remote hosts, RFC 1413 based ident is "
-#| "used (note this can be considered a security risk)."
 msgid ""
 "With \"ident\" authentication to remote hosts, RFC-1413-based ident is used "
 "(which can be considered a security risk)."
 msgstr ""
-"Pri overovaní „ident“ u vzdialených strojov sa použije ident založený na RFC "
-"1413 (toto je však možné považovať za bezpečnostné riziko)."
+"Pri overovaní „ident“ u vzdialených počítačov sa použije ident založený na "
+"RFC 1413 (toto je však možné považovať za bezpečnostné riziko)."
 
 #. Type: select
 #. Description
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "With \"password\" authentication, a password will be passed to the server "
-#| "for use with some authentication backend (such as \"md5\" or \"pam\").  "
-#| "Note that the password is still passed in the clear across network "
-#| "connections if your connection is not configured to use SSL."
 msgid ""
 "With \"password\" authentication, a password will be passed to the server "
 "for use with some authentication backend (such as \"MD5\" or \"PAM\"). Note "
@@ -1061,22 +1007,18 @@ msgid ""
 "your connection is not configured to use SSL."
 msgstr ""
 "Pri overení „heslom“ sa serveru pošle heslo, ktoré overí nejaký externý "
-"overovací mechanizmus (ako „md5“ alebo „pam“). Heslo však stále prechádza v "
+"overovací mechanizmus (ako „MD5“ alebo „PAM“). Heslo však stále prechádza v "
 "tvare čistého textu sieťovým spojením, ak spojenie nie je nakonfigurované s "
 "SSL."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002
-#, fuzzy
-#| msgid ""
-#| "For a standard PostgreSQL package installation running on the same host, "
-#| "\"ident\" is recommended."
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"ident\" "
 "is recommended."
 msgstr ""
-"V prípade štandardnej inštalácie PostgreSQL bežiacej na rovnakom stroji sa "
+"V prípade štandardnej inštalácie PostgreSQL bežiacej na rovnakom počítači sa "
 "odporúča „ident“."
 
 #. Type: select
@@ -1088,34 +1030,26 @@ msgstr "Metóda overenia používateľa PostgreSQL:"
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "PostgreSQL servers provide several different mechanisms for "
-#| "authenticating connections.  Please select what method the database user "
-#| "should use when connecting to the server."
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections. Please select what method the database user should use when "
 "connecting to the server."
 msgstr ""
-"PostgreSQL servery poskytujú niekoľko rôznych mechanizmov na overenie "
-"spojení. Prosím, zvoľte, ktorú metódu má použiť používateľ pri pripájaní k "
+"Servery PostgreSQL poskytujú niekoľko rôznych mechanizmov na overenie "
+"spojení. Prosím, zvoľte, ktorú metódu má použiť používateľ na pripájanie k "
 "serveru."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "For a standard PostgreSQL package installation running on the same host, "
-#| "\"ident\" is recommended."
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"password"
 "\" is recommended, because typically the system username doesn't match the "
 "database username."
 msgstr ""
-"V prípade štandardnej inštalácie PostgreSQL bežiacej na rovnakom stroji sa "
-"odporúča „ident“."
+"V prípade štandardnej inštalácie PostgreSQL bežiacej na rovnakom počítači sa "
+"odporúča „password“, pretože sa používateľské meno v systéme typicky "
+"nezhoduje s používateľským menom v databáze."
 
 #. Type: note
 #. Description
@@ -1148,13 +1082,6 @@ msgstr "Automaticky zmeniť konfiguráciu PostgreSQL?"
 #. Description
 #. This template is currently unused
 #: ../dbconfig-common.templates:35001
-#, fuzzy
-#| msgid ""
-#| "It has been determined that the database installation for ${pkg} can not "
-#| "be automatically accomplished without making changes to the PostgreSQL "
-#| "server's access controls.  It is suggested that this be done by dbconfig-"
-#| "common when the package is installed.  If instead you would prefer it "
-#| "done manually, the following line needs to be added to your pg_hba.conf:"
 msgid ""
 "It has been determined that the database installation for ${pkg} cannot be "
 "automatically accomplished without making changes to the PostgreSQL server's "
@@ -1179,15 +1106,6 @@ msgstr "Vrátiť automaticky konfiguráciu PostgreSQL?"
 #. Description
 #. This template is currently unused
 #: ../dbconfig-common.templates:36001
-#, fuzzy
-#| msgid ""
-#| "As ${pkg} is now being removed, it may no longer be necessary to have an "
-#| "access control entry in the PostgreSQL server's configuration. While "
-#| "keeping such an entry will not break any software on the system, it may "
-#| "be seen as a potential security concern.  It is suggested that this be "
-#| "done by dbconfig-common when the package is removed. If instead you would "
-#| "prefer it done manually, the following line needs to be removed from your "
-#| "pg_hba.conf:"
 msgid ""
 "As ${pkg} is now being removed, it may no longer be necessary to have an "
 "access control entry in the PostgreSQL server's configuration. While keeping "

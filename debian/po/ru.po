@@ -3,13 +3,13 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
 #
 # Yuriy Talakan' <yt@drsk.ru>, 2007.
-# Yuri Kozlov <yuray@komyakino.ru>, 2009, 2015.
+# Yuri Kozlov <yuray@komyakino.ru>, 2009, 2015, 2016.
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common 1.8.58\n"
+"Project-Id-Version: dbconfig-common 2.0.6\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2016-12-14 22:03+0100\n"
-"PO-Revision-Date: 2015-12-17 20:18+0300\n"
+"PO-Revision-Date: 2016-12-15 20:14+0300\n"
 "Last-Translator: Yuri Kozlov <yuray@komyakino.ru>\n"
 "Language-Team: Russian <debian-l10n-russian@lists.debian.org>\n"
 "Language: ru\n"
@@ -61,7 +61,7 @@ msgstr "Если не уверены, ответьте отрицательно.
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid "Remember database passwords permanently in debconf?"
-msgstr ""
+msgstr "Запомнить пароли к базам данных в debconf?"
 
 #. Type: boolean
 #. Description
@@ -71,23 +71,21 @@ msgid ""
 "administrator-level database passwords are needed. By default, these "
 "passwords are not stored, so you will be prompted for them each time."
 msgstr ""
+"При настройке, обновлении или удалении приложений с помощью dbconfig-common "
+"требуются пароли уровня администратора базы данных. По умолчанию эти пароли "
+"не сохраняются и каждый раз вам потребуется их вводить."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "This behavior can be disabled, in which case the passwords will remain in "
-#| "the debconf database. This database is protected by Unix file "
-#| "permissions, though this is less secure and thus not the default setting."
 msgid ""
 "Alternatively the passwords can be permanently remembered in the debconf "
 "database (which is protected by Unix file permissions), though this is less "
 "secure and thus not the default setting."
 msgstr ""
-"Такое поведение можно отключить, и пароли останутся в базе настроек debconf. "
-"Эта база защищена правами доступа к файлам Unix, что небезопасно, и поэтому "
-"по умолчанию пароли не хранятся."
+"Такое поведение можно отключить, и пароли останутся в базе настроек debconf "
+"(которая защищена правами доступа Unix на файлы), что небезопасно, и поэтому "
+"по умолчанию пароли не сохраняются."
 
 #. Type: boolean
 #. Description

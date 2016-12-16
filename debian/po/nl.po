@@ -4,28 +4,27 @@
 # Bart Cornelis <cobaco@skolelinux.no>, 2006.
 # Jeroen Schot <schot@a-eskwadraat.nl>, 2011.
 # Paul Gevers <elbrus@debian.org>, 2015
+# Benedict Verheyen <benedict@ictforce.be>, 2016
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.8.51\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2016-12-14 22:03+0100\n"
-"PO-Revision-Date: 2015-12-19 20:13+0100\n"
-"Last-Translator: Paul Gevers <elbrus@debian.org>\n"
+"PO-Revision-Date: 2016-12-21 21:04+0100\n"
+"Last-Translator: Benedict Verheyen <benedict@ictforce.be>\n"
 "Language-Team: Debian l10n Dutch <debian-l10n-dutch@lists.debian.org>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.6.10\n"
+"X-Generator: Poedit 1.8.11\n"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:2001
 msgid "Will this server be used to access remote databases?"
-msgstr ""
-"Zal deze server gebruikt worden om toegang te verkrijgen tot databases op "
-"andere systemen?"
+msgstr "Zal deze server gebruikt worden om externe databases te benaderen?"
 
 #. Type: boolean
 #. Description
@@ -36,11 +35,11 @@ msgid ""
 "database via dbconfig-common, the questions related to remote configuration "
 "are asked with a priority such that they are skipped for most systems."
 msgstr ""
-"Voor de databasetypes die dit toelaten ondersteunt dbconfig-common het "
-"instellen van databases op andere systemen. Tijdens de database-installatie "
-"met behulp van dbconfig-common worden de vragen omtrent het configureren van "
-"databases op andere systemen gesteld met een zodanige prioriteit dat ze op "
-"de meeste systemen overgeslagen worden."
+"Dbconfig-common kan gebruikt worden om externe databases in te stellen als "
+"het databasetype dat ondersteunt. Tijdens de installatie van de "
+"pakketdatabase met behulp van dbconfig-common worden de vragen omtrent het "
+"instellen van externe databases met een zodanige prioriteit gesteld dat ze "
+"op de meeste systemen overgeslagen worden."
 
 #. Type: boolean
 #. Description
@@ -64,7 +63,7 @@ msgstr "Als u niet zeker bent, kunt u beter niet voor deze optie kiezen."
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid "Remember database passwords permanently in debconf?"
-msgstr ""
+msgstr "Databasewachtwoorden permanent opslaan in debconf?"
 
 #. Type: boolean
 #. Description
@@ -74,24 +73,22 @@ msgid ""
 "administrator-level database passwords are needed. By default, these "
 "passwords are not stored, so you will be prompted for them each time."
 msgstr ""
+"Tijdens het instellen, opwaarderen, of verwijderen van pakketten met "
+"dbconfig-common, zijn databasewachtwoorden van beheerdersniveau nodig. "
+"Standaard worden deze wachtwoorden niet opgeslagen, dus worden ze u elke "
+"keer gevraagd."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "This behavior can be disabled, in which case the passwords will remain in "
-#| "the debconf database. This database is protected by Unix file "
-#| "permissions, though this is less secure and thus not the default setting."
 msgid ""
 "Alternatively the passwords can be permanently remembered in the debconf "
 "database (which is protected by Unix file permissions), though this is less "
 "secure and thus not the default setting."
 msgstr ""
-"Deze beveiligingsmaatregel kan uitgeschakeld worden. In dat geval blijven de "
-"wachtwoorden bewaard in de wachtwoord-database die beschermd wordt via Unix-"
-"toegangsrechten. Dit is echter niet de standaard werkwijze omdat ze minder "
-"veilig is."
+"Als alternatief kunnen de wachtwoorden permanent worden opgeslagen in de "
+"debconf database (die beschermd wordt via Unix-toegangsrechten), maar dit is "
+"minder veilig en dus niet de standaard instelling."
 
 #. Type: boolean
 #. Description

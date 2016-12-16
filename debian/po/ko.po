@@ -3,14 +3,14 @@
 # Copyright (C) 2007 THE dbconfig-common'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the dbconfig-common package.
 # Sunjae Park <darehanl@gmail.com>, 2007.
-# Changwoo Ryu <cwryu@debian.org>, 2009, 2015.
+# Changwoo Ryu <cwryu@debian.org>, 2009, 2015, 2016.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2016-12-14 22:03+0100\n"
-"PO-Revision-Date: 2015-05-20 09:42+0900\n"
+"PO-Revision-Date: 2016-12-15 06:29+0900\n"
 "Last-Translator: Changwoo Ryu <cwryu@debian.org>\n"
 "Language-Team: Korean <debian-l10n-korean@lists.debian.org>\n"
 "Language: ko\n"
@@ -60,7 +60,7 @@ msgstr "잘 모르겠으면 이 옵션을 선택하지 마십시오."
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid "Remember database passwords permanently in debconf?"
-msgstr ""
+msgstr "debconf에 데이터베이스 암호를 계속 저장합니까?"
 
 #. Type: boolean
 #. Description
@@ -69,24 +69,16 @@ msgid ""
 "When you configure, upgrade, or remove applications with dbconfig-common, "
 "administrator-level database passwords are needed. By default, these "
 "passwords are not stored, so you will be prompted for them each time."
-msgstr ""
+msgstr "dbconfig-common으로 애플리케이션을 설정/업그레이드/제거하는 경우, 관리자 수준의 데이터베이스 암호를 입력해야 합니다. 기본값으로 이 암호는 저장하지 않기 때문에, 매번 입력창이 나타납니다."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "This behavior can be disabled, in which case the passwords will remain in "
-#| "the debconf database. This database is protected by Unix file "
-#| "permissions, though this is less secure and thus not the default setting."
 msgid ""
 "Alternatively the passwords can be permanently remembered in the debconf "
 "database (which is protected by Unix file permissions), though this is less "
 "secure and thus not the default setting."
-msgstr ""
-"이 기본 방식과 다르게 하면, 이 암호를 debconf 설정 데이터베이스에 저장합니"
-"다. 이 설정 데이터베이스는 유닉스 파일 권한을 통해 보호되지만, 보안상 덜 안전"
-"하므로 기본값이 아닙니다."
+msgstr "아니면 암호를 debconf 데이터베이스에 계속 저장할 수도 있습니다. (유닉스 파일 권한으로 보호됩니다.) 이 방식은 보안상 별로 안전하지 않으므로 기본값이 아닙니다."
 
 #. Type: boolean
 #. Description
@@ -252,14 +244,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:7001
-#, fuzzy
-#| msgid ""
-#| "If you choose this option, dbconfig-common will check if ${pkg} provided "
-#| "scripts and database commands to undo package specific operations and run "
-#| "them if they exist. Then it will ask if you want to purge the database "
-#| "and revoke the standard privileges for the user of ${pkg}. If you don't "
-#| "want any of this, or if you want to handle this manually, you should "
-#| "refuse this option."
 msgid ""
 "If you choose this option, dbconfig-common will check if ${pkg} provided "
 "scripts and database commands to undo package specific operations and run "
@@ -267,12 +251,7 @@ msgid ""
 "database and revoke the standard privileges for the user of ${pkg}. If you "
 "don't want any of this, or if you want to handle this manually, you should "
 "refuse this option."
-msgstr ""
-"이 옵션을 선택하면, dbconfig-common에서는 ${pkg}에 패키지별 실행 취소 스크립"
-"트와 데이터베이스 명령이 있는지 확인하고, 있으면 실행합니다. 그러면 데이터베"
-"이스를 완전히 지울지 여부를 물어보고, ${pkg} 패키지와 관련된 사용자 권한을 취"
-"소합니다. 이렇게 하지 않고 싶거나 이 과정을 수동으로 하고 싶으면, 이 옵션을 "
-"거절하십시오."
+msgstr "이 옵션을 선택하면, dbconfig-common에서는 ${pkg}에 패키지별 실행 취소 스크립트와 데이터베이스 명령이 있는지 확인하고, 있으면 실행합니다. 그러면 데이터베이스를 삭제할지 여부를 물어보고, ${pkg} 패키지와 관련된 사용자 권한을 취소합니다. 이렇게 하지 않고 싶거나 이 과정을 수동으로 하고 싶으면, 이 옵션을 거절하십시오."
 
 #. Type: select
 #. Description
@@ -302,48 +281,32 @@ msgid ""
 "package for now. Install your preferred dbconfig-<database type> option from "
 "the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
 "to select it."
-msgstr ""
+msgstr "${pkg}에서 다른 데이터베이스 종류를 지원하지만 여기 표시되지 않은 경우, 빠진 이유는 해당 dbconfig-<데이터베이스종류> 패키지가 설치되지 않았기 때문입니다. 패키지에서 다른 데이터베이스 종류를 사용하기를 바란다면, 가장 좋은 방법은 dbconfig-common 질문창에서 빠져나와 일단 이 패키지에 대해 dbconfig-common 설정을 하지 않는 것입니다. 원하는 dbconfig-<데이터베이스종류> 패키지를 패키지 의존성에서 선택하고, \"dpkg-reconfigure ${pkg}\" 명령으로 데이터베이스를 선택하십시오."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid "Purge the database for ${pkg}?"
 msgid "Delete the database for ${pkg}?"
-msgstr "${pkg}의 데이터베이스를 완전히 지우시겠습니까?"
+msgstr "${pkg}의 데이터베이스를 삭제하시겠습니까?"
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer need the database for ${pkg} and the privileges of the "
-#| "database user of ${pkg}, you can choose to remove the database and revoke "
-#| "the privileges now."
 msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
 "database user of ${pkg}, you can choose to delete the database and revoke "
 "the privileges now."
-msgstr ""
-"${pkg}에서 사용하는 데이터베이스와 이 패키지와 관련된 사용자 권한이 필요없으"
-"면, 지금 제거할 수 있습니다."
+msgstr "${pkg}에서 사용하는 데이터베이스와 ${pkg}의 사용자 권한이 필요없으면, 지금 데이터베이스를 삭제하고 권한을 철회할 수 있습니다."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:9001
-#, fuzzy
-#| msgid ""
-#| "If you no longer have need of the data being stored by ${pkg}, you should "
-#| "choose this option. If you want to keep this data, or if you would rather "
-#| "handle this process manually, you should refuse this option."
 msgid ""
 "If you no longer have need of the data being stored by ${pkg}, you should "
 "choose this option. If you want to keep this data, or if you would rather "
 "handle this process manually, you should refuse this option. Either way, it "
 "won't affect your other databases."
-msgstr ""
-"${pkg}에서 저장한 정보가 이제 필요없다면 이 옵션을 선택하십시오. 나중을 위해 "
-"이 정보를 유지하거나, 이 작업을 수동으로 하려면, 이 옵션을 선택하지 마십시오."
+msgstr "${pkg}에서 저장한 정보가 이제 필요없다면 이 옵션을 선택하십시오. 나중을 위해 이 정보를 유지하거나, 이 작업을 수동으로 하려면, 이 옵션을 선택하지 마십시오. 어떻게든 다른 데이터베이스에는 영향을 미치지 않습니다."
 
 #. Type: boolean
 #. Description
@@ -878,21 +841,11 @@ msgstr "${pkg}에서 사용할 PostgreSQL 데이터베이스에 접속할 방식
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28002
-#, fuzzy
-#| msgid ""
-#| "By default, ${pkg} will be configured to use a PostgreSQL server through "
-#| "a local Unix socket (this provides the best performance). To connect with "
-#| "a different method, or to a different server entirely, select the "
-#| "appropriate option from the choices here."
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
 "IP because that method works in most circumstances. To connect with a "
 "different method, select the appropriate option from the choices here."
-msgstr ""
-"기본적으로 ${pkg} 패키지는 기본적으로 로컬 유닉스 소켓을 이용해 PostgreSQL 서"
-"버에 접속하도록 설정되어 있습니다. (이 방법이 가장 성능이 좋습니다.) 하지만 "
-"다른 방식을 이용해 접속하거나, 전혀 다른 서버에 접속하려면 아래 중에서 고르십"
-"시오."
+msgstr "기본적으로 ${pkg} 패키지는 기본적으로 TCP/IP를 이용해 PostgreSQL 서버에 접속하도록 설정되어 있습니다. 이 방법이 대부분의 경우 잘 동작하기 때문입니다. 다른 방식을 이용해 접속하려면 아래 중에서 고르십시오."
 
 #. Type: password
 #. Description
@@ -976,17 +929,11 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "With \"ident\" authentication on the local machine, the server will check "
-#| "that the owner of the Unix socket is allowed to connect."
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the Unix socket is allowed to connect. PostgreSQL itself "
 "calls this peer authentication."
-msgstr ""
-"로컬 컴퓨터에 \"ident\" 인증 방식을 사용하는 경우, 서버는 유닉스 소켓의 소유"
-"자가 접속을 허가하는 지 확인합니다."
+msgstr "로컬 컴퓨터에 \"ident\" 인증 방식을 사용하는 경우, 서버는 유닉스 소켓의 소유자가 접속을 허가하는 지 확인합니다. PostgreSQL에서 자체적으로 피어 인증을 호출합니다."
 
 #. Type: select
 #. Description
@@ -1045,17 +992,11 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:33002
-#, fuzzy
-#| msgid ""
-#| "For a standard PostgreSQL installation running on the same host, \"ident"
-#| "\" is recommended."
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"password"
 "\" is recommended, because typically the system username doesn't match the "
 "database username."
-msgstr ""
-"같은 호스트에서 동작 중인 PostgreSQL 기본 설치의 경우, \"ident\"를 추천합니"
-"다."
+msgstr "같은 호스트에서 동작 중인 PostgreSQL 기본 설치의 경우, \"password\"를 추천합니다. 시스템 사용자 이름은 데이터베이스 사용자 이름과 다른 게 보통이기 때문입니다."
 
 #. Type: note
 #. Description

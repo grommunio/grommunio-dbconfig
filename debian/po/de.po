@@ -1,14 +1,14 @@
 # Translation of dbconfig-common debconf templates to German
 # Copyright (C) Andreas Tille <tille@debian.org>, 2005.
-# Copyright (C) Helge Kreutzmann <debian@helgefjell.de>, 2006, 2009, 2015.
+# Copyright (C) Helge Kreutzmann <debian@helgefjell.de>, 2006, 2009, 2015, 2016.
 # This translation is distributed under the same terms as dbconfig-common
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common 1.8.58\n"
+"Project-Id-Version: dbconfig-common 2.0.6\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2016-12-14 22:03+0100\n"
-"PO-Revision-Date: 2015-12-20 21:14+0100\n"
+"PO-Revision-Date: 2016-12-17 17:11+0100\n"
 "Last-Translator: Helge Kreutzmann <debian@helgefjell.de>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
 "Language: de\n"
@@ -62,7 +62,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid "Remember database passwords permanently in debconf?"
-msgstr ""
+msgstr "Datenbankpassworte dauerhaft in Debconf ablegen?"
 
 #. Type: boolean
 #. Description
@@ -72,24 +72,23 @@ msgid ""
 "administrator-level database passwords are needed. By default, these "
 "passwords are not stored, so you will be prompted for them each time."
 msgstr ""
+"Wenn Sie Anwendungen mit dbconfig-common konfigurieren, entfernen oder ein "
+"Upgrade dieser Anwendungen damit durchführen, werden Datenbanken mit "
+"Passwörten für administrative Tätigkeiten benötigt. Standardmäßig werden "
+"diese Passwörter nicht gespeichert und daher werden Sie jedes Mal nach Ihnen "
+"gefragt."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
-#| msgid ""
-#| "This behavior can be disabled, in which case the passwords will remain in "
-#| "the debconf database. This database is protected by Unix file "
-#| "permissions, though this is less secure and thus not the default setting."
 msgid ""
 "Alternatively the passwords can be permanently remembered in the debconf "
 "database (which is protected by Unix file permissions), though this is less "
 "secure and thus not the default setting."
 msgstr ""
-"Dieses Verhalten kann abgeschaltet werden, wobei die Passwörter dann in der "
-"Debconf-Datenbank gespeichert bleiben. Diese Datenbank ist durch UNIX-"
-"Dateirechte geschützt. Dies ist allerdings nicht so sicher und daher nicht "
-"die Standard-Einstellung. "
+"Alternativ können die Passwörter dauerhaft in der Debconf-Datenbank (die von "
+"Unix-Dateirechten geschützt wird) abgelegt werden. Dies ist allerdings nicht "
+"so sicher und daher nicht die Standard-Einstellung."
 
 #. Type: boolean
 #. Description
