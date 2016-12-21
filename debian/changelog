@@ -1,3 +1,26 @@
+dbconfig-common (2.0.7) unstable; urgency=medium
+
+  * Let dbconfig-mysql Depends/Suggests default-mysql-* instead of
+    mysql/mariadb (Closes: #848468)
+  * Bump compat level to 10
+  * Add backticks to MySQL DROP command (Closes: #838159)
+  * Improve debconf question about administrative password (Closes:
+    #831726)
+  * Minor tweaks to documentation (Closes: #844614)
+  * Update translations, thanks to:
+    - Adriano Rafael Gomes (Closes: #848870)
+    - Benedict Verheyen
+    - Changwoo Ryu (Closes: #848176)
+    - Helge Kreutzmann (Closes: #848495)
+    - Innocent De Marchi (Closes: #849006)
+    - Ivan Masár (Closes: #848226)
+    - Javier Fernandez-Sanguino
+    - Joe Dalton (Closes: #848376)
+    - Yuri Kozlov (Closes: #848248)
+    - victory
+
+ -- Paul Gevers <elbrus@debian.org>  Wed, 21 Dec 2016 21:27:37 +0100
+
 dbconfig-common (2.0.6) unstable; urgency=medium
 
   * Fix dbc_dbname preseeding regression caused by the fix for LP#689327
