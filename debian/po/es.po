@@ -11,6 +11,7 @@
 #     Javier Fernandez-Sanguino, 2006, 2016
 #
 #
+#
 #  Traductores, si no conoce el formato PO, merece la pena leer la 
 #  documentación de gettext, especialmente las secciones dedicadas a este
 #  formato, por ejemplo ejecutando:
@@ -38,7 +39,7 @@ msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2016-12-14 22:03+0100\n"
-"PO-Revision-Date: 2016-12-18 23:38+0100\n"
+"PO-Revision-Date: 2016-12-22 18:51+0100\n"
 "Last-Translator: Javier Fernandez-Sanguino <jfs@debian.org>\n"
 "Language-Team: Debian Spanish <debian-l10n-spanish@lists.debian.org>\n"
 "Language: \n"
@@ -65,7 +66,7 @@ msgid ""
 "configuring databases on remote systems. When installing a package's "
 "database via dbconfig-common, the questions related to remote configuration "
 "are asked with a priority such that they are skipped for most systems."
-msgstr "Dbconfig-common dispone de soporte para la configuración de bases de datos en sistemas remotos para aquellos tipos de bases de datos que lo soportan. Las preguntas relacionadas con la configuración de sistemas remotos se preguntarán con una prioridad tal que se omitirán en la mayoría de los sistemas cuando instale un base de datos a través de dbconfig-common."
+msgstr "Dbconfig-common dispone de soporte para la configuración de bases de datos en sistemas remotos para aquellos tipos de bases de datos que lo soportan. Las preguntas relacionadas con la configuración de sistemas remotos se preguntarán con una prioridad tal que se omitirán en la mayoría de los sistemas cuando instale una base de datos a través de dbconfig-common."
 
 #. Type: boolean
 #. Description
@@ -89,7 +90,7 @@ msgstr "No debería seleccionar esta opción si no está seguro."
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid "Remember database passwords permanently in debconf?"
-msgstr "¿Desea recordar permanente las contraseñas de la base de datos en debconf?"
+msgstr "¿Desea recordar permanentemente las contraseñas de la base de datos en debconf?"
 
 #. Type: boolean
 #. Description
@@ -107,7 +108,7 @@ msgid ""
 "Alternatively the passwords can be permanently remembered in the debconf "
 "database (which is protected by Unix file permissions), though this is less "
 "secure and thus not the default setting."
-msgstr "Alternativamente, las contraseñas pueden almacenarse permanente en la base de datos de debconf (que está protegida con los permisos del sistema de ficheros estándar de Unix). Esta opción proporciona menos seguridad y no es el valor por omisión."
+msgstr "Alternativamente, las contraseñas pueden almacenarse permanentemente en la base de datos de debconf (que está protegida con los permisos del sistema de ficheros estándar de Unix). Esta opción proporciona menos seguridad y no es el valor por omisión."
 
 #. Type: boolean
 #. Description
@@ -116,7 +117,7 @@ msgid ""
 "If you would rather not be bothered for an administrative password every "
 "time you upgrade a database application with dbconfig-common, you should "
 "choose this option. Otherwise, you should refuse this option."
-msgstr "Si no quiere que se le pregunte una contraseña de administración cada vez que actualiza una aplicación con «dbconfig-common» que acceda a una base de datos debería escoger esta opción. Debería rechazarla en caso contrario."
+msgstr "Debería escoger esta opción si no quiere que se le pregunte por la contraseña de administración cada vez que actualiza una aplicación de base de datos con «dbconfig-common». Debería rechazarla en caso contrario."
 
 #. Type: boolean
 #. Description
@@ -130,7 +131,7 @@ msgstr "¿Desea configurar la base de datos para ${pkg} con «dbconfig-common»?
 msgid ""
 "The ${pkg} package must have a database installed and configured before it "
 "can be used. This can be optionally handled with dbconfig-common."
-msgstr "El paquete ${pkg} debe tener una base de datos instalada y configurada para antes de poder utilizarse. Puede gestionar esto opcionalmente a través «dbconfig-common»."
+msgstr "El paquete ${pkg} debe tener una base de datos instalada y configurada antes de poder ser utilizado. Puede gestionar esto opcionalmente a través «dbconfig-common»."
 
 #. Type: boolean
 #. Description
@@ -140,11 +141,7 @@ msgid ""
 "perform this configuration manually, or if your database has already been "
 "installed and configured, you should refuse this option. Details on what "
 "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
-msgstr ""
-"Si vd. es un administrador de bases de datos avanzado o si la base de datos "
-"ya está instalada y configurada quizás quiera realizar esta configuración "
-"manualmente, y debería rechazar esta opción. Probablemente podrá encontrar "
-"los detalles de las operaciones que debe realizar en «/usr/share/doc/${pkg}»."
+msgstr "Debería rechazar esta opción si es Vd. un administrador de bases de datos avanzado y desea realizar esta configuración manualmente, o si la base de datos ya está instalada y configurada. Probablemente podrá encontrar los detalles de las operaciones que debe realizar en «/usr/share/doc/${pkg}»."
 
 #. Type: boolean
 #. Description
@@ -249,7 +246,7 @@ msgid ""
 "Since you are removing ${pkg}, it's possible that you no longer want the "
 "underlying database and the privileges for the user associated with this "
 "package."
-msgstr "Puesto que está eliminando ${pkg} es posible que ya no desee la base de datos y los privilegios asociados que se han configurado para éste "
+msgstr "Puesto que está eliminando ${pkg} es posible que ya no desee la base de datos y los privilegios asociados que se han configurado para este paquete."
 
 #. Type: boolean
 #. Description
@@ -257,7 +254,7 @@ msgstr "Puesto que está eliminando ${pkg} es posible que ya no desee la base de
 msgid ""
 "Please choose whether database removal and privilege revocation should be "
 "handled with dbconfig-common."
-msgstr "Eliga si desea que se gestionen la eliminación de la base de datos y la revocación de privilegios con «dbconfig-common»."
+msgstr "Elija si desea que se gestionen la eliminación de la base de datos y la revocación de privilegios con «dbconfig-common»."
 
 #. Type: boolean
 #. Description
@@ -269,7 +266,7 @@ msgid ""
 "database and revoke the standard privileges for the user of ${pkg}. If you "
 "don't want any of this, or if you want to handle this manually, you should "
 "refuse this option."
-msgstr "Si es coje esta opción, dbconfig-common comprará si ${pkg} ofrce programas y órdenes de base de datos para deshacer las operaciones específica del paquete y ejecutarlas si existen. Se le preguntará si quiere borrar la base de datos ${pkg} y revocar los privilegios estándar para el usuario de ${pkg}. Debería rechazar esta opción si no quiere hacer nada de esto o si desea gestionarlo de forma manual."
+msgstr "Si escoge esta opción, dbconfig-common comprobará si ${pkg} ofrece programas y órdenes de base de datos para deshacer las operaciones específicas del paquete y ejecutarlas si existen. Se le preguntará si quiere borrar la base de datos ${pkg} y revocar los privilegios estándar para el usuario de ${pkg}. Debería rechazar esta opción si no quiere hacer nada de esto o si desea gestionarlo de forma manual."
 
 #. Type: select
 #. Description
@@ -283,9 +280,7 @@ msgstr "El tipo de base de datos que se va a utilizar para ${pkg}:"
 msgid ""
 "The ${pkg} package can be configured to use one of several database types. "
 "Below, you will be presented with the available choices."
-msgstr ""
-"Se puede configurar ${pkg} para utilizar una base de datos que puede ser de "
-"distintos tipo. A continuación se le mostrarán las opciones disponibles."
+msgstr "Se puede configurar ${pkg} para utilizar una base de datos que puede ser de distintos tipos. A continuación se le mostrarán las opciones disponibles."
 
 #. Type: select
 #. Description
@@ -299,7 +294,7 @@ msgid ""
 "package for now. Install your preferred dbconfig-<database type> option from "
 "the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
 "to select it."
-msgstr "Si hay algún otro tipo de base de datos soportado por ${pkg} pero no se muestran aquí se debe a que no está instalado el paquete «dbconfig-<tipo_de_base_de_datos>. En el caso de que desea que el paquete utilice otro tipo de base de datos soportado, la mejor alternativa es que deje las preguntas de dbconfig-common y rechace el uso de la asistencia de dbconfig-common por el momento. A continuación instale su opción de «dbconfig-<tipo_de_base_de_datos>» de la lista en las dependencias de paquetes y después ejecute «dpkg-reconfigure ${pkg}» para seleccionarlo."
+msgstr "Si hay algún otro tipo de base de datos soportado por ${pkg} pero no se muestran aquí se debe a que no está instalado el paquete «dbconfig-<tipo_de_base_de_datos>. En el caso de que desee que el paquete utilice otro tipo de base de datos soportado, la mejor alternativa es que deje las preguntas de dbconfig-common y rechace el uso de la asistencia de dbconfig-common por el momento. A continuación instale su opción de «dbconfig-<tipo_de_base_de_datos>» de la lista en las dependencias de paquetes y después ejecute «dpkg-reconfigure ${pkg}» para seleccionarlo."
 
 #. Type: boolean
 #. Description
@@ -314,7 +309,7 @@ msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
 "database user of ${pkg}, you can choose to delete the database and revoke "
 "the privileges now."
-msgstr "Puede ahora eliminar la base de datos y los priviliegios del usuario de base de datos de ${pkg} si ya no la necesita."
+msgstr "Puede eliminar ahora la base de datos y los privilegios del usuario de base de datos de ${pkg} si ya no los necesita."
 
 #. Type: boolean
 #. Description
@@ -364,7 +359,7 @@ msgstr "Las contraseñas no coinciden"
 #. Description
 #: ../dbconfig-common.templates:13001
 msgid "The password and its confirmation do not match."
-msgstr "Las contraseña y su confirmación no coinciden."
+msgstr "La contraseña y su confirmación no coinciden."
 
 #. Type: select
 #. Choices
@@ -375,7 +370,7 @@ msgstr "Las contraseña y su confirmación no coinciden."
 #: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:15001
 #: ../dbconfig-common.templates:16001
 msgid "abort"
-msgstr "abortar"
+msgstr "interrumpir"
 
 #. Type: select
 #. Choices
@@ -446,19 +441,22 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
-"Fortunately, ${dbfile} should hold a backup of the database, made just before the upgrade (unless the error occurred during backup creation, in which case no changes will have been applied yet). Your options are:\n"
-" * abort - Causes the operation to fail; you will need to downgrade,\n"
-"   reinstall, reconfigure this package, or otherwise manually intervene\n"
-"   to continue using it. This will usually also impact your ability to\n"
-"   install other packages until the installation failure is resolved.\n"
-" * retry - Prompts once more with all the configuration questions\n"
-"   (including ones you may have missed due to the debconf priority\n"
-"   setting) and makes another attempt at performing the operation.\n"
-" * retry (skip questions) - Immediately attempts the operation again,\n"
-"   skipping all questions. This is normally useful only if you have\n"
-"   solved the underlying problem since the time the error occurred.\n"
-" * ignore - Continues the operation ignoring dbconfig-common errors.\n"
-"   This will usually leave this package without a functional database."
+"Con suerte, ${dbfile} debería mantener una copia de seguridad de la base de datos realizada justo antes de la actualización (a no ser que se haya producido un error durante la copia de seguridad, en cuyo caso no se habrá hecho aún ningún cambio). Sus opciones son:\n"
+" * interrumpir - Hace que esta operación falle. Tendrá que instalar\n"
+"   una versión anterior, reinstalar, reconfigurar el paquete o hacer\n"
+"   alguna otra intervención manual antes de continuar. Habitualmente\n"
+"   esto le impedirá instalar otros paquetes hasta que resuelva el\n"
+"   fallo de instalación.\n"
+" * reintentar - Vuelve a hacer las preguntas de configuración\n"
+"   (incluyendo las que se han omitido debido a la configuración de\n"
+"   prioridad de debconf) y hace otro intento para realizar la operación.\n"
+" * reintentar (omitir preguntas) - Intenta la operación de nuevo\n"
+"   inmediatamente, omitiendo todas las preguntas. Esta opción es\n"
+"   útil si ya ha resuelto el problema subyacente desde que se \n"
+"   produjo el error.\n"
+" * ignorar - Continua la operación ignorando los errores de \n"
+"   dbconfig-common. Por regla general hacer esto dejará el paquete\n"
+"   sin una base de datos operativa."
 
 #. Type: select
 #. Description
@@ -495,20 +493,20 @@ msgid ""
 "   This will usually leave this package without a functional database."
 msgstr ""
 "Sus opciones son:\n"
-" * abortar - Hace que esta operación falle. Tendrá que instalar\n"
+" * interrumpir - Hace que esta operación falle. Tendrá que instalar\n"
 "   una versión anterior, reinstalar, reconfigurar el paquete o hacer\n"
 "   alguna otra intervención manual antes de continuar. Habitualmente\n"
 "   esto le impedirá instalar otros paquetes hasta que resuelva el\n"
 "   fallo de instalación.\n"
-" * reintentar - Vuelve a preguntar las preguntas de configuración\n"
+" * reintentar - Vuelve a hacer las preguntas de configuración\n"
 "   (incluyendo las que se han omitido debido a la configuración de\n"
 "   prioridad de debconf) y hace otro intento para realizar la operación.\n"
-" * reintentar (omitir preguntas) - Intenta la operaión de nuevo\n"
-"   inmeditamente, omitiendo todas las preguntas. Esta opción es\n"
+" * reintentar (omitir preguntas) - Intenta la operación de nuevo\n"
+"   inmediatamente, omitiendo todas las preguntas. Esta opción es\n"
 "   útil si ya ha resuelto el problema subyacente desde que se \n"
 "   produjo el error.\n"
 " * ignorar - Continua la operación ignorando los errores de \n"
-"   dbconfig-common. Por regla general hacer ésto dejará el paquete\n"
+"   dbconfig-common. Por regla general hacer esto dejará el paquete\n"
 "   sin una base de datos operativa."
 
 #. Type: select
@@ -547,16 +545,16 @@ msgid ""
 "   This will usually leave the database and user privileges in place."
 msgstr ""
 "Como resultado, no ha sido posible borrar la base de datos para ${pkg}. Sus opciones son:\n"
-" * abortar - Hace que esta operación falle. Tendrá que instalar\n"
+" * interrumpir - Hace que esta operación falle. Tendrá que instalar\n"
 "   una versión anterior, reinstalar, reconfigurar el paquete o hacer\n"
 "   alguna otra intervención manual antes de continuar. Habitualmente\n"
 "   esto le impedirá instalar otros paquetes hasta que resuelva el\n"
 "   fallo de instalación.\n"
-" * reintentar - Vuelve a preguntar las preguntas de configuración\n"
+" * reintentar - Vuelve a hacer las preguntas de configuración\n"
 "   (incluyendo las que se han omitido debido a la configuración de\n"
 "   prioridad de debconf) y hace otro intento para realizar la operación.\n"
-" * reintentar (omitir preguntas) - Intenta la operaión de nuevo\n"
-"   inmeditamente, omitiendo todas las preguntas. Esta opción es\n"
+" * reintentar (omitir preguntas) - Intenta la operación de nuevo\n"
+"   inmediatamente, omitiendo todas las preguntas. Esta opción es\n"
 "   útil si ya ha resuelto el problema subyacente desde que se \n"
 "   produjo el error.\n"
 " * ignorar - Continua la operación ignorando los errores de \n"
@@ -603,16 +601,16 @@ msgid ""
 "   This will usually leave this package without a functional database."
 msgstr ""
 "Sus opciones son:\n"
-" * abortar - Escoja esta opción cuado tenga dudas e instale ${dbpackage}\n"
+" * interrumpir - Escoja esta opción cuando tenga dudas e instale ${dbpackage}\n"
 "   antes de continuar con la configuración de este paquete. Esto hace\n"
 "   que la instalación de ${pkg} falle.\n"
-" * reintentar - Vuelve a preguntar las preguntas de configuración\n"
+" * reintentar - Vuelve a hacer las preguntas de configuración\n"
 "   (incluyendo las que se han omitido debido a la configuración de\n"
 "   prioridad de debconf) y hace un intento para realizar la operación.\n"
 "   Seleccione esta opción si escogió por error un tipo de base de datos\n"
 "   erróneo.\n"
 " * ignorar - Continua la operación ignorando los errores de \n"
-"   dbconfig-common. Por regla general hacer ésto dejará el paquete\n"
+"   dbconfig-common. Por regla general hacer esto dejará el paquete\n"
 "   sin una base de datos operativa."
 
 #. Type: select
@@ -652,7 +650,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:20001
 msgid "Host running the ${dbvendor} server for ${pkg}:"
-msgstr "Servidor dónde se ejecuta el servidor ${dbvendor} para ${pkg}:"
+msgstr "Servidor donde se ejecuta el servidor ${dbvendor} para ${pkg}:"
 
 #. Type: string
 #. Description
@@ -874,7 +872,7 @@ msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
 "IP because that method works in most circumstances. To connect with a "
 "different method, select the appropriate option from the choices here."
-msgstr "Se configurará ${pkg} por omisión para utilizar un servidor de PostgreSQL a través de un socket TCP/IP porque es el método que funciona en casi todas las cinrcunstancias. Sin embargo, si desea conectarse utilizando un método distinto deberá seleccionar alguna de las opciones mostradas a continuación."
+msgstr "Se configurará ${pkg} por omisión para utilizar un servidor de PostgreSQL a través de un socket TCP/IP porque es el método que funciona en casi todas las circunstancias. Sin embargo, si desea conectarse utilizando un método distinto deberá seleccionar alguna de las opciones mostradas a continuación."
 
 #. Type: password
 #. Description
@@ -972,7 +970,7 @@ msgstr "Con la autenticación «ident» en el sistema local el servidor comproba
 msgid ""
 "With \"ident\" authentication to remote hosts, RFC-1413-based ident is used "
 "(which can be considered a security risk)."
-msgstr "Con la autenticación «ident» de sistemas remotos se utiliza «ident» basado en el RFC 1413 (lo que puede considerarses un riesgo de seguridad)."
+msgstr "Con la autenticación «ident» de sistemas remotos se utiliza «ident» basado en el RFC 1413 (lo que puede considerarse un riesgo de seguridad)."
 
 #. Type: select
 #. Description
@@ -1085,14 +1083,7 @@ msgid ""
 "potential security concern. It is suggested that this be done by dbconfig-"
 "common when the package is removed. If instead you would prefer to do it "
 "manually, the following line needs to be removed from your pg_hba.conf:"
-msgstr ""
-"Dado que se está eliminado ${pkg} puede que no sea necesario mantener una "
-"lista de control de acceso en la configuración del servidor PostgreSQL. "
-"Aunque el mantener dicha entrada no romperá ningún programa en su sistema "
-"puede verse como un problema de seguridad. Es recomendable que dbconfig-"
-"common lo haga cuando se elimine este paquete. Si prefiere hacer esto "
-"manualmente elimine la siguiente línea de su archivo de configuración pg_hba."
-"conf:"
+msgstr "Dado que se está eliminando ${pkg} puede que no sea necesario mantener una lista de control de acceso en la configuración del servidor PostgreSQL. Aunque el mantener dicha entrada no romperá ningún programa en su sistema puede verse como un problema de seguridad. Es recomendable que dbconfig-common lo haga cuando se elimine este paquete. Si prefiere hacer esto manualmente elimine la siguiente línea de su archivo de configuración pg_hba.conf:"
 
 #. Type: note
 #. Description
@@ -1109,10 +1100,7 @@ msgid ""
 "To get the database for package ${pkg} bootstrapped you have to edit the "
 "configuration of the PostgreSQL server. You may be able to find help in the "
 "file /usr/share/doc/${pkg}/README.Debian."
-msgstr ""
-"Para configurar la base de datos del paquete ${pkg} debe editar la "
-"configuración del servidor PostgreSQL. Debe poder encontrar ayuda para ésto "
-"en el fichero «/usr/share/doc/${pkg}/README.Debian»."
+msgstr "Para configurar la base de datos del paquete ${pkg} debe editar la configuración del servidor PostgreSQL. Puede encontrar ayuda en el fichero «/usr/share/doc/${pkg}/README.Debian»."
 
 #. Type: error
 #. Description
@@ -1165,14 +1153,7 @@ msgstr "No se pueden tener contraseñas vacías en PostgreSQL"
 #~ "\"abort\", the operation will fail and you will need to downgrade, "
 #~ "reinstall, reconfigure this package, or otherwise manually intervene to "
 #~ "continue using it."
-#~ msgstr ""
-#~ "Si ahora elige «reintentar» se le volverán a hacer las preguntas de "
-#~ "configuración y se realizará un nuevo intento de llevar a cabo la "
-#~ "operación Si escoge «reintentar (omitir preguntas)» se reintentará la "
-#~ "operación de forma inmediata sin hacer ninguna pregunta. Si escoge "
-#~ "«abortar» la operación fallará y tendrá que instalar una versión "
-#~ "anterior, reinstalar, reconfigurar el paquete o bien realizar una "
-#~ "intervención manual para poder continuar utilizándolo."
+#~ msgstr "Si ahora elige «reintentar» se le volverán a hacer las preguntas de configuración y se realizará un nuevo intento de llevar a cabo la operación Si escoge «reintentar (omitir preguntas)» se reintentará la operación de forma inmediata sin hacer ninguna pregunta. Si escoge «interrumpir» la operación fallará y tendrá que instalar una versión anterior, reinstalar, reconfigurar el paquete o bien realizar una intervención manual para poder continuar utilizándolo."
 
 #~ msgid ""
 #~ "If at this point you choose \"retry\", you will be prompted with all the "
@@ -1183,16 +1164,7 @@ msgstr "No se pueden tener contraseñas vacías en PostgreSQL"
 #~ "reinstall, reconfigure this package, or otherwise manually intervene to "
 #~ "continue using it.  If you choose \"ignore\", the operation will "
 #~ "continue, ignoring further errors from dbconfig-common."
-#~ msgstr ""
-#~ "Si escoge «reintentar» se le volverán a hacer las preguntas de "
-#~ "configuración y se realizará un nuevo intento de llevar a cabo la "
-#~ "operación, si escoge «reintentar (omitir preguntas)» se reintentará la "
-#~ "operación de forma inmediata sin hacer las preguntas. Si escoge «abortar» "
-#~ "la operación fallará y tendrá que instalar una versión anterior, "
-#~ "reinstalar, reconfigurar el paquete o bien realizar una intervención "
-#~ "manual para poder continuar utilizándolo. Si escoge «ignorar» la "
-#~ "operación continuará pero se ignorará cualquier otro error «dbconfig-"
-#~ "common»."
+#~ msgstr "Si escoge «reintentar» se le volverán a hacer las preguntas de configuración y se realizará un nuevo intento de llevar a cabo la operación, si escoge «reintentar (omitir preguntas)» se reintentará la operación de forma inmediata sin hacer las preguntas. Si escoge «interrumpir» la operación fallará y tendrá que instalar una versión anterior, reinstalar, reconfigurar el paquete o bien realizar una intervención manual para poder continuar utilizándolo. Si escoge «ignorar» la operación continuará pero se ignorará cualquier otro error «dbconfig-common»."
 
 #~ msgid ""
 #~ "For some reason it was not possible to perform some of the actions "
@@ -1378,7 +1350,7 @@ msgstr "No se pueden tener contraseñas vacías en PostgreSQL"
 #~ "blanco si desea utilizar el puerto estándar."
 
 #~ msgid "Host running the PostgreSQL server for ${pkg}:"
-#~ msgstr "Servidor dónde se ejecuta el servidor PostgreSQL para ${pkg}:"
+#~ msgstr "Servidor donde se ejecuta el servidor PostgreSQL para ${pkg}:"
 
 #~ msgid "Please provide the hostname of remote PostgreSQL server."
 #~ msgstr ""
