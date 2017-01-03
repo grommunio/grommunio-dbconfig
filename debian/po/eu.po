@@ -13,13 +13,13 @@
 #    Developers do not need to manually edit POT or PO files.
 #
 # Piarres Beobide <pi@beobide.net>, 2008, 2009.
-# Iñaki Larrañaga Murgoitio <dooteo@zundan.com>, 2015.
+# Iñaki Larrañaga Murgoitio <dooteo@zundan.com>, 2015, 2017.
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common-eu-1.8.58\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2016-12-14 22:03+0100\n"
-"PO-Revision-Date: 2015-12-30 22:41+0100\n"
+"PO-Revision-Date: 2017-01-03 15:18+0100\n"
 "Last-Translator: Iñaki Larrañaga Murgoitio <dooteo@zundan.com>\n"
 "Language-Team: Basque <debian-l10n-basque@lists.debian.org>\n"
 "Language: eu\n"
@@ -72,7 +72,7 @@ msgstr "Ziur ez bazaude, ez zenuke aukera hau hautatu beharko."
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid "Remember database passwords permanently in debconf?"
-msgstr ""
+msgstr "Gogoratu datu-baseen pasahitzak betirako debconf-ekin?"
 
 #. Type: boolean
 #. Description
@@ -82,11 +82,17 @@ msgid ""
 "administrator-level database passwords are needed. By default, these "
 "passwords are not stored, so you will be prompted for them each time."
 msgstr ""
+"dbconfig-common tresnarekin aplikazioak konfiguratu, bertsio-berritu edo "
+"kentzen "
+"dituzunean, administratzaile-mailako datu-basearen pasahitzak beharrezkoak "
+"dira. "
+"Lehenetsi gisa, pasahitz hauek ez dira gordetzen, ondorioz hauengatik "
+"galdetuko "
+"zaizu aldi bakoitzean."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#, fuzzy
 #| msgid ""
 #| "This behavior can be disabled, in which case the passwords will remain in "
 #| "the debconf database. This database is protected by Unix file "
@@ -96,10 +102,9 @@ msgid ""
 "database (which is protected by Unix file permissions), though this is less "
 "secure and thus not the default setting."
 msgstr ""
-"Portaera hau desgai daiteke, kasu horretan pasahitzak debconf-en datu-basean "
-"gordeko dira. Datu-base hori Unix-eko fitxategien baimenekin babestuta "
-"dagoenez, ez dago guztiz babesturik. Hori dela eta, ez da lehenetsi gisa "
-"ezarri."
+"Bestalde, pasahitzak debconf-en datu-basean betirako gorde daitezke. "
+"Datu-base hori Unix-eko fitxategien baimenekin babestuta dagoenez, "
+"ez dago erabat babestuta. Hori dela eta, ez da ezarpen lehenetsia."
 
 #. Type: boolean
 #. Description
