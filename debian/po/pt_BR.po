@@ -61,7 +61,6 @@ msgstr "Se você está indeciso, você não deveria selecionar esta opção."
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#| msgid "Keep \"application\" database passwords in debconf?"
 msgid "Remember database passwords permanently in debconf?"
 msgstr "Memorizar senhas de bancos de dados permanentemente no debconf?"
 
@@ -81,10 +80,6 @@ msgstr ""
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#| msgid ""
-#| "This behavior can be disabled, in which case the passwords will remain in "
-#| "the debconf database. This database is protected by Unix file "
-#| "permissions, though this is less secure and thus not the default setting."
 msgid ""
 "Alternatively the passwords can be permanently remembered in the debconf "
 "database (which is protected by Unix file permissions), though this is less "

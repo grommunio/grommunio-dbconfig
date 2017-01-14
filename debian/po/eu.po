@@ -83,28 +83,21 @@ msgid ""
 "passwords are not stored, so you will be prompted for them each time."
 msgstr ""
 "dbconfig-common tresnarekin aplikazioak konfiguratu, bertsio-berritu edo "
-"kentzen "
-"dituzunean, administratzaile-mailako datu-basearen pasahitzak beharrezkoak "
-"dira. "
-"Lehenetsi gisa, pasahitz hauek ez dira gordetzen, ondorioz hauengatik "
-"galdetuko "
-"zaizu aldi bakoitzean."
+"kentzen dituzunean, administratzaile-mailako datu-basearen pasahitzak "
+"beharrezkoak dira. Lehenetsi gisa, pasahitz hauek ez dira gordetzen, "
+"ondorioz hauengatik galdetuko zaizu aldi bakoitzean."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
-#| msgid ""
-#| "This behavior can be disabled, in which case the passwords will remain in "
-#| "the debconf database. This database is protected by Unix file "
-#| "permissions, though this is less secure and thus not the default setting."
 msgid ""
 "Alternatively the passwords can be permanently remembered in the debconf "
 "database (which is protected by Unix file permissions), though this is less "
 "secure and thus not the default setting."
 msgstr ""
-"Bestalde, pasahitzak debconf-en datu-basean betirako gorde daitezke. "
-"Datu-base hori Unix-eko fitxategien baimenekin babestuta dagoenez, "
-"ez dago erabat babestuta. Hori dela eta, ez da ezarpen lehenetsia."
+"Bestalde, pasahitzak debconf-en datu-basean betirako gorde daitezke. Datu-"
+"base hori Unix-eko fitxategien baimenekin babestuta dagoenez, ez dago erabat "
+"babestuta. Hori dela eta, ez da ezarpen lehenetsia."
 
 #. Type: boolean
 #. Description
