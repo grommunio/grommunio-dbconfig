@@ -142,9 +142,19 @@ dbc_go(){
                 dbc_logline "dbconfig-common: dumping $dbc_dbtype database $dbc_dbname to $dbc_dumpfile"
                 # Dump as user to enable admin password agnostic setups.
                 _dbc_asuser=true
-                $dbc_dump_cmd $dbc_dumpfile || dbc_install_error "dumping old database" || \
-                    return $?
-                [ "$dbc_tried_again" ] && return 0
+                _tmp_result=0
+                $dbc_dump_cmd $dbc_dumpfile || _tmp_result=$?
+                if [ $_tmp_result != 0 ] ; then
+                    # If the dump fails as user, try again with dbadmin credentials (bug: #850190)
+                    dbc_logline "dumping database as user failed, retrying with administrator credentials"
+                    dbc_get_admin_pass || dbc_install_error "obtaining administator password" || \
+                        return $?
+                    [ "$dbc_tried_again" ] && return 0
+                    _dbc_asuser=""
+                    $dbc_dump_cmd $dbc_dumpfile || dbc_install_error "dumping old database" || \
+                        return $?
+                    [ "$dbc_tried_again" ] && return 0
+                fi
                 _dbc_asuser=""
 
                 dbc_logline "dbconfig-common: dropping old $dbc_dbtype database $dbc_dbname"
@@ -293,10 +303,20 @@ dbc_go(){
                     dbc_logline "creating database backup in $dbc_dumpfile"
                     # backup before we upgrade
                     _dbc_asuser="yes"
-                    $dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database" || \
-                        return $?
+                    _tmp_result=0
+                    $dbc_dump_cmd $dbc_dumpfile || _tmp_result=$?
+                    if [ $_tmp_result != 0 ] ; then
+                        # If the dump fails as user, try again with dbadmin credentials (bug: #850190)
+                        dbc_logline "dumping database as user failed, retrying with administrator credentials"
+                        dbc_get_admin_pass || dbc_upgrade_error "obtaining administator password" || \
+                            return $?
+                        [ "$dbc_tried_again" ] && return 0
+                        _dbc_asuser=""
+                        $dbc_dump_cmd $dbc_dumpfile || dbc_upgrade_error "backing up the old database" || \
+                            return $?
+                        [ "$dbc_tried_again" ] && return 0
+                    fi
                     _dbc_asuser=""
-                    [ "$dbc_tried_again" ] && return 0
                 fi
             fi
 

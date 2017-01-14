@@ -125,6 +125,25 @@ for FRONTEND in $FRONTENDS ; do
 
 
     PACKAGE=db-test-mysql
+    # Add tests for bug #850190: dumping database can only be done with dbadmin
+    # privileges if procedures are defined by an other user
+    preseed
+    echo CI: dpkg -i ${PACKAGE} \# 2.0
+    dpkg -i ${PACKAGE}_2.0_all.deb
+    echo CI: creating function in database owned by root/debian-sys-maint
+    echo "create function dbtestmysql.hello() returns char(5) deterministic return 'hello';" | mysql --defaults-file=/etc/mysql/debian.cnf -vvv mysql
+    preseed
+    echo CI: dpkg -i ${PACKAGE} \# 2.1
+    dpkg -i ${PACKAGE}_2.1_all.deb
+    echo $PACKAGE ${PACKAGE}/dbconfig-reinstall boolean true        | debconf-set-selections
+    preseed
+    echo CI: dpkg-reconfigure
+    dpkg-reconfigure $PACKAGE
+    echo $PACKAGE ${PACKAGE}/purge boolean true                     | debconf-set-selections
+    preseed
+    echo CI: apt-get purge ${PACKAGE}
+    apt-get purge -y ${PACKAGE}
+
     preseed
     echo CI: dpkg -i ${PACKAGE} \# 2.0
     dpkg -i ${PACKAGE}_2.0_all.deb
