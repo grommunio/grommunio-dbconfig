@@ -1,3 +1,18 @@
+dbconfig-common (2.0.8) unstable; urgency=medium
+
+  * Update translations, thanks to:
+    - Atila KOÇ (Closes: #849049)
+    - Iñaki Larrañaga Murgoitio (Closes: #850044)
+    - Javier Fernandez-Sanguino (Closes: #849112)
+    - Julien Patriarca (Closes: #849190)
+    - Miguel Figueiredo (Closes: #849274)
+  * Improve reproducibility by forcing SOURCE_DATE_EPOCH in PostScript
+    documentation
+  * Ask for administrator credentials in case dumping a database as user
+    doesn't work (Closes: #850190)
+
+ -- Paul Gevers <elbrus@debian.org>  Sat, 14 Jan 2017 08:19:23 +0100
+
 dbconfig-common (2.0.7) unstable; urgency=medium
 
   * Let dbconfig-mysql Depends/Suggests default-mysql-* instead of
