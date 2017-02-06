@@ -1,3 +1,9 @@
+dbconfig-common (2.0.8~bpo8+1) jessie-backports; urgency=medium
+
+  * Rebuild for jessie-backports.
+
+ -- Paul Gevers <elbrus@debian.org>  Mon, 06 Feb 2017 21:04:17 +0100
+
 dbconfig-common (2.0.8) unstable; urgency=medium
 
   * Update translations, thanks to:
