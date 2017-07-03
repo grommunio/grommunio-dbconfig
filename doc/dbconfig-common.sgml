@@ -497,7 +497,7 @@ fi
                 <item>Specifies encoding for created MySQL databases. (defaults
                 to: empty/system default)
             <tag>dbc_sql_substitutions (used in: <var>postinst</var>,
-                                        sometimes <var>postrm</var>)
+                                        sometimes <var>prerm</var>)
                 <item>If nonempty, specifies that sql files should be piped
                 through a template substitution filter
                 (<var>dbconfig-generate-include -f template</var>) before being
