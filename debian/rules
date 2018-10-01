@@ -17,7 +17,7 @@ override_dh_auto_build-indep:
 	LC_ALL=C debian/credit-xlators > debian/TRANSLATORS
 
 override_dh_clean:
-	dh_clean 
+	dh_clean
 	debconf-updatepo
 	make -C doc clean
 
