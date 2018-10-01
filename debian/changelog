@@ -4,6 +4,7 @@ dbconfig-common (2.0.10) UNRELEASED; urgency=medium
   * d/copyright: Use https protocol in Format field
   * d/changelog: Remove trailing whitespaces
   * d/rules: Remove trailing whitespaces
+  * d/control: Set Vcs-* to salsa.debian.org
 
  -- Ondřej Nový <onovy@debian.org>  Mon, 01 Oct 2018 09:47:49 +0200
 
