@@ -1,12 +1,12 @@
-Test-Command: TMPDIR=${ADTTMP} test/runtests.sh
+Test-Command: TMPDIR=${AUTOPKGTEST_TMP} test/runtests.sh
 Depends: dbconfig-common, mksh, posh, shunit2, zsh
 Restrictions: needs-root, breaks-testbed
 
-Test-Command: TMPDIR=${ADTTMP} dbc_test_with_client=true test/runtests.sh
+Test-Command: TMPDIR=${AUTOPKGTEST_TMP} dbc_test_with_client=true test/runtests.sh
 Depends: dbconfig-common, mksh, mysql-server, posh, postgresql, shunit2, zsh
 Restrictions: needs-root, breaks-testbed
 
-Test-Command: TMPDIR=${ADTTMP} dbc_test_with_client=true test/runtests.sh
+Test-Command: TMPDIR=${AUTOPKGTEST_TMP} dbc_test_with_client=true test/runtests.sh
 Depends: dbconfig-common, mksh, mariadb-server, posh, postgresql, shunit2, zsh
 Restrictions: needs-root, breaks-testbed
 
