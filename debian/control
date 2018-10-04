@@ -12,8 +12,8 @@ Build-Depends:
  texlive-latex-extra,
  texlive-latex-recommended
 Standards-Version: 3.9.8
-Vcs-Git: https://anonscm.debian.org/git/collab-maint/dbconfig-common.git
-Vcs-Browser: https://anonscm.debian.org/cgit/collab-maint/dbconfig-common.git
+Vcs-Git: https://salsa.debian.org/debian/dbconfig-common.git
+Vcs-Browser: https://salsa.debian.org/debian/dbconfig-common
 
 Package: dbconfig-common
 Architecture: all
