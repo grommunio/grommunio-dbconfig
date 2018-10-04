@@ -120,7 +120,7 @@ dbconfig-common (2.0.2) unstable; urgency=medium
   * Update git URL for debian packaging (thanks lintian)
   * Add ${misc:Depend} to Depends of dbconfig-<dbtype> packages (thanks
     lintian)
-  * Add one lintian override for the changelog of our example packages 
+  * Add one lintian override for the changelog of our example packages
 
  -- Paul Gevers <elbrus@debian.org>  Wed, 27 Jan 2016 20:53:13 +0100
 
@@ -173,7 +173,7 @@ dbconfig-common (1.8.58) unstable; urgency=medium
  -- Paul Gevers <elbrus@debian.org>  Sat, 21 Nov 2015 21:21:34 +0100
 
 dbconfig-common (1.8.57) unstable; urgency=medium
- 
+
   * Update Brazilian Portuguese translation, thanks Adriano Rafael Gomes
     (Closes: #803992)
   * Fix auto-pkg-test failure as the second test case was missing
@@ -419,7 +419,7 @@ dbconfig-common (1.8.46) unstable; urgency=low
   * New unit tests covering some of the pgsql support.
   * Various misc fixes to pgsql support found by said unit tests :)
   * Fix pgsql createdb code to use template0 when encoding is specified
-    - thanks to John Goerzen <jgoerzen@complete.org> (Closes: #546246) 
+    - thanks to John Goerzen <jgoerzen@complete.org> (Closes: #546246)
   * A few quotation and unset shell variable related fixes in mysql
     support found by updated unit tests.
   * Fix zsh support with unit tests
@@ -437,7 +437,7 @@ dbconfig-common (1.8.45) unstable; urgency=low
   * Bump debhelper compatibility level to 5
   * Update lintian overrides
   * Update Standards-Version to 3.8.4 (no changes needed)
-  * Use the upgrade prompt for migrating from non-dbc versions. 
+  * Use the upgrade prompt for migrating from non-dbc versions.
     (Closes: #569139)
   * Fix overzealous error checking which causes some settings not to
     migrate (Closes: #443279).
@@ -468,7 +468,7 @@ dbconfig-common (1.8.42) unstable; urgency=low
     - thanks to "Hideki Yamane (Debian-JP)" <henrich@debian.or.jp>
   * Updated spanish debconf translations (Closes: #525548)
     - thanks to Javier Fernández-Sanguino Peña
-  * Prevent remove/reinstall from seeming to be an upgrade (Closes: #529365) 
+  * Prevent remove/reinstall from seeming to be an upgrade (Closes: #529365)
     - thanks to Florian Grandel
   * Clarify documentation regarding paths for update code (Closes: #529963)
     - thanks to Kiss Gabor
@@ -489,8 +489,8 @@ dbconfig-common (1.8.41) unstable; urgency=low
   * New postinst maintainer variable: dbc_dgi_on_manual.  Allows the
     packager to disable creation of the d-g-i generated files when the
     admin opts for manual installation (closes: #514347).
-  * Incorporate suggested rewrite of package description and debconf templates 
-    from Christian Perrier and the debian-l10n-english contributors 
+  * Incorporate suggested rewrite of package description and debconf templates
+    from Christian Perrier and the debian-l10n-english contributors
     (closes: #513909).
   * new/updated debconf translations:
     - Basque, thanks to Piarres Beobide (closes: #516118).
@@ -500,15 +500,15 @@ dbconfig-common (1.8.41) unstable; urgency=low
     - German, thanks to Helge Kreutzmann (Closes: #514783).
     - Italian, thanks to Giuseppe Sacco (closes: #514574).
     - Korean, thanks to Changwoo Ryu (closes: #514354).
-    - Norwegian Bokmål, thanks to Bjørn Steensrud and Christian Perrier 
+    - Norwegian Bokmål, thanks to Bjørn Steensrud and Christian Perrier
       (closes: #514368).
     - Portuguese, thanks to Miguel Figueiredo (closes: #516643).
     - Russian, thanks to Yuri Kozlov and Christian Perrier (closes: #514896).
     - Slovak, thanks to helix84 (closes: #514357).
     - Swedish, thanks to Daniel Nylander (closes: #516606).
-    - Vietnamese, thanks to Clytie Siddall and Christian Perrier 
+    - Vietnamese, thanks to Clytie Siddall and Christian Perrier
       (closes: #514503)
-  * dbconfig-common is now maintained in git.  Update control info 
+  * dbconfig-common is now maintained in git.  Update control info
     accordingly, and introduce a gbp.conf in the debian subdir for
     git-buildpackage.
   * Misc lintian fixes:
@@ -575,12 +575,12 @@ dbconfig-common (1.8.38) unstable; urgency=low
  -- Sean Finney <seanius@debian.org>  Fri, 11 Apr 2008 19:44:58 +0200
 
 dbconfig-common (1.8.37-0.1) unstable; urgency=low
-    
+
   * Non-maintainer upload.
   * Set umask before dump creation (closes: #473131)
-   
+
  -- Stephen Gran <sgran@debian.org>  Sat, 05 Apr 2008 00:53:49 +0100
-  
+
 dbconfig-common (1.8.37) unstable; urgency=low
 
   * Fix from Niko Tyni for dpkg-reconfigure failures due to missing database
@@ -608,14 +608,14 @@ dbconfig-common (1.8.36) unstable; urgency=low
 dbconfig-common (1.8.35) unstable; urgency=low
 
   * New Mayalalam debconf translations from Praveen A (closes: #426220).
-  * Updated Vietnamese debconf translations from Clytie Siddall 
+  * Updated Vietnamese debconf translations from Clytie Siddall
     (closes: #426841).
   * initial attempt at handling more gracefully situations where a
     database was not installed before the package was installed.  The
     text is not yet marked translatable since i don't think it's final yet.
   * do some more under-the-hood stuff for multi-instance support in the up
     and coming webapps-common package.
-  * make sure the _DBC_DBSERVER_ substitution in d-g-i does not result in an 
+  * make sure the _DBC_DBSERVER_ substitution in d-g-i does not result in an
     empty string, as is done elsewhere.  thanks to Stefano Zacchiroli for
     the patch (closes: #429841).
   * clean up an extra tmpfile that wasn't being deleted by d-g-i, thanks
@@ -687,9 +687,9 @@ dbconfig-common (1.8.30) unstable; urgency=medium
   * single-quote settings in /etc/dbconfig-common/package.conf instead
     of double-quoting them, and make sure any single quotes in the
     settings are properly escaped when written.
-  * escape SQL-sensitive character sequences in passwords for user 
+  * escape SQL-sensitive character sequences in passwords for user
     creation SQL snippits.
-  * escape shell/sed sensitive character sequences that are used in 
+  * escape shell/sed sensitive character sequences that are used in
     dbconfig-generate-include (closes: #405598).
   * another dpkg order-of-operations corner case: if unpacked but not
     (pre-)configured, our debconf templates aren't registered yet, so
@@ -741,7 +741,7 @@ dbconfig-common (1.8.26) unstable; urgency=high
 dbconfig-common (1.8.25) unstable; urgency=high
 
   * fixed bugs found by Finn Smith:
-    - multidbtype packages would fail to install if the admin declined 
+    - multidbtype packages would fail to install if the admin declined
       our help (closes: #391160).
     - preseed values for dbc_authmethod_foo were being ignored for
       multidbtype packages (closes: #391997).
@@ -753,7 +753,7 @@ dbconfig-common (1.8.25) unstable; urgency=high
 
 dbconfig-common (1.8.24) unstable; urgency=high
 
-  * updated spanish debconf translations from Javier Fernández-Sanguino Peña 
+  * updated spanish debconf translations from Javier Fernández-Sanguino Peña
     (closes: #391557)
   * don't try to chown a non-existant file in _dbc_pg_dump().  thanks to
     Torsten Werner for finding this (closes: #391379).
@@ -764,7 +764,7 @@ dbconfig-common (1.8.24) unstable; urgency=high
 dbconfig-common (1.8.23) unstable; urgency=low
 
   * Thijs Kinkhorst noticed a discrepancy in the documenation about
-    the config file later on in the documenation.  also, since 
+    the config file later on in the documenation.  also, since
     dbconfig-common depends on debconf, it's not necessary for the
     package in question to depend on debconf if it doesn't explicitly
     need it (closes: #388249).
@@ -783,7 +783,7 @@ dbconfig-common (1.8.22) unstable; urgency=low
   * updated danish translations by Claus Hindsgaul (closes: #385688).
   * updated czech translations by Miroslav Kure (closes: #386022).
 
-  translations 
+  translations
   * Updated Dutch translations by Bart Cornelis
 
  -- sean finney <seanius@debian.org>  Mon, 18 Sep 2006 21:12:08 +0200
@@ -849,7 +849,7 @@ dbconfig-common (1.8.19) unstable; urgency=high
 dbconfig-common (1.8.18) unstable; urgency=low
 
   [ sean finney ]
-  * no longer end php-style generated files with a ?>, as it's 
+  * no longer end php-style generated files with a ?>, as it's
     superfluous and can reportedly cause problems (closes: #379979).
     thanks to Thijs Kinkhorst for pointing this out.
   * other changes/fixes from Thijs Kinkhorst:
@@ -881,7 +881,7 @@ dbconfig-common (1.8.17) unstable; urgency=low
   [ sean finney ]
   * now provide a global configuration option which affects the priority of
     questions related to remote database configuration.
-  * updated spanish debconf translations, thanks to 
+  * updated spanish debconf translations, thanks to
     Javier Fernández-Sanguino Peña (closes: #372650).
   * provide a fix for over-zealous sanity-checking breakage with packages that
     support multiple database types.  this should remove the need for any
@@ -927,7 +927,7 @@ dbconfig-common (1.8.14) unstable; urgency=low
   [sean finney]
   * provide a new hint option dbc_sql_substitutions, which will pipe
     all provided sql files through the template-based substitution
-    filter of dbconfig-generate-include before being processed 
+    filter of dbconfig-generate-include before being processed
     (closes: #366761).
   * andrew mcmillan found a spelling error, so i ran aspell over all
     the documentation :)
@@ -1026,7 +1026,7 @@ dbconfig-common (1.8.10) unstable; urgency=high
     wanted to configure their systems manually, or otherwise customize
     such files.  this causes rc behavior in packages that use dbc, so
     the urgency is thus set to high (closes: #343691).
-  * updated Danish debconf translations from 
+  * updated Danish debconf translations from
     Claus Hindsgaul (closes: #343609).
 
   [christian perrier]
@@ -1069,14 +1069,14 @@ dbconfig-common (1.8.7) unstable; urgency=low
 
   * Tobias Grimm noticed that internal/mysql/dbc_mysql_exec_file()
     didn't properly catch/return error values.  fixed.
-  * dbconfig-generate-include and dbconfig-load-include didn't actually 
+  * dbconfig-generate-include and dbconfig-load-include didn't actually
     implement --dbname.  fixed.
   * don't flash the message about importing old settings if a
     program is being installed for the first time.
   * initial support for an "ignore" option during installation, to
     give the admin a way to bludgeon us into submission if we cause
     the package to get into some kind of uninstallable/unremovable wedge
-    state, or if the admin tries to install the same version twice.  
+    state, or if the admin tries to install the same version twice.
     thanks to craig small for the suggestion (closes: #333611).
   * an "improvement" to the upgrade logic, so dbc won't get clever and
     try and do stuff it shouldn't during an upgrade.
@@ -1120,7 +1120,7 @@ dbconfig-common (1.8.5) unstable; urgency=low
     - debconf template updates.
     - there was some leakage/spillage of the dbc_dbname environment
       variable that messed things up for postgres users.  this should
-      fix that issue.  thanks to Craig Small for all the help 
+      fix that issue.  thanks to Craig Small for all the help
       (closes: #329730).
   * Bart Cornelis:
     - Spelling fixes and some translations for new strings sent in by
@@ -1220,8 +1220,8 @@ dbconfig-common (1.8.1) experimental; urgency=low
     out.  thanks to tobias for pointing this out.
   * return 0, not exit 0 in dbc_go functions, as it will otherwise
     halt the entire maintainer script.
-  * added three new maintainer-specifiable variables: 
-      - dbc_generate_include_owner 
+  * added three new maintainer-specifiable variables:
+      - dbc_generate_include_owner
       - dbc_generate_include_perms
       - dbc_generate_include_args
     which are passed to dbconfig-generate-include and do just what you'd
@@ -1250,7 +1250,7 @@ dbconfig-common (1.8) experimental; urgency=low
     in limit.
   * the dbc_log functions now always produce output, as it's actually
     helpful to see what's going on.
-  * dbconfig-generate-include has changed behavior.  -P/--dbport is now for 
+  * dbconfig-generate-include has changed behavior.  -P/--dbport is now for
     port and -m/--mode is for mode (was -P/--perms, but i can't think of
     a good name for port otherwise!).
   * forget the host/port responses if reconfigured to use a local connection.
@@ -1295,7 +1295,7 @@ dbconfig-common (1.5.1) experimental; urgency=low
   * add a depends on ucf, and a suggests for mysql-client or
     postgresql-client.  thanks to Miguel Gea Milvaques <debian@miguelgea.com>
     for pointing this out (closes: #301497).
-  * many, many debconf style corrections and suggestions from 
+  * many, many debconf style corrections and suggestions from
     Christian Perrier <bubulle@debian.org>.  thanks!
   * consolidation of some more or less duplicated debconf questions
     to make translators' jobs a little easier.
@@ -1336,7 +1336,7 @@ dbconfig-common (1.2) experimental; urgency=low
 
   * config file / debconf interaction fixes
   * additional support for different postgres authentication methods
-  * debconf template updates 
+  * debconf template updates
 
  -- sean finney <seanius@debian.org>  Wed, 02 Feb 2005 23:56:09 -0500
 
@@ -1375,7 +1375,7 @@ dbconfig-common (0.9) experimental; urgency=low
     again (errors, include-file generators).
   * initial version of dbconfig-generate-include, for taking db
     configuration to generate code scriptlets (php, perl, et c) with
-    the db configuration needed to use the database. 
+    the db configuration needed to use the database.
   * documentation updated to reflect changes
 
  -- sean finney <seanius@debian.org>  Fri, 24 Dec 2004 01:25:58 -0800
@@ -1424,7 +1424,7 @@ dbconfig-common (0.5) experimental; urgency=low
 
 dbconfig-common (0.4) experimental; urgency=low
 
-  * for the time being, database "driver" scripts are going in 
+  * for the time being, database "driver" scripts are going in
     /usr/share/dbconfig-common/db.d/$dbtype/.  this might change.
   * starting off with a mysql adduser and createdb script
   * also, for the time being, we're going to depend on wwwconfig-common's
@@ -1436,7 +1436,7 @@ dbconfig-common (0.4) experimental; urgency=low
 dbconfig-common (0.3) experimental; urgency=low
 
   * added an "upgrade-backup" template
-  * added "method", "host" and "newhost" templates, making "location" 
+  * added "method", "host" and "newhost" templates, making "location"
     and "location_new" obsolete.
   * changed */app_password and */admin_pw to a common *_pass
   * postrm set to include debhelper stuff
@@ -1447,7 +1447,7 @@ dbconfig-common (0.2) experimental; urgency=low
 
   * incorporated postgresql-specific debconf templates, along with other
     changes and suggestions from oliver elphick <olly@lfix.co.uk>
-  * changed the wording in for "host" to "location".   
+  * changed the wording in for "host" to "location".
 
  -- sean finney <seanius@debian.org>  Mon, 18 Oct 2004 00:38:10 -0400
 
@@ -1456,4 +1456,3 @@ dbconfig-common (0.1) experimental; urgency=low
   * initial release.
 
  -- sean finney <seanius@debian.org>  Mon, 11 Oct 2004 20:31:10 -0400
-
