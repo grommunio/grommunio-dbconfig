@@ -1,12 +1,15 @@
-dbconfig-common (2.0.10) UNRELEASED; urgency=medium
+dbconfig-common (2.0.10) unstable; urgency=medium
 
-  * d/tests: Use AUTOPKGTEST_TMP instead of ADTTMP
-  * d/copyright: Use https protocol in Format field
-  * d/changelog: Remove trailing whitespaces
-  * d/rules: Remove trailing whitespaces
-  * d/control: Set Vcs-* to salsa.debian.org
+  * [tests] improve unstable-to-testing migration testing (also in Ubuntu)
+  * Bump Standards to 4.1.2
+  * Set rules-requires-root to no
+  * Use secure URL in d/copyright
+  * Adapt VCS-* fields for move to salsa
+  * Drop postinst stanza with recursive chmod as the required change
+    happened in stable (thanks Lintian for this and the other warnings)
+  * Bump debhelper compat level
 
- -- Ondřej Nový <onovy@debian.org>  Mon, 01 Oct 2018 09:47:49 +0200
+ -- Paul Gevers <elbrus@debian.org>  Thu, 04 Oct 2018 13:41:49 +0200
 
 dbconfig-common (2.0.9) unstable; urgency=medium
 
@@ -1466,4 +1469,3 @@ dbconfig-common (0.1) experimental; urgency=low
   * initial release.
 
  -- sean finney <seanius@debian.org>  Mon, 11 Oct 2004 20:31:10 -0400
-
