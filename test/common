@@ -560,13 +560,6 @@ dbc_common_db_installed(){
     fi
     assertTrue "${test_dbtype}d should have been found" $?
     rm -f ./tmp/${test_dbtype}d
-
-    # This test doesn't work properly for postgresql as
-    # the logic there is different and instead it fails on being unable
-    # to find /usr/bin/find
-    log_tc "${test_dbtype}d not in path"
-    ( PATH="/bin"; dbc_${test_dbtype}_db_installed ) > /dev/null 2>&1
-    assertFalse "${test_dbtype}d should not have been found" $?
 }
 
 dbc_common_escape_str(){
