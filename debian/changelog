@@ -1,3 +1,9 @@
+dbconfig-common (2.0.11~bpo9+1) stretch-backports; urgency=medium
+
+  * Rebuild for stretch-backports.
+
+ -- Paul Gevers <elbrus@debian.org>  Sun, 16 Dec 2018 12:33:46 +0100
+
 dbconfig-common (2.0.11) unstable; urgency=medium
 
   [ Sunil Mohan Adapa ]
