@@ -28,7 +28,7 @@ _dbc_generate_mycnf(){
 user		= '${dbc_dbuser:-}'
 password	= '${dbc_dbpass:-}'
 host		= '${dbc_dbserver:-}'
-port		= '${dbc_dbport:-}'
+port		= '${dbc_dbport:-3306}'
 
 [mysqldump]
 routines
@@ -46,7 +46,7 @@ EOF
 user		= '${dbc_dbadmin:-}'
 password	= '${dbc_dbadmpass:-}'
 host		= '${dbc_dbserver:-}'
-port		= '${dbc_dbport:-}'
+port		= '${dbc_dbport:-3306}'
 
 [mysqldump]
 routines
