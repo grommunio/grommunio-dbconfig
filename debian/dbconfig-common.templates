@@ -361,6 +361,23 @@ _Description: Password of the database's administrative user:
  Please provide the password for the administrative account "${dbadmin}" with
  which this package should create its MySQL database and user.
 
+Template: dbconfig-common/mysql/authplugin
+Type: select
+Choices: default, mysql_native_password, sha256_password, caching_sha2_password
+Default: default
+_Description: Authentication plugin for MySQL database:
+ Please specify whether a specific MySQL authentication plugin should
+ always be used when dbconfig-common creates new users. Most of the time,
+ the default option of leaving the plugin unspecified will work - this
+ allows the choice to vary for particular dbconfig-common consumers.
+ .
+ Your options are:
+ .
+  * default - let db-config consumers stick with the default.
+  * mysql_native_password - no MySQL authentication plugin is used.
+  * sha256_password - a more secure password encryption algorithm.
+  * caching_sha2_password - SHA2 plus an in-memory authentication cache.
+
 Template: dbconfig-common/pgsql/method
 Type: select
 __Choices: Unix socket, TCP/IP, TCP/IP + SSL

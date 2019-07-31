@@ -356,12 +356,24 @@ dbc_go(){
                     fi
                 fi
                 ;;
-            # state 7 - pgsql specific auth stuff, part 1
+            # state 7 - pgsql & mysql specific auth stuff, part 1
             7)
                 if [ "$dbc_dbtype" = "pgsql" ] && [ ! "$dbc_frontend" ]; then
                     # postgresql provides multiple auth types, and ssl
                     # get the admin auth method
                     db_input $dbc_prio_low $dbc_package/pgsql/authmethod-admin || true
+                fi
+                if [ "$dbc_dbtype" = "mysql" ] && [ ! "$dbc_frontend" ]; then
+                    # variable to specify a different mysql authentication plugin
+                    # to be used for users created - by the dbconfig-common consumer -
+                    # through dbconfig-common. dbc_authplugin="default" won't specify
+                    # any authentication plugin to MySQL, allowing it to use its default,
+                    # which might change from version to version.
+                    if [ "$dbc_authplugin" ]; then
+                        db_set $dbc_package/mysql/authplugin "$dbc_authplugin"
+                    fi
+                    # allows authplugin to be queried/changed in low priority mode
+                    db_input $dbc_prio_low $dbc_package/mysql/authplugin || true
                 fi
                 ;;
             # state 8 - pgsql auth stuff, part 2

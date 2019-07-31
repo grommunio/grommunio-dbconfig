@@ -120,6 +120,7 @@ dbc_common_check_user(){
 dbc_common_createdb(){
     local tmp_dbadmin output
     tmp_dbadmin="$dbc_dbadmin"
+    dbc_authplugin="default"
 
     log_tc "checksanity fails"
     dbc_dbadmin=""
