@@ -519,7 +519,27 @@ fi
                 comforted thou that the priority will be raised automatically
                 on errors and that all error handling allows the sysadmin to be
                 asked the questions again.
-            </taglist>
+            <tag>dbc_authplugin (used in <var>config</var>)
+                <item>This option defines which MySQL authentication plugin
+                should be set to default whenever dbconfig-common creates a user
+                in the database on behalf of the package using it. Choices are:
+                <list>
+                <item>default: use the default auth plugin for installed MySQL server.
+                <item>mysql_native_password: no MySQL authentication plugin is used.
+                <item>sha256_password: more secure password encryption than native.
+                <item>caching_sha2_password: in-memory authentication cache.
+                </list>
+                dbc_authplugin should be set in .config file, right before calling
+                dbc_go function. It can also be configured by user during package
+                installation, or during dpkg-reconfigure, if debconf questions
+                priority is set to low.
+                <p>Be careful when changing this. There are some differences
+                in between MySQL and MariaDB and some options might not be
+                available on one or another. As up to MariaDB 10.4, its default
+                authentication plugin is "mysql_native_password" while, for
+                MySQL 8.0, the new default authentication plugin is the
+                "caching_sha2_password".
+        </taglist>
 
         <sect1 id="debugging"> Debugging problems
         with <package>dbconfig-common</package>

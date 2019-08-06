@@ -37,7 +37,7 @@ dbc_config(){
     dbc_standard_templates="database-type dbconfig-install dbconfig-upgrade dbconfig-remove dbconfig-reinstall password-confirm app-password-confirm purge upgrade-backup passwords-do-not-match install-error upgrade-error remove-error internal/reconfiguring internal/skip-preseed missing-db-package-error"
 
     # templates common to mysql database types
-    dbc_mysql_templates="mysql/method remote/host remote/newhost mysql/app-pass mysql/admin-user mysql/admin-pass remote/port db/dbname db/app-user"
+    dbc_mysql_templates="mysql/authplugin mysql/method remote/host remote/newhost mysql/app-pass mysql/admin-user mysql/admin-pass remote/port db/dbname db/app-user"
 
     # templates common to postgresql database types
     dbc_pgsql_templates="pgsql/method remote/host remote/newhost pgsql/app-pass pgsql/admin-user pgsql/admin-pass remote/port pgsql/authmethod-admin pgsql/authmethod-user pgsql/changeconf pgsql/manualconf db/dbname db/app-user pgsql/no-empty-passwords"
@@ -506,6 +506,14 @@ dbc_read_package_debconf(){
             db_get $dbc_package/pgsql/method && dbc_method="$RET"
             if [ "$dbc_method" = "TCP/IP + SSL" ]; then
                 dbc_ssl="true"
+            fi
+            ;;
+        "mysql")
+            # if the dbconfig-common consumer specifies a mysql authentication
+            # plugin to be used, all users created through dbconfig-common, for
+            # that consumer, will use the given authentication plugin.
+            if [ ! "$dbc_authplugin" ]; then
+                db_get $dbc_package/mysql/authplugin && dbc_authplugin="$RET"
             fi
             ;;
     esac

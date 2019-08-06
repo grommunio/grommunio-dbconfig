@@ -28,7 +28,7 @@ _dbc_generate_mycnf(){
 user		= '${dbc_dbuser:-}'
 password	= '${dbc_dbpass:-}'
 host		= '${dbc_dbserver:-}'
-port		= '${dbc_dbport:-}'
+port		= '${dbc_dbport:-3306}'
 
 [mysqldump]
 routines
@@ -46,7 +46,7 @@ EOF
 user		= '${dbc_dbadmin:-}'
 password	= '${dbc_dbadmpass:-}'
 host		= '${dbc_dbserver:-}'
-port		= '${dbc_dbport:-}'
+port		= '${dbc_dbport:-3306}'
 
 [mysqldump]
 routines
@@ -310,7 +310,19 @@ dbc_mysql_createuser(){
         l_sqlfile=$(dbc_mktemp dbconfig-common.sql.XXXXXX)
 
         cat << EOF > "$l_sqlfile"
-GRANT ALL PRIVILEGES ON \`$dbc_dbname\`.* TO \`$dbc_dbuser\`@'$dbc_dballow' IDENTIFIED BY '$(dbc_mysql_escape_str "$dbc_dbpass")';
+CREATE USER IF NOT EXISTS '$dbc_dbuser'@'$dbc_dballow';
+EOF
+        if [ "$dbc_authplugin" != "default" ]; then
+            cat << EOF >> "$l_sqlfile"
+ALTER USER '$dbc_dbuser'@'$dbc_dballow' IDENTIFIED WITH '$dbc_authplugin' BY '$(dbc_mysql_escape_str "$dbc_dbpass")';
+EOF
+        else
+            cat << EOF >> "$l_sqlfile"
+ALTER USER '$dbc_dbuser'@'$dbc_dballow' IDENTIFIED BY '$(dbc_mysql_escape_str "$dbc_dbpass")';
+EOF
+        fi
+        cat << EOF >> "$l_sqlfile"
+GRANT ALL PRIVILEGES ON $dbc_dbname.* TO '$dbc_dbuser'@'$dbc_dballow';
 FLUSH PRIVILEGES;
 EOF
         l_dbname=$dbc_dbname
