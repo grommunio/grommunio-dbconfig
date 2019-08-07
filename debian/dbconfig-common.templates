@@ -366,10 +366,10 @@ Type: select
 Choices: default, mysql_native_password, sha256_password, caching_sha2_password
 Default: default
 _Description: Authentication plugin for MySQL database:
- Please specify whether a specific MySQL authentication plugin should
- always be used when dbconfig-common creates new users. Most of the time,
+ Please specify whether a particular MySQL authentication plugin should
+ always be used when packages create new users. Most of the time,
  the default option of leaving the plugin unspecified will work - this
- allows the choice to vary for particular dbconfig-common consumers.
+ allows different packages to choose for themselves.
  .
  Your options are:
  .
