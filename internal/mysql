@@ -312,16 +312,19 @@ dbc_mysql_createuser(){
         cat << EOF > "$l_sqlfile"
 CREATE USER IF NOT EXISTS '$dbc_dbuser'@'$dbc_dballow';
 EOF
+        # Mysql and MariaDB differ in GRANT SQL command:
+        # - MySQL dropped PASSWORD() function support
+        # - MySQL uses IDENTIFIED WITH 'plugin' BY 'password'
+        # - MariaDB uses IDENTIFIED WITH 'plugin' USING 'password'
+        # The way used bellow makes both behave the same.
+
         if [ "$dbc_authplugin" != "default" ]; then
             cat << EOF >> "$l_sqlfile"
-ALTER USER '$dbc_dbuser'@'$dbc_dballow' IDENTIFIED WITH '$dbc_authplugin' BY '$(dbc_mysql_escape_str "$dbc_dbpass")';
-EOF
-        else
-            cat << EOF >> "$l_sqlfile"
-ALTER USER '$dbc_dbuser'@'$dbc_dballow' IDENTIFIED BY '$(dbc_mysql_escape_str "$dbc_dbpass")';
+ALTER USER '$dbc_dbuser'@'$dbc_dballow' IDENTIFIED WITH '$dbc_authplugin';
 EOF
         fi
         cat << EOF >> "$l_sqlfile"
+ALTER USER '$dbc_dbuser'@'$dbc_dballow' IDENTIFIED BY '$(dbc_mysql_escape_str "$dbc_dbpass")';
 GRANT ALL PRIVILEGES ON $dbc_dbname.* TO '$dbc_dbuser'@'$dbc_dballow';
 FLUSH PRIVILEGES;
 EOF
