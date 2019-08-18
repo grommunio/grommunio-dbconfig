@@ -14,13 +14,13 @@ for t in $tests; do
     printf "# # #\n# # # Test: $t\n# # #\n"
     printf "# #\n# # Shell: bash\n# #\n"
     rm /bin/sh && ln -s bash /bin/sh
-    bash $t
+    sh $t
     printf "\n# #\n# # Shell: dash\n# #\n"
     rm /bin/sh && ln -s dash /bin/sh
-    dash $t
+    sh $t
     printf "# #\n# # Shell: lksh\n# #\n"
     rm /bin/sh && ln -s lksh /bin/sh
-    lksh $t
+    sh $t
 #    printf "# #\n# # Shell: posh\n# #\n"
 #    rm /bin/sh && ln -s posh /bin/sh
 #    posh $t
