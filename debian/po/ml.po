@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig 1.0\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2016-12-14 22:03+0100\n"
+"POT-Creation-Date: 2019-08-18 20:35+0200\n"
 "PO-Revision-Date: 2007-05-26 15:24+0530\n"
 "Last-Translator: Swathanthra malayalam computing\n"
 "Language-Team: \n"
@@ -58,8 +58,8 @@ msgid ""
 "questions related to remote database configuration when you install new "
 "packages."
 msgstr ""
-"ഈ ഐച്ഛികം നിങ്ങള്‍ തിരഞ്ഞെടുക്കുകയാണെങ്കില്‍ ഡിഫാള്‍ട്ട് പെരുമാറ്റം നിങ്ങള്‍ പുതിയ പാക്കേജുകള്‍ "
-"ഇന്‍സ്റ്റാള്‍ ചെയ്യുമ്പോള്‍ വിദൂര ഡാറ്റാബേസ് ക്രമീകരണത്തെക്കുറിച്ചുള്ള ചോദ്യങ്ങള്‍ നിങ്ങളോട് "
+"ഈ ഐച്ഛികം നിങ്ങള്‍ തിരഞ്ഞെടുക്കുകയാണെങ്കില്‍ ഡിഫാള്‍ട്ട് പെരുമാറ്റം നിങ്ങള്‍ പുതിയ പാക്കേജുകള്‍ ഇന്‍"
+"സ്റ്റാള്‍ ചെയ്യുമ്പോള്‍ വിദൂര ഡാറ്റാബേസ് ക്രമീകരണത്തെക്കുറിച്ചുള്ള ചോദ്യങ്ങള്‍ നിങ്ങളോട് "
 "സൂചിപ്പിയ്ക്കുന്നതായിരിയ്ക്കും."
 
 #. Type: boolean
@@ -394,8 +394,8 @@ msgid ""
 msgstr ""
 "ഇന്‍സ്റ്റളേഷന്‍ മുന്നേറുന്നതിന്റെ ഭാഗമായി ${pkg} മായി ബന്ധപ്പെട്ട ഡാറ്റാബേസ് അപ്​ഗ്രേഡ് "
 "ചെയ്യേണ്ടതുണ്ട്. ഒരു മുന്‍കരുതലായി ഇത് ചെയ്യുന്നതിനു മുമ്പേ എന്തെങ്കിലും പിഴവ് സംഭവിച്ചാല്‍ നിങ്ങള്‍ "
-"പഴയ ലക്കത്തിലേയ്ക്ക് തിരിച്ചു പോയി നിങ്ങളുടെ ഡാറ്റാബേസ് വീണ്ടും നിറയ്ക്കാന്‍ അവസരം "
-"നല്‍കുന്നതിനായി ഡാറ്റാബേസ് ബായ്ക്കപ്പ് ചെയ്യാന്‍ പറ്റും."
+"പഴയ ലക്കത്തിലേയ്ക്ക് തിരിച്ചു പോയി നിങ്ങളുടെ ഡാറ്റാബേസ് വീണ്ടും നിറയ്ക്കാന്‍ അവസരം നല്‍"
+"കുന്നതിനായി ഡാറ്റാബേസ് ബായ്ക്കപ്പ് ചെയ്യാന്‍ പറ്റും."
 
 #. Type: password
 #. Description
@@ -631,8 +631,8 @@ msgid ""
 "Please select the remote hostname to use, or select \"new host\" to enter a "
 "new host."
 msgstr ""
-"ദയവായി ഉപയോഗിയ്ക്കാനുള്ള വിദൂര ഹോസ്റ്റ്നാമം തിരഞ്ഞെടുക്കൂ അല്ലെങ്കില്‍ ഒരു പുതിയ ഹോസ്റ്റ് "
-"നല്‍കാനായി \"new host\" തിരഞ്ഞെടുക്കുക."
+"ദയവായി ഉപയോഗിയ്ക്കാനുള്ള വിദൂര ഹോസ്റ്റ്നാമം തിരഞ്ഞെടുക്കൂ അല്ലെങ്കില്‍ ഒരു പുതിയ ഹോസ്റ്റ് നല്‍"
+"കാനായി \"new host\" തിരഞ്ഞെടുക്കുക."
 
 #. Type: string
 #. Description
@@ -652,9 +652,9 @@ msgid ""
 "Please specify the port the ${dbvendor} database on the remote host is "
 "running on. To use the default port, leave this field blank."
 msgstr ""
-"വിദൂര ഹോസ്റ്റിലുള്ള ${dbvendor} ഡാറ്റാബേസ് ഒരു സാധാരണമല്ലാത്ത പോര്‍ട്ടിലാണ് "
-"പ്രവര്‍ത്തിച്ചുകൊണ്ടിരിയ്ക്കുന്നതെങ്കില്‍ അതേതാണെന്ന് സൂചിപ്പിയ്ക്കാന്‍ ഇതാണ് നിങ്ങള്‍ക്കുള്ള അവസരം. "
-"ഡിഫാള്‍ട്ട് പോര്‍ട്ട് ഉപയോഗിയ്ക്കാന്‍ ഈ കളം വെറുതെ ഇടുക."
+"വിദൂര ഹോസ്റ്റിലുള്ള ${dbvendor} ഡാറ്റാബേസ് ഒരു സാധാരണമല്ലാത്ത പോര്‍ട്ടിലാണ് പ്രവര്‍"
+"ത്തിച്ചുകൊണ്ടിരിയ്ക്കുന്നതെങ്കില്‍ അതേതാണെന്ന് സൂചിപ്പിയ്ക്കാന്‍ ഇതാണ് നിങ്ങള്‍ക്കുള്ള അവസരം. ഡിഫാള്‍ട്ട് "
+"പോര്‍ട്ട് ഉപയോഗിയ്ക്കാന്‍ ഈ കളം വെറുതെ ഇടുക."
 
 #. Type: string
 #. Description
@@ -732,8 +732,8 @@ msgid ""
 "insert, change, or delete data in the database."
 msgstr ""
 "ഈ ഉപയോക്താവാണ് ഈ ഇന്‍സ്റ്റളേഷന്‍ സൃഷ്ടിയ്ക്കാന്‍ പോകുന്ന ഡാറ്റാബേസുകളും പട്ടികകളും മറ്റ് വസ്തുക്കളുടേയും "
-"ഉടമയാകാന്‍ പോകുന്നത്. ഈ ഉപയോക്താവിന് ഡാറ്റ ചേര്‍ക്കാനും മാറ്റാനും അല്ലെങ്കില്‍ നീക്കം ചെയ്യാനും "
-"പൂര്‍ണ സ്വാതന്ത്ര്യമുണ്ടായിരിയ്ക്കും."
+"ഉടമയാകാന്‍ പോകുന്നത്. ഈ ഉപയോക്താവിന് ഡാറ്റ ചേര്‍ക്കാനും മാറ്റാനും അല്ലെങ്കില്‍ നീക്കം ചെയ്യാനും പൂര്‍"
+"ണ സ്വാതന്ത്ര്യമുണ്ടായിരിയ്ക്കും."
 
 #. Type: string
 #. Description
@@ -780,7 +780,7 @@ msgstr ""
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
+#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:29001
 #, fuzzy
 #| msgid "unix socket"
 msgid "Unix socket"
@@ -790,7 +790,7 @@ msgstr "യുണിക്സ് സോക്കറ്റ്"
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
+#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:29001
 msgid "TCP/IP"
 msgstr ""
 
@@ -831,7 +831,7 @@ msgstr "${pkg} നു വേണ്ട മൈസീക്വല്‍ (MySQL) പ
 #. Description
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:29001
+#: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:30001
 #, fuzzy
 #| msgid ""
 #| "Please provide a password for ${pkg} to register with the database "
@@ -847,7 +847,7 @@ msgstr ""
 #. Description
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
+#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:31001
 #, fuzzy
 #| msgid "Name of your database's administrative user:"
 msgid "Name of the database's administrative user:"
@@ -857,7 +857,7 @@ msgstr "നിങ്ങളുടെ ഡാറ്റാബേസിന്റെ �
 #. Description
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
+#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:31001
 #, fuzzy
 #| msgid ""
 #| "What is the name of the account with which this package should perform "
@@ -908,20 +908,57 @@ msgstr ""
 "നടത്തിപ്പുകാരനായ ഉപയോക്താവിന്റെ അടയാളവാക്കെന്താണ്?"
 
 #. Type: select
-#. Choices
+#. Description
 #: ../dbconfig-common.templates:28001
+#, fuzzy
+#| msgid "Connection method for MySQL database of ${pkg}:"
+msgid "Authentication plugin for MySQL database:"
+msgstr "${pkg} ന്റെ മൈസീക്വല്‍ (MySQL) ഡാറ്റാബേസിന് വേണ്ട ബന്ധ രീതി:"
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:28001
+msgid ""
+"Database user accounts can be configured to use a variety of plugins for "
+"authentication with MySQL. If the server default won't work with this "
+"application, it is necessary to specify one that will. Please select one "
+"from the list of available plugins. Leaving the selection set to its "
+"original value should work unless a remote server is using unpredictable "
+"defaults, but other options may not be supported by ${pkg}. If problems "
+"arise, the package's documentation should give hints; see /usr/share/doc/"
+"${pkg}/."
+msgstr ""
+
+#. Type: select
+#. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
+#: ../dbconfig-common.templates:28001
+msgid ""
+"Your options are:\n"
+" * default - use the default determined by the server.\n"
+" * mysql_native_password - no MySQL authentication plugin is used.\n"
+" * sha256_password - a more secure password encryption algorithm.\n"
+" * caching_sha2_password - SHA2 plus an in-memory authentication cache."
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:29001
 msgid "TCP/IP + SSL"
 msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:28002
+#: ../dbconfig-common.templates:29002
 msgid "Connection method for PostgreSQL database of ${pkg}:"
 msgstr "${pkg} ന്റെ പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) ഡാറ്റാബേസിന് വേണ്ട ബന്ധരീതി:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:28002
+#: ../dbconfig-common.templates:29002
 #, fuzzy
 #| msgid ""
 #| "By default, ${pkg} will be configured to use a PostgreSQL server through "
@@ -941,13 +978,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:29001
+#: ../dbconfig-common.templates:30001
 msgid "PostgreSQL application password for ${pkg}:"
 msgstr "${pkg} നു വേണ്ട പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) പ്രയോഗ അടയാളവാക്ക്:"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:29001
+#: ../dbconfig-common.templates:30001
 #, fuzzy
 #| msgid ""
 #| "If you are using \"ident\" based authentication, the supplied password "
@@ -965,13 +1002,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:31001
+#: ../dbconfig-common.templates:32001
 msgid "Password of your database's administrative user:"
 msgstr "നിങ്ങളുടെ ഡാറ്റാബേസിന്റെ നടത്തിപ്പുകാരനായ ഉപയോക്താവിന്റെ അടയാളവാക്ക്:"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:31001
+#: ../dbconfig-common.templates:32001
 #, fuzzy
 #| msgid ""
 #| "What is the password for the administrative account with which this "
@@ -985,7 +1022,7 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:31001
+#: ../dbconfig-common.templates:32001
 #, fuzzy
 #| msgid ""
 #| "What is the password for the account with which this package should "
@@ -1004,7 +1041,7 @@ msgstr ""
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:32001 ../dbconfig-common.templates:33001
+#: ../dbconfig-common.templates:33001 ../dbconfig-common.templates:34001
 msgid "ident"
 msgstr "ഐഡന്റ് (ident)"
 
@@ -1012,13 +1049,13 @@ msgstr "ഐഡന്റ് (ident)"
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:32001 ../dbconfig-common.templates:33001
+#: ../dbconfig-common.templates:33001 ../dbconfig-common.templates:34001
 msgid "password"
 msgstr "അടയാളവാക്ക്"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:33002
 #, fuzzy
 #| msgid "Method for authenticating PostgreSQL administrator:"
 msgid "Method for authenticating the PostgreSQL administrator:"
@@ -1026,7 +1063,7 @@ msgstr "പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (Postgre
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:33002
 #, fuzzy
 #| msgid ""
 #| "PostgreSQL servers provide several different mechanisms for "
@@ -1037,15 +1074,15 @@ msgid ""
 "connections. Please select what method the administrative user should use "
 "when connecting to the server."
 msgstr ""
-"പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) സെര്‍വറുകള്‍ തിരിച്ചറിയാനായി പല വ്യത്യസ്ത തിരിച്ചറിയല്‍ "
-"പ്രവര്‍ത്തനവിധങ്ങളും നല്‍കുന്നുണ്ട്. ദയവായി നടത്തിപ്പ്കാരനായ ഉപയോക്താവ്  സെര്‍വറുമായി ബന്ധപ്പെടുമ്പോള്‍ "
-"ഏത് രീതി ഉപയോഗിയ്ക്കണമെന്ന് തിരഞ്ഞെടുക്കുക."
+"പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) സെര്‍വറുകള്‍ തിരിച്ചറിയാനായി പല വ്യത്യസ്ത തിരിച്ചറിയല്‍ പ്രവര്‍"
+"ത്തനവിധങ്ങളും നല്‍കുന്നുണ്ട്. ദയവായി നടത്തിപ്പ്കാരനായ ഉപയോക്താവ്  സെര്‍വറുമായി ബന്ധപ്പെടുമ്പോള്‍ ഏത് "
+"രീതി ഉപയോഗിയ്ക്കണമെന്ന് തിരഞ്ഞെടുക്കുക."
 
 #. Type: select
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:33002 ../dbconfig-common.templates:34002
 #, fuzzy
 #| msgid ""
 #| "With \"ident\" authentication on the local machine, the server will check "
@@ -1062,7 +1099,7 @@ msgstr ""
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:33002 ../dbconfig-common.templates:34002
 #, fuzzy
 #| msgid ""
 #| "With \"ident\" authentication to remote hosts, RFC 1413 based ident is "
@@ -1079,7 +1116,7 @@ msgstr ""
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:33002 ../dbconfig-common.templates:34002
 #, fuzzy
 #| msgid ""
 #| "With \"password\" authentication, a password will be passed to the server "
@@ -1100,7 +1137,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:33002
 #, fuzzy
 #| msgid ""
 #| "For a default Debian PostgreSQL installation running on the same host, "
@@ -1114,13 +1151,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:34002
 msgid "Method for authenticating PostgreSQL user:"
 msgstr "പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) ഉപയോക്താവിനെ തിരിച്ചറിയാനുള്ള രീതി:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:34002
 #, fuzzy
 #| msgid ""
 #| "PostgreSQL servers provide several different mechanisms for "
@@ -1137,7 +1174,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:34002
 #, fuzzy
 #| msgid ""
 #| "For a default Debian PostgreSQL installation running on the same host, "
@@ -1153,7 +1190,7 @@ msgstr ""
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:34001
+#: ../dbconfig-common.templates:35001
 #, fuzzy
 #| msgid "Choose a different PostgreSQL connection method?"
 msgid "PostgreSQL connection method error"
@@ -1162,27 +1199,27 @@ msgstr "വ്യത്യസ്തമായൊരു പോസ്റ്റ്�
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:34001
+#: ../dbconfig-common.templates:35001
 msgid ""
 "Unfortunately, it seems that the database connection method you have "
 "selected for ${pkg} will not work, because it requires the existence of a "
 "local user that does not exist."
 msgstr ""
-"ദുര്‍ഭാഗ്യകരമെന്ന് പറയട്ടെ, ${pkg} നായി നിങ്ങള്‍ തിരഞ്ഞെടുത്ത ഡാറ്റാബേസ് ബന്ധരീതി "
-"പ്രവര്‍ത്തനക്ഷമമല്ലെന്ന് തോന്നുന്നു, കാരണം ഇതിന് നിലവിലില്ലാത്ത ഒരു പ്രാദേശിക ഉപയോക്താവിന്റെ "
-"നിലനില്‍പ് ആവശ്യമായിരിയ്ക്കുന്നു."
+"ദുര്‍ഭാഗ്യകരമെന്ന് പറയട്ടെ, ${pkg} നായി നിങ്ങള്‍ തിരഞ്ഞെടുത്ത ഡാറ്റാബേസ് ബന്ധരീതി പ്രവര്‍"
+"ത്തനക്ഷമമല്ലെന്ന് തോന്നുന്നു, കാരണം ഇതിന് നിലവിലില്ലാത്ത ഒരു പ്രാദേശിക ഉപയോക്താവിന്റെ നിലനില്‍"
+"പ് ആവശ്യമായിരിയ്ക്കുന്നു."
 
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:35001
+#: ../dbconfig-common.templates:36001
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) ക്രമീകരണം സ്വതേ മാറ്റണോ?"
 
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:35001
+#: ../dbconfig-common.templates:36001
 #, fuzzy
 #| msgid ""
 #| "It has been determined that the database installation for ${pkg} can not "
@@ -1200,21 +1237,21 @@ msgid ""
 msgstr ""
 "${pkg} നായുള്ള ഡാറ്റാബേസ് ഇന്‍സ്റ്റളേഷന്‍ പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) സെര്‍വറിന്റെ സമീപന "
 "നിയന്ത്രണങ്ങളില്‍ മാറ്റം വരുത്താതെ സ്വതേ വിജയിയ്ക്കാന്‍ സാധ്യമല്ല എന്ന് കണ്ടുപിടിച്ചിരിയ്ക്കുന്നു. "
-"നിങ്ങളുടെ പാക്കേജ് ഇന്‍സ്റ്റാള്‍ ചെയ്യുമ്പോള്‍ dbconfig-commn നാല്‍ ഇത് ചെയ്യാനാണ് "
-"നിര്‍ദ്ദേശിയ്ക്കുന്നത്. നിങ്ങളിത് തന്നത്താന്‍ ചെയ്യാനാഗ്രഹിയ്ക്കുന്നെങ്കില്‍ (അല്ലെങ്കില്‍ ചെയ്യാനേ "
+"നിങ്ങളുടെ പാക്കേജ് ഇന്‍സ്റ്റാള്‍ ചെയ്യുമ്പോള്‍ dbconfig-commn നാല്‍ ഇത് ചെയ്യാനാണ് നിര്‍"
+"ദ്ദേശിയ്ക്കുന്നത്. നിങ്ങളിത് തന്നത്താന്‍ ചെയ്യാനാഗ്രഹിയ്ക്കുന്നെങ്കില്‍ (അല്ലെങ്കില്‍ ചെയ്യാനേ "
 "ആഗ്രഹമില്ലെങ്കില്‍) ദയവായി താഴെ കൊടുത്തിരിയ്ക്കുന്ന വരി pg_hba.conf ല്‍ കൂട്ടിച്ചേര്‍ക്കുക:"
 
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:36001
+#: ../dbconfig-common.templates:37001
 msgid "Revert PostgreSQL configuration automatically?"
 msgstr "പോസ്റ്റ്​ഗ്രെസീക്വല്‍ (PostgreSQL) ക്രമീകരണം സ്വതേ പഴയരൂപത്തിലേയ്ക്കാക്കണോ?"
 
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:36001
+#: ../dbconfig-common.templates:37001
 #, fuzzy
 #| msgid ""
 #| "As ${pkg} is now being removed, it may no longer be necessary to have an "
@@ -1243,7 +1280,7 @@ msgstr ""
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:37001
+#: ../dbconfig-common.templates:38001
 #, fuzzy
 #| msgid "Please change /etc/postgresql/pg_hba.conf"
 msgid "Modifications needed in /etc/postgresql/pg_hba.conf"
@@ -1252,7 +1289,7 @@ msgstr "ദയവായി /etc/postgresql/pg_hba.conf മാറ്റുക"
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:37001
+#: ../dbconfig-common.templates:38001
 #, fuzzy
 #| msgid ""
 #| "To get the database for package ${pkg} bootstrapped you have to edit the "
@@ -1269,7 +1306,7 @@ msgstr ""
 
 #. Type: error
 #. Description
-#: ../dbconfig-common.templates:38001
+#: ../dbconfig-common.templates:39001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr ""
 
@@ -1291,8 +1328,8 @@ msgstr ""
 #~ "configuration database only for as long as they are needed."
 #~ msgstr ""
 #~ "dbconfig-common ഉപയോഗിച്ച് നിങ്ങള്‍ പ്രയോഗങ്ങള്‍ ക്രമീകരിയ്ക്കുകയോ പുതുക്കുകയോ അല്ലെങ്കില്‍ "
-#~ "നീക്കം ചെയ്യുകയോ ആണെങ്കില്‍ ഭരണ-തലത്തിലുള്ള ഡാറ്റാബേസ് അടയാളവാക്കുകള്‍ക്കായി സൂചന "
-#~ "നല്‍കുന്നതായിരിയ്ക്കും. ഈ അടയാളവാക്കുകള്‍ ആവശ്യമുള്ളതില്‍ കൂടുതല്‍ സമയത്തേയ്ക്ക് ഡെബ്കോണ്‍ഫില്‍ "
+#~ "നീക്കം ചെയ്യുകയോ ആണെങ്കില്‍ ഭരണ-തലത്തിലുള്ള ഡാറ്റാബേസ് അടയാളവാക്കുകള്‍ക്കായി സൂചന നല്‍"
+#~ "കുന്നതായിരിയ്ക്കും. ഈ അടയാളവാക്കുകള്‍ ആവശ്യമുള്ളതില്‍ കൂടുതല്‍ സമയത്തേയ്ക്ക് ഡെബ്കോണ്‍ഫില്‍ "
 #~ "സൂക്ഷിയ്ക്കുന്നതല്ല, ഇതാണ് ഡിഫാള്‍ട്ട്."
 
 #~ msgid ""
@@ -1300,8 +1337,8 @@ msgstr ""
 #~ "handle the removal of this database manually, you should refuse this "
 #~ "option."
 #~ msgstr ""
-#~ "ഈ ഡാറ്റാബേസ് സൂക്ഷിയ്ക്കണമെന്നോ ഡാറ്റാബേസ് നീക്കം ചെയ്യുന്നത് തന്നത്താന്‍ ചെയ്യണമെന്നോ "
-#~ "നിങ്ങള്‍ക്കറിയാമെങ്കില്‍ നിങ്ങള്‍ ഈ ഐച്ഛികം നിരസിയ്ക്കണം."
+#~ "ഈ ഡാറ്റാബേസ് സൂക്ഷിയ്ക്കണമെന്നോ ഡാറ്റാബേസ് നീക്കം ചെയ്യുന്നത് തന്നത്താന്‍ ചെയ്യണമെന്നോ നിങ്ങള്‍"
+#~ "ക്കറിയാമെങ്കില്‍ നിങ്ങള്‍ ഈ ഐച്ഛികം നിരസിയ്ക്കണം."
 
 #, fuzzy
 #~| msgid ""
@@ -1337,8 +1374,8 @@ msgstr ""
 #~ "\"(ചോദ്യങ്ങളൊഴിവാക്കി) വീണ്ടും ശ്രമിയ്ക്കുക\" എന്നാണെങ്കില്‍ ഇപ്പോള്‍ തന്നെ എല്ലാ "
 #~ "ചോദ്യങ്ങളുമൊഴിവാക്കി വീണ്ടും ശ്രമിയ്ക്കുന്നതായിരിയ്ക്കും. നിങ്ങള്‍ \"പിന്തിരിയുക\" എന്ന് "
 #~ "തിരഞ്ഞെടുത്താല്‍ ഈ പ്രവൃത്തി പരാജയപ്പെടുകയും നിങ്ങള്‍ക്ക് ഈ പാക്കേജ് ഡൌണ്‍‌ഗ്രേഡ് പുനരിന്‍സ്റ്റാള്‍ "
-#~ "പുനക്രമീകരണം അല്ലെങ്കില്‍ തന്നത്താനുള്ള ഇടപെടല്‍ ഇവയിലേതെങ്കിലും ചെയ്താല്‍ മാത്രമേ ഇത് "
-#~ "തുടര്‍ന്നുപയോഗിയ്ക്കാന്‍ സാധിയ്ക്കൂ."
+#~ "പുനക്രമീകരണം അല്ലെങ്കില്‍ തന്നത്താനുള്ള ഇടപെടല്‍ ഇവയിലേതെങ്കിലും ചെയ്താല്‍ മാത്രമേ ഇത് തുടര്‍"
+#~ "ന്നുപയോഗിയ്ക്കാന്‍ സാധിയ്ക്കൂ."
 
 #, fuzzy
 #~| msgid ""
@@ -1367,9 +1404,9 @@ msgstr ""
 #~ "\"(ചോദ്യങ്ങളൊഴിവാക്കി) വീണ്ടും ശ്രമിയ്ക്കുക\" എന്നാണെങ്കില്‍ ഇപ്പോള്‍ തന്നെ എല്ലാ "
 #~ "ചോദ്യങ്ങളുമൊഴിവാക്കി വീണ്ടും ശ്രമിയ്ക്കുന്നതായിരിയ്ക്കും. നിങ്ങള്‍ \"പിന്തിരിയുക\" എന്ന് "
 #~ "തിരഞ്ഞെടുത്താല്‍ ഈ പ്രവൃത്തി പരാജയപ്പെടുകയും നിങ്ങള്‍ക്ക് ഈ പാക്കേജ് ഡൌണ്‍‌ഗ്രേഡ് പുനരിന്‍സ്റ്റാള്‍ "
-#~ "പുനക്രമീകരണം അല്ലെങ്കില്‍ തന്നത്താനുള്ള ഇടപെടല്‍ ഇവയിലേതെങ്കിലും ചെയ്താല്‍ മാത്രമേ ഇത് "
-#~ "തുടര്‍ന്നുപയോഗിയ്ക്കാന്‍ സാധിയ്ക്കൂ. നിങ്ങള്‍ \"അവഗണിയ്ക്കുക\" എന്നാണ് തിരഞ്ഞെടുത്തതെങ്കില്‍ "
-#~ "dbconfig-common ല്‍ നിന്നുള്ള എല്ലാ പിഴവുകളും അവഗണിച്ചുകൊണ്ട് പ്രവൃത്തി തുടരുന്നതായിരിയ്ക്കും."
+#~ "പുനക്രമീകരണം അല്ലെങ്കില്‍ തന്നത്താനുള്ള ഇടപെടല്‍ ഇവയിലേതെങ്കിലും ചെയ്താല്‍ മാത്രമേ ഇത് തുടര്‍"
+#~ "ന്നുപയോഗിയ്ക്കാന്‍ സാധിയ്ക്കൂ. നിങ്ങള്‍ \"അവഗണിയ്ക്കുക\" എന്നാണ് തിരഞ്ഞെടുത്തതെങ്കില്‍ dbconfig-"
+#~ "common ല്‍ നിന്നുള്ള എല്ലാ പിഴവുകളും അവഗണിച്ചുകൊണ്ട് പ്രവൃത്തി തുടരുന്നതായിരിയ്ക്കും."
 
 #, fuzzy
 #~| msgid ""
@@ -1387,10 +1424,10 @@ msgstr ""
 #~ "you will have to remove the database manually)."
 #~ msgstr ""
 #~ "ഏതോ ചില കാരണങ്ങളാല്‍ ${pkg} നായി ഡാറ്റാബേസ് നീക്കംചെയ്യുന്നതിനാവശ്യമായ ചില "
-#~ "നടപടികളുകളുമായി മുന്നോട്ട് പോകാന്‍ സാധിച്ചില്ല. ഇവിടെ വച്ച് നിങ്ങള്‍ക്ക് രണ്ട് വഴികളുണ്ട്: "
-#~ "നിങ്ങള്‍ക്ക് ഈ പിഴവ് പറ്റാന്‍ കാരണമെന്താണെന്ന് കണ്ടുപിടിച്ച് തിരുത്തുകയോ അല്ലെങ്കില്‍ ഡാറ്റാബേസ് "
-#~ "നീക്കം ചെയ്യാന്‍ സഹായത്തിനായുള്ള ഈ വാഗ്ദാനം നിരസിയ്ക്കാം (രണ്ടാമത്തേതിനര്‍ത്ഥം നിങ്ങള്‍ "
-#~ "തന്നത്താന്‍ ഡാറ്റാബേസ് നീക്കം ചെയ്യേണ്ടി വരുമെന്നാണ്). ഇതാണ് പറ്റിയ പിഴവ്, ഇതെന്തിനെങ്കിലും "
+#~ "നടപടികളുകളുമായി മുന്നോട്ട് പോകാന്‍ സാധിച്ചില്ല. ഇവിടെ വച്ച് നിങ്ങള്‍ക്ക് രണ്ട് വഴികളുണ്ട്: നിങ്ങള്‍"
+#~ "ക്ക് ഈ പിഴവ് പറ്റാന്‍ കാരണമെന്താണെന്ന് കണ്ടുപിടിച്ച് തിരുത്തുകയോ അല്ലെങ്കില്‍ ഡാറ്റാബേസ് നീക്കം "
+#~ "ചെയ്യാന്‍ സഹായത്തിനായുള്ള ഈ വാഗ്ദാനം നിരസിയ്ക്കാം (രണ്ടാമത്തേതിനര്‍ത്ഥം നിങ്ങള്‍ തന്നത്താന്‍ "
+#~ "ഡാറ്റാബേസ് നീക്കം ചെയ്യേണ്ടി വരുമെന്നാണ്). ഇതാണ് പറ്റിയ പിഴവ്, ഇതെന്തിനെങ്കിലും "
 #~ "സഹായിയ്ക്കുമെങ്കില്‍:"
 
 #~ msgid "tcp/ip"
@@ -1438,9 +1475,9 @@ msgstr ""
 #~ "you should refuse this option."
 #~ msgstr ""
 #~ "മറ്റൊരു രീതി ഉപയോഗിയ്ക്കാനായി നിങ്ങളുടെ പ്രയോഗത്തെ പുനഃക്രമീകരിയ്ക്കാന്‍ "
-#~ "നിങ്ങളാഗ്രഹിയ്ക്കുന്നെങ്കില്‍ നിങ്ങള്‍ ഈ ഐച്ഛികം തിരഞ്ഞെടുക്കണം. ഇത് പ്രവര്‍ത്തനക്ഷമമാണെന്ന് "
-#~ "നിങ്ങള്‍ക്കുറപ്പായും അറിയുമെന്നും നിങ്ങളുടെ ചോയ്സ് മാറ്റാതെ തന്നെ തുടരണമെന്നുമാണെങ്കില്‍ നിങ്ങള്‍ "
-#~ "ഈ ഐച്ഛികം നിരസിയ്ക്കണം."
+#~ "നിങ്ങളാഗ്രഹിയ്ക്കുന്നെങ്കില്‍ നിങ്ങള്‍ ഈ ഐച്ഛികം തിരഞ്ഞെടുക്കണം. ഇത് പ്രവര്‍ത്തനക്ഷമമാണെന്ന് നിങ്ങള്‍"
+#~ "ക്കുറപ്പായും അറിയുമെന്നും നിങ്ങളുടെ ചോയ്സ് മാറ്റാതെ തന്നെ തുടരണമെന്നുമാണെങ്കില്‍ നിങ്ങള്‍ ഈ "
+#~ "ഐച്ഛികം നിരസിയ്ക്കണം."
 
 #~ msgid "${pghbaline}"
 #~ msgstr "${pghbaline}"

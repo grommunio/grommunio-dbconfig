@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 2.0.6\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2016-12-14 22:03+0100\n"
+"POT-Creation-Date: 2019-08-18 20:35+0200\n"
 "PO-Revision-Date: 2016-12-17 17:11+0100\n"
 "Last-Translator: Helge Kreutzmann <debian@helgefjell.de>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -804,7 +804,7 @@ msgstr ""
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
+#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:29001
 msgid "Unix socket"
 msgstr "Unix-Socket"
 
@@ -812,7 +812,7 @@ msgstr "Unix-Socket"
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
+#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:29001
 msgid "TCP/IP"
 msgstr "TCP/IP"
 
@@ -847,7 +847,7 @@ msgstr "MySQL-Anwendungspasswort für ${pkg}:"
 #. Description
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:29001
+#: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:30001
 msgid ""
 "Please provide a password for ${pkg} to register with the database server. "
 "If left blank, a random password will be generated."
@@ -860,7 +860,7 @@ msgstr ""
 #. Description
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
+#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:31001
 msgid "Name of the database's administrative user:"
 msgstr "Name des administrativen Datenbank-Benutzers:"
 
@@ -868,7 +868,7 @@ msgstr "Name des administrativen Datenbank-Benutzers:"
 #. Description
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
+#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:31001
 msgid ""
 "Please provide the name of the account with which this package should "
 "perform administrative actions. This user is the one with the power to "
@@ -905,20 +905,57 @@ msgstr ""
 "mit dem dieses Paket seine MySQL-Datenbank und -Benutzer einrichten soll."
 
 #. Type: select
-#. Choices
+#. Description
 #: ../dbconfig-common.templates:28001
+#, fuzzy
+#| msgid "Connection method for MySQL database of ${pkg}:"
+msgid "Authentication plugin for MySQL database:"
+msgstr "Verbindungsmethode an die MySQL-Datenbank von ${pkg}:"
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:28001
+msgid ""
+"Database user accounts can be configured to use a variety of plugins for "
+"authentication with MySQL. If the server default won't work with this "
+"application, it is necessary to specify one that will. Please select one "
+"from the list of available plugins. Leaving the selection set to its "
+"original value should work unless a remote server is using unpredictable "
+"defaults, but other options may not be supported by ${pkg}. If problems "
+"arise, the package's documentation should give hints; see /usr/share/doc/"
+"${pkg}/."
+msgstr ""
+
+#. Type: select
+#. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
+#: ../dbconfig-common.templates:28001
+msgid ""
+"Your options are:\n"
+" * default - use the default determined by the server.\n"
+" * mysql_native_password - no MySQL authentication plugin is used.\n"
+" * sha256_password - a more secure password encryption algorithm.\n"
+" * caching_sha2_password - SHA2 plus an in-memory authentication cache."
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:29001
 msgid "TCP/IP + SSL"
 msgstr "TCP/IP + SSL"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:28002
+#: ../dbconfig-common.templates:29002
 msgid "Connection method for PostgreSQL database of ${pkg}:"
 msgstr "Verbindungsmethode für die PostgreSQL-Datenbank von ${pkg}:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:28002
+#: ../dbconfig-common.templates:29002
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
 "IP because that method works in most circumstances. To connect with a "
@@ -931,13 +968,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:29001
+#: ../dbconfig-common.templates:30001
 msgid "PostgreSQL application password for ${pkg}:"
 msgstr "PostgreSQL-Anwendungspasswort für ${pkg}:"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:29001
+#: ../dbconfig-common.templates:30001
 msgid ""
 "If you are using \"ident\" authentication, the supplied password will not be "
 "used and can be left blank. Otherwise, PostgreSQL access may need to be "
@@ -950,13 +987,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:31001
+#: ../dbconfig-common.templates:32001
 msgid "Password of your database's administrative user:"
 msgstr "Passwort des Datenbank-Administrators:"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:31001
+#: ../dbconfig-common.templates:32001
 msgid ""
 "Please provide the password for the ${dbadmin} account with which this "
 "package should perform administrative actions."
@@ -966,7 +1003,7 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:31001
+#: ../dbconfig-common.templates:32001
 msgid ""
 "For a standard PostgreSQL installation, a database password is not required, "
 "since authentication is done at the system level."
@@ -978,7 +1015,7 @@ msgstr ""
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:32001 ../dbconfig-common.templates:33001
+#: ../dbconfig-common.templates:33001 ../dbconfig-common.templates:34001
 msgid "ident"
 msgstr "Ident"
 
@@ -986,19 +1023,19 @@ msgstr "Ident"
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:32001 ../dbconfig-common.templates:33001
+#: ../dbconfig-common.templates:33001 ../dbconfig-common.templates:34001
 msgid "password"
 msgstr "Passwort"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:33002
 msgid "Method for authenticating the PostgreSQL administrator:"
 msgstr "Authentifizierungsmethode des PostgreSQL-Administrators:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:33002
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections. Please select what method the administrative user should use "
@@ -1012,7 +1049,7 @@ msgstr ""
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:33002 ../dbconfig-common.templates:34002
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the Unix socket is allowed to connect. PostgreSQL itself "
@@ -1026,7 +1063,7 @@ msgstr ""
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:33002 ../dbconfig-common.templates:34002
 msgid ""
 "With \"ident\" authentication to remote hosts, RFC-1413-based ident is used "
 "(which can be considered a security risk)."
@@ -1038,7 +1075,7 @@ msgstr ""
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:33002 ../dbconfig-common.templates:34002
 msgid ""
 "With \"password\" authentication, a password will be passed to the server "
 "for use with some authentication backend (such as \"MD5\" or \"PAM\"). Note "
@@ -1052,7 +1089,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:33002
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"ident\" "
 "is recommended."
@@ -1062,13 +1099,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:34002
 msgid "Method for authenticating PostgreSQL user:"
 msgstr "Authentifizierungsmethode der PostgreSQL-Benutzer:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:34002
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections. Please select what method the database user should use when "
@@ -1080,7 +1117,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:34002
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"password"
 "\" is recommended, because typically the system username doesn't match the "
@@ -1093,14 +1130,14 @@ msgstr ""
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:34001
+#: ../dbconfig-common.templates:35001
 msgid "PostgreSQL connection method error"
 msgstr "PostgreSQL-Verbindungsmethodenfehler"
 
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:34001
+#: ../dbconfig-common.templates:35001
 msgid ""
 "Unfortunately, it seems that the database connection method you have "
 "selected for ${pkg} will not work, because it requires the existence of a "
@@ -1113,14 +1150,14 @@ msgstr ""
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:35001
+#: ../dbconfig-common.templates:36001
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "Soll die PostgreSQL-Konfiguration automatisch geändert werden?"
 
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:35001
+#: ../dbconfig-common.templates:36001
 msgid ""
 "It has been determined that the database installation for ${pkg} cannot be "
 "automatically accomplished without making changes to the PostgreSQL server's "
@@ -1138,14 +1175,14 @@ msgstr ""
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:36001
+#: ../dbconfig-common.templates:37001
 msgid "Revert PostgreSQL configuration automatically?"
 msgstr "Soll die PostgreSQL-Konfiguration automatisch zurückgesetzt werden?"
 
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:36001
+#: ../dbconfig-common.templates:37001
 msgid ""
 "As ${pkg} is now being removed, it may no longer be necessary to have an "
 "access control entry in the PostgreSQL server's configuration. While keeping "
@@ -1167,14 +1204,14 @@ msgstr ""
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:37001
+#: ../dbconfig-common.templates:38001
 msgid "Modifications needed in /etc/postgresql/pg_hba.conf"
 msgstr "Anpassungen in der Datei /etc/postgresql/pg_hba.conf notwendig."
 
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:37001
+#: ../dbconfig-common.templates:38001
 msgid ""
 "To get the database for package ${pkg} bootstrapped you have to edit the "
 "configuration of the PostgreSQL server. You may be able to find help in the "
@@ -1186,7 +1223,7 @@ msgstr ""
 
 #. Type: error
 #. Description
-#: ../dbconfig-common.templates:38001
+#: ../dbconfig-common.templates:39001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "PostgreSQL unterstützt keine leeren Passwörter"
 

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2016-12-14 22:03+0100\n"
+"POT-Creation-Date: 2019-08-18 20:35+0200\n"
 "PO-Revision-Date: 2016-12-15 06:29+0900\n"
 "Last-Translator: Changwoo Ryu <cwryu@debian.org>\n"
 "Language-Team: Korean <debian-l10n-korean@lists.debian.org>\n"
@@ -69,7 +69,10 @@ msgid ""
 "When you configure, upgrade, or remove applications with dbconfig-common, "
 "administrator-level database passwords are needed. By default, these "
 "passwords are not stored, so you will be prompted for them each time."
-msgstr "dbconfig-common으로 애플리케이션을 설정/업그레이드/제거하는 경우, 관리자 수준의 데이터베이스 암호를 입력해야 합니다. 기본값으로 이 암호는 저장하지 않기 때문에, 매번 입력창이 나타납니다."
+msgstr ""
+"dbconfig-common으로 애플리케이션을 설정/업그레이드/제거하는 경우, 관리자 수준"
+"의 데이터베이스 암호를 입력해야 합니다. 기본값으로 이 암호는 저장하지 않기 때"
+"문에, 매번 입력창이 나타납니다."
 
 #. Type: boolean
 #. Description
@@ -78,7 +81,10 @@ msgid ""
 "Alternatively the passwords can be permanently remembered in the debconf "
 "database (which is protected by Unix file permissions), though this is less "
 "secure and thus not the default setting."
-msgstr "아니면 암호를 debconf 데이터베이스에 계속 저장할 수도 있습니다. (유닉스 파일 권한으로 보호됩니다.) 이 방식은 보안상 별로 안전하지 않으므로 기본값이 아닙니다."
+msgstr ""
+"아니면 암호를 debconf 데이터베이스에 계속 저장할 수도 있습니다. (유닉스 파일 "
+"권한으로 보호됩니다.) 이 방식은 보안상 별로 안전하지 않으므로 기본값이 아닙니"
+"다."
 
 #. Type: boolean
 #. Description
@@ -251,7 +257,12 @@ msgid ""
 "database and revoke the standard privileges for the user of ${pkg}. If you "
 "don't want any of this, or if you want to handle this manually, you should "
 "refuse this option."
-msgstr "이 옵션을 선택하면, dbconfig-common에서는 ${pkg}에 패키지별 실행 취소 스크립트와 데이터베이스 명령이 있는지 확인하고, 있으면 실행합니다. 그러면 데이터베이스를 삭제할지 여부를 물어보고, ${pkg} 패키지와 관련된 사용자 권한을 취소합니다. 이렇게 하지 않고 싶거나 이 과정을 수동으로 하고 싶으면, 이 옵션을 거절하십시오."
+msgstr ""
+"이 옵션을 선택하면, dbconfig-common에서는 ${pkg}에 패키지별 실행 취소 스크립"
+"트와 데이터베이스 명령이 있는지 확인하고, 있으면 실행합니다. 그러면 데이터베"
+"이스를 삭제할지 여부를 물어보고, ${pkg} 패키지와 관련된 사용자 권한을 취소합"
+"니다. 이렇게 하지 않고 싶거나 이 과정을 수동으로 하고 싶으면, 이 옵션을 거절"
+"하십시오."
 
 #. Type: select
 #. Description
@@ -281,7 +292,14 @@ msgid ""
 "package for now. Install your preferred dbconfig-<database type> option from "
 "the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
 "to select it."
-msgstr "${pkg}에서 다른 데이터베이스 종류를 지원하지만 여기 표시되지 않은 경우, 빠진 이유는 해당 dbconfig-<데이터베이스종류> 패키지가 설치되지 않았기 때문입니다. 패키지에서 다른 데이터베이스 종류를 사용하기를 바란다면, 가장 좋은 방법은 dbconfig-common 질문창에서 빠져나와 일단 이 패키지에 대해 dbconfig-common 설정을 하지 않는 것입니다. 원하는 dbconfig-<데이터베이스종류> 패키지를 패키지 의존성에서 선택하고, \"dpkg-reconfigure ${pkg}\" 명령으로 데이터베이스를 선택하십시오."
+msgstr ""
+"${pkg}에서 다른 데이터베이스 종류를 지원하지만 여기 표시되지 않은 경우, 빠진 "
+"이유는 해당 dbconfig-<데이터베이스종류> 패키지가 설치되지 않았기 때문입니다. "
+"패키지에서 다른 데이터베이스 종류를 사용하기를 바란다면, 가장 좋은 방법은 "
+"dbconfig-common 질문창에서 빠져나와 일단 이 패키지에 대해 dbconfig-common 설"
+"정을 하지 않는 것입니다. 원하는 dbconfig-<데이터베이스종류> 패키지를 패키지 "
+"의존성에서 선택하고, \"dpkg-reconfigure ${pkg}\" 명령으로 데이터베이스를 선택"
+"하십시오."
 
 #. Type: boolean
 #. Description
@@ -296,7 +314,9 @@ msgid ""
 "If you no longer need the database for ${pkg} and the privileges of the "
 "database user of ${pkg}, you can choose to delete the database and revoke "
 "the privileges now."
-msgstr "${pkg}에서 사용하는 데이터베이스와 ${pkg}의 사용자 권한이 필요없으면, 지금 데이터베이스를 삭제하고 권한을 철회할 수 있습니다."
+msgstr ""
+"${pkg}에서 사용하는 데이터베이스와 ${pkg}의 사용자 권한이 필요없으면, 지금 데"
+"이터베이스를 삭제하고 권한을 철회할 수 있습니다."
 
 #. Type: boolean
 #. Description
@@ -306,7 +326,10 @@ msgid ""
 "choose this option. If you want to keep this data, or if you would rather "
 "handle this process manually, you should refuse this option. Either way, it "
 "won't affect your other databases."
-msgstr "${pkg}에서 저장한 정보가 이제 필요없다면 이 옵션을 선택하십시오. 나중을 위해 이 정보를 유지하거나, 이 작업을 수동으로 하려면, 이 옵션을 선택하지 마십시오. 어떻게든 다른 데이터베이스에는 영향을 미치지 않습니다."
+msgstr ""
+"${pkg}에서 저장한 정보가 이제 필요없다면 이 옵션을 선택하십시오. 나중을 위해 "
+"이 정보를 유지하거나, 이 작업을 수동으로 하려면, 이 옵션을 선택하지 마십시"
+"오. 어떻게든 다른 데이터베이스에는 영향을 미치지 않습니다."
 
 #. Type: boolean
 #. Description
@@ -730,7 +753,7 @@ msgstr "이 디렉터리의 권한은 생성된 데이터베이스 파일에 맞
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
+#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:29001
 msgid "Unix socket"
 msgstr "유닉스 소켓"
 
@@ -738,7 +761,7 @@ msgstr "유닉스 소켓"
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:28001
+#: ../dbconfig-common.templates:24001 ../dbconfig-common.templates:29001
 msgid "TCP/IP"
 msgstr "TCP/IP"
 
@@ -771,7 +794,7 @@ msgstr "${pkg}에서 사용할 MySQL 응용 프로그램의 암호:"
 #. Description
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:29001
+#: ../dbconfig-common.templates:25001 ../dbconfig-common.templates:30001
 msgid ""
 "Please provide a password for ${pkg} to register with the database server. "
 "If left blank, a random password will be generated."
@@ -783,7 +806,7 @@ msgstr ""
 #. Description
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
+#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:31001
 msgid "Name of the database's administrative user:"
 msgstr "데이터베이스 관리자의 계정의 이름:"
 
@@ -791,7 +814,7 @@ msgstr "데이터베이스 관리자의 계정의 이름:"
 #. Description
 #. Type: string
 #. Description
-#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:30001
+#: ../dbconfig-common.templates:26001 ../dbconfig-common.templates:31001
 msgid ""
 "Please provide the name of the account with which this package should "
 "perform administrative actions. This user is the one with the power to "
@@ -827,35 +850,75 @@ msgstr ""
 "\"${dbadmin}\"의 암호를 입력하십시오."
 
 #. Type: select
-#. Choices
+#. Description
 #: ../dbconfig-common.templates:28001
+#, fuzzy
+#| msgid "Connection method for MySQL database of ${pkg}:"
+msgid "Authentication plugin for MySQL database:"
+msgstr "${pkg}에서 사용할 MySQL 데이터베이스에 접속할 방식:"
+
+#. Type: select
+#. Description
+#: ../dbconfig-common.templates:28001
+msgid ""
+"Database user accounts can be configured to use a variety of plugins for "
+"authentication with MySQL. If the server default won't work with this "
+"application, it is necessary to specify one that will. Please select one "
+"from the list of available plugins. Leaving the selection set to its "
+"original value should work unless a remote server is using unpredictable "
+"defaults, but other options may not be supported by ${pkg}. If problems "
+"arise, the package's documentation should give hints; see /usr/share/doc/"
+"${pkg}/."
+msgstr ""
+
+#. Type: select
+#. Description
+#. Translators, note that the bullets have a leading space which means
+#. that debconf will not word-wrap those lines. This means that you
+#. will have to make sure that all lines in the list end with \n and
+#. you will have to keep the lines below 72 characters to avoid problems.
+#: ../dbconfig-common.templates:28001
+msgid ""
+"Your options are:\n"
+" * default - use the default determined by the server.\n"
+" * mysql_native_password - no MySQL authentication plugin is used.\n"
+" * sha256_password - a more secure password encryption algorithm.\n"
+" * caching_sha2_password - SHA2 plus an in-memory authentication cache."
+msgstr ""
+
+#. Type: select
+#. Choices
+#: ../dbconfig-common.templates:29001
 msgid "TCP/IP + SSL"
 msgstr "TCP/IP + SSL"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:28002
+#: ../dbconfig-common.templates:29002
 msgid "Connection method for PostgreSQL database of ${pkg}:"
 msgstr "${pkg}에서 사용할 PostgreSQL 데이터베이스에 접속할 방식:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:28002
+#: ../dbconfig-common.templates:29002
 msgid ""
 "By default, ${pkg} will be configured to use a PostgreSQL server through TCP/"
 "IP because that method works in most circumstances. To connect with a "
 "different method, select the appropriate option from the choices here."
-msgstr "기본적으로 ${pkg} 패키지는 기본적으로 TCP/IP를 이용해 PostgreSQL 서버에 접속하도록 설정되어 있습니다. 이 방법이 대부분의 경우 잘 동작하기 때문입니다. 다른 방식을 이용해 접속하려면 아래 중에서 고르십시오."
+msgstr ""
+"기본적으로 ${pkg} 패키지는 기본적으로 TCP/IP를 이용해 PostgreSQL 서버에 접속"
+"하도록 설정되어 있습니다. 이 방법이 대부분의 경우 잘 동작하기 때문입니다. 다"
+"른 방식을 이용해 접속하려면 아래 중에서 고르십시오."
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:29001
+#: ../dbconfig-common.templates:30001
 msgid "PostgreSQL application password for ${pkg}:"
 msgstr "${pkg}의 PostgreSQL 응용프로그램 암호:"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:29001
+#: ../dbconfig-common.templates:30001
 msgid ""
 "If you are using \"ident\" authentication, the supplied password will not be "
 "used and can be left blank. Otherwise, PostgreSQL access may need to be "
@@ -867,13 +930,13 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:31001
+#: ../dbconfig-common.templates:32001
 msgid "Password of your database's administrative user:"
 msgstr "데이터베이스 관리자 계정의 암호:"
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:31001
+#: ../dbconfig-common.templates:32001
 msgid ""
 "Please provide the password for the ${dbadmin} account with which this "
 "package should perform administrative actions."
@@ -883,7 +946,7 @@ msgstr ""
 
 #. Type: password
 #. Description
-#: ../dbconfig-common.templates:31001
+#: ../dbconfig-common.templates:32001
 msgid ""
 "For a standard PostgreSQL installation, a database password is not required, "
 "since authentication is done at the system level."
@@ -895,7 +958,7 @@ msgstr ""
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:32001 ../dbconfig-common.templates:33001
+#: ../dbconfig-common.templates:33001 ../dbconfig-common.templates:34001
 msgid "ident"
 msgstr "ident"
 
@@ -903,19 +966,19 @@ msgstr "ident"
 #. Choices
 #. Type: select
 #. Choices
-#: ../dbconfig-common.templates:32001 ../dbconfig-common.templates:33001
+#: ../dbconfig-common.templates:33001 ../dbconfig-common.templates:34001
 msgid "password"
 msgstr "암호"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:33002
 msgid "Method for authenticating the PostgreSQL administrator:"
 msgstr "PostgreSQL 관리자를 인증하는 방식:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:33002
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections. Please select what method the administrative user should use "
@@ -928,18 +991,21 @@ msgstr ""
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:33002 ../dbconfig-common.templates:34002
 msgid ""
 "With \"ident\" authentication on the local machine, the server will check "
 "that the owner of the Unix socket is allowed to connect. PostgreSQL itself "
 "calls this peer authentication."
-msgstr "로컬 컴퓨터에 \"ident\" 인증 방식을 사용하는 경우, 서버는 유닉스 소켓의 소유자가 접속을 허가하는 지 확인합니다. PostgreSQL에서 자체적으로 피어 인증을 호출합니다."
+msgstr ""
+"로컬 컴퓨터에 \"ident\" 인증 방식을 사용하는 경우, 서버는 유닉스 소켓의 소유"
+"자가 접속을 허가하는 지 확인합니다. PostgreSQL에서 자체적으로 피어 인증을 호"
+"출합니다."
 
 #. Type: select
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:33002 ../dbconfig-common.templates:34002
 msgid ""
 "With \"ident\" authentication to remote hosts, RFC-1413-based ident is used "
 "(which can be considered a security risk)."
@@ -951,7 +1017,7 @@ msgstr ""
 #. Description
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002 ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:33002 ../dbconfig-common.templates:34002
 msgid ""
 "With \"password\" authentication, a password will be passed to the server "
 "for use with some authentication backend (such as \"MD5\" or \"PAM\"). Note "
@@ -964,7 +1030,7 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:32002
+#: ../dbconfig-common.templates:33002
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"ident\" "
 "is recommended."
@@ -974,13 +1040,13 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:34002
 msgid "Method for authenticating PostgreSQL user:"
 msgstr "PostgreSQL 사용자 인증 방식:"
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:34002
 msgid ""
 "PostgreSQL servers provide several different mechanisms for authenticating "
 "connections. Please select what method the database user should use when "
@@ -991,24 +1057,27 @@ msgstr ""
 
 #. Type: select
 #. Description
-#: ../dbconfig-common.templates:33002
+#: ../dbconfig-common.templates:34002
 msgid ""
 "For a standard PostgreSQL installation running on the same host, \"password"
 "\" is recommended, because typically the system username doesn't match the "
 "database username."
-msgstr "같은 호스트에서 동작 중인 PostgreSQL 기본 설치의 경우, \"password\"를 추천합니다. 시스템 사용자 이름은 데이터베이스 사용자 이름과 다른 게 보통이기 때문입니다."
+msgstr ""
+"같은 호스트에서 동작 중인 PostgreSQL 기본 설치의 경우, \"password\"를 추천합"
+"니다. 시스템 사용자 이름은 데이터베이스 사용자 이름과 다른 게 보통이기 때문입"
+"니다."
 
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:34001
+#: ../dbconfig-common.templates:35001
 msgid "PostgreSQL connection method error"
 msgstr "PostgreSQL 접속 방식 오류"
 
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:34001
+#: ../dbconfig-common.templates:35001
 msgid ""
 "Unfortunately, it seems that the database connection method you have "
 "selected for ${pkg} will not work, because it requires the existence of a "
@@ -1020,14 +1089,14 @@ msgstr ""
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:35001
+#: ../dbconfig-common.templates:36001
 msgid "Change PostgreSQL configuration automatically?"
 msgstr "PostgreSQL 설정을 자동으로 변경하시겠습니까?"
 
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:35001
+#: ../dbconfig-common.templates:36001
 msgid ""
 "It has been determined that the database installation for ${pkg} cannot be "
 "automatically accomplished without making changes to the PostgreSQL server's "
@@ -1043,14 +1112,14 @@ msgstr ""
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:36001
+#: ../dbconfig-common.templates:37001
 msgid "Revert PostgreSQL configuration automatically?"
 msgstr "PostgreSQL 설정을 이전으로 되돌리시겠습니까?"
 
 #. Type: boolean
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:36001
+#: ../dbconfig-common.templates:37001
 msgid ""
 "As ${pkg} is now being removed, it may no longer be necessary to have an "
 "access control entry in the PostgreSQL server's configuration. While keeping "
@@ -1068,14 +1137,14 @@ msgstr ""
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:37001
+#: ../dbconfig-common.templates:38001
 msgid "Modifications needed in /etc/postgresql/pg_hba.conf"
 msgstr "/etc/postgresql/pg_hba.conf 파일을 수정해야 합니다"
 
 #. Type: note
 #. Description
 #. This template is currently unused
-#: ../dbconfig-common.templates:37001
+#: ../dbconfig-common.templates:38001
 msgid ""
 "To get the database for package ${pkg} bootstrapped you have to edit the "
 "configuration of the PostgreSQL server. You may be able to find help in the "
@@ -1087,7 +1156,7 @@ msgstr ""
 
 #. Type: error
 #. Description
-#: ../dbconfig-common.templates:38001
+#: ../dbconfig-common.templates:39001
 msgid "Empty passwords unsupported with PostgreSQL"
 msgstr "PostgreSQL에서 빈 문자열 암호는 지원하지 않습니다"
 
