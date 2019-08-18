@@ -1,15 +1,24 @@
 dbconfig-common (2.0.12) unstable; urgency=medium
 
-  * ALTER + GRANT MySQL commands are now split into CREATE and ALTER commands
-    due to MySQL having NO_AUTO_CREATE_USER as default setting now.
+  [ Rafael David Tinoco ]
+  * ALTER + GRANT MySQL commands are now split into CREATE and ALTER
+    commands due to MySQL having NO_AUTO_CREATE_USER as default setting
+    now.
   * MySQL generated config files cannot have empty port variables now.
     Variable is either $dbc_port or the default "3306" value.
-  * MySQL authentication plugin can now be configured through debconf variable
-    "mysql/dbc_authplugin" OR by declaring "dbc_authplugin" variable before
-    calling dbc_go (to guarantee compatibility with packages not using
-    libmysqlclient directly).
+  * MySQL authentication plugin can now be configured through debconf
+    variable "mysql/dbc_authplugin" OR by declaring "dbc_authplugin"
+    variable before calling dbc_go (to guarantee compatibility with
+    packages not using libmysqlclient directly).
 
- -- Rafael David Tinoco <rafaeldtinoco@ubuntu.com>  Wed, 31 Jul 2019 22:03:32 +0000
+  [ Paul Gevers ]
+  * Improve new template text, thanks go to Justin B Rye
+
+  [ Marius Burkard ]
+  * Fix regression with /bin/sh pointing to bash due to changes in its
+    POSIX behaviour (Closes: #934027)
+
+ -- Paul Gevers <elbrus@debian.org>  Sun, 18 Aug 2019 20:36:30 +0200
 
 dbconfig-common (2.0.11) unstable; urgency=medium
 
