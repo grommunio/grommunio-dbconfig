@@ -365,15 +365,23 @@ Template: dbconfig-common/mysql/authplugin
 Type: select
 Choices: default, mysql_native_password, sha256_password, caching_sha2_password
 Default: default
+#flag:comment:3
+# Translators, note that the bullets have a leading space which means
+# that debconf will not word-wrap those lines. This means that you
+# will have to make sure that all lines in the list end with \n and
+# you will have to keep the lines below 72 characters to avoid problems.
 _Description: Authentication plugin for MySQL database:
- Please specify whether a particular MySQL authentication plugin should
- always be used when packages create new users. Most of the time,
- the default option of leaving the plugin unspecified will work - this
- allows different packages to choose for themselves.
+ Database user accounts can be configured to use a variety of plugins
+ for authentication with MySQL. If the server default won't work with
+ this application, it is necessary to specify one that will. Please
+ select one from the list of available plugins. Leaving the selection
+ set to its original value should work unless a remote server is using
+ unpredictable defaults, but other options may not be supported by
+ ${pkg}. If problems arise, the package's documentation should give
+ hints; see /usr/share/doc/${pkg}/.
  .
  Your options are:
- .
-  * default - let db-config consumers stick with the default.
+  * default - use the default determined by the server.
   * mysql_native_password - no MySQL authentication plugin is used.
   * sha256_password - a more secure password encryption algorithm.
   * caching_sha2_password - SHA2 plus an in-memory authentication cache.
