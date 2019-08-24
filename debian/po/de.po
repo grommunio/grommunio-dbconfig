@@ -1,14 +1,14 @@
 # Translation of dbconfig-common debconf templates to German
 # Copyright (C) Andreas Tille <tille@debian.org>, 2005.
-# Copyright (C) Helge Kreutzmann <debian@helgefjell.de>, 2006, 2009, 2015, 2016.
+# Copyright (C) Helge Kreutzmann <debian@helgefjell.de>, 2006, 2009, 2015, 2016, 2019.
 # This translation is distributed under the same terms as dbconfig-common
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: dbconfig-common 2.0.6\n"
+"Project-Id-Version: dbconfig-common 2.0.12\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2019-08-18 20:35+0200\n"
-"PO-Revision-Date: 2016-12-17 17:11+0100\n"
+"PO-Revision-Date: 2019-08-24 16:33+0200\n"
 "Last-Translator: Helge Kreutzmann <debian@helgefjell.de>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
 "Language: de\n"
@@ -907,10 +907,8 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28001
-#, fuzzy
-#| msgid "Connection method for MySQL database of ${pkg}:"
 msgid "Authentication plugin for MySQL database:"
-msgstr "Verbindungsmethode an die MySQL-Datenbank von ${pkg}:"
+msgstr "Authentifizierungserweiterung für die MySQL-Datenbank:"
 
 #. Type: select
 #. Description
@@ -925,6 +923,15 @@ msgid ""
 "arise, the package's documentation should give hints; see /usr/share/doc/"
 "${pkg}/."
 msgstr ""
+"Datenbankbenutzerkonten können mit einer Vielzahl von Erweiterungungen für "
+"die Authentifizierung mit MySQL konfiguriert werden. Falls der Server mit "
+"dieser Anwendung nicht funktionieren sollte, ist die Angabe einer "
+"funktionierenden notwendig. Bitte wählen Sie eine aus der Liste der "
+"verfügbaren Erweiterungen aus. Bleibt die Auswahl auf seinem ursprünglichen "
+"Wert, sollte dies funktionieren, außer ein ferner Server verwendet "
+"unvorhersagbare Vorgaben, aber andere Optionen werden möglicherweise von ${pkg} nicht "
+"unterstützt. Falls Problem auftauchen, sollte die Anleitung des "
+"Pakets Tipps geben; siehe /usr/share/doc/${pkg}/."
 
 #. Type: select
 #. Description
@@ -940,6 +947,11 @@ msgid ""
 " * sha256_password - a more secure password encryption algorithm.\n"
 " * caching_sha2_password - SHA2 plus an in-memory authentication cache."
 msgstr ""
+"Ihre Optionen sind:\n"
+" * default - verwendet die durch den Server ermittelte Vorgabe.\n"
+" * mysql_native_password - es wird keine MySQL-Authentifizierungerweiterung verwandt.\n"
+" * sha256_password - ein sicherer Passwortverschlüsselungsalgorithmus.\n"
+" * caching_sha2_password - SHA2 ergänzt um einen speicherinternen Authentifizierungszwischenspeicher."
 
 #. Type: select
 #. Choices
