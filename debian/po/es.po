@@ -10,7 +10,8 @@
 # - Revision
 #     Javier Fernandez-Sanguino, 2006, 2016
 #
-#
+# - Updates:
+#     Jonatan Porras <jonatanpc8@gmail.com>, 2019 
 #
 #  Traductores, si no conoce el formato PO, merece la pena leer la 
 #  documentación de gettext, especialmente las secciones dedicadas a este
@@ -933,10 +934,8 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28001
-#, fuzzy
-#| msgid "Connection method for MySQL database of ${pkg}:"
 msgid "Authentication plugin for MySQL database:"
-msgstr "Método de conexión para la base de datos MySQL de ${pkg}:"
+msgstr "Complemento de autenticación para la base de datos MySQL:"
 
 #. Type: select
 #. Description
@@ -1254,12 +1253,6 @@ msgstr "No se pueden tener contraseñas vacías en PostgreSQL"
 #~ msgstr ""
 #~ "¿Desea guardar las contraseñas «administrativas» de la base de datos?"
 
-#, fuzzy
-#~| msgid ""
-#~| "By default, you will be prompted for all administrator-level database "
-#~| "passwords when you configure, upgrade, or remove applications with "
-#~| "dbconfig-common.  These passwords will not be stored in the "
-#~| "configuration database (debconf) for any longer than they are needed."
 #~ msgid ""
 #~ "By default, you will be prompted for all administrator-level database "
 #~ "passwords when you configure, upgrade, or remove applications with "
@@ -1269,7 +1262,7 @@ msgstr "No se pueden tener contraseñas vacías en PostgreSQL"
 #~ "Por omisión, cuando configure, actualice o elimine una aplicación con "
 #~ "«dbconfig-common» se le solicitarán las contraseñas de administración de "
 #~ "la base de datos. Estas contraseñas sólo se almacenarán en la base de "
-#~ "datos de configuración de debconf durante el tiempo que sean necesarias."
+#~ "datos de configuración de debconf solo durante el tiempo que sean necesarias."
 
 #~ msgid ""
 #~ "If you know that you do want to keep this database, or if you want to "
