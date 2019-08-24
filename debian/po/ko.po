@@ -3,14 +3,14 @@
 # Copyright (C) 2007 THE dbconfig-common'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the dbconfig-common package.
 # Sunjae Park <darehanl@gmail.com>, 2007.
-# Changwoo Ryu <cwryu@debian.org>, 2009, 2015, 2016.
+# Changwoo Ryu <cwryu@debian.org>, 2009, 2015, 2016, 2019.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2019-08-18 20:35+0200\n"
-"PO-Revision-Date: 2016-12-15 06:29+0900\n"
+"PO-Revision-Date: 2019-08-19 04:04+0900\n"
 "Last-Translator: Changwoo Ryu <cwryu@debian.org>\n"
 "Language-Team: Korean <debian-l10n-korean@lists.debian.org>\n"
 "Language: ko\n"
@@ -852,10 +852,8 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28001
-#, fuzzy
-#| msgid "Connection method for MySQL database of ${pkg}:"
 msgid "Authentication plugin for MySQL database:"
-msgstr "${pkg}에서 사용할 MySQL 데이터베이스에 접속할 방식:"
+msgstr "MySQL 데이터베이스 인증 플러그인:"
 
 #. Type: select
 #. Description
@@ -870,6 +868,14 @@ msgid ""
 "arise, the package's documentation should give hints; see /usr/share/doc/"
 "${pkg}/."
 msgstr ""
+"데이터베이스 사용자 계정은 여러가지 MySQL 인증 플러그인을 사용하도록 설정할 "
+"수 있습니다. 서버 기본값이 응용 프로그램과 동작하지 않는 경우, 동작하는 플러"
+"그인을 하나 지정해야 합니다. 사용할 수 있는 플러그인의 목록에서 하나를 선택하"
+"십시오. 원격 서버에서 예상치 못한 기본값을 사용하는 예외적인 경우가 아니라"
+"면, 원래 있던 값으로 선택을 놔 두면 동작할 것입니다. 하지만 다른 옵션은 "
+"${pkg}에서 지원하지 않을 수도 있습니다. 문제가 발생할 경우, 해당 패키지의 문"
+"서에 힌트가 들어 있을 것입니다. /usr/share/doc/${pkg}/ 안의 문서를 참고하십시"
+"오."
 
 #. Type: select
 #. Description
@@ -885,6 +891,11 @@ msgid ""
 " * sha256_password - a more secure password encryption algorithm.\n"
 " * caching_sha2_password - SHA2 plus an in-memory authentication cache."
 msgstr ""
+"사용할 수 있는 값은:\n"
+" * default - 서버에서 결정한 기본값 사용.\n"
+" * mysql_native_password - MySQL 인증 플러그인 사용하지 않음.\n"
+" * sha256_password - 좀 더 안전한 비밀번호 암호화 알고리즘.\n"
+" * caching_sha2_password - 메모리 상의 인증 캐시와 SHA2 사용 ."
 
 #. Type: select
 #. Choices
