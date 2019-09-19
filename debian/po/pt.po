@@ -1,19 +1,18 @@
 # Portuguese translation for dbconfig-common
-# Miguel Figueiredo <elmig@debianpt.org>, 2005-2016
+# Miguel Figueiredo <elmig@debianpt.org>, 2005-2019
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.6\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2019-08-18 20:35+0200\n"
-"PO-Revision-Date: 2016-12-24 11:47+0000\n"
+"PO-Revision-Date: 2019-08-21 22:26+0100\n"
 "Last-Translator: Miguel Figueiredo <elmig@debianpt.org>\n"
 "Language-Team: Portuguese <traduz@debianpt.org>\n"
 "Language: pt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.8.11\n"
 
 #. Type: boolean
 #. Description
@@ -33,8 +32,8 @@ msgstr ""
 "Para os tipos de bases de dados que o suportem, o dbconfig-common inclui "
 "suporte para configurar bases de dados em sistemas remotos. Ao instalar a "
 "base de dados de um pacote através do dbconfig-common, as questões "
-"relacionadas com a configuração remota são colocadas com uma prioridade tal "
-"que são ignoradas para a maioria dos sistemas."
+"relacionadas com a configuração remota serão colocadas com uma prioridade "
+"tal que serão ignoradas para a maioria dos sistemas."
 
 #. Type: boolean
 #. Description
@@ -44,7 +43,7 @@ msgid ""
 "questions related to remote database configuration when you install new "
 "packages."
 msgstr ""
-"Se escolher esta opção, o comportamento pré-definido será colocar-lhe "
+"Se escolher esta opção, o comportamento predefinido será colocar-lhe "
 "questões relacionadas com a configuração da base de dados remota quando "
 "instalar novos pacotes."
 
@@ -52,13 +51,13 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:2001
 msgid "If you are unsure, you should not select this option."
-msgstr "Se não tiver a certeza, você não deve escolher esta opção."
+msgstr "Se não tiver a certeza, não deve escolher esta opção."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:3001
 msgid "Remember database passwords permanently in debconf?"
-msgstr "Lembrar as passwords da base de dados permanentemente no debconf?"
+msgstr "Lembrar as palavras-passe da base de dados permanentemente no debconf?"
 
 #. Type: boolean
 #. Description
@@ -69,8 +68,8 @@ msgid ""
 "passwords are not stored, so you will be prompted for them each time."
 msgstr ""
 "Quando configurar, actualizar ou remover aplicações com dbconfig-common, são "
-"necessárias palavras-passe de administrador das bases de dados. Por "
-"predefinição estas palavras-passe não são guardadas, por isso serão "
+"necessárias palavras-passe de administrador da base de dados. Por "
+"predefinição estas palavras-passe não são guardadas, por isso ser-lhe-ão "
 "perguntadas em cada vez."
 
 #. Type: boolean
@@ -122,17 +121,17 @@ msgid ""
 "installed and configured, you should refuse this option. Details on what "
 "needs to be done should most likely be provided in /usr/share/doc/${pkg}."
 msgstr ""
-"Se você for um administrador de bases de dados avançado e souber que quer "
-"executar esta configuração manualmente, ou se a base de dados já está "
-"instalada e configurada, você deve recusar esta opção. Detalhes do que "
-"necessita ser feito provavelmente devem ser disponibilizados em /usr/share/"
+"Se for um administrador de bases de dados avançado e souber que quer "
+"executar esta configuração manualmente, ou se a base de dados já estiver "
+"instalada e configurada, então deve recusar esta opção. Detalhes do que "
+"necessita ser feito provavelmente deverão ser disponibilizados em /usr/share/"
 "doc/${pkg}."
 
 #. Type: boolean
 #. Description
 #: ../dbconfig-common.templates:4001
 msgid "Otherwise, you should probably choose this option."
-msgstr "Caso contrário, você deve provavelmente escolher esta opção."
+msgstr "Caso contrário, deve provavelmente escolher esta opção."
 
 #. Type: boolean
 #. Description
@@ -205,7 +204,7 @@ msgid ""
 msgstr ""
 "De acordo com o maintainer deste pacote, têm de ser executadas operações de "
 "actualização ${pkg}. Tipicamente isto é devido a alterações à forma como uma "
-"nova versão original do pacote necessita de guardar os seus dados."
+"nova versão original do pacote necessita para guardar os seus dados."
 
 #. Type: boolean
 #. Description
@@ -352,8 +351,8 @@ msgid ""
 "previous package version and repopulate the database."
 msgstr ""
 "A base de dados em utilização para ${pkg} necessita ser actualizada como "
-"parte do processo de instalação. Em todo o caso, a base de dados pode ser "
-"feito um backup antes de isto ser feito, de modo a que se algo correr mal, "
+"parte do processo de instalação. Em todo o caso, pode ser feito um backup "
+"à base de dados antes de isto ser feito, de modo a que se algo correr mal, "
 "você pode voltar à versão anterior do pacote e voltar a colocar os dados na "
 "base de dados."
 
@@ -457,7 +456,7 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
-"Felizmente, ${dbfile} deve guardar um backup da base de dados, feito mesmo "
+"Felizmente, ${dbfile} deve manter um backup da base de dados, feito mesmo "
 "antes da actualização (a menos que tenha ocorrido um erro na criação do "
 "backup, nesse caso não foram ainda aplicadas quaisquer alterações). As suas "
 "opções são:\n"
@@ -467,14 +466,13 @@ msgstr ""
 "   instalar outros pacotes até a falha de instalação estar resolvida.\n"
 " * tentar novamente - Pergunta mais uma vez por todas as questões de\n"
 "   configuração (incluindo as que poderá ter perdido devido à prioridade\n"
-"   definida para o debconf) e faz outra tentativa de executar esta "
-"operação.\n"
+"   definida para o debconf) e faz outra tentativa de executar esta\n"
+"   operação.\n"
 " * tentar novamente (saltar questões) - Tentar imediatamente novamente a\n"
 "   operação, saltando todas as questões. Isto normalmente é útil apenas se\n"
 "   resolveu o problema que existia desde a altura em que ocorreu o erro.\n"
-" * ignorar - Continua a operação ignorante os erros de dbconfig-common. "
-"Isto\n"
-"   geralmente deixa este pacote sem uma base de dados funcional."
+" * ignorar - Continua a operação ignorante os erros de dbconfig-common.\n"
+"   Isto geralmente deixa este pacote sem uma base de dados funcional."
 
 #. Type: select
 #. Description
@@ -515,16 +513,15 @@ msgstr ""
 "   reconfigurar este pacote, ou caso contrário intervir manualmente para o\n"
 "   continuar a usar. Isto geralmente também irá impactar a possibilidade de\n"
 "   instalar outros pacotes até a falha de instalação estar resolvida.\n"
-" * tentar novamente - Pergunta mais uma vez por todas as questões de\n"
+" * tentar novamente - Pergunta mais uma vez todas as questões de\n"
 "   configuração (incluindo as que poderá ter perdido devido à prioridade\n"
-"   definida para o debconf) e faz outra tentativa de executar esta "
-"operação.\n"
+"   definida para o debconf) e faz outra tentativa de executar esta\n"
+"   operação.\n"
 " * tentar novamente (saltar questões) - Tentar imediatamente novamente a\n"
 "   operação, saltando todas as questões. Isto normalmente é útil apenas se\n"
 "   resolveu o problema que existia desde a altura em que ocorreu o erro.\n"
-" * ignorar - Continua a operação ignorante os erros de dbconfig-common. "
-"Isto\n"
-"   geralmente deixa este pacote sem uma base de dados funcional."
+" * ignorar - Continua a operação ignorante os erros de dbconfig-common.\n"
+"   Isto geralmente deixa este pacote sem uma base de dados funcional."
 
 #. Type: select
 #. Description
@@ -569,14 +566,13 @@ msgstr ""
 "   instalar outros pacotes até a falha de instalação estar resolvida.\n"
 " * tentar novamente - Pergunta mais uma vez por todas as questões de\n"
 "   configuração (incluindo as que poderá ter perdido devido à prioridade\n"
-"   definida para o debconf) e faz outra tentativa de executar esta "
-"operação.\n"
-" * tentar novamente (saltar questões) - Tentar imediatamente novamente a\n"
+"   definida para o debconf) e faz outra tentativa de executar esta\n"
+"   operação.\n"
+" * tentar novamente (saltar questões) - Tentar imediatamente de novo a\n"
 "   operação, saltando todas as questões. Isto normalmente é útil apenas se\n"
 "   resolveu o problema que existia desde a altura em que ocorreu o erro.\n"
-" * ignorar - Continua a operação ignorante os erros de dbconfig-common. "
-"Isto\n"
-"   geralmente deixa este pacote sem uma base de dados funcional."
+" * ignorar - Continua a operação ignorante os erros de dbconfig-common.\n"
+"   Isto geralmente deixa este pacote sem uma base de dados funcional."
 
 #. Type: select
 #. Description
@@ -623,12 +619,11 @@ msgstr ""
 "   ${pkg} falhar por agora.\n"
 " * tentar novamente - Pergunta mais uma vez por todas as questões de\n"
 "   configuração (incluindo as que poderá ter perdido devido à prioridade\n"
-"   definida para o debconf) e faz outra tentativa de executar esta "
-"operação.\n"
-"   Escolher esta se escolheu o tipo de base de dados errado por engano.\n"
-" * ignorar - Continua a operação ignorante os erros de dbconfig-common. "
-"Isto\n"
-"   geralmente deixa este pacote sem uma base de dados funcional."
+"   definida para o debconf) e faz outra tentativa de executar esta\n"
+"   operação.\n"
+"   Escolher isto se escolheu o tipo de base de dados errado por engano.\n"
+" * ignorar - Continua a operação ignorando os erros do dbconfig-common.\n"
+"   Isto geralmente deixa este pacote sem uma base de dados funcional."
 
 #. Type: select
 #. Description
@@ -643,7 +638,7 @@ msgid ""
 "Please select the remote hostname to use, or select \"new host\" to enter a "
 "new host."
 msgstr ""
-"Por favor escolha o nome de máquina remota para utilizar, ou escolha \"nova "
+"Por favor escolha o nome de máquina remota a utilizar, ou escolha \"nova "
 "máquina\" para introduzir uma nova máquina."
 
 #. Type: string
@@ -673,8 +668,8 @@ msgstr "Máquina que corre o servidor ${dbvendor} para ${pkg}:"
 #. Description
 #: ../dbconfig-common.templates:20001
 msgid "Please provide the hostname of a remote ${dbvendor} server."
-msgstr ""
-"Por favor disponibilize o nome da máquina remota do servidor ${dbvendor}."
+msgstr "Por favor disponibilize o nome da máquina de um servidor ${dbvendor}"
+"remoto."
 
 #. Type: string
 #. Description
@@ -683,8 +678,8 @@ msgid ""
 "You must have already arranged for the administrative account to be able to "
 "remotely create databases and grant privileges."
 msgstr ""
-"Você tem de ter já providenciado que a conta administrativa possa ser capaz "
-"de criar bases de dados e conceder privilégios remotamente."
+"Tem de ter já providenciado a conta administrativa para ser capaz de "
+"remotamente criar bases de dados e conceder privilégios."
 
 #. Type: string
 #. Description
@@ -715,9 +710,9 @@ msgid ""
 "database server. A ${dbvendor} user is not necessarily the same as a system "
 "login, especially if the database is on a remote server."
 msgstr ""
-"Por favor disponibilize um nome de utilizador ${dbvendor} para ${pkg} para "
+"Por favor forneça um nome de utilizador ${dbvendor} para ${pkg} para "
 "registar com o servidor de bases de dados. Um utilizador de ${dbvendor} não "
-"é necessariamente o mesmo que um login de sistema, especialmente se a base "
+"é necessariamente o mesmo que o de login de sistema, especialmente se a base "
 "de dados estiver num servidor remoto."
 
 #. Type: string
@@ -749,8 +744,8 @@ msgid ""
 "Advanced usage: if you need to define the domain that the user will log in "
 "from, you can write \"username@domain\"."
 msgstr ""
-"Utilização avançada: se tiver que definir o domínio de onde o utilizador irá "
-"fazer login pode escrever \"nomeutilizador@domínio\"."
+"Utilização avançada: se tiver de definir o domínio onde o utilizador irá "
+"fazer login, pode escrever \"nomeutilizador@domínio\"."
 
 #. Type: string
 #. Description
@@ -765,7 +760,7 @@ msgid ""
 "Please provide a path where the ${dbvendor} database file for ${pkg} should "
 "be installed into."
 msgstr ""
-"Por favor disponibilize um caminho para onde deve a ser instalado o ficheiro "
+"Por favor disponibilize um caminho para onde deve ser instalado o ficheiro "
 "de base de dados ${dbvendor} para ${pkg}."
 
 #. Type: string
@@ -798,7 +793,7 @@ msgstr "TCP/IP"
 #. Description
 #: ../dbconfig-common.templates:24002
 msgid "Connection method for MySQL database of ${pkg}:"
-msgstr "Método de ligação para a base de dados MySQL de ${pkg}:"
+msgstr "Método de ligação à base de dados MySQL de ${pkg}:"
 
 #. Type: select
 #. Description
@@ -883,10 +878,9 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28001
-#, fuzzy
 #| msgid "Connection method for MySQL database of ${pkg}:"
 msgid "Authentication plugin for MySQL database:"
-msgstr "Método de ligação para a base de dados MySQL de ${pkg}:"
+msgstr "Plugin de autenticação para a base de dados MySQL:"
 
 #. Type: select
 #. Description
@@ -901,6 +895,14 @@ msgid ""
 "arise, the package's documentation should give hints; see /usr/share/doc/"
 "${pkg}/."
 msgstr ""
+"As contas de utilizador das bases de dados podem ser configuradas para "
+"utilizar uma variedade de plugins para autenticação com MySQL. Se a "
+"predefinição do servidor não funcionar com esta aplicação, então é necessário "
+"especificar uma que o faça. Por favor escolha uma a partir da lista dos "
+"plugins disponíveis. Deixar a seleção com o valor original deverá funcionar "
+"a menos que um servidor remoto esta a utilizar predefinições imprevisíveis, "
+"mas ${pkg} poderá não suportar outras opções. Se surgirem problemas, a "
+"documentação do pacote deverá ter pistas; veja /usr/share/doc/${pkg}/."
 
 #. Type: select
 #. Description
@@ -916,6 +918,11 @@ msgid ""
 " * sha256_password - a more secure password encryption algorithm.\n"
 " * caching_sha2_password - SHA2 plus an in-memory authentication cache."
 msgstr ""
+"As suas opções são:\n"
+" * default - utilizar a predefinição determinada pelo servidor.\n"
+" * mysql_native_password - não é utilizado qualquer plugin de autenticação com MySQL.\n"
+" * sha256_password - um algoritmo de encriptação da palavra-passe mais seguro.\n"
+" * caching_sha2_password - SHA2 mais uma cache de autenticação na memória."
 
 #. Type: select
 #. Choices
@@ -958,8 +965,8 @@ msgid ""
 msgstr ""
 "Se está a utilizar autenticação \"ident\", a palavra-passe fornecida  não "
 "será utilizada e pode ser deixada em branco. Caso contrário, poderá ter de "
-"ser reconfigurado o acesso a PostgreSQL para permitir acesso autenticado por "
-"palavra-passe."
+"ser reconfigurado o acesso ao PostgreSQL para permitir o acesso autenticado "
+"por palavra-passe."
 
 #. Type: password
 #. Description
@@ -984,8 +991,8 @@ msgid ""
 "For a standard PostgreSQL installation, a database password is not required, "
 "since authentication is done at the system level."
 msgstr ""
-"Para uma instalação standard do PostgreSQL, não é necessária uma palavra-"
-"passe de base de dados, já que a autenticação é feita a nível do sistema."
+"Para uma instalação standard do PostgreSQL, não é necessária palavra-passe de "
+"base de dados, já que a autenticação é feita a nível do sistema."
 
 #. Type: select
 #. Choices
@@ -993,7 +1000,7 @@ msgstr ""
 #. Choices
 #: ../dbconfig-common.templates:33001 ../dbconfig-common.templates:34001
 msgid "ident"
-msgstr "identificação"
+msgstr "ident"
 
 #. Type: select
 #. Choices
@@ -1058,10 +1065,10 @@ msgid ""
 "that the password is still passed in the clear across network connections if "
 "your connection is not configured to use SSL."
 msgstr ""
-"Com autenticação por \"password\", a password será passada ao servidor para "
-"ser utilizada com algum backend de autenticação (tal como o \"MD5\" ou \"PAM"
-"\"). Note que a password é passada 'às claras' através das ligações de rede "
-"se a sua ligação não estiver configurada para usar SSL."
+"Com autenticação por \"password\", a palavra-passe será passada ao servidor "
+"para ser utilizada com algum backend de autenticação (tal como \"MD5\" ou "
+"\"PAM\"). Note que a palavra-passe é passada 'às claras' através da ligação "
+"de rede se a sua ligação não estiver configurada para usar SSL."
 
 #. Type: select
 #. Description
@@ -1119,8 +1126,8 @@ msgid ""
 "selected for ${pkg} will not work, because it requires the existence of a "
 "local user that does not exist."
 msgstr ""
-"Infelizmente, parece que o método de ligação, à base de dados, que você "
-"escolheu para ${pkg} não irá funcionar, porque necessita a existência de um "
+"Infelizmente, parece que o método de ligação à base de dados quevescolheu "
+"para ${pkg} não irá funcionar, porque necessita da existência de um "
 "utilizador local que não existe."
 
 #. Type: boolean
@@ -1190,9 +1197,9 @@ msgid ""
 "configuration of the PostgreSQL server. You may be able to find help in the "
 "file /usr/share/doc/${pkg}/README.Debian."
 msgstr ""
-"Para 'reservar' a base de dados para o pacote ${pkg} tem de editar a "
-"configuração do servidor PostgreSQL. Você poderá encontrar ajuda no "
-"ficheiro /usr/share/doc/${pkg}/README.Debian."
+"Para que a base de dados para o pacote ${pkg} seja iniciada tem de editar a "
+"configuração do servidor PostgreSQL. Poderá encontrar ajuda no ficheiro "
+"/usr/share/doc/${pkg}/README.Debian."
 
 #. Type: error
 #. Description
