@@ -1,3 +1,20 @@
+dbconfig-common (2.0.13) unstable; urgency=medium
+
+  * Update Korean, thanks Changwoo Ryu (Closes: #935060)
+  * Update Spanish, thanks jonatan porras
+  * Update Russian, thanks Yuri Kozlov (Closes: #935110)
+  * Update German, thanks Helge Kreutzmann (Closes: #935623)
+  * Update Portuguese, thanks Miguel Figueiredo (Closes: #935696)
+  * Update Italian, thanks Giuseppe Sacco (Closes: #937734)
+  * Update Turkish, thanks Atila KOÇ (Closes: #936028)
+  * Update Brazilian Portuguese, thanks Adriano Rafael Gomes (Closes:
+    #938991)
+  * Update French, thanks Jean-Pierre Giraud (Closes: #939159)
+  * Update Dutch, thanks Maarten (Closes: #939162)
+  * [tests] use /bin/sh to catch issues like #934027
+
+ -- Paul Gevers <elbrus@debian.org>  Thu, 19 Sep 2019 19:57:32 +0200
+
 dbconfig-common (2.0.12) unstable; urgency=medium
 
   [ Rafael David Tinoco ]
