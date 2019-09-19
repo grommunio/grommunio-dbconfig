@@ -2,14 +2,14 @@
 # Copyright (C) 2010 THE dbconfig-common'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the dbconfig-common package.
 # Eder L. Marques <eder@edermarques.net>, 2011.
-# Adriano Rafael Gomes <adrianorg@debian.org>, 2014-2016.
+# Adriano Rafael Gomes <adrianorg@debian.org>, 2014-2019.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 2.0.6\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2019-08-18 20:35+0200\n"
-"PO-Revision-Date: 2016-12-15 22:36-0200\n"
+"PO-Revision-Date: 2019-08-20 22:35-0300\n"
 "Last-Translator: Adriano Rafael Gomes <adrianorg@debian.org>\n"
 "Language-Team: Brazilian Portuguese <debian-l10n-portuguese@lists.debian."
 "org>\n"
@@ -395,7 +395,7 @@ msgstr "A senha e sua confirmação não coincidem."
 #: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:15001
 #: ../dbconfig-common.templates:16001
 msgid "abort"
-msgstr "abortar"
+msgstr "cancelar"
 
 #. Type: select
 #. Choices
@@ -417,7 +417,7 @@ msgstr "tentar novamente"
 #: ../dbconfig-common.templates:14001 ../dbconfig-common.templates:15001
 #: ../dbconfig-common.templates:16001
 msgid "retry (skip questions)"
-msgstr "tentar novamente (pular perguntas)"
+msgstr "tentar novamente (pular as questões)"
 
 #. Type: select
 #. Choices
@@ -809,7 +809,7 @@ msgstr "TCP/IP"
 #. Description
 #: ../dbconfig-common.templates:24002
 msgid "Connection method for MySQL database of ${pkg}:"
-msgstr "Método de conexão para a base de dados MySQL do ${pkg}:"
+msgstr "Método de conexão para o banco de dados MySQL do ${pkg}:"
 
 #. Type: select
 #. Description
@@ -894,10 +894,9 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28001
-#, fuzzy
 #| msgid "Connection method for MySQL database of ${pkg}:"
 msgid "Authentication plugin for MySQL database:"
-msgstr "Método de conexão para a base de dados MySQL do ${pkg}:"
+msgstr "Plugin de autenticação para o banco de dados MySQL:"
 
 #. Type: select
 #. Description
@@ -912,6 +911,14 @@ msgid ""
 "arise, the package's documentation should give hints; see /usr/share/doc/"
 "${pkg}/."
 msgstr ""
+"Contas de usuários de bancos de dados podem ser configuradas para usar uma "
+"variedade de plugins para autenticação com o MySQL. Se o padrão do servidor "
+"não funcionar com esse aplicativo, é necessário especificar um que funcione. "
+"Por favor, selecione um plugin da lista de plugins disponíveis. Deixar a "
+"seleção em seu valor original deveria funcionar, a menos que um servidor "
+"remoto esteja usando valores padrão imprevisíveis, mas outras opções podem "
+"não ser suportadas pelo ${pkg}. Se houver problemas, a documentação do "
+"pacote deve dar sugestões; veja /usr/share/doc/${pkg}/."
 
 #. Type: select
 #. Description
@@ -927,6 +934,11 @@ msgid ""
 " * sha256_password - a more secure password encryption algorithm.\n"
 " * caching_sha2_password - SHA2 plus an in-memory authentication cache."
 msgstr ""
+"Suas opções são:\n"
+" * default - usa o padrão determinado pelo servidor.\n"
+" * mysql_native_password - nenhum plugin de autenticação MySQL é usado.\n"
+" * sha256_password - um algoritmo de criptografia de senha mais seguro.\n"
+" * caching_sha2_password - SHA2 mais cache de autenticação em memória."
 
 #. Type: select
 #. Choices
@@ -938,7 +950,7 @@ msgstr "TCP/IP + SSL"
 #. Description
 #: ../dbconfig-common.templates:29002
 msgid "Connection method for PostgreSQL database of ${pkg}:"
-msgstr "Método de conexão para a base de dados PostgreSQL do ${pkg}:"
+msgstr "Método de conexão para o banco de dados PostgreSQL do ${pkg}:"
 
 #. Type: select
 #. Description
