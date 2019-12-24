@@ -3,7 +3,7 @@ Section: admin
 Priority: optional
 Maintainer: Paul Gevers <elbrus@debian.org>
 Build-Depends:
- debhelper (>= 11~),
+ debhelper (>= 12~),
  debiandoc-sgml,
  dpkg (>= 1.17.11),
  ghostscript,
