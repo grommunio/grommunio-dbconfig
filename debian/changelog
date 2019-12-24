@@ -1,6 +1,7 @@
 dbconfig-common (2.0.14) UNRELEASED; urgency=medium
 
   * Bump debhelper from old 11 to 12.
+  * Set debhelper-compat version in Build-Depends.
 
  -- Debian Janitor <janitor@jelmer.uk>  Tue, 24 Dec 2019 05:10:01 +0000
 
