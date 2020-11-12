@@ -22,7 +22,7 @@ Depends:
  ucf,
  ${misc:Depends}
 Suggests:
- dbconfig-mysql | dbconfig-pgsql | dbconfig-sqlite | dbconfig-sqlite3 | dbconfig-no-thanks
+ dbconfig-mysql | dbconfig-pgsql | dbconfig-sqlite3 | dbconfig-no-thanks
 Breaks:
  bandwidthd-pgsql (<< 2.0.1+cvs20090917-9~)
 Description: framework that helps packages to manage databases
@@ -31,7 +31,7 @@ Description: framework that helps packages to manage databases
  used by applications included in Debian packages.
  .
  It can:
-  - support MySQL/MariaDB, PostgreSQL, and SQLite based applications;
+  - support MySQL/MariaDB, PostgreSQL, and SQLite3 based applications;
   - create or remove databases and database users;
   - access local or remote databases;
   - upgrade/modify databases when upstream changes database structure;
@@ -79,22 +79,6 @@ Conflicts:
 Description: dbconfig-common PostgreSQL support
  This package ensures PostgreSQL support in the dbconfig-common framework, and
  should be in the depends list of packages that require PostgreSQL support from
- dbconfig-common.
- .
- System administrators that don't want dbconfig-common to handle the database
- management should install dbconfig-no-thanks instead.
-
-Package: dbconfig-sqlite
-Architecture: all
-Depends:
- dbconfig-common (>= 2),
- sqlite,
- ${misc:Depends}
-Conflicts:
- dbconfig-no-thanks
-Description: dbconfig-common SQLite support
- This package ensures SQLite support in the dbconfig-common framework, and
- should be in the depends list of packages that require SQLite support from
  dbconfig-common.
  .
  System administrators that don't want dbconfig-common to handle the database

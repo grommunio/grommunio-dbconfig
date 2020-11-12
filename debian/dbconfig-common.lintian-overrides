@@ -34,10 +34,6 @@ dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/example
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-migration-2.0/debian/postinst
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-migration-2.0/debian/postrm
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-pgsql-migration-2.0/debian/prerm
-dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-sqlite-2.0/debian/config
-dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-sqlite-2.0/debian/postinst
-dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-sqlite-2.0/debian/postrm
-dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-sqlite-2.0/debian/prerm
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-sqlite3-2.0/debian/config
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-sqlite3-2.0/debian/postinst
 dbconfig-common: debconf-is-not-a-registry usr/share/doc/dbconfig-common/examples/db-test-sqlite3-2.0/debian/postrm
