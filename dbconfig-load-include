@@ -10,7 +10,7 @@ dbtype_varname="dbtype"
 basepath_varname="basepath"
 
 # the version will always be < the package version
-VERSION="$Revision$"
+VERSION="2.0"
 
 version(){
 	prog=$(basename $0)
