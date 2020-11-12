@@ -1,9 +1,15 @@
-dbconfig-common (2.0.15) UNRELEASED; urgency=medium
+dbconfig-common (2.0.15) unstable; urgency=medium
 
+  [ Debian Janitor ]
   * Bump debhelper from old 11 to 12.
   * Set debhelper-compat version in Build-Depends.
 
- -- Debian Janitor <janitor@jelmer.uk>  Tue, 24 Dec 2019 05:10:01 +0000
+  [ Paul Gevers ]
+  * Drop dbconfig-sqlite, but keep most logic in place in case
+    people still have sqlite installed (Closes: #972125)
+  * Fix version of helper programs (Closes: #928479)
+
+ -- Paul Gevers <elbrus@debian.org>  Thu, 12 Nov 2020 15:13:32 +0100
 
 dbconfig-common (2.0.14) unstable; urgency=medium
 
