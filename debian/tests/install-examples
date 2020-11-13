@@ -106,9 +106,6 @@ for FRONTEND in $FRONTENDS ; do
     PACKAGE=db-test-pgsql
     install_and_purge
 
-    PACKAGE=db-test-sqlite
-    install_and_purge
-
     PACKAGE=db-test-sqlite3
     install_and_purge
 
