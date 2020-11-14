@@ -1,6 +1,13 @@
+dbconfig-common (2.0.17) unstable; urgency=medium
+
+  * Fix sqlite3 example postrm which causes autopkgtest regression exposed
+    by the sqlite removal
+
+ -- Paul Gevers <elbrus@debian.org>  Sat, 14 Nov 2020 19:51:35 +0100
+
 dbconfig-common (2.0.16) unstable; urgency=medium
 
-  * Missed on occurence of sqlite (in the autopkgtest suite
+  * Missed on occurence of sqlite (in the autopkgtest suite)
 
  -- Paul Gevers <elbrus@debian.org>  Fri, 13 Nov 2020 20:29:47 +0100
 
