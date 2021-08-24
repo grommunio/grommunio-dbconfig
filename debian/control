@@ -5,7 +5,7 @@ Maintainer: Paul Gevers <elbrus@debian.org>
 Build-Depends:
  debhelper-compat (= 12),
  debiandoc-sgml,
- dpkg (>= 1.17.11),
+ dpkg,
  ghostscript,
  po-debconf,
  texlive-fonts-recommended,
@@ -51,7 +51,7 @@ Description: framework that helps packages to manage databases
 Package: dbconfig-mysql
 Architecture: all
 Depends:
- dbconfig-common (>= 2),
+ dbconfig-common,
  default-mysql-client | virtual-mysql-client,
  ${misc:Depends}
 Suggests:
@@ -69,7 +69,7 @@ Description: dbconfig-common MySQL/MariaDB support
 Package: dbconfig-pgsql
 Architecture: all
 Depends:
- dbconfig-common (>= 2),
+ dbconfig-common,
  postgresql-client,
  ${misc:Depends}
 Suggests:
@@ -87,7 +87,7 @@ Description: dbconfig-common PostgreSQL support
 Package: dbconfig-sqlite3
 Architecture: all
 Depends:
- dbconfig-common (>= 2),
+ dbconfig-common,
  sqlite3,
  ${misc:Depends}
 Conflicts:
@@ -103,7 +103,7 @@ Description: dbconfig-common SQLite3 support
 Package: dbconfig-no-thanks
 Architecture: all
 Depends:
- dbconfig-common (>= 2),
+ dbconfig-common,
  ${misc:Depends}
 Conflicts:
  dbconfig-mysql,
