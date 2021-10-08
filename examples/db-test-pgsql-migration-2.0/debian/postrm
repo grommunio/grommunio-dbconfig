@@ -13,7 +13,7 @@ dbc_go db-test-pgsql-migration "$@"
 
 if [ "$1" = "purge" ]; then
 	rm -f /etc/db-test-pgsql-migration/db.new.conf
-	if which ucf >/dev/null 2>&1; then
+	if command -v ucf >/dev/null; then
 		ucf --purge /etc/db-test-pgsql-migration/db.new.conf
 		ucfr --purge db-test-pgsql-migration /etc/db-test-pgsql-migration/db.new.conf
 	fi

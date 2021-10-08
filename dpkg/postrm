@@ -18,7 +18,7 @@ dbc_go(){
     elif [ "$dbc_command" = "purge" ]; then
         # remove the dbc configuration file
         rm -f /etc/dbconfig-common/$dbc_package.conf || true
-        if which ucf >/dev/null 2>&1; then
+        if command -v ucf >/dev/null; then
             cfg="/etc/dbconfig-common/$dbc_package.conf"
             ucf -p "$cfg" || true
             ucfr -p "$dbc_package" "$cfg"

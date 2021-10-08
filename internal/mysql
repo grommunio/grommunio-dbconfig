@@ -421,7 +421,7 @@ dbc_mysql_dump(){
 ## basic installation check
 ##
 dbc_mysql_db_installed(){
-    which mysqld >/dev/null 2>&1
+    command -v mysqld >/dev/null
 }
 
 ##

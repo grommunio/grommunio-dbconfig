@@ -13,7 +13,7 @@ fi
 
 if [ "$1" = "purge" ]; then
 	rm -f /etc/db-test-mysql-perl/debian-db.pm
-	if which ucf >/dev/null 2>&1; then
+	if command -v ucf >/dev/null; then
 		ucf -p /etc/db-test-mysql-perl/debian-db.pm
     ucfr -p db-test-mysql-perl /etc/db-test-mysql-perl/debian-db.pm
 	fi

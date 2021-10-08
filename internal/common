@@ -53,28 +53,28 @@ _dbc_detect_installed_dbtype(){
     case "$1" in
         mysql)
             if [ ! -f /usr/share/dbconfig-common/internal/dbc-mysql ] ; then
-                if ! which mysql >/dev/null; then
+                if ! command -v mysql >/dev/null; then
                     return 1
                 fi
             fi
             ;;
         pgsql|psql)
             if [ ! -f /usr/share/dbconfig-common/internal/dbc-pgsql ] ; then
-                if ! which psql >/dev/null 2>&1; then
+                if ! command -v psql >/dev/null; then
                     return 1
                 fi
             fi
             ;;
         sqlite)
             if [ ! -f /usr/share/dbconfig-common/internal/dbc-sqlite ] ; then
-                if ! which sqlite >/dev/null 2>&1; then
+                if ! command -v sqlite >/dev/null; then
                     return 1
                 fi
             fi
             ;;
         sqlite3)
             if [ ! -f /usr/share/dbconfig-common/internal/dbc-sqlite3 ] ; then
-                if ! which sqlite3 >/dev/null 2>&1; then
+                if ! command -v sqlite3 >/dev/null; then
                     return 1
                 fi
             fi
@@ -170,7 +170,7 @@ _dbc_sanity_check(){
                 fi
                 ;;
             "createdb")
-                if ! which createdb >/dev/null; then
+                if ! command -v createdb >/dev/null; then
                     dbc_error="No pgsql createdb to execute.  (have
                        you installed postgresql-client?"
                     dbc_logline "sanity check failed for createdb"
@@ -178,7 +178,7 @@ _dbc_sanity_check(){
                 fi
                 ;;
             "dropdb")
-                if ! which dropdb >/dev/null; then
+                if ! command -v dropdb >/dev/null; then
                     dbc_error="No pgsql dropdb to execute.  (have
                        you installed postgresql-client?"
                     dbc_logline "sanity check failed for dropdb"
@@ -186,7 +186,7 @@ _dbc_sanity_check(){
                 fi
                 ;;
             "createuser")
-                if ! which createuser >/dev/null; then
+                if ! command -v createuser >/dev/null; then
                     dbc_error="No pgsql createuser to execute.  (have
                        you installed postgresql-client?"
                     dbc_logline "sanity check failed for createuser"
@@ -194,7 +194,7 @@ _dbc_sanity_check(){
                 fi
                 ;;
             "dropuser")
-                if ! which dropuser >/dev/null; then
+                if ! command -v dropuser >/dev/null; then
                     dbc_error="No pgsql dropuser to execute.  (have
                        you installed postgresql-client?"
                     dbc_logline "sanity check failed for dropuser"
@@ -202,7 +202,7 @@ _dbc_sanity_check(){
                 fi
                 ;;
             "pg_dump")
-                if ! which pg_dump >/dev/null; then
+                if ! command -v pg_dump >/dev/null; then
                     dbc_error="No pgsql pg_dump to execute.  (have
                        you installed postgresql-client?"
                     dbc_logline "sanity check failed for pg_dump"
@@ -210,7 +210,7 @@ _dbc_sanity_check(){
                 fi
                 ;;
             "mysqldump")
-                if ! which mysqldump >/dev/null; then
+                if ! command -v mysqldump >/dev/null; then
                     dbc_error="No mysqldump to execute.  (have
                        you installed mysql-client?"
                     dbc_logline "sanity check failed for mysqldump"
