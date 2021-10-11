@@ -5,7 +5,6 @@ Maintainer: Paul Gevers <elbrus@debian.org>
 Build-Depends:
  debhelper-compat (= 12),
  debiandoc-sgml,
- dpkg,
  ghostscript,
  po-debconf,
  texlive-fonts-recommended,
