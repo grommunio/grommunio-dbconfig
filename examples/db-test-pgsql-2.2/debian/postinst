@@ -6,8 +6,11 @@ set -e
 . /usr/share/debconf/confmodule
 . /usr/share/dbconfig-common/dpkg/postinst.pgsql 
 
-# you can set the default database encoding to something else
+# you can overwrite the default database encoding, LC_COLLATE and LC_CTYPE
 dbc_pgsql_createdb_encoding="UTF8"
+dbc_pgsql_createdb_collate="C"
+dbc_pgsql_createdb_ctype="C"
+
 dbc_sql_substitutions="yes"
 dbc_go db-test-pgsql "$@"
 

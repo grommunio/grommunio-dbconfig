@@ -114,9 +114,17 @@ _dbc_createdb(){
     retval=0
     if [ "${dbc_ssl:-}" ]; then PGSSLMODE="require"; fi
     extra=$(_dbc_psql_cmd_args)
-    if [ "${dbc_pgsql_createdb_encoding:-}" ]; then
-        extrasql=" WITH TEMPLATE = \"template0\"";
-        extrasql="$extrasql ENCODING = '$dbc_pgsql_createdb_encoding'";
+    if [ "${dbc_pgsql_createdb_encoding:-}" -o "${dbc_pgsql_createdb_collate:-}" -o "${dbc_pgsql_createdb_ctype:-}" ]; then
+        extrasql=" WITH TEMPLATE = \"template0\""
+        if [ "${dbc_pgsql_createdb_encoding:-}" ]; then
+            extrasql="$extrasql ENCODING = '$dbc_pgsql_createdb_encoding'"
+        fi
+        if [ "${dbc_pgsql_createdb_collate:-}" ]; then
+            extrasql="$extrasql LC_COLLATE = '$dbc_pgsql_createdb_collate'"
+        fi
+        if [ "${dbc_pgsql_createdb_ctype:-}" ]; then
+            extrasql="$extrasql LC_CTYPE = '$dbc_pgsql_createdb_ctype'"
+        fi
     fi
     _dbc_nodb="yes"
     _dbc_pgsql_exec_command "CREATE DATABASE \"$dbc_dbname\"${extrasql:-}"
