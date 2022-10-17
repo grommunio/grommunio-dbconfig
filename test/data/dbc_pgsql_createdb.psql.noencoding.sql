@@ -1,1 +1,1 @@
-CREATE DATABASE "testdbname"
+CREATE DATABASE "testdbname" owner "testdbuser"

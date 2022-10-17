@@ -20,12 +20,17 @@ common_check_connect(){
 }
 
 dbc_common_exec_file(){
-    local _dbc_nodb sql
+    local _dbc_nodb sql output
+    dbc_dballow=localhost
 
     sql=$(mktemp -t)
     echo "$withdb_command" > "$sql"
 
     [ "$skip_mock" ] || mockup -i ${mock_command}
+    if [ "${test_dbtype}" = pgsql ] ; then
+        # psql needs to create the db with the dbuser as owner, so that needs to exist
+        [ "$skip_mock" ] && output=$(dbc_${test_dbtype}_createuser 2>&1)
+    fi
     [ "$skip_mock" ] && dbc_${test_dbtype}_createdb > /dev/null 2>&1
 
     log_tc "expected behaviour for existing file"
@@ -258,6 +263,12 @@ dbc_common_dropdb(){
     assertFilesEqual "./data/dbc_${test_dbtype}_dropdb.verifyfailed.txt" "$_dbc_logfile"
 
     [ "$skip_mock" ] && endSkipping
+
+    if [ "${test_dbtype}" = pgsql ] ; then
+	# The next test needs to be fresh, so remove the user
+        [ "$skip_mock" ] && output=$(dbc_${test_dbtype}_dropuser 2>/dev/null)
+    fi
+
 }
 
 dbc_common_createuser(){
@@ -513,6 +524,7 @@ dbc_common_dropuser(){
 }
 
 dbc_common_dump(){
+    local output
     # to check:
     # ${test_dbtype}dump cmdline
     # ${test_dbtype}dump succeeds
@@ -522,6 +534,10 @@ dbc_common_dump(){
     . ${_dbc_root}/internal/${test_dbtype}
     rm -f ./tmp/mockup/mockup.control
 
+    if [ "${test_dbtype}" = pgsql ] ; then
+        # psql needs to create the db with the dbuser as owner, so that needs to exist
+        [ "$skip_mock" ] && output=$(dbc_${test_dbtype}_createuser 2>&1)
+    fi
     [ "$skip_mock" ] && dbc_${test_dbtype}_createdb > /dev/null 2>&1
     log_tc "${test_dbtype}dump succeeds"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
