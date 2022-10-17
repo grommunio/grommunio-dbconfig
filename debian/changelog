@@ -1,3 +1,14 @@
+dbconfig-common (2.0.22) unstable; urgency=medium
+
+  [ Debian Janitor ]
+  * Remove constraints unnecessary since buster
+
+  [ Paul Gevers ]
+  * make postgresql user the owner of the database; postgresql changed its
+    default for write access to databases (Closes: #1010923, #1021791)
+
+ -- Paul Gevers <elbrus@debian.org>  Mon, 17 Oct 2022 21:31:16 +0200
+
 dbconfig-common (2.0.21) unstable; urgency=medium
 
   [ Joerg Steffens ]
