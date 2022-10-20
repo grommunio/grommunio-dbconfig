@@ -1,3 +1,9 @@
+dbconfig-common (2.0.22~bpo11+1) bullseye-backports; urgency=medium
+
+  * Rebuild for bullseye-backports.
+
+ -- Paul Gevers <elbrus@debian.org>  Thu, 20 Oct 2022 09:15:41 +0200
+
 dbconfig-common (2.0.22) unstable; urgency=medium
 
   [ Debian Janitor ]
