@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2019-08-18 20:35+0200\n"
+"POT-Creation-Date: 2022-10-20 10:47+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -887,9 +887,9 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:34002
 msgid ""
-"For a standard PostgreSQL installation running on the same host, \"password"
-"\" is recommended, because typically the system username doesn't match the "
-"database username."
+"For a standard PostgreSQL installation running on the same host, "
+"\"password\" is recommended, because typically the system username doesn't "
+"match the database username."
 msgstr ""
 
 #. Type: note

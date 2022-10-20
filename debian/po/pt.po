@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 1.6\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
-"POT-Creation-Date: 2019-08-18 20:35+0200\n"
+"POT-Creation-Date: 2022-10-20 10:47+0200\n"
 "PO-Revision-Date: 2019-08-21 22:26+0100\n"
 "Last-Translator: Miguel Figueiredo <elmig@debianpt.org>\n"
 "Language-Team: Portuguese <traduz@debianpt.org>\n"
@@ -351,8 +351,8 @@ msgid ""
 "previous package version and repopulate the database."
 msgstr ""
 "A base de dados em utilização para ${pkg} necessita ser actualizada como "
-"parte do processo de instalação. Em todo o caso, pode ser feito um backup "
-"à base de dados antes de isto ser feito, de modo a que se algo correr mal, "
+"parte do processo de instalação. Em todo o caso, pode ser feito um backup à "
+"base de dados antes de isto ser feito, de modo a que se algo correr mal, "
 "você pode voltar à versão anterior do pacote e voltar a colocar os dados na "
 "base de dados."
 
@@ -668,8 +668,8 @@ msgstr "Máquina que corre o servidor ${dbvendor} para ${pkg}:"
 #. Description
 #: ../dbconfig-common.templates:20001
 msgid "Please provide the hostname of a remote ${dbvendor} server."
-msgstr "Por favor disponibilize o nome da máquina de um servidor ${dbvendor}"
-"remoto."
+msgstr ""
+"Por favor disponibilize o nome da máquina de um servidor ${dbvendor}remoto."
 
 #. Type: string
 #. Description
@@ -878,7 +878,6 @@ msgstr ""
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28001
-#| msgid "Connection method for MySQL database of ${pkg}:"
 msgid "Authentication plugin for MySQL database:"
 msgstr "Plugin de autenticação para a base de dados MySQL:"
 
@@ -897,12 +896,13 @@ msgid ""
 msgstr ""
 "As contas de utilizador das bases de dados podem ser configuradas para "
 "utilizar uma variedade de plugins para autenticação com MySQL. Se a "
-"predefinição do servidor não funcionar com esta aplicação, então é necessário "
-"especificar uma que o faça. Por favor escolha uma a partir da lista dos "
-"plugins disponíveis. Deixar a seleção com o valor original deverá funcionar "
-"a menos que um servidor remoto esta a utilizar predefinições imprevisíveis, "
-"mas ${pkg} poderá não suportar outras opções. Se surgirem problemas, a "
-"documentação do pacote deverá ter pistas; veja /usr/share/doc/${pkg}/."
+"predefinição do servidor não funcionar com esta aplicação, então é "
+"necessário especificar uma que o faça. Por favor escolha uma a partir da "
+"lista dos plugins disponíveis. Deixar a seleção com o valor original deverá "
+"funcionar a menos que um servidor remoto esta a utilizar predefinições "
+"imprevisíveis, mas ${pkg} poderá não suportar outras opções. Se surgirem "
+"problemas, a documentação do pacote deverá ter pistas; veja /usr/share/doc/"
+"${pkg}/."
 
 #. Type: select
 #. Description
@@ -920,8 +920,10 @@ msgid ""
 msgstr ""
 "As suas opções são:\n"
 " * default - utilizar a predefinição determinada pelo servidor.\n"
-" * mysql_native_password - não é utilizado qualquer plugin de autenticação com MySQL.\n"
-" * sha256_password - um algoritmo de encriptação da palavra-passe mais seguro.\n"
+" * mysql_native_password - não é utilizado qualquer plugin de autenticação "
+"com MySQL.\n"
+" * sha256_password - um algoritmo de encriptação da palavra-passe mais "
+"seguro.\n"
 " * caching_sha2_password - SHA2 mais uma cache de autenticação na memória."
 
 #. Type: select
@@ -991,8 +993,8 @@ msgid ""
 "For a standard PostgreSQL installation, a database password is not required, "
 "since authentication is done at the system level."
 msgstr ""
-"Para uma instalação standard do PostgreSQL, não é necessária palavra-passe de "
-"base de dados, já que a autenticação é feita a nível do sistema."
+"Para uma instalação standard do PostgreSQL, não é necessária palavra-passe "
+"de base de dados, já que a autenticação é feita a nível do sistema."
 
 #. Type: select
 #. Choices
@@ -1102,9 +1104,9 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:34002
 msgid ""
-"For a standard PostgreSQL installation running on the same host, \"password"
-"\" is recommended, because typically the system username doesn't match the "
-"database username."
+"For a standard PostgreSQL installation running on the same host, "
+"\"password\" is recommended, because typically the system username doesn't "
+"match the database username."
 msgstr ""
 "Para uma instalação standard do PostgreSQL a correr na mesma máquina, é "
 "recomendado \"password\", porque tipicamente o nome do utilizador do sistema "
@@ -1198,8 +1200,8 @@ msgid ""
 "file /usr/share/doc/${pkg}/README.Debian."
 msgstr ""
 "Para que a base de dados para o pacote ${pkg} seja iniciada tem de editar a "
-"configuração do servidor PostgreSQL. Poderá encontrar ajuda no ficheiro "
-"/usr/share/doc/${pkg}/README.Debian."
+"configuração do servidor PostgreSQL. Poderá encontrar ajuda no ficheiro /usr/"
+"share/doc/${pkg}/README.Debian."
 
 #. Type: error
 #. Description
@@ -1295,10 +1297,10 @@ msgstr "O PostgreSQL não suporta palavras-passe vazias"
 
 #~ msgid ""
 #~ "If in doubt, you should choose \"abort\", and install ${dbpackage} before "
-#~ "continuing with the configuration of this package.  If you choose \"retry"
-#~ "\", you will be allowed to choose different answers (in case you chose "
-#~ "the wrong database type by mistake).  If you choose \"ignore\", then "
-#~ "installation will continue as normal."
+#~ "continuing with the configuration of this package.  If you choose "
+#~ "\"retry\", you will be allowed to choose different answers (in case you "
+#~ "chose the wrong database type by mistake).  If you choose \"ignore\", "
+#~ "then installation will continue as normal."
 #~ msgstr ""
 #~ "Em caso de dúvida, deve escolher \"abortar\", e instalar ${dbpackage} "
 #~ "antes de continuar com a configuração deste pacote. Se escolher \"tentar "
