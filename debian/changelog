@@ -1,3 +1,11 @@
+dbconfig-common (2.0.23) unstable; urgency=medium
+
+  [ Jérôme Charaoui ]
+  * Fix syntax error when invoking rmscript (Closes: #1029927)
+  * Fix typo in error message
+
+ -- Paul Gevers <elbrus@debian.org>  Tue, 31 Jan 2023 22:21:47 +0100
+
 dbconfig-common (2.0.22) unstable; urgency=medium
 
   [ Debian Janitor ]
