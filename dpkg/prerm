@@ -76,8 +76,8 @@ dbc_go(){
                 dbc_get_admin_pass || return $?
             fi
             dbc_logpart "running maintainer removal script hook... "
-            if ! sh -c "$rmscript \"$@\""; then
-                dbc_error="$rmscript existed with non-zero status"
+            if ! sh -c "$rmscript $*"; then
+                dbc_error="$rmscript exited with non-zero status"
                 dbc_remove_error "running maintainer removal hook" || return $?
                 [ "$dbc_tried_again" ] && return 0
             fi
