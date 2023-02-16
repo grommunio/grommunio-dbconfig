@@ -65,7 +65,7 @@ test_mysql_check_connect_mock(){
 }
 
 test_mysql_check_connect_real(){
-    _run_for_real && common_check_connect
+    _skip_not_real || common_check_connect
 }
 
 test_dbc_mysql_exec_file_mock(){
@@ -73,7 +73,7 @@ test_dbc_mysql_exec_file_mock(){
 }
 
 test_dbc_mysql_exec_file_real(){
-    _run_for_real && dbc_common_exec_file
+    _skip_not_real || dbc_common_exec_file
 }
 
 # The following tests would need themselves to pass to be able
@@ -98,7 +98,7 @@ test_dbc_mysql_createdb_mock(){
 }
 
 test_dbc_mysql_createdb_real(){
-    _run_for_real && dbc_common_createdb
+    _skip_not_real || dbc_common_createdb
 }
 
 test_dbc_mysql_dropdb_mock(){
@@ -106,7 +106,7 @@ test_dbc_mysql_dropdb_mock(){
 }
 
 test_dbc_mysql_dropdb_real(){
-    _run_for_real && dbc_common_dropdb
+    _skip_not_real || dbc_common_dropdb
 }
 
 test_dbc_mysql_createuser_mock(){
@@ -114,7 +114,7 @@ test_dbc_mysql_createuser_mock(){
 }
 
 test_dbc_mysql_createuser_real(){
-    _run_for_real && dbc_common_createuser
+    _skip_not_real || dbc_common_createuser
 }
 
 test_dbc_mysql_dropuser_mock(){
@@ -122,7 +122,7 @@ test_dbc_mysql_dropuser_mock(){
 }
 
 test_dbc_mysql_dropuser_real(){
-    _run_for_real && dbc_common_dropuser
+    _skip_not_real || dbc_common_dropuser
 }
 
 test_dbc_mysql_dump_mock(){
@@ -130,7 +130,7 @@ test_dbc_mysql_dump_mock(){
 }
 
 test_dbc_mysql_dump_real(){
-    _run_for_real && dbc_common_dump
+    _skip_not_real || dbc_common_dump
 }
 
 test_dbc_mysql_db_installed_mock(){
@@ -138,7 +138,7 @@ test_dbc_mysql_db_installed_mock(){
 }
 
 test_dbc_mysql_db_installed_real(){
-    _run_for_real && dbc_common_db_installed
+    _skip_not_real || dbc_common_db_installed
 }
 
 test_dbc_mysql_escape_str(){
@@ -156,14 +156,13 @@ _real_connect_vars(){
     mockup_inputfile=y
 }
 
-_run_for_real(){
+_skip_not_real(){
     if [ "${dbc_test_with_client:-}" ] ; then
         skip_mock=true
         _real_connect_vars
-    else
-        echo "  Skipped"
         return 1
     fi
+    echo "  Skipped"
 }
 
 _is_posh_real(){
@@ -173,9 +172,8 @@ _is_posh_real(){
     if [ "${dbc_test_with_client:-}" ] && [ $(readlink /bin/sh) = posh ] ; then
         echo "  Skipped"
         return 0
-    else
-        return 1
     fi
+    return 1
 }
 
 . /usr/share/shunit2/shunit2

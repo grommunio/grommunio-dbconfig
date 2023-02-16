@@ -5,11 +5,11 @@ common_check_connect(){
     _dbc_${test_dbtype}_check_connect </dev/null
     assertTrue "${test_dbtype}_check_connect failed" $?
 
-    [ "$skip_mock" ] && startSkipping
+    [ ! "$skip_mock" ] || startSkipping
     subst_tmpfile dbconfig-common_my.cnf.XXXXXX "$mockup_cmdline"
     assertFilesEqual ./data/${test_dbtype}_check_connect.txt "$mockup_cmdline"
     assertFileEmpty "unexpected input to ${test_dbtype}_check_connect" "$mockup_inputfile"
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
 
     log_tc "fail to connect with error code"
     dbc_dbadmin="invalidadmin"
@@ -29,28 +29,28 @@ dbc_common_exec_file(){
     [ "$skip_mock" ] || mockup -i ${mock_command}
     if [ "${test_dbtype}" = pgsql ] ; then
         # psql needs to create the db with the dbuser as owner, so that needs to exist
-        [ "$skip_mock" ] && output=$(dbc_${test_dbtype}_createuser 2>&1)
+        [ ! "$skip_mock" ] || output=$(dbc_${test_dbtype}_createuser 2>&1)
     fi
-    [ "$skip_mock" ] && dbc_${test_dbtype}_createdb > /dev/null 2>&1
+    [ ! "$skip_mock" ] || dbc_${test_dbtype}_createdb > /dev/null 2>&1
 
     log_tc "expected behaviour for existing file"
     dbc_${test_dbtype}_exec_file "$sql" >/dev/null
     assertTrue "dbc_${test_dbtype}_exec_file (withdb) failed" $?
-    [ "$skip_mock" ] && dbc_${test_dbtype}_dropdb > /dev/null 2>&1
+    [ ! "$skip_mock" ] || dbc_${test_dbtype}_dropdb > /dev/null 2>&1
 
-    [ "$skip_mock" ] && startSkipping
+    [ ! "$skip_mock" ] || startSkipping
     subst_tmpfile dbconfig-common_my.cnf.XXXXXX "$mockup_cmdline"
     assertFilesEqual ./data/dbc_${test_dbtype}_exec_file.withdb.txt "$mockup_cmdline"
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
 
     log_tc "expected behaviour for missing file"
     dbc_${test_dbtype}_exec_file "does not exist.sql" >/dev/null
     assertFalse "dbc_${test_dbtype}_exec_file (withdb) should have failed" $?
 
-    [ "$skip_mock" ] && startSkipping
+    [ ! "$skip_mock" ] || startSkipping
     subst_tmpfile dbconfig-common_my.cnf.XXXXXX "$mockup_cmdline"
     assertFilesEqual ./data/dbc_${test_dbtype}_exec_file.withdb.txt "$mockup_cmdline"
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
 
     [ "$skip_mock" ] || mockup -i ${mock_command}
 
@@ -61,19 +61,19 @@ dbc_common_exec_file(){
     dbc_${test_dbtype}_exec_file "$sql" > /dev/null
     assertTrue "dbc_${test_dbtype}_exec_file (nodb) failed" $?
 
-    [ "$skip_mock" ] && startSkipping
+    [ ! "$skip_mock" ] || startSkipping
     subst_tmpfile dbconfig-common_my.cnf.XXXXXX "$mockup_cmdline"
     assertFilesEqual ./data/dbc_${test_dbtype}_exec_file.nodb.txt "$mockup_cmdline"
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
 
     log_tc "expected behaviour for missing file, no database"
     dbc_${test_dbtype}_exec_file "does not exist.sql" >/dev/null
     assertFalse "dbc_${test_dbtype}_exec_file (nodb) should have failed" $?
 
-    [ "$skip_mock" ] && startSkipping
+    [ ! "$skip_mock" ] || startSkipping
     subst_tmpfile dbconfig-common_my.cnf.XXXXXX "$mockup_cmdline"
     assertFilesEqual ./data/dbc_${test_dbtype}_exec_file.nodb.txt "$mockup_cmdline"
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
 
     rm -f "$sql"
 }
@@ -169,7 +169,7 @@ dbc_common_createdb(){
     # The next tests would require a dropdb first and still some mockups to
     # make sure things fail. As they are already tested with mockups, skip
     # them "for real".
-    [ "$skip_mock" ] && startSkipping
+    [ ! "$skip_mock" ] || startSkipping
 
     log_tc "database does not exist, creation failed"
     cat </dev/null > "$_dbc_logfile"
@@ -200,7 +200,7 @@ dbc_common_createdb(){
     assertFalse "dbc_${test_dbtype}_createdb should have failed" $?
     assertFilesEqual "./data/dbc_${test_dbtype}_createdb.verifyfail.txt" "$_dbc_logfile"
 
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
 }
 
 dbc_common_dropdb(){
@@ -238,7 +238,7 @@ dbc_common_dropdb(){
 
     # The next tests would still some mockups to make sure things fail. As
     # they are already tested with mockups, skip them "for real".
-    [ "$skip_mock" ] && startSkipping
+    [ ! "$skip_mock" ] || startSkipping
 
     log_tc "database exists, drop failed"
     cat </dev/null > "$_dbc_logfile"
@@ -262,11 +262,11 @@ dbc_common_dropdb(){
     assertFalse "dbc_${test_dbtype}_dropdb should have failed" $?
     assertFilesEqual "./data/dbc_${test_dbtype}_dropdb.verifyfailed.txt" "$_dbc_logfile"
 
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
 
     if [ "${test_dbtype}" = pgsql ] ; then
 	# The next test needs to be fresh, so remove the user
-        [ "$skip_mock" ] && output=$(dbc_${test_dbtype}_dropuser 2>/dev/null)
+        [ ! "$skip_mock" ] || output=$(dbc_${test_dbtype}_dropuser 2>/dev/null)
     fi
 
 }
@@ -326,12 +326,12 @@ dbc_common_createuser(){
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_check_user
     output=$(dbc_${test_dbtype}_createuser 2>&1)
     assertTrue "dbc_${test_dbtype}_createuser failed" $?
-    [ "$skip_mock" ] && startSkipping
+    [ ! "$skip_mock" ] || startSkipping
     assertFilesEqual "./data/dbc_${test_dbtype}_createuser.nohost.sql.txt" "${sqllog}"
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
     assertFilesEqual "data/dbc_${test_dbtype}_createuser.nohost.log.verifyok.txt" "$_dbc_logfile"
 
-    [ "$skip_mock" ] && startSkipping # Let's not try to check remote for real
+    [ ! "$skip_mock" ] || startSkipping # Let's not try to check remote for real
     log_tc "remote host, user does not exist, creation success, verify ok"
     cat </dev/null > "$_dbc_logfile"
     dbc_dballow="host2"
@@ -348,7 +348,7 @@ dbc_common_createuser(){
     assertTrue "dbc_${test_dbtype}_createuser failed" $?
     assertFilesEqual "./data/dbc_${test_dbtype}_createuser.remote.sql.txt" "${sqllog}"
     assertFilesEqual "data/dbc_${test_dbtype}_createuser.remote.log.verifyok.txt" "$_dbc_logfile"
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
 
     log_tc "local host, user exists"
     cat </dev/null > "$_dbc_logfile"
@@ -360,7 +360,7 @@ dbc_common_createuser(){
     assertTrue "dbc_${test_dbtype}_createuser failed" $?
     assertFilesEqual "data/dbc_${test_dbtype}_createuser.localhost.log.exists.txt" "$_dbc_logfile"
 
-    [ "$skip_mock" ] && startSkipping # Let's not try to check this for real
+    [ ! "$skip_mock" ] || startSkipping # Let's not try to check this for real
 
     log_tc "local host, user does not exist, creation success, verify fails"
     cat </dev/null > "$_dbc_logfile"
@@ -426,7 +426,7 @@ dbc_common_createuser(){
     assertFalse "dbc_${test_dbtype}_createuser should have failed" $?
     assertFilesEqual "data/dbc_${test_dbtype}_createuser.remote.log.createfail.txt" "$_dbc_logfile"
 
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
 }
 
 dbc_common_dropuser(){
@@ -467,7 +467,7 @@ dbc_common_dropuser(){
     assertFalse "dbc_${test_dbtype}_dropuser should have failed to connect" $?
     dbc_dbadmin="$tmp_dbadmin"
 
-    [ "$skip_mock" ] && startSkipping # Any idea how to test this for real?
+    [ ! "$skip_mock" ] || startSkipping # Any idea how to test this for real?
     . ${_dbc_root}/internal/${test_dbtype} # I don't really know why; maybe only mocked
     log_tc "localhost, user exists, revoke fails"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
@@ -478,9 +478,9 @@ dbc_common_dropuser(){
     assertFalse "dbc_${test_dbtype}_dropuser should have failed" $?
     assertFilesEqual ./data/dbc_${test_dbtype}_dropuser.nohost.sql.txt ${mockup_inputfile}
     assertFilesEqual ./data/dbc_${test_dbtype}_dropuser.nohost.log.fail.txt $_dbc_logfile
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
 
-    [ "$skip_mock" ] && dbc_${test_dbtype}_createuser >/dev/null 2>&1 # Needed for next command to succeed
+    [ ! "$skip_mock" ] || dbc_${test_dbtype}_createuser >/dev/null 2>&1 # Needed for next command to succeed
     log_tc "localhost, user exists, revoke succeeds, (TODO verify ok)"
     cat </dev/null > "$_dbc_logfile"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
@@ -491,7 +491,7 @@ dbc_common_dropuser(){
     assertTrue "dbc_${test_dbtype}_dropuser should not have failed" $?
     assertFilesEqual ./data/dbc_${test_dbtype}_dropuser.nohost.log.verifyok.txt $_dbc_logfile
 
-    [ "$skip_mock" ] && startSkipping # Let's not test remote for real
+    [ ! "$skip_mock" ] || startSkipping # Let's not test remote for real
 
     . ${_dbc_root}/internal/${test_dbtype} # I don't really know why; maybe only mocked
     rm -f ./tmp/mockup/mockup.control # huh?
@@ -515,12 +515,12 @@ dbc_common_dropuser(){
     [ "$skip_mock" ] || mockup dbc_${test_dbtype}_exec_file
     dbc_${test_dbtype}_dropuser >/dev/null 2>&1
     assertTrue "dbc_${test_dbtype}_dropuser should not have failed" $?
-    [ "$skip_mock" ] && startSkipping
+    [ ! "$skip_mock" ] || startSkipping
     assertFilesEqual ./data/dbc_${test_dbtype}_dropuser.remote.log.verifyok.txt $_dbc_logfile
 
     log_tc "TODO remote, user exists, revoke fails"
 
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
 }
 
 dbc_common_dump(){
@@ -536,9 +536,9 @@ dbc_common_dump(){
 
     if [ "${test_dbtype}" = pgsql ] ; then
         # psql needs to create the db with the dbuser as owner, so that needs to exist
-        [ "$skip_mock" ] && output=$(dbc_${test_dbtype}_createuser 2>&1)
+        [ ! "$skip_mock" ] || output=$(dbc_${test_dbtype}_createuser 2>&1)
     fi
-    [ "$skip_mock" ] && dbc_${test_dbtype}_createdb > /dev/null 2>&1
+    [ ! "$skip_mock" ] || dbc_${test_dbtype}_createdb > /dev/null 2>&1
     log_tc "${test_dbtype}dump succeeds"
     [ "$skip_mock" ] || mockup _dbc_sanity_check
     [ "$skip_mock" ] || mockup _dbc_${test_dbtype}_check_connect
@@ -556,9 +556,9 @@ dbc_common_dump(){
     [ "$skip_mock" ] || mockup -r 1 -o ./data/dbc_logline.simple.txt ${test_dbtype}dump
     # tmpfile needs to be writable by postgres user
     dbc_${test_dbtype}_dump ${TMPDIR}/bad > /dev/null 2>&1
-    [ "$skip_mock" ] && startSkipping # Don't know how to test this reasonably without mockup
+    [ ! "$skip_mock" ] || startSkipping # Don't know how to test this reasonably without mockup
     assertFalse "${test_dbtype} dump should have failed" $?
-    [ "$skip_mock" ] && endSkipping
+    [ ! "$skip_mock" ] || endSkipping
     assertTrue "${test_dbtype} dump should have created a dumpfile" "[ -s ${TMPDIR}/bad ]"
 
     rm -f ${TMPDIR}/good ${TMPDIR}/bad

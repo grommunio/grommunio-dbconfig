@@ -155,7 +155,7 @@ tearDown(){
     # To ensure that all mocked up functions are removed again
     # so that any next test can call the real thing again
     if [ -f "$MOCKUP_WORKDIR"/mockup.control ] ; then
-        unset -f $(grep "(){$" "$MOCKUP_WORKDIR"/mockup.control | sed 's/(){//')
+        unset -f $(grep "(){$" "$MOCKUP_WORKDIR"/mockup.control | sed 's/(){//') 2> /dev/null
     fi
     assertDirectoryEmpty "cruft files left behind" "$TMPDIR"
 }

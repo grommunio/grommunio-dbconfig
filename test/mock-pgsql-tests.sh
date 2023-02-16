@@ -111,7 +111,7 @@ test__dbc_psql_remote_username(){
 #}
 
 test_psql_check_connect_real(){
-    _run_for_real && common_check_connect
+    _skip_not_real || common_check_connect
 }
 
 #test_dbc_psql_exec_file_mock(){
@@ -120,12 +120,12 @@ test_psql_check_connect_real(){
 
 test_dbc_psql_exec_file_real(){
     # second testcase failing until createdb fixed
-    _run_for_real && dbc_common_exec_file
+    _skip_not_real || dbc_common_exec_file
 }
 
 test_dbc_psql_admin_passwd_real(){
     local sqlcmd dbc_dbadmpass_real
-    if _run_for_real ; then
+    if ! _skip_not_real ; then
         # First we have to make sure that the postgresql user actually
         # has a password with which it can log in
         dbc_dbadmpass_real="$(date | md5sum)"
@@ -170,7 +170,7 @@ test_dbc_psql_admin_passwd_real(){
 #}
 
 test_dbc_pgsql_createdb_real(){
-    _run_for_real && dbc_common_createdb
+    _skip_not_real || dbc_common_createdb
 }
 
 test_dbc_pgsql_createdb__with_encoding(){
@@ -209,7 +209,7 @@ test_dbc_pgsql_createdb__with_encoding(){
 #}
 
 test_dbc_psql_dropdb_real(){
-    _run_for_real && dbc_common_dropdb
+    _skip_not_real || dbc_common_dropdb
 }
 
 #test_dbc_psql_createuser_mock(){
@@ -217,7 +217,7 @@ test_dbc_psql_dropdb_real(){
 #}
 
 test_dbc_psql_createuser_real(){
-    _run_for_real && dbc_common_createuser
+    _skip_not_real || dbc_common_createuser
 }
 
 #test_dbc_psql_dropuser_mock(){
@@ -225,7 +225,7 @@ test_dbc_psql_createuser_real(){
 #}
 
 test_dbc_psql_dropuser_real(){
-    _run_for_real && dbc_common_dropuser
+    _skip_not_real || dbc_common_dropuser
 }
 
 #test_dbc_psql_dump_mock(){
@@ -233,7 +233,7 @@ test_dbc_psql_dropuser_real(){
 #}
 
 test_dbc_psql_dump_real(){
-    _run_for_real && dbc_common_dump
+    _skip_not_real || dbc_common_dump
 }
 
 # The common test for this doesn't work for postgresql as it fails
@@ -243,7 +243,7 @@ test_dbc_psql_dump_real(){
 #}
 
 test_dbc_psql_db_installed_real(){
-    _run_for_real && dbc_common_db_installed
+    _skip_not_real || dbc_common_db_installed
 }
 
 test_dbc_psql_escape_str(){
@@ -261,13 +261,13 @@ _real_connect_vars(){
     mockup_inputfile=y
 }
 
-_run_for_real(){
+_skip_not_real(){
     if [ "${dbc_test_with_client:-}" ] ; then
         skip_mock=true
         _real_connect_vars
+        return 1
     else
         echo "  Skipped"
-        return 1
     fi
 }
 
