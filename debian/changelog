@@ -1,3 +1,9 @@
+dbconfig-common (2.0.24) unstable; urgency=medium
+
+  * tests: adapt for new shunit2 which uncovered broken test logic
+
+ -- Paul Gevers <elbrus@debian.org>  Thu, 16 Feb 2023 13:37:55 +0100
+
 dbconfig-common (2.0.23) unstable; urgency=medium
 
   [ Jérôme Charaoui ]
