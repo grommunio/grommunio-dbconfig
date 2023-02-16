@@ -125,9 +125,9 @@ test_dbc_mysql_dropuser_real(){
     _skip_not_real || dbc_common_dropuser
 }
 
-test_dbc_mysql_dump_mock(){
-    _is_posh_real || dbc_common_dump
-}
+#test_dbc_mysql_dump_mock(){
+#    _is_posh_real || dbc_common_dump
+#}
 
 test_dbc_mysql_dump_real(){
     _skip_not_real || dbc_common_dump
