@@ -310,6 +310,30 @@ fi
             As with installation, scripts will be passed the same cmdline
             arguments as were passed to dbc_go.
 
+            <p>
+            Internally <package>dbconfig-common</package> uses dpkg to determine
+            whether an upgrade should be applied. It does this by comparing
+            the lexicographic sort order of the upgrade's code/data
+            <var>VERSION</var> filename against the old package's version string
+            as found in its <file>debian/changelog</file>. Maintainers can
+            verify in advance, noting an exit status of zero on success, like
+            so:
+            <example>
+$ OLD_PACKAGE_VERSION=0.4.9-git20240201-1
+$ UPGRADE_SCRIPT_FILENAME=0.5.0
+$ dpkg --compare-versions $OLD_PACKAGE_VERSION lt $UPGRADE_SCRIPT_FILENAME
+$ echo $?
+0
+            </example>
+
+            <p>
+            Note that <var>$UPGRADE_SCRIPT_FILENAME</var> in the above example
+            need not match verbatim the actual package version that ships it as
+            found in the new package's <file>debian/changelog</file>. This can
+            be useful if the maintainer would prefer to use an abridged filename
+            for the upgrade script, such as <file>0.5.0</file> instead of
+            <file>0.5.0-git20240302-2</file>.
+
         <sect1 id="multidbtype">Packages that support multiple types of
         databases
             <p>
