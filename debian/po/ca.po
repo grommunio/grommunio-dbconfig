@@ -13,19 +13,21 @@
 # Miguel Gea Milvaques <debian@miguelgea.com>, 2005.
 # Miguel Gea Milvaques <xerakko@debian.org>, 2006.
 # Innocent De Marchi <tangram.peces@gmail.com>, 2011-2016.
+# poc senderi <pocsenderi@protonmail.com>, 2024.
+# Carles Pina i Estany <cpina@debian.org>
 msgid ""
 msgstr ""
 "Project-Id-Version: dbconfig-common 2.0.6\n"
 "Report-Msgid-Bugs-To: dbconfig-common@packages.debian.org\n"
 "POT-Creation-Date: 2019-08-18 20:35+0200\n"
-"PO-Revision-Date: 2016-12-21 18:52+0100\n"
-"Last-Translator: Innocent De Marchi <tangram.peces@gmail.com>\n"
+"PO-Revision-Date: 2024-08-27 14:23+0100\n"
+"Last-Translator: poc senderi <pocsenderi@protonmail.com>\n"
 "Language-Team: catalan <debian-l10n-catalan@lists.debian.org>\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.8.11\n"
+"X-Generator: Poedit 3.2.2\n"
 
 #. Type: boolean
 #. Description
@@ -42,9 +44,9 @@ msgid ""
 "database via dbconfig-common, the questions related to remote configuration "
 "are asked with a priority such that they are skipped for most systems."
 msgstr ""
-"Pels tipus de bases de dades que suporta, el «dbconfig-common» inclou suport "
+"Pels tipus de bases de dades que suporta, el dbconfig-common inclou suport "
 "per configurar bases de dades a sistemes remots. Quan s'instal·la la base de "
-"dades d'un paquet amb «dbconfig-common», les preguntes relacionades amb la "
+"dades d'un paquet amb dbconfig-common, les preguntes relacionades amb la "
 "configuració remota es faran amb una prioritat que farà que s'ometin a la "
 "majoria de sistemes."
 
@@ -72,7 +74,7 @@ msgstr "Si no esteu segur no hauríeu de seleccionar aquesta opció."
 msgid "Remember database passwords permanently in debconf?"
 msgstr ""
 "Recordar de forma permanent les contrasenyes de les bases de dades en "
-"«debconf»?"
+"debconf?"
 
 #. Type: boolean
 #. Description
@@ -82,10 +84,10 @@ msgid ""
 "administrator-level database passwords are needed. By default, these "
 "passwords are not stored, so you will be prompted for them each time."
 msgstr ""
-"En configurar, actualitzar o desinstal·lar aplicacions amb «dbconfig-"
-"common», seran necessàries les contrasenyes del nivell d'administrador de la "
-"base de dades. L'opció predeterminada és no conservar aquestes contrasenyes, "
-"de manera que caldrà facilitar-les cada cop que siguin necessàries."
+"En configurar, actualitzar o desinstal·lar aplicacions amb dbconfig-common, "
+"seran necessàries les contrasenyes del nivell d'administrador de la base de "
+"dades. L'opció predeterminada és no conservar aquestes contrasenyes, de "
+"manera que caldrà facilitar-les cada cop que siguin necessàries."
 
 #. Type: boolean
 #. Description
@@ -96,9 +98,8 @@ msgid ""
 "secure and thus not the default setting."
 msgstr ""
 "Opcionalment, les contrasenyes es poden recordar de forma permanent a la "
-"base de dades «debconf» (protegida amb permisos d'arxiu d'Unix), tot i què "
-"aquesta opció no és menys segura per la qual cosa no és l'opció "
-"predeterminada."
+"base de dades debconf (protegida amb permisos d'arxiu d'Unix), tot i què "
+"aquesta opció és menys segura per la qual cosa no és l'opció predeterminada."
 
 #. Type: boolean
 #. Description
@@ -110,8 +111,7 @@ msgid ""
 msgstr ""
 "Si no voleu que se us moleste preguntant-vos per la contrasenya "
 "administrativa cada vegada que actualitzeu una aplicació de base de dades "
-"amb «dbconfig-common«, heu d'escollir aquesta opció. En altre cas, rebutgeu-"
-"la."
+"amb dbconfig-common, heu d'escollir aquesta opció. En altre cas, rebutgeu-la."
 
 #. Type: boolean
 #. Description
@@ -128,7 +128,7 @@ msgid ""
 msgstr ""
 "El paquet ${pkg} ha de tenir una base de dades instal·lada i configurada "
 "abans d'utilitzar-se. Si voleu (és opcional), ho podeu gestionar amb el "
-"«dbconfig-common»."
+"dbconfig-common."
 
 #. Type: boolean
 #. Description
@@ -175,7 +175,7 @@ msgid ""
 "for unrelated reasons), you should not select this option."
 msgstr ""
 "Si voleu reinstal·lar la base de dades per a ${pkg}, hauríeu d'escollir "
-"aquesta opció.  Si no voleu fer-ho (si esteu tornant a configurar el paquet "
+"aquesta opció. Si no voleu fer-ho (si esteu tornant a configurar el paquet "
 "per altres raons que no tenen relació), rebutgeu aquesta opció."
 
 #. Type: boolean
@@ -218,7 +218,7 @@ msgid ""
 "need to be performed on ${pkg}. Typically, this is due to changes in how a "
 "new upstream version of the package needs to store its data."
 msgstr ""
-"D'acord amb el responsable d'aquest paquet, es necessita aplicar operacions "
+"D'acord amb el mantenidor d'aquest paquet, es necessita aplicar operacions "
 "d'actualització de la base de dades de ${pkg}. Típicament això es degut a "
 "canvis en la manera d'emmagatzemar les dades a una nova versió del paquet."
 
@@ -233,7 +233,7 @@ msgid ""
 msgstr ""
 "Si voleu gestionar aquest procés manualment, rebutgeu aquesta opció. En "
 "altre cas, accepteu-la. Mentre es fa l'actualització, es farà una còpia de "
-"seguretat de la vostra base de dades a «/var/cache/dbconfig-common/backups», "
+"seguretat de la vostra base de dades a /var/cache/dbconfig-common/backups, "
 "que podrà recuperar-se en cas de tindre problemes."
 
 #. Type: boolean
@@ -251,7 +251,7 @@ msgid ""
 "package."
 msgstr ""
 "Com que esteu suprimint ${pkg}, és possible que ja no vulgueu la base de "
-"dades subjacent i els permisos d'usuari associats en aquest paquet."
+"dades subjacent i els permisos d'usuari associats a aquest paquet."
 
 #. Type: boolean
 #. Description
@@ -261,7 +261,7 @@ msgid ""
 "handled with dbconfig-common."
 msgstr ""
 "Seleccionau si voleu que l'eliminació de la base de dades i la revocació de "
-"permisos siguin gestionats per «dbconfig-common»."
+"permisos siguin gestionats per dbconfig-common."
 
 #. Type: boolean
 #. Description
@@ -310,13 +310,14 @@ msgid ""
 "the list in the package dependencies, and then \"dpkg-reconfigure ${pkg}\" "
 "to select it."
 msgstr ""
-"Si hi ha altres bases de dades admeses per ${pkg} però no es mostren, el "
-"motiu de l'omissió és que els paquets corresponents, dbconfig-<tipus de base "
-"de dades> no estan instal·lats. Si voleu que el paquet faci servir alguna "
-"base de dades de les admeses, la millor opció és sortir del questionari de "
-"dbconfig-common i de l'assistència de dbconfig-common per ara. Instal·leu el "
-"vostre dbconfig-<tipus de base de dades> preferit de la llista de les "
-"dependències del paquet i seleccionau-lo amb «dpkg-reconfigure ${pkg}»"
+"Si hi ha altres bases de dades compatibles amb ${pkg} però no es mostren "
+"aquí, el motiu de l'omissió és que els paquets corresponents dbconfig-<tipus "
+"de base de dades> no estan instal·lats. Si voleu que el paquet faci servir "
+"alguna altra base de dades compatible, la millor opció és sortir del "
+"qüestionari de «dbconfig-common» i refusar per ara l'ajuda de «dbconfig-"
+"common» amb aquest paquet. Instal·leu el vostre dbconfig-<tipus de base de "
+"dades> preferit de la llista de les dependències del paquet i seleccionau-lo "
+"amb «dpkg-reconfigure ${pkg}»."
 
 #. Type: boolean
 #. Description
@@ -382,7 +383,7 @@ msgstr "Confirmeu la contrasenya:"
 #. Description
 #: ../dbconfig-common.templates:13001
 msgid "Password mismatch"
-msgstr "Les contrasenyes no coincideixen."
+msgstr "Les contrasenyes no coincideixen"
 
 #. Type: error
 #. Description
@@ -444,7 +445,7 @@ msgstr "Següent etapa en l'actualització de la base de dades:"
 #. Description
 #: ../dbconfig-common.templates:14002
 msgid "An error occurred while upgrading the database:"
-msgstr "S'ha produït un error mentre es suprimia la base de dades."
+msgstr "S'ha produït un error mentre s'actualitzava la base de dades:"
 
 #. Type: select
 #. Description
@@ -470,24 +471,26 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave this package without a functional database."
 msgstr ""
-"Afortunadament,  ${dbfile} hauria de conservar una còpia de seguretat de la "
+"Afortunadament, ${dbfile} hauria de conservar una còpia de seguretat de la "
 "base de dades, realitzada just abans de l'actualització (llevat que es "
 "produeixi un error en fer la còpia de seguretat: en aquest cas no hi haurà "
 "canvis pendents d'aplicar-se). Les opcions són:\n"
-" * avortar - Provoca que l'operació falli; vosté haurà tornar endarrere,\n"
+" * avortar: provoca que l'operació falli; haureu tornar endarrere,\n"
 "   reinstal·lar, reconfigurar el paquet, o bé resoldre la situació\n"
-"   manualment per a continuar fet servir el paquet. La instal·lació\n"
-"   d'altres paquets es pot veure afectada mentre es resol l'error en la\n"
-"   instal·lació.\n"
-" * tornar a intentar - Es repeteixen les preguntes sobre la configuració\n"
-"   (incloses les que s'hagin perdut degut a les prioritats de la\n"
-"   configuració de «debcobf») i realitza un nou intent de realitzar\n"
+"   manualment per a continuar fent servir el paquet. Això normalment\n"
+"   afectarà la capacitat d'instal·lar altres paquets fins que la\n"
+"   fallada es resolgui.\n"
+" * tornar a intentar: es repeteixen les preguntes sobre la\n"
+"   configuració (incloses les omeses degut a la configuració de la\n"
+"   prioritat de «debcobf») i fa un altre intent de realitzar\n"
 "   l'operació.\n"
-" * tornar a intentar (ometre preguntes) - Intenta repetir l'operació\n"
-"   immediatament, sense realitzar preguntes. Aquesta opció és útil si\n"
-"   vosté ja ha resolt el problema subjacent responsable de l'error.\n"
-" * ignorar - Continua l'operació ignorant els errors de «dbconfig-common».\n"
-"   En aquests cas, deixa el paquet sense la base de dades funcional.   "
+" * tornar a intentar (ometent les preguntes): intenta repetir\n"
+"   l'operació immediatament, sense realitzar preguntes. Aquesta \n"
+"   opció és útil si ja heu resolt el problema subjacent després que\n"
+"   aparegués l'error.\n"
+" * ignorar: continua l'operació ignorant els errors de\n"
+"   «dbconfig-common». En aquests casos normalment es queda el paquet\n"
+"   sense una base de dades funcional."
 
 #. Type: select
 #. Description
@@ -524,7 +527,7 @@ msgid ""
 "   This will usually leave this package without a functional database."
 msgstr ""
 "Les opcions són:\n"
-" * avortar - Provoca que l'operació falli; vosté haurà tornar endarrere,\n"
+" * avortar - Provoca que l'operació falli; haureu de tornar endarrere,\n"
 "   reinstal·lar, reconfigurar el paquet, o bé resoldre la situació\n"
 "   manualment per a continuar fet servir el paquet. La instal·lació\n"
 "   d'altres paquets es pot veure afectada mentre es resol l'error en la\n"
@@ -535,7 +538,7 @@ msgstr ""
 "   l'operació.\n"
 " * tornar a intentar (ometre preguntes) - Intenta repetir l'operació\n"
 "   immediatament, sense realitzar preguntes. Aquesta opció és útil si\n"
-"   vosté ja ha resolt el problema subjacent responsable de l'error.\n"
+"   ja heu resolt el problema subjacent responsable de l'error.\n"
 " * ignorar - Continua l'operació ignorant els errors de «dbconfig-common».\n"
 "   En aquests cas, deixa el paquet sense la base de dades funcional."
 
@@ -549,7 +552,7 @@ msgstr "Següent etapa en l'eliminació de la base de dades:"
 #. Description
 #: ../dbconfig-common.templates:16002
 msgid "An error occurred while removing the database:"
-msgstr "S'ha produït un error mentre es suprimia la base de dades."
+msgstr "S'ha produït un error mentre se suprimia la base de dades:"
 
 #. Type: select
 #. Description
@@ -574,9 +577,9 @@ msgid ""
 " * ignore - Continues the operation ignoring dbconfig-common errors.\n"
 "   This will usually leave the database and user privileges in place."
 msgstr ""
-"El resultat és la impossibilitat d'eliminar la base de dades de  ${pkg}. Les "
+"El resultat és la impossibilitat d'eliminar la base de dades de ${pkg}. Les "
 "opcions són:\n"
-" * avortar - Provoca que l'operació falli; vosté haurà tornar endarrere,\n"
+" * avortar - Provoca que l'operació falli; haureu de tornar endarrere,\n"
 "   reinstal·lar, reconfigurar el paquet, o bé resoldre la situació\n"
 "   manualment per a continuar fet servir el paquet. La instal·lació\n"
 "   d'altres paquets es pot veure afectada mentre es resol l'error en la\n"
@@ -607,7 +610,7 @@ msgid ""
 "for automatically."
 msgstr ""
 "La configuració de la base de dades per a ${pkg} necessita que el paquet "
-"${dbpackage} estigui instal·lat i configurat, degut a què no és possible "
+"${dbpackage} estigui instal·lat i configurat, degut a que no és possible "
 "comprovar-ho automàticament."
 
 #. Type: select
@@ -634,11 +637,12 @@ msgstr ""
 "Les opcions són:\n"
 " * avortar - Seleccionau en cas de dubte i instal·leu ${dbpackage}\n"
 "   abans de continuar amb la configuració del paquet. Això fa que\n"
-"   la instal·lació de ${pkg} fracasi.\n"
+"   la instal·lació de ${pkg} fracassi.\n"
 " * tornar a intentar - Repeteix totes les preguntes sobre la configuració\n"
 "   (incloses les que s'han perdut degut a la configuració de prioritats de\n"
-"   «debconf» i fa un altra intent de realitzar l'operació.\n"
-"   Seleccioni aquesta opció si es va equivocar en seleccionar el tipus de\n"
+"   debconf i fa un altre intent de realitzar l'operació.\n"
+"   Seleccioneu aquesta opció si us vàreu equivocar en seleccionar el tipus "
+"de\n"
 "   base de dades.\n"
 " * ignorar - Continua l'operació ignorant els errors de «dbconfig-common».\n"
 "   En aquests cas, deixa el paquet sense la base de dades funcional."
@@ -647,9 +651,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:18001
 msgid "Host name of the ${dbvendor} database server for ${pkg}:"
-msgstr ""
-"Introduïu el nom del servidor que executa el servidor de base de dades "
-"${pkg} pel ${pkg}:"
+msgstr "Nom del servidor amb la base de dades ${dbvendor} pel ${pkg}:"
 
 #. Type: select
 #. Description
@@ -665,7 +667,7 @@ msgstr ""
 #. Description
 #: ../dbconfig-common.templates:19001
 msgid "Port number for the ${dbvendor} service:"
-msgstr "Introduïu el número de port del servei ${pkg}:"
+msgstr "Número de port del servei de ${dbvendor}:"
 
 #. Type: string
 #. Description
@@ -754,8 +756,7 @@ msgid ""
 "If your username contains an @, you need to specify the domain as well (see "
 "below)."
 msgstr ""
-"Si el seu nom d'usuari conté un @, cal especificar el domini (veure més "
-"endavant)."
+"Si el seu nom d'usuari conté un @, cal especificar el domini (veure a sota)."
 
 #. Type: string
 #. Description
@@ -827,7 +828,7 @@ msgstr ""
 "Per defecte, ${pkg} serà configurat per utilitzar un servidor de base de "
 "dades MySQL a través d'un sòcol Unix (açò dona el millor rendiment). En "
 "canvi, si voleu connectar amb un mètode diferent, o a un servidor diferent "
-"completament, seleccioneu la opció adequada de les disponibles aquí."
+"completament, seleccioneu la opció adequada aquí."
 
 #. Type: password
 #. Description
@@ -894,15 +895,13 @@ msgid ""
 "with which this package should create its MySQL database and user."
 msgstr ""
 "Introduïu la contrasenya pel compte d'administrador «${dbadmin}» amb el qual "
-"aquest paquet hauria de generar l'usuari i la base de dades MySQL."
+"aquest paquet hauria de crear l'usuari i la base de dades MySQL."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:28001
-#, fuzzy
-#| msgid "Connection method for MySQL database of ${pkg}:"
 msgid "Authentication plugin for MySQL database:"
-msgstr "Mètode de connexió per la base de dades MySQL del ${pkg}:"
+msgstr "Connector d'autenticació per a la base de dades MySQL:"
 
 #. Type: select
 #. Description
@@ -917,6 +916,15 @@ msgid ""
 "arise, the package's documentation should give hints; see /usr/share/doc/"
 "${pkg}/."
 msgstr ""
+"Els comptes d'usuari de la base de dades poden ser configurats per utilitzar "
+"diversos connectors per a l'autenticació amb MySQL. Si el valor "
+"predeterminat del servidor no funciona amb aquesta aplicació, serà necessari "
+"especificar-ne un que ho faci. Seleccioneu-ne un de la llista de connectors "
+"disponibles. Deixar la selecció establerta al seu valor original hauria de "
+"funcionar llevat que un servidor remot estigui utilitzant valors "
+"predeterminats impredictibles, però és possible que altres opcions no siguin "
+"compatibles amb ${pkg}. Si sorgeixen problemes, la documentació del paquet "
+"hauria de donar pistes; vegeu /usr/share/doc/${pkg}/."
 
 #. Type: select
 #. Description
@@ -932,6 +940,11 @@ msgid ""
 " * sha256_password - a more secure password encryption algorithm.\n"
 " * caching_sha2_password - SHA2 plus an in-memory authentication cache."
 msgstr ""
+"Les opcions són:\n"
+" * predeterminat: utilitza el valor predeterminat pel servidor.\n"
+" * mysql_native_password: no s'utilitza cap connector d'autenticació.\n"
+" * sha256_password: algorisme de xifratge de contrasenya més segur.\n"
+" * caching_sha2_password: SHA2 amb una memòria cau d'autenticació."
 
 #. Type: select
 #. Choices
@@ -954,9 +967,9 @@ msgid ""
 "different method, select the appropriate option from the choices here."
 msgstr ""
 "Per defecte, ${pkg} es configurarà per fer servir un servidor PostgreSQL "
-"mitjançant TCP/IP degut a què aquest mètode funciona en un ventall més ample "
-"de configuracions. Per connectar-vos amb un mètode diferent, trieu l'opció "
-"adequada d'entre les següents."
+"mitjançant TCP/IP degut a que aquest mètode funciona la majoria de "
+"circumstàncies. Per connectar-vos amb un mètode diferent, seleccioneu la "
+"opció adequada aquí."
 
 #. Type: password
 #. Description
@@ -1001,7 +1014,7 @@ msgid ""
 "since authentication is done at the system level."
 msgstr ""
 "Per a una instal·lació normal del paquet PostgreSQL, no es necessita una "
-"contrasenya de la base de dades, ja que la autenticació es fa a nivell de "
+"contrasenya de la base de dades, ja que l'autenticació es fa a nivell de "
 "sistema."
 
 #. Type: select
@@ -1034,9 +1047,9 @@ msgid ""
 "connections. Please select what method the administrative user should use "
 "when connecting to the server."
 msgstr ""
-"Els servidors PostgreSQL proporcionen mecanismes distints per autenticar les "
-"connexions. Seleccioneu quin mètode ha d'utilitzar l'usuari administrador "
-"quan es connecta al servidor."
+"Els servidors PostgreSQL proporcionen diferents mecanismes per autenticar "
+"les connexions. Seleccioneu quin mètode ha d'utilitzar l'usuari "
+"administrador quan es connecta al servidor."
 
 #. Type: select
 #. Description
@@ -1062,7 +1075,7 @@ msgid ""
 "(which can be considered a security risk)."
 msgstr ""
 "Amb l'autenticació «ident» per màquines remotes, s'utilitza identificació "
-"basada amb RFC 1413 (adoneu-vos que açò pot considerar-se un risc per la "
+"basada amb RFC 1413 (adoneu-vos que açò pot considerar-se un risc de "
 "seguretat)."
 
 #. Type: select
@@ -1088,7 +1101,7 @@ msgid ""
 "For a standard PostgreSQL installation running on the same host, \"ident\" "
 "is recommended."
 msgstr ""
-"En una instal·lació local estàndar de PostgreSQL executant-se al mateix "
+"En una instal·lació local estàndard de PostgreSQL executant-se al mateix "
 "ordinador, es recomana «ident»."
 
 #. Type: select
@@ -1105,17 +1118,17 @@ msgid ""
 "connections. Please select what method the database user should use when "
 "connecting to the server."
 msgstr ""
-"Els servidors PostgreSQL proporcionen mecanismes distints per autenticar les "
-"connexions. Seleccioneu quin mètode ha d'utilitzar l'usuari de la base de "
-"dades quan es connecta al servidor."
+"Els servidors PostgreSQL proporcionen diferents mecanismes per autenticar "
+"les connexions. Seleccioneu quin mètode ha d'utilitzar l'usuari de la base "
+"de dades quan es connecta al servidor."
 
 #. Type: select
 #. Description
 #: ../dbconfig-common.templates:34002
 msgid ""
-"For a standard PostgreSQL installation running on the same host, \"password"
-"\" is recommended, because typically the system username doesn't match the "
-"database username."
+"For a standard PostgreSQL installation running on the same host, "
+"\"password\" is recommended, because typically the system username doesn't "
+"match the database username."
 msgstr ""
 "En una instal·lació local estàndard de PostgreSQL executant-se al mateix "
 "ordinador, es recomana «password» atès que el nom d'usuari del sistema no "
@@ -1161,9 +1174,9 @@ msgid ""
 msgstr ""
 "S'ha determinat que la instal·lació de la base de dades per ${pkg} no es pot "
 "aconseguir automàticament sense fer canvis als controls d'accés del vostre "
-"servidor PostgreSQL. Es suggereix que ho faci «dbconfig-common» en "
-"instal·lar-se el vostre paquet. Si preferiu fer-ho manualment afegiu la "
-"línia següent al vostre «pg_hba.conf»:"
+"servidor PostgreSQL. Se suggereix que ho faci dbconfig-common en instal·lar-"
+"se el vostre paquet. Si preferiu fer-ho manualment afegiu la línia següent "
+"al vostre pg_hba.conf:"
 
 #. Type: boolean
 #. Description
@@ -1186,18 +1199,17 @@ msgid ""
 msgstr ""
 "Com ${pkg} s'eliminarà ara, no es necessita tenir l'entrada al control "
 "d'accés a la configuració del vostre servidor PostgreSQL. Mentre es manté "
-"aquest tipus d'accés, no trencarà la configuració de cap programa al vostre "
-"sistema, però pot ésser considerat un potencial problema de seguretat. Es "
-"suggereix que ho faci el «dbconfig-common» quan suprimeixi el vostre paquet. "
-"Si preferiu fer-ho manualment (o no), per favor, suprimiu la línia següent "
-"al vostre «pg_hba.conf»:"
+"aquesta entrada, no espatllarà la configuració de cap programa al vostre "
+"sistema, però pot ésser considerat un potencial problema de seguretat. Se "
+"suggereix que ho faci el «dbconfig-common» quan suprimeixi paquet. Si "
+"preferiu fer-ho manualment suprimiu la línia següent al vostre «pg_hba.conf»:"
 
 #. Type: note
 #. Description
 #. This template is currently unused
 #: ../dbconfig-common.templates:38001
 msgid "Modifications needed in /etc/postgresql/pg_hba.conf"
-msgstr "Modificacions necessàries en «/etc/postgresql/pg_hba.conf»"
+msgstr "Modificacions necessàries a /etc/postgresql/pg_hba.conf"
 
 #. Type: note
 #. Description
@@ -1209,14 +1221,14 @@ msgid ""
 "file /usr/share/doc/${pkg}/README.Debian."
 msgstr ""
 "Per configurar la base de dades pel paquet ${pkg} heu d'editar la "
-"configuració del vostre servidor PostgreSQL. Podeu trobar ajuda al fitxer «/"
-"usr/share/doc/${pkg}/README.Debian»."
+"configuració del vostre servidor PostgreSQL. Podeu trobar ajuda al fitxer /"
+"usr/share/doc/${pkg}/README.Debian."
 
 #. Type: error
 #. Description
 #: ../dbconfig-common.templates:39001
 msgid "Empty passwords unsupported with PostgreSQL"
-msgstr "PostgreSQL no accepta contrasenyes buides."
+msgstr "El PostgreSQL no accepta contrasenyes buides"
 
 #~ msgid "Keep \"administrative\" database passwords?"
 #~ msgstr "Voleu mantenir la base de dades de contrasenyes «administratives»?"
@@ -1300,10 +1312,10 @@ msgstr "PostgreSQL no accepta contrasenyes buides."
 
 #~ msgid ""
 #~ "If in doubt, you should choose \"abort\", and install ${dbpackage} before "
-#~ "continuing with the configuration of this package.  If you choose \"retry"
-#~ "\", you will be allowed to choose different answers (in case you chose "
-#~ "the wrong database type by mistake).  If you choose \"ignore\", then "
-#~ "installation will continue as normal."
+#~ "continuing with the configuration of this package.  If you choose "
+#~ "\"retry\", you will be allowed to choose different answers (in case you "
+#~ "chose the wrong database type by mistake).  If you choose \"ignore\", "
+#~ "then installation will continue as normal."
 #~ msgstr ""
 #~ "Si no estau segur, escogiu  «avorta» i instal·leu ${dbpackage} abans de "
 #~ "continuar amb la configuració d'aquest paquet. Si elegiu «tornar a "
