@@ -44,16 +44,6 @@ dbc_go(){
     dbc_read_package_config
     dbc_preseed_package_debconf
 
-    # Migrate some debconf answers prior to dbc 1.8.50 to the new
-    # choices of the templates (can be removed after Debian Stretch)
-    if [ "$dbc_dbtype" = "mysql" ] ; then
-        db_get $dbc_package/mysql/method
-        if [ "$RET" = "unix socket" ] ; then
-            db_set $dbc_package/mysql/method "Unix socket"
-        elif [ "$RET" = "tcp/ip" ] ; then
-            db_set $dbc_package/mysql/method "TCP/IP"
-        fi
-    fi
     if [ "$dbc_dbtype" = "pgsql" ] ; then
         db_get $dbc_package/pgsql/method
         if [ "$RET" = "unix socket" ] ; then
