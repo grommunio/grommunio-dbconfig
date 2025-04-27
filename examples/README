@@ -33,7 +33,7 @@ how dbconfig-common can be used in various situations:
 	this package shows how dbconfig-common can be used to configure
 	applications that work with any number of database types supported
 	by dbconfig-common.  currently this is only mysql/pgsql, but
-	work is in progress to support others, such as oracle and sqlite.
+	work is in progress to support others, such as oracle and sqlite3.
 
 also, you probably see that one of the packages (db-test-mysql) has
 two versions available.  this simply shows how dbconfig-common can

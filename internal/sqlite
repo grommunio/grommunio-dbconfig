@@ -168,10 +168,6 @@ dbc_sqlite_dropdb(){
 ##
 ## basic installation check
 ##
-dbc_sqlite_db_installed(){
-    command -v sqlite >/dev/null
-}
-
 dbc_sqlite3_db_installed(){
     command -v sqlite3 >/dev/null
 }

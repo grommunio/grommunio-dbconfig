@@ -42,7 +42,7 @@ dbc_config(){
     # templates common to postgresql database types
     dbc_pgsql_templates="pgsql/method remote/host remote/newhost pgsql/app-pass pgsql/admin-user pgsql/admin-pass remote/port pgsql/authmethod-admin pgsql/authmethod-user pgsql/changeconf pgsql/manualconf db/dbname db/app-user pgsql/no-empty-passwords"
 
-    # templates common to sqlite database types
+    # templates common to sqlite3 database types
     dbc_sqlite_templates="db/dbname db/basepath"
 
     # database types supporting authenticated access
@@ -52,7 +52,7 @@ dbc_config(){
     dbc_remote_dbtypes="mysql pgsql"
 
     # database types storing files on the filesystem
-    dbc_fs_dbtypes="sqlite sqlite3"
+    dbc_fs_dbtypes="sqlite3"
 
     ###
     ### source the pre-existing config, if it exists
@@ -176,7 +176,7 @@ dbc_set_dbtype_defaults(){
             dbc_dbpackage="postgresql"
             dbc_dbclientpackage="postgresql-client"
             ;;
-        sqlite|sqlite3)
+        sqlite3)
             . /usr/share/dbconfig-common/internal/sqlite
             dbc_createuser_cmd=true
             dbc_checkuser_cmd=false
@@ -380,7 +380,7 @@ dbc_preseed_package_debconf(){
         fi
     fi
 
-    # for fs-based dbtypes only (sqlite)
+    # for fs-based dbtypes only (sqlite3)
     if echo "$dbc_fs_dbtypes" | grep -qa "$dbc_dbtype"; then
         # set the directory that the database file is found in
         if [ "$dbc_basepath" ]; then
