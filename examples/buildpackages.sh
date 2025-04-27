@@ -13,8 +13,8 @@ for f in $packages; do
 	echo -n " ($f)"	
 	( 
 		cd $f; 
-		fakeroot debian/rules binary >/dev/null;
-		fakeroot debian/rules clean >/dev/null;
+		debian/rules binary >/dev/null;
+		debian/rules clean >/dev/null;
 	) 
 done
 echo " done.  have fun :)"

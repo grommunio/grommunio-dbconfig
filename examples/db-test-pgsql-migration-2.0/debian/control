@@ -1,14 +1,12 @@
 Source: db-common-example
 Section: misc
-Priority: optional
 Maintainer: Paul Gevers <elbrus@debian.org>
-Build-Depends-Indep: debhelper (>= 9), dh-exec
-Standards-Version: 3.9.6
+Build-Depends: debhelper-compat (= 13), dh-exec
+Standards-Version: 4.7.2
 
 Package: db-test-pgsql-migration
 Architecture: all
-Depends: dbconfig-pgsql | dbconfig-no-thanks,
- ${misc:Depends}
+Depends: dbconfig-pgsql | dbconfig-no-thanks
 Description: a package to test dbconfig-common (migration version)
  This is a package to test the dbconfig-common package.
  .

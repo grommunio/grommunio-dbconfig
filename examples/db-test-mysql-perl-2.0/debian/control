@@ -1,14 +1,12 @@
 Source: db-common-example
 Section: misc
-Priority: optional
 Maintainer: Paul Gevers <elbrus@debian.org>
-Build-Depends-Indep: debhelper (>= 9), dh-exec
-Standards-Version: 3.9.6
+Build-Depends: debhelper-compat (= 13), dh-exec
+Standards-Version: 4.7.2
 
 Package: db-test-mysql-perl
 Architecture: all
 Depends: dbconfig-mysql | dbconfig-no-thanks, libdbd-mysql-perl,
- ${misc:Depends},
  ${perl:Depends}
 Description: a package to test dbconfig-common (mysql+perl version)
  This is a package to test the dbconfig-common package.
