@@ -43,7 +43,7 @@ Required by other dbconfig-<mysql|pgsql|sqlite> packages.
 
 %install
 install -d %{buildroot}/etc/dbconfig-common
-install -m 644 -D debian/dbconfig-common.logrotate %{buildroot}/etc/logrotate.d/dbconfig-common
+install -m 644 -D debian/dbconfig-common.logrotate %{buildroot}/etc/logrotate.d/grommunio-dbconfig
 install -d %{buildroot}/usr/sbin
 install -m 755 dbconfig-generate-include %{buildroot}/usr/sbin
 install -m 755 dbconfig-load-include %{buildroot}/usr/sbin
@@ -77,7 +77,6 @@ install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
 %_sbindir/dbconfig-*
 %_mandir/man1/*.[0-9]*
 %_datadir/dbconfig-common/
-%_usr/share/doc/packages/grommunio-dbconfig
 %_var/cache/dbconfig-common
 %_var/log/dbconfig-common
 %_var/lib/dpkg
