@@ -62,8 +62,8 @@ install -d %{buildroot}/var/log/dbconfig-common
 install -d %{buildroot}/var/lib/dpkg/info
 install -m 0755 debian/dbconfig-common.config %{buildroot}/var/lib/dpkg/info
 po2debconf debian/dbconfig-common.templates > %{buildroot}/var/lib/dpkg/info/dbconfig-common.templates
-install -d %{buildroot}/usr/share/doc/packages/dbconfig-common
-cp -pr examples %{buildroot}/usr/share/doc/packages/dbconfig-common
+install -d %{buildroot}/usr/share/doc/packages/grommunio-dbconfig
+cp -pr examples %{buildroot}/usr/share/doc/packages/grommunio-dbconfig
 install -d %{buildroot}/usr/share/doc/packages/dbconfig-mysql
 install -d %{buildroot}/usr/share/doc/packages/dbconfig-pgsql
 install -d %{buildroot}/usr/share/doc/packages/dbconfig-sqlite
@@ -77,11 +77,10 @@ install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
 %_sbindir/dbconfig-*
 %_mandir/man1/*.[0-9]*
 %_datadir/dbconfig-common/
-%_usr/share/doc/packages/dbconfig-common/examples/
+%_usr/share/doc/packages/dbconfig
 %_var/cache/dbconfig-common
 %_var/log/dbconfig-common
 %_var/lib/dpkg
-%_var/lib/dpkg/info/dbconfig-common.templates
 
 %changelog
 * Tue Mar 24 2026 Matthew Grant <matt.grant@gommunio.com> - 1:2.0.25-1 -
