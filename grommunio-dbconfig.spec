@@ -72,16 +72,15 @@ install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
 %files
 %license debian/copyright AFL GPL COPYING
 %doc README.pgsql TODO THANKS 
-%config %_sysconfdir/dbconfig-common 
-%config %_sysconfdir/logrotate.d/dbconfig-common
+%dir %_sysconfdir/dbconfig-common 
+%config(noreplace) %_sysconfdir/logrotate.d/dbconfig-common
 %_sbindir/dbconfig-*
 %_mandir/man1/*.[0-9]*
 %_datadir/dbconfig-common/
 %_usr/share/doc/packages/dbconfig-common/examples/
 %_var/cache/dbconfig-common
 %_var/log/dbconfig-common
-%dir %_var/lib/dpkg
-%dir %_var/lib/dpkg/info
+%_var/lib/dpkg
 %_var/lib/dpkg/info/dbconfig-common.templates
 
 %changelog
