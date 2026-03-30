@@ -77,7 +77,7 @@ install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
 %_sbindir/dbconfig-*
 %_mandir/man1/*.[0-9]*
 %_datadir/dbconfig-common/
-%_usr/share/doc/packages/dbconfig
+%_usr/share/doc/packages/grommunio-dbconfig
 %_var/cache/dbconfig-common
 %_var/log/dbconfig-common
 %_var/lib/dpkg
