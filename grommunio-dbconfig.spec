@@ -1,0 +1,89 @@
+#
+# spec file for package dbconfig-common
+#
+# Copyright (c) 2026 SUSE LLC
+#
+# All modifications and additions to the file contributed by third parties
+# remain the property of their copyright owners, unless otherwise agreed
+# upon. The license for this file, and modifications and additions to the
+# file, is the same license as for the pristine package itself (unless the
+# license for the pristine package is not an Open Source License, in which
+# case the license is the MIT License). An "Open Source License" is a
+# license that conforms to the Open Source Definition (Version 1.9)
+# published by the Open Source Initiative.
+
+# Please submit bugfixes or comments via https://bugs.opensuse.org/
+#
+
+
+Name:           grommunio-dbconfig
+Version:        2.0.25
+Release:        1
+Summary:	Debian DB config using debconf port to OpenSuse  and RPM distros
+Group:		System/Management
+
+License:        GPL-2.0-or-later
+URL:            https://salsa.debian.org/debian/dbconfig-common
+Source:         %{name}_%{version}.tar.xz
+
+BuildArch:	noarch
+BuildRequires:  bash
+BuildRequires:  po-debconf
+Requires:	grommunio-debconf
+Provides:	dbconfig-common
+
+%description
+Core dbconfig-common library. Ported to RPM for usage in grommunio packagin and set up scripts.
+Required by other dbconfig-<mysql|pgsql|sqlite> packages.
+
+%prep
+%setup -q
+
+%build
+
+%install
+install -d %{buildroot}/etc/dbconfig-common
+install -m 644 -D debian/dbconfig-common.logrotate %{buildroot}/etc/logrotate.d/dbconfig-common
+install -d %{buildroot}/usr/sbin
+install -m 755 dbconfig-generate-include %{buildroot}/usr/sbin
+install -m 755 dbconfig-load-include %{buildroot}/usr/sbin
+install -d %{buildroot}/usr/share/dbconfig-common/internal
+install -d %{buildroot}/usr/share/dbconfig-common/data
+cp -pr dpkg %{buildroot}/usr/share/dbconfig-common
+cp -pr internal/common %{buildroot}/usr/share/dbconfig-common/internal
+cp -pr internal/mysql %{buildroot}/usr/share/dbconfig-common/internal
+cp -pr internal/pgsql %{buildroot}/usr/share/dbconfig-common/internal
+cp -pr internal/sqlite %{buildroot}/usr/share/dbconfig-common/internal
+install -d %{buildroot}/usr/share/man/man1
+gzip -c < dbconfig-generate-include.1 > %{buildroot}/usr/share/man/man1/dbconfig-generate-include.1.gz
+gzip -c < dbconfig-load-include.1 > %{buildroot}/usr/share/man/man1/dbconfig-load-include.1.gz
+install -d %{buildroot}/var/cache/dbconfig-common/backups
+install -d %{buildroot}/var/log/dbconfig-common
+install -d %{buildroot}/var/lib/dpkg/info
+install -m 0755 debian/dbconfig.config %{buildroot}/var/lib/dpkg/info
+po2debconf debian/dbconfig-common.templates %{buildroot}/var/lib/dpkg/info/dbconfig-common.templates
+install -d %{buildroot}/usr/share/doc/packages/dbconfig-common
+cp -pr examples %{buildroot}/usr/share/doc/packages/dbconfig-common
+install -d %{buildroot}/usr/share/doc/packages/dbconfig-mysql
+install -d %{buildroot}/usr/share/doc/packages/dbconfig-pgsql
+install -d %{buildroot}/usr/share/doc/packages/dbconfig-sqlite
+install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
+
+%files
+%license debian/copyright AFL GPL COPYING
+%doc README.pgsql TODO THANKS 
+%config %_sysconfdir/dbconfig-common 
+%config %_sysconfdir/logrotate.d/dbconfig-common
+%_sbindir/dbconfig-*
+%_mandir/man1/*.[0-9]*
+%_datadir/%name/
+%_usr/share/doc/packages/dbconfig-common/examples/
+%_var/cache/%name
+%_var/log/%name
+%dir %_var/lib/dpkg
+%dir %_var/lib/dpkg/info
+%_var/lib/dpkg/info/dbconfig-common.templates
+
+%changelog
+* Tue Mar 24 2026 Matthew Grant <matt.grant@gommunio.com> - 1:2.0.25-1 -
+  1st port to Open Suse and RPM distros for use with grommunio
