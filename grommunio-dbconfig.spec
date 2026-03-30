@@ -28,6 +28,7 @@ Source:         %{name}-%{version}.tar.xz
 
 BuildArch:	noarch
 BuildRequires:  bash
+BuildRequires:  fdupes
 BuildRequires:  po-debconf
 Requires:	grommunio-debconf
 Provides:	dbconfig-common
