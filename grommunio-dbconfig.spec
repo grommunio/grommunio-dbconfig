@@ -76,10 +76,10 @@ install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
 %config %_sysconfdir/logrotate.d/dbconfig-common
 %_sbindir/dbconfig-*
 %_mandir/man1/*.[0-9]*
-%_datadir/%name/
+%_datadir/dbconfig-common/
 %_usr/share/doc/packages/dbconfig-common/examples/
-%_var/cache/%name
-%_var/log/%name
+%_var/cache/dbconfig-common
+%_var/log/dbconfig-common
 %dir %_var/lib/dpkg
 %dir %_var/lib/dpkg/info
 %_var/lib/dpkg/info/dbconfig-common.templates
