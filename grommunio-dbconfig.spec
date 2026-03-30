@@ -64,6 +64,7 @@ install -m 0755 debian/dbconfig-common.config %{buildroot}/var/lib/dpkg/info
 po2debconf debian/dbconfig-common.templates > %{buildroot}/var/lib/dpkg/info/dbconfig-common.templates
 install -d %{buildroot}/usr/share/doc/packages/grommunio-dbconfig
 cp -pr examples %{buildroot}/usr/share/doc/packages/grommunio-dbconfig
+%fdupes %{buildroot}/usr/share/doc/packages/grommunio-dbconfig/examples
 install -d %{buildroot}/usr/share/doc/packages/dbconfig-mysql
 install -d %{buildroot}/usr/share/doc/packages/dbconfig-pgsql
 install -d %{buildroot}/usr/share/doc/packages/dbconfig-sqlite
