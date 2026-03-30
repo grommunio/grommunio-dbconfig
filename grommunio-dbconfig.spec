@@ -24,7 +24,7 @@ Group:		System/Management
 
 License:        GPL-2.0-or-later
 URL:            https://salsa.debian.org/debian/dbconfig-common
-Source:         %{name}_%{version}.tar.xz
+Source:         %{name}-%{version}.tar.xz
 
 BuildArch:	noarch
 BuildRequires:  bash
