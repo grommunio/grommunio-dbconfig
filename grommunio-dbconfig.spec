@@ -73,7 +73,7 @@ install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
 %license debian/copyright AFL GPL COPYING
 %doc README.pgsql TODO THANKS 
 %dir %_sysconfdir/dbconfig-common 
-%config(noreplace) %_sysconfdir/logrotate.d/dbconfig-common
+%config(noreplace) %_sysconfdir/logrotate.d/grommunio-dbconfig
 %_sbindir/dbconfig-*
 %_mandir/man1/*.[0-9]*
 %_datadir/dbconfig-common/
