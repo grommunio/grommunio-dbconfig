@@ -105,8 +105,10 @@ if test $1 -eq 1; then
 fi
 
 %post
-if test -x /usr/share/grommunio-pkg-bits/scripts/setup-grommunio-dbconfig; then
-	DEBIAN_FRONTEND=noninteractive /usr/share/grommunio-pkg-bits/scripts/setup-grommunio-dbconfig configure
+if test -e /usr/share/grommunio-pkg-bits/scripts/setup-include.sh; then
+	if test -x /usr/share/grommunio-pkg-bits/scripts/setup-grommunio-dbconfig; then
+		DEBIAN_FRONTEND=noninteractive /usr/share/grommunio-pkg-bits/scripts/setup-grommunio-dbconfig configure
+	fi
 fi
 
 %postun
