@@ -112,11 +112,11 @@ if test -e /usr/share/grommunio-pkg-bits/scripts/setup-include.sh; then
 	fi
 fi
 
-%preun
+%postun
 if test $1 -eq 0; then
 	# only do this on uninstall
-	if test -x /usr/share/grommunio-pkg-bits/scripts/clean-grommunio-dbconfig; then
-		/usr/share/grommunio-pkg-bits/scripts/clean-grommunio-dbconfig
+	if test -x /usr/share/grommunio-pkg-bits/scripts/clean-debconf-db; then
+		/usr/share/grommunio-pkg-bits/scripts/clean-debconf-db dbconfig-common
 	fi
 fi
 
