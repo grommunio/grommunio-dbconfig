@@ -39,10 +39,43 @@ Provides:	dbconfig-common
 Core dbconfig-common library. Ported to RPM for usage in grommunio packagin and set up scripts.
 Required by other dbconfig-<mysql|pgsql|sqlite> packages.
 
+%package mysql
+Summary: Grommunio dbconfig mysql package for mysql DB configuration
+Requires: %{name} = %{version}-%{release}
+Provides: dbconfig-mysql
+
+%description mysql
+Set up MySQL or MariaDB via grommunio-dbconfig
+
+%package pgsql
+Summary: Grommunio dbconfig pgsql package for PostgresQL DB configuration
+Requires: %{name} = %{version}-%{release}
+Provides: dbconfig-pgsql
+
+%description pgsql
+Set up PostgresQL via grommunio-dbconfig
+
+%package sqlite
+Summary: Grommunio dbconfig sqlite package for SQLite DB configuration
+Requires: %{name} = %{version}-%{release}
+Provides: dbconfig-sqlite
+
+%description sqlite
+Set up PostgresQL via grommunio-dbconfig
+
+%package no-thanks
+Summary: Grommunio dbconfig no-thanks  package for No DB configuration
+Requires: %{name} = %{version}-%{release}
+Provides: dbconfig-no-thanks
+
+%description no-thanks
+Depend on this to not configure DB using grommunio dbconfig
+
 %prep
 %setup -q
 
 %build
+%make_build
 
 %install
 install -d %{buildroot}/etc/dbconfig-common
@@ -58,8 +91,12 @@ install -d %{buildroot}/usr/share/dbconfig-common/data
 cp -pr dpkg %{buildroot}/usr/share/dbconfig-common
 cp -pr internal/common %{buildroot}/usr/share/dbconfig-common/internal
 cp -pr internal/mysql %{buildroot}/usr/share/dbconfig-common/internal
+ln -s mysql %{buildroot}/usr/share/dbconfig-common/internal/dbc-mysql
 cp -pr internal/pgsql %{buildroot}/usr/share/dbconfig-common/internal
+ln -s pgsql %{buildroot}/usr/share/dbconfig-common/internal/dbc-pgsql
 cp -pr internal/sqlite %{buildroot}/usr/share/dbconfig-common/internal
+ln -s sqlite %{buildroot}/usr/share/dbconfig-common/internal/dbc-sqlite
+cp -pr internal/dbc-no-thanks %{buildroot}/usr/share/dbconfig-common/internal
 install -d %{buildroot}/usr/share/man/man1
 gzip -c < dbconfig-generate-include.1 > %{buildroot}/usr/share/man/man1/dbconfig-generate-include.1.gz
 gzip -c < dbconfig-load-include.1 > %{buildroot}/usr/share/man/man1/dbconfig-load-include.1.gz
@@ -93,6 +130,30 @@ install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
 %_var/cache/dbconfig-common
 %_var/log/dbconfig-common
 %_var/lib/dpkg
+%exclude %_datadir/dbconfig-common/internal/dbc-mysql
+%exclude %_datadir/dbconfig-common/internal/dbc-pgsql
+%exclude %_datadir/dbconfig-common/internal/dbc-sqlite
+%exclude %_datadir/dbconfig-common/internal/dbc-no-thanks
+
+%files mysql
+%license debian/copyright AFL GPL COPYING
+%doc TODO THANKS 
+%_datadir/dbconfig-common/internal/dbc-mysql
+
+%files pgsql
+%license debian/copyright AFL GPL COPYING
+%doc README.pgsql TODO THANKS 
+%_datadir/dbconfig-common/internal/dbc-pgsql
+
+%files sqlite
+%license debian/copyright AFL GPL COPYING
+%doc TODO THANKS 
+%_datadir/dbconfig-common/internal/dbc-sqlite
+
+%files no-thanks
+%license debian/copyright AFL GPL COPYING
+%doc TODO THANKS 
+%_datadir/dbconfig-common/internal/dbc-no-thanks
 
 %pre
 if test $1 -eq 1; then
