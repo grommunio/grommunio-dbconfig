@@ -118,6 +118,8 @@ if test $1 -eq 0; then
 	if test -x /usr/share/grommunio-pkg-bits/scripts/clean-debconf-db; then
 		/usr/share/grommunio-pkg-bits/scripts/clean-debconf-db dbconfig-common
 	fi
+	# Clean out /var/log/dbconfig-common
+	rm -rf /var/log/dbconfig-common || :
 fi
 
 %changelog
