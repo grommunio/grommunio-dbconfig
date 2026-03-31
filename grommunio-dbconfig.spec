@@ -75,7 +75,6 @@ Depend on this to not configure DB using grommunio dbconfig
 %setup -q
 
 %build
-%make_build
 
 %install
 install -d %{buildroot}/etc/dbconfig-common
