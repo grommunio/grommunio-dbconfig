@@ -32,6 +32,7 @@ BuildRequires:  fdupes
 BuildRequires:  po-debconf
 BuildRequires:  sed
 Requires:	grommunio-debconf
+Requires:	grommunio-pkg-bits
 Provides:	dbconfig-common
 
 %description
