@@ -83,6 +83,8 @@ install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
 %config(noreplace) %_sysconfdir/logrotate.d/grommunio-dbconfig
 %_sbindir/dbconfig-*
 %_mandir/man1/*.[0-9]*
+%dir %{_usr}/share/grommunio-pkg-bits
+%dir %{_usr}/share/grommunio-pkg-bits/scripts
 %_usr/share/grommunio-pkg-bits/scripts/setup-grommunio-dbconfig
 %_usr/share/grommunio-pkg-bits/scripts/clean-grommunio-dbconfig
 %_datadir/dbconfig-common/
