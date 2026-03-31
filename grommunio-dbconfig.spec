@@ -30,6 +30,7 @@ BuildArch:	noarch
 BuildRequires:  bash
 BuildRequires:  fdupes
 BuildRequires:  po-debconf
+BuildRequires:  sed
 Requires:	grommunio-debconf
 Provides:	dbconfig-common
 
@@ -62,7 +63,8 @@ install -d %{buildroot}/var/cache/dbconfig-common/backups
 install -d %{buildroot}/var/log/dbconfig-common
 install -d %{buildroot}/var/lib/dpkg/info
 install -m 0755 debian/dbconfig-common.config %{buildroot}/var/lib/dpkg/info
-po2debconf debian/dbconfig-common.templates > %{buildroot}/var/lib/dpkg/info/dbconfig-common.templates
+po2debconf debian/dbconfig-common.templates -o %{buildroot}/var/lib/dpkg/info/dbconfig-common.templates
+sed -i '/./,$!d' %{buildroot}/var/lib/dpkg/info/dbconfig-common.templates
 install -d %{buildroot}/usr/share/doc/packages/grommunio-dbconfig
 cp -pr examples %{buildroot}/usr/share/doc/packages/grommunio-dbconfig
 %fdupes %{buildroot}/usr/share/doc/packages/grommunio-dbconfig/examples
