@@ -49,6 +49,9 @@ install -m 644 -D debian/dbconfig-common.logrotate %{buildroot}/etc/logrotate.d/
 install -d %{buildroot}/usr/sbin
 install -m 755 dbconfig-generate-include %{buildroot}/usr/sbin
 install -m 755 dbconfig-load-include %{buildroot}/usr/sbin
+install -d %{buildroot}/usr/share/grommunio-pkg-bits/scripts
+install -m 755 setup-grommunio-dbconfig %{buildroot}/usr/share/grommunio-pkg-bits/scripts
+ln -s setup-gommunio-dbconfig %{buildroot}/usr/share/grommunio-pkg-bits/scripts/clean-grommunio-dbconfig
 install -d %{buildroot}/usr/share/dbconfig-common/internal
 install -d %{buildroot}/usr/share/dbconfig-common/data
 cp -pr dpkg %{buildroot}/usr/share/dbconfig-common
@@ -80,11 +83,37 @@ install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
 %config(noreplace) %_sysconfdir/logrotate.d/grommunio-dbconfig
 %_sbindir/dbconfig-*
 %_mandir/man1/*.[0-9]*
+%_usr/share/grommunio-pkg-bits/scripts/setup-grommunio-dbconfig
+%_usr/share/grommunio-pkg-bits/scripts/clean-grommunio-dbconfig
 %_datadir/dbconfig-common/
 %_usr/share/doc/packages/grommunio-dbconfig/examples/
 %_var/cache/dbconfig-common
 %_var/log/dbconfig-common
 %_var/lib/dpkg
+
+%pre
+if test $1 -eq 1; then
+	# rather sensitive data can go here, so let's create the logfile
+	# ahead of time with safer permissions.
+	if [ ! -d /var/log/dbconfig-common ]; then
+        	mkdir /var/log/dbconfig-common
+        	touch /var/log/dbconfig-common/dbc.log
+        	chmod 600 /var/log/dbconfig-common/dbc.log
+	fi
+fi
+
+%post
+if test -x /usr/share/grommunio-pkg-bits/scripts/setup-grommunio-dbconfig; then
+	DEBIAN_FRONTEND=noninteractive /usr/share/grommunio-pkg-bits/scripts/setup-grommunio-dbconfig configure
+fi
+
+%postun
+if test $1 -eq 0; then
+	# only do this on uninstall
+	if test -x /usr/share/grommunio-pkg-bits/scripts/clean-grommunio-dbconfig; then
+		/usr/share/grommunio-pkg-bits/scripts/clean-grommunio-dbconfig
+	fi
+fi
 
 %changelog
 * Tue Mar 24 2026 Matthew Grant <matt.grant@gommunio.com> - 1:2.0.25-1 -
