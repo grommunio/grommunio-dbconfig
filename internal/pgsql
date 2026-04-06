@@ -484,7 +484,10 @@ dbc_pgsql_dump(){
 ## basic installation check
 ##
 dbc_pgsql_db_installed(){
-    test -n "$(find /etc/init.d -name 'postgresql*')"
+    # Debian test
+    # test -n "$(find /etc/init.d -name 'postgresql*')"
+    # Suse/Rhel test
+    test -n "$(find /usr/lib/systemd/system -name 'postgresql.service')"
 }
 
 ##
