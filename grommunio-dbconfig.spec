@@ -33,6 +33,8 @@ BuildRequires:  po-debconf
 BuildRequires:  sed
 Requires:	grommunio-debconf
 Requires:	grommunio-pkg-bits
+# FAr better looking dialogs, no terminal type issues cf dialog program
+Recommends:	newt
 Provides:	dbconfig-common
 
 %description
