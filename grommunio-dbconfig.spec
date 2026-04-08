@@ -18,7 +18,7 @@
 
 Name:           grommunio-dbconfig
 Version:        2.0.25
-Release:        1
+Release:        1.1
 Summary:	Debian DB config using debconf port to OpenSuse  and RPM distros
 Group:		System/Management
 
@@ -86,7 +86,7 @@ install -m 755 dbconfig-generate-include %{buildroot}/usr/sbin
 install -m 755 dbconfig-load-include %{buildroot}/usr/sbin
 install -d %{buildroot}/usr/share/grommunio-pkg-bits/scripts
 install -m 755 setup-grommunio-dbconfig %{buildroot}/usr/share/grommunio-pkg-bits/scripts
-ln -s setup-gommunio-dbconfig %{buildroot}/usr/share/grommunio-pkg-bits/scripts/clean-grommunio-dbconfig
+ln -s setup-gommunio-dbconfig %{buildroot}/usr/share/grommunio-pkg-bits/scripts/clean-dbconfig-db
 install -d %{buildroot}/usr/share/dbconfig-common/internal
 install -d %{buildroot}/usr/share/dbconfig-common/data
 cp -pr dpkg %{buildroot}/usr/share/dbconfig-common
@@ -125,7 +125,7 @@ install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
 %dir %{_usr}/share/grommunio-pkg-bits
 %dir %{_usr}/share/grommunio-pkg-bits/scripts
 %_usr/share/grommunio-pkg-bits/scripts/setup-grommunio-dbconfig
-%_usr/share/grommunio-pkg-bits/scripts/clean-grommunio-dbconfig
+%_usr/share/grommunio-pkg-bits/scripts/clean-dbconfig-db
 %_datadir/dbconfig-common/
 %_usr/share/doc/packages/grommunio-dbconfig/examples/
 %_var/cache/dbconfig-common
