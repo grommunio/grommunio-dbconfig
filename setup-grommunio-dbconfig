@@ -14,7 +14,7 @@ case "$PROGNAME" in
 		check_if_root
 		start_debconf -t -x 'grommunio-dbconfig' -y 'dbconfig-common' -z 'dbconfig-common' "$@"
 	;;
-	clean-debconfig-db)
+	clean-dbconfig-db)
 		check_if_root
 		clean_dbconfig_db "$1"
 	;;
