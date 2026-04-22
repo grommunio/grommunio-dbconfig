@@ -126,7 +126,7 @@ install -d %{buildroot}/usr/share/doc/packages/dbconfig-no-thanks
 %dir %{_usr}/share/grommunio-pkg-bits
 %dir %{_usr}/share/grommunio-pkg-bits/scripts
 %_usr/share/grommunio-pkg-bits/scripts/setup-grommunio-dbconfig
-%_usr/share/grommunio-pkg-bits/scripts/clean-dbconfig-db
+#%_usr/share/grommunio-pkg-bits/scripts/clean-dbconfig-db
 %_datadir/dbconfig-common/
 %_usr/share/doc/packages/grommunio-dbconfig/examples/
 %_var/cache/dbconfig-common
