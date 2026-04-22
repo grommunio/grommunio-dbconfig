@@ -18,7 +18,7 @@
 
 Name:           grommunio-dbconfig
 Version:        2.0.25
-Release:        1
+Release:        1.1
 Summary:	Debian DB config using debconf port to OpenSuse  and RPM distros
 Group:		System/Management
 
@@ -86,7 +86,8 @@ install -m 755 dbconfig-generate-include %{buildroot}/usr/sbin
 install -m 755 dbconfig-load-include %{buildroot}/usr/sbin
 install -d %{buildroot}/usr/share/grommunio-pkg-bits/scripts
 install -m 755 setup-grommunio-dbconfig %{buildroot}/usr/share/grommunio-pkg-bits/scripts
-ln -s setup-grommunio-dbconfig %{buildroot}/usr/share/grommunio-pkg-bits/scripts/clean-dbconfig-db
+# The following is full of package name 'traps'
+#ln -s setup-grommunio-dbconfig %{buildroot}/usr/share/grommunio-pkg-bits/scripts/clean-dbconfig-db
 install -d %{buildroot}/usr/share/dbconfig-common/internal
 install -d %{buildroot}/usr/share/dbconfig-common/data
 cp -pr dpkg %{buildroot}/usr/share/dbconfig-common

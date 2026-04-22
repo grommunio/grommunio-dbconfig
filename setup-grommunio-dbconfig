@@ -16,7 +16,7 @@ case "$PROGNAME" in
 	;;
 	clean-dbconfig-db)
 		check_if_root
-		clean_dbconfig_db "$1"
+		clean_dbconfig_db "$@"
 	;;
 esac
 
