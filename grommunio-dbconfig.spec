@@ -18,7 +18,7 @@
 
 Name:           grommunio-dbconfig
 Version:        2.0.25
-Release:        1.1
+Release:        2
 Summary:	Debian DB config using debconf port to OpenSuse  and RPM distros
 Group:		System/Management
 
