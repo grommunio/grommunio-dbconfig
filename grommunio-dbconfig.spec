@@ -18,7 +18,7 @@
 
 Name:           grommunio-dbconfig
 Version:        2.0.25
-Release:        2
+Release:        3
 Summary:	Debian DB config using debconf port to OpenSuse  and RPM distros
 Group:		System/Management
 
@@ -33,8 +33,6 @@ BuildRequires:  po-debconf
 BuildRequires:  sed
 Requires:	grommunio-debconf
 Requires:	grommunio-pkg-bits
-# FAr better looking dialogs, no terminal type issues cf dialog program
-Requires:	(newt or dialog)
 Provides:	dbconfig-common
 
 %description
