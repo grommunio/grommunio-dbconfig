@@ -79,9 +79,9 @@ Depend on this to not configure DB using grommunio dbconfig
 %install
 install -d %{buildroot}/etc/dbconfig-common
 install -m 644 -D debian/dbconfig-common.logrotate %{buildroot}/etc/logrotate.d/grommunio-dbconfig
-install -d %{buildroot}/usr/sbin
-install -m 755 dbconfig-generate-include %{buildroot}/usr/sbin
-install -m 755 dbconfig-load-include %{buildroot}/usr/sbin
+install -d %{buildroot}%{_sbindir}
+install -m 755 dbconfig-generate-include %{buildroot}%{_sbindir}
+install -m 755 dbconfig-load-include %{buildroot}%{_sbindir}
 install -d %{buildroot}/usr/share/grommunio-pkg-bits/scripts
 install -m 755 setup-grommunio-dbconfig %{buildroot}/usr/share/grommunio-pkg-bits/scripts
 # The following is full of package name 'traps'
